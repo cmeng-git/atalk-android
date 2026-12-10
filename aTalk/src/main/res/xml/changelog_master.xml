@@ -7,8 +7,24 @@
 -->
 
 <changelog>
-    <release version="6.5.2 (10/09/2026)" versioncode="605020">
+    <release version="6.6.0 (12/10/2026)" versioncode="606000">
         <change>Please read &lt;a href='https://cmeng-git.github.io/atalk/faq.html#ui_01'&gt;aTalk UI design &amp; Implementation&lt;/a&gt; before using aTalk.</change>
+        <change>Fix "Chatroom info change" crashes on access; context not initialize and missing newInstance() function.</change>
+        <change>Enable R8 App Optimization, enforced by Google Play Store. Current poor optimization implementation causes most aTalk features to fail. Required aTalk source changes and 100% retesting of every aTalk features.</change>
+        <change>Avoid use of getIdentifier(), getI18NString(), and fix incorrect string Id access; shrinkResources option does not take care their usages.</change>
+        <change>Remove aTalk unused res xml files, and definitions in string.xml manually.</change>
+        <change>Remove all ResourceManagement classes, dependent resources, XML and flat files based properties supports.
+            &lt;br />* Classes: ColorPack, ImagePack, LanguagePack, ResourcePack, SettingsPack, SkinPack and SoundPack.
+            &lt;br />* Resources: colors.properties, defaults.properties, image_path.properties, images.properties, sounds.properties</change>
+        <change>Remove aTalk unused classes and functions implementation: ProtocolIcon and SkinJarBuilder.</change>
+        <change>Optimise aTalk source and remove all unused Java stubs classes.</change>
+        <change>Change AESCrypto#CIPHER_ALGORITHM to "AES/CBC/PKCS7Padding" from unsecured "AES/ECB/PKCS7Padding".</change>
+        <change>Enable PepEventOmemoListener for OmemoDeviceListElement_VOmemo only if user selected omemo2 support.
+            Otherwise, publishing device list mixes both axolotl and omemo:2 elements</change>
+        <change>Bug fixes and enhancements.</change>
+    </release>
+
+    <release version="6.5.2 (10/09/2026)" versioncode="605020">
         <change>Must request user to grant UseFullScreenIntent for Android API >= VERSION_CODES.UPSIDE_DOWN_CAKE if denied;
             otherwise call receive alert UI is not shown when device is in sleep mode.</change>
         <change>Improve and add permission UI for Ignore Battery Optimization and UseFullScreenIntent requests.</change>

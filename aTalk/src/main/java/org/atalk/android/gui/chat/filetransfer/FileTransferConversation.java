@@ -71,7 +71,6 @@ import net.java.sip.communicator.service.protocol.event.FileTransferStatusChange
 import net.java.sip.communicator.util.ByteFormat;
 import net.java.sip.communicator.util.ConfigurationUtils;
 import net.java.sip.communicator.util.GuiUtils;
-import net.java.sip.communicator.util.UtilActivator;
 
 import org.atalk.android.BaseFragment;
 import org.atalk.android.MyGlideApp;
@@ -82,8 +81,10 @@ import org.atalk.android.gui.chat.ChatFragment;
 import org.atalk.android.plugin.audioservice.AudioBgService;
 import org.atalk.android.plugin.audioservice.AudioBgService.PlaybackState;
 import org.atalk.persistance.FileBackend;
+
 import org.jivesoftware.smack.XMPPConnection;
 import org.jivesoftware.smack.util.StringUtils;
+
 import org.jivesoftware.smackx.httpfileupload.UploadProgressListener;
 
 import timber.log.Timber;
@@ -261,7 +262,8 @@ public abstract class FileTransferConversation extends BaseFragment
 
         mPlayerAnimate = (AnimationDrawable) messageViewHolder.playbackPlay.getBackground();
 
-        messageViewHolder.fileStatus.setTextColor(UtilActivator.getResources().getColor("black"));
+        // getContactResources() alone throws not attached to a context
+        messageViewHolder.fileStatus.setTextColor(mChatFragment.getResources().getColor(R.color.textColorBlack, null));
         return convertView;
     }
 
@@ -279,53 +281,53 @@ public abstract class FileTransferConversation extends BaseFragment
         messageViewHolder.fileStatus.setTextColor(Color.BLACK);
 
         switch (status) {
-            // Only allow user to cancel while in active data stream transferring; both legacy si and JFT cannot
-            // support transfer cancel during protocol negotiation.
-            case FileTransferStatusChangeEvent.PREPARING:
-                // Preserve the cancel button view height, avoid being partially hidden by android when it is enabled
-                messageViewHolder.cancelButton.setVisibility(View.GONE);
-                break;
+        // Only allow user to cancel while in active data stream transferring; both legacy si and JFT cannot
+        // support transfer cancel during protocol negotiation.
+        case FileTransferStatusChangeEvent.PREPARING:
+            // Preserve the cancel button view height, avoid being partially hidden by android when it is enabled
+            messageViewHolder.cancelButton.setVisibility(View.GONE);
+            break;
 
-            case FileTransferStatusChangeEvent.WAITING:
-                if (this instanceof FileSendConversation) {
-                    messageViewHolder.cancelButton.setVisibility(View.VISIBLE);
-                }
-                else {
-                    messageViewHolder.acceptButton.setVisibility(View.VISIBLE);
-                    messageViewHolder.declineButton.setVisibility(View.VISIBLE);
-                }
-                break;
-
-            case FileTransferStatusChangeEvent.IN_PROGRESS:
+        case FileTransferStatusChangeEvent.WAITING:
+            if (this instanceof FileSendConversation) {
                 messageViewHolder.cancelButton.setVisibility(View.VISIBLE);
+            }
+            else {
+                messageViewHolder.acceptButton.setVisibility(View.VISIBLE);
+                messageViewHolder.declineButton.setVisibility(View.VISIBLE);
+            }
+            break;
+
+        case FileTransferStatusChangeEvent.IN_PROGRESS:
+            messageViewHolder.cancelButton.setVisibility(View.VISIBLE);
+            break;
+
+        case FileTransferStatusChangeEvent.COMPLETED:
+            if (mXferFile == null)
                 break;
 
-            case FileTransferStatusChangeEvent.COMPLETED:
-                if (mXferFile == null)
-                    break;
+            // Update file label and image for incoming file
+            if (FileRecord.IN.equals(mDir)) {
+                updateFileViewInfo(mXferFile, false);
+            }
 
-                // Update file label and image for incoming file
-                if (FileRecord.IN.equals(mDir)) {
-                    updateFileViewInfo(mXferFile, false);
-                }
+            // Fix unknown HttpFileDownload file size or final last transferredBytes update not receive in case.
+            // Show full for progressBar on local received mXferFile completed.
+            long fileSize = mXferFile.length();
+            onUploadProgress(fileSize, fileSize);
+            break;
 
-                // Fix unknown HttpFileDownload file size or final last transferredBytes update not receive in case.
-                // Show full for progressBar on local received mXferFile completed.
-                long fileSize = mXferFile.length();
-                onUploadProgress(fileSize, fileSize);
-                break;
+        case FileTransferStatusChangeEvent.FAILED:
+        case FileTransferStatusChangeEvent.CANCELED:
+            // Allow user retries only if sender cancels the file transfer
+            if (FileRecord.OUT.equals(mDir)) {
+                messageViewHolder.retryButton.setVisibility(View.VISIBLE);
+                messageViewHolder.cancelButton.setVisibility(View.VISIBLE);
+            } // fall through
 
-            case FileTransferStatusChangeEvent.FAILED:
-            case FileTransferStatusChangeEvent.CANCELED:
-                // Allow user retries only if sender cancels the file transfer
-                if (FileRecord.OUT.equals(mDir)) {
-                    messageViewHolder.retryButton.setVisibility(View.VISIBLE);
-                    messageViewHolder.cancelButton.setVisibility(View.VISIBLE);
-                } // fall through
-
-            case FileTransferStatusChangeEvent.DECLINED: // user reject the incoming file xfer
-                messageViewHolder.fileStatus.setTextColor(Color.RED);
-                break;
+        case FileTransferStatusChangeEvent.DECLINED: // user reject the incoming file xfer
+            messageViewHolder.fileStatus.setTextColor(Color.RED);
+            break;
         }
 
         if (!TextUtils.isEmpty(statusText)) {
@@ -355,7 +357,7 @@ public abstract class FileTransferConversation extends BaseFragment
      * @param resId the message to show
      */
     protected void showErrorMessage(int resId) {
-        String message = getResources().getString(resId);
+        String message = mChatFragment.getResources().getString(resId);
         messageViewHolder.fileXferError.setText(message);
         messageViewHolder.fileXferError.setVisibility(TextView.VISIBLE);
     }
@@ -843,7 +845,8 @@ public abstract class FileTransferConversation extends BaseFragment
             }
             try {
                 mChatActivity.startActivity(intent);
-            } catch (ActivityNotFoundException e) {
+            }
+            catch (ActivityNotFoundException e) {
                 aTalkApp.showToastMessage(R.string.file_open_no_application);
             }
         }
@@ -895,43 +898,43 @@ public abstract class FileTransferConversation extends BaseFragment
                 Timber.d("Audio playback state: %s (%s/%s): %s", playbackState, position, audioDuration, mUri.getPath());
                 if (playbackState != null) {
                     switch (playbackState) {
-                        case init:
-                            playerState = STATE_IDLE;
-                            messageViewHolder.playbackDuration.setText(formatTime(audioDuration));
-                            messageViewHolder.playbackPosition.setText(formatTime(0));
-                            messageViewHolder.playbackSeekBar.setMax(audioDuration);
-                            messageViewHolder.playbackSeekBar.setProgress(0);
+                    case init:
+                        playerState = STATE_IDLE;
+                        messageViewHolder.playbackDuration.setText(formatTime(audioDuration));
+                        messageViewHolder.playbackPosition.setText(formatTime(0));
+                        messageViewHolder.playbackSeekBar.setMax(audioDuration);
+                        messageViewHolder.playbackSeekBar.setProgress(0);
 
-                            messageViewHolder.playbackPlay.setImageResource(R.drawable.ic_player_stop);
-                            mPlayerAnimate.stop();
-                            break;
+                        messageViewHolder.playbackPlay.setImageResource(R.drawable.ic_player_stop);
+                        mPlayerAnimate.stop();
+                        break;
 
-                        case play:
-                            playerState = STATE_PLAY;
-                            messageViewHolder.playbackSeekBar.setMax(audioDuration);
-                            messageViewHolder.playerView.clearAnimation();
+                    case play:
+                        playerState = STATE_PLAY;
+                        messageViewHolder.playbackSeekBar.setMax(audioDuration);
+                        messageViewHolder.playerView.clearAnimation();
 
-                            messageViewHolder.playbackPlay.setImageDrawable(null);
-                            mPlayerAnimate.start();
-                            break;
+                        messageViewHolder.playbackPlay.setImageDrawable(null);
+                        mPlayerAnimate.start();
+                        break;
 
-                        case stop:
-                            playerState = STATE_STOP;
-                            bcRegisters.remove(mUri);
-                            LocalBroadcastManager.getInstance(mChatActivity).unregisterReceiver(mReceiver);
-                        case pause:
-                            if (playerState != STATE_STOP) {
-                                playerState = STATE_PAUSE;
-                            }
-                            messageViewHolder.playbackPosition.setText(formatTime(position));
-                            messageViewHolder.playbackDuration.setText(formatTime(audioDuration - position));
-                            messageViewHolder.playbackSeekBar.setMax(audioDuration);
-                            messageViewHolder.playbackSeekBar.setProgress(position);
+                    case stop:
+                        playerState = STATE_STOP;
+                        bcRegisters.remove(mUri);
+                        LocalBroadcastManager.getInstance(mChatActivity).unregisterReceiver(mReceiver);
+                    case pause:
+                        if (playerState != STATE_STOP) {
+                            playerState = STATE_PAUSE;
+                        }
+                        messageViewHolder.playbackPosition.setText(formatTime(position));
+                        messageViewHolder.playbackDuration.setText(formatTime(audioDuration - position));
+                        messageViewHolder.playbackSeekBar.setMax(audioDuration);
+                        messageViewHolder.playbackSeekBar.setProgress(position);
 
-                            mPlayerAnimate.stop();
-                            messageViewHolder.playbackPlay.setImageResource((playerState == STATE_PAUSE)
-                                    ? R.drawable.ic_player_pause : R.drawable.ic_player_stop);
-                            break;
+                        mPlayerAnimate.stop();
+                        messageViewHolder.playbackPlay.setImageResource((playerState == STATE_PAUSE)
+                                ? R.drawable.ic_player_pause : R.drawable.ic_player_stop);
+                        break;
                     }
                 }
             }
@@ -1006,7 +1009,8 @@ public abstract class FileTransferConversation extends BaseFragment
             }
             return mimeType;
 
-        } catch (SecurityException e) {
+        }
+        catch (SecurityException e) {
             Timber.i("No permission to access %s: %s", file.getAbsolutePath(), e.getMessage());
             aTalkApp.showToastMessage(R.string.file_open_no_permission);
             return null;

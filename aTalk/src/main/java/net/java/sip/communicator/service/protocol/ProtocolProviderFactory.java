@@ -68,11 +68,6 @@ public abstract class ProtocolProviderFactory {
     public static final String PROTOCOL = "PROTOCOL_NAME";
 
     /**
-     * The name of a property representing the path to protocol icons.
-     */
-    public static final String PROTOCOL_ICON_PATH = "PROTOCOL_ICON_PATH";
-
-    /**
      * The name of a property representing the path to the account icon to be used in the user
      * interface, when the protocol provider service is not available.
      */
@@ -138,12 +133,6 @@ public abstract class ProtocolProviderFactory {
     public static final String SERVER_PORT = "SERVER_PORT";
 
     /**
-     * The name of the property under which we store the name of the transport protocol that needs
-     * to be used to access the server.
-     */
-    public static final String SERVER_TRANSPORT = "SERVER_TRANSPORT";
-
-    /**
      * Indicates if Proxy should be used.
      */
     public static final String IS_USE_PROXY = "PROXY_ENABLED";
@@ -159,7 +148,7 @@ public abstract class ProtocolProviderFactory {
     public static final String BOSH_PROXY_HTTP_ENABLED = "BOSH_PROXY_HTTP_ENABLED";
 
     /**
-     * The name of the property under which we store the the type of the proxy stored against the
+     * The name of the property under which we store the type of the proxy stored against the
      * PROXY_ADDRESS property. Exact type values depend on protocols and among them are socks4,
      * socks5, http and possibly others.
      */
@@ -177,7 +166,7 @@ public abstract class ProtocolProviderFactory {
     public static final String PROXY_PORT = "PROXY_PORT";
 
     /**
-     * The name of the property under which we store the the username for the proxy stored against
+     * The name of the property under which we store the username for the proxy stored against
      * the PROXY_ADDRESS property.
      */
     public static final String PROXY_USERNAME = "PROXY_USERNAME";
@@ -189,26 +178,7 @@ public abstract class ProtocolProviderFactory {
     public static final String PROXY_PASSWORD = "PROXY_PASSWORD";
 
     /**
-     * The name of the property which defines whether proxy is auto configured by the protocol by
-     * using known methods such as specific DNS queries.
-     */
-    public static final String PROXY_AUTO_CONFIG = "PROXY_AUTO_CONFIG";
-
-    /**
-     * The name of the property under which we store the name of the transport protocol that needs
-     * to be used to access the proxy.
-     */
-    public static final String PROXY_TRANSPORT = "PROXY_TRANSPORT";
-
-    /**
-     * The name of the property that indicates whether loose routing should be forced for all
-     * traffic in an account, rather than routing through an outbound proxy which is the default
-     * for aTalk.
-     */
-    public static final String FORCE_PROXY_BYPASS = "FORCE_PROXY_BYPASS";
-
-    /**
-     * The name of the property under which we store the the authorization name for the proxy
+     * The name of the property under which we store the authorization name for the proxy
      * stored against the PROXY_ADDRESS property.
      */
     public static final String AUTHORIZATION_NAME = "AUTHORIZATION_NAME";
@@ -222,12 +192,6 @@ public abstract class ProtocolProviderFactory {
      * The property indicating the preferred TLS (TCP) port to bind to for secure communications.
      */
     public static final String PREFERRED_SECURE_PORT_PROPERTY_NAME = "SIP_PREFERRED_SECURE_PORT";
-
-    /**
-     * The name of the property under which we store the user preference for a transport
-     * protocol to use (i.e. tcp or udp).
-     */
-    public static final String PREFERRED_TRANSPORT = "PREFERRED_TRANSPORT";
 
     /**
      * The name of the property under which we store whether we generate resource values or we just
@@ -270,55 +234,6 @@ public abstract class ProtocolProviderFactory {
      * The name of the property which defines the ID of the client TLS certificate configuration entry.
      */
     public static final String CLIENT_TLS_CERTIFICATE = "CLIENT_TLS_CERTIFICATE";
-
-    /**
-     * The name of the property under which we store the boolean value indicating if the user name
-     * should be automatically changed if the specified name already exists. This property is meant
-     * to be used by IRC implementations.
-     */
-    public static final String AUTO_CHANGE_USER_NAME = "AUTO_CHANGE_USER_NAME";
-
-    /**
-     * The name of the property under which we store the boolean value indicating if a password is
-     * required. Initially this property is meant to be used by IRC implementations.
-     */
-    public static final String NO_PASSWORD_REQUIRED = "NO_PASSWORD_REQUIRED";
-
-    /**
-     * The name of the property under which we store if the presence is enabled.
-     */
-    public static final String IS_PRESENCE_ENABLED = "IS_PRESENCE_ENABLED";
-
-    /**
-     * The name of the property under which we store if the p2p mode for SIMPLE should be forced.
-     */
-    public static final String FORCE_P2P_MODE = "FORCE_P2P_MODE";
-
-    /**
-     * The name of the property under which we store the offline contact polling period for SIMPLE.
-     */
-    public static final String POLLING_PERIOD = "POLLING_PERIOD";
-
-    /**
-     * The name of the property under which we store the chosen default subscription expiration
-     * value for SIMPLE.
-     */
-    public static final String SUBSCRIPTION_EXPIRATION = "SUBSCRIPTION_EXPIRATION";
-
-    /**
-     * Indicates if the server address has been validated.
-     */
-    public static final String SERVER_ADDRESS_VALIDATED = "SERVER_ADDRESS_VALIDATED";
-
-    /**
-     * Indicates if the proxy address has been validated.
-     */
-    public static final String PROXY_ADDRESS_VALIDATED = "PROXY_ADDRESS_VALIDATED";
-
-    /**
-     * Indicates the search strategy chosen for the DICT protocol.
-     */
-    public static final String STRATEGY = "STRATEGY";
 
     /**
      * Indicates a protocol that would not be shown in the user interface as an account.
@@ -446,12 +361,6 @@ public abstract class ProtocolProviderFactory {
     public static final String JINGLE_NODES_SEARCH_BUDDIES = "JINGLE_NODES_SEARCH_BUDDIES";
 
     /**
-     * The name of the boolean account property which indicates whether Jitsi Videobridge is to be
-     * used, if available and supported, for conference calls.
-     */
-    public static final String USE_JITSI_VIDEO_BRIDGE = "USE_JITSI_VIDEO_BRIDGE";
-
-    /**
      * Minimum TLS protocol version.
      */
     public static final String MINUMUM_TLS_VERSION = "MINUMUM_TLS_VERSION";
@@ -462,21 +371,6 @@ public abstract class ProtocolProviderFactory {
     public static final String IS_ALLOW_NON_SECURE = "ALLOW_NON_SECURE";
 
     /**
-     * Enable notifications for new voicemail messages.
-     */
-    public static final String VOICEMAIL_ENABLED = "VOICEMAIL_ENABLED";
-
-    /**
-     * Address used to reach voicemail box, by services able to subscribe for voicemail new messages notifications.
-     */
-    public static final String VOICEMAIL_URI = "VOICEMAIL_URI";
-
-    /**
-     * Address used to call to hear your messages stored on the server for your voicemail.
-     */
-    public static final String VOICEMAIL_CHECK_URI = "VOICEMAIL_CHECK_URI";
-
-    /**
      * Indicates if calling is disabled for a certain account.
      */
     public static final String IS_CALLING_DISABLED_FOR_ACCOUNT = "CALLING_DISABLED";
@@ -485,21 +379,6 @@ public abstract class ProtocolProviderFactory {
      * Indicates if video calling is disabled for a certain account.
      */
     public static final String IS_VIDEO_CALLING_DISABLED_FOR_ACCOUNT = "VIDEO_CALLING_DISABLED";
-
-    /**
-     * Indicates if desktop streaming/sharing is disabled for a certain account.
-     */
-    public static final String IS_DESKTOP_STREAMING_DISABLED = "DESKTOP_STREAMING_DISABLED";
-
-    /**
-     * Indicates if desktop remote control is disabled for a certain account.
-     */
-    public static final String IS_DESKTOP_REMOTE_CONTROL_DISABLED = "DESKTOP_REMOTE_CONTROL_DISABLED";
-
-    /**
-     * Keep-alive method used by the protocol.
-     */
-    public static final String KEEP_ALIVE_METHOD = "KEEP_ALIVE_METHOD";
 
     /**
      * The keep-alive option enable / disable.
@@ -527,11 +406,6 @@ public abstract class ProtocolProviderFactory {
     public static final String DTMF_MINIMAL_TONE_DURATION = "DTMF_MINIMAL_TONE_DURATION";
 
     /**
-     * Paranoia mode when turned on requires all calls to be secure and indicated as such.
-     */
-    public static final String MODE_PARANOIA = "MODE_PARANOIA";
-
-    /**
      * The name of the "override encodings" property
      */
     public static final String OVERRIDE_ENCODINGS = "OVERRIDE_ENCODINGS";
@@ -540,13 +414,6 @@ public abstract class ProtocolProviderFactory {
      * The prefix used to store account encoding properties
      */
     public static final String ENCODING_PROP_PREFIX = "Encodings";
-
-    /**
-     * An account property to provide a connected account to check for its status. Used when the
-     * current provider need to reject calls but is missing presence operation set and need to
-     * check other provider for status.
-     */
-    public static final String CUSAX_PROVIDER_ACCOUNT_PROP = "cusax.XMPP_ACCOUNT_ID";
 
     /**
      * The <code>BundleContext</code> containing (or to contain) the service registration of this factory.
@@ -562,13 +429,10 @@ public abstract class ProtocolProviderFactory {
     /**
      * The configuration service.
      */
-    private ConfigurationService configurationService;
+    private final ConfigurationService configurationService;
 
     /**
      * The table that we store our accounts in.
-     *
-     * TODO Synchronize the access to the field which may in turn be better achieved by also hiding
-     * it from protected into private access.
      */
     protected final Map<AccountID, ServiceRegistration<ProtocolProviderService>> registeredAccounts = new HashMap<>();
 
@@ -753,7 +617,7 @@ public abstract class ProtocolProviderFactory {
      * The method stores the specified account in the configuration service under the package name
      * of the source factory. The restore and remove account methods are to be used to obtain
      * access to and control the stored accounts.
-     *
+     * <p>
      * In order to store all account properties, the method would create an entry in the
      * configuration service corresponding (beginning with) the <code>sourceFactory</code>'s package
      * name and add to it a unique identifier (e.g. the current milliseconds.)
@@ -768,7 +632,7 @@ public abstract class ProtocolProviderFactory {
      * The method stores the specified account in the configuration service under the package name
      * of the source factory. The restore and remove account methods are to be used to obtain
      * access to and control the stored accounts.
-     *
+     * <p>
      * In order to store all account properties, the method would create an entry in the
      * configuration service corresponding (beginning with) the <code>sourceFactory</code>'s package
      * name and add to it a unique identifier (e.g. the current milliseconds.)
@@ -813,10 +677,7 @@ public abstract class ProtocolProviderFactory {
     /**
      * Saves the password for the specified account after scrambling it a bit so that it is not
      * visible from first sight (Method remains highly insecure).
-     *
-     * TODO Delegate the implementation to {@link AccountManager} because it knows the format in
-     * which the password (among the other account properties) is to be saved.
-     *
+     * <p>
      * @param bundleContext a currently valid bundle context.
      * @param accountID the <code>AccountID</code> of the account whose password is to be stored
      * @param password the password to be stored
@@ -903,9 +764,6 @@ public abstract class ProtocolProviderFactory {
 
     /**
      * Returns the password last saved for the specified account.
-     *
-     * TODO Delegate the implementation to {@link AccountManager} because it knows the format in
-     * which the password (among the other account properties) was saved.
      *
      * @param bundleContext a currently valid bundle context.
      * @param accountID the AccountID for the account whose password we're looking for..
@@ -1041,7 +899,7 @@ public abstract class ProtocolProviderFactory {
     /**
      * Creates a new {@code AccountID} instance with a specific user ID to represent a given
      * set of account properties.
-     *
+     * <p>
      * The method is a pure factory allowing implementers to specify the runtime type of the created
      * {@code AccountID} and customize the instance. The returned {@code AccountID} will
      * later be associated with a {@code ProtocolProviderService} by the caller (e.g. using
@@ -1070,7 +928,7 @@ public abstract class ProtocolProviderFactory {
     /**
      * Initializes a new {@code ProtocolProviderService} instance with a specific user ID to
      * represent a specific {@code AccountID}.
-     *
+     * <p>
      * The method is a pure factory allowing implementers to specify the runtime type of the created
      * {@code ProtocolProviderService} and customize the instance. The caller will later
      * register the returned service with the {@code BundleContext} of this factory.

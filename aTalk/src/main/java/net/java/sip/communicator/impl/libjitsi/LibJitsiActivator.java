@@ -4,6 +4,7 @@ import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 
 import org.atalk.service.libjitsi.LibJitsi;
+
 import org.osgi.framework.BundleActivator;
 import org.osgi.framework.BundleContext;
 
@@ -22,7 +23,8 @@ public class LibJitsiActivator implements BundleActivator {
             else {
                 start = null;
             }
-        } catch (NoSuchMethodException | SecurityException ex) {
+        }
+        catch (NoSuchMethodException | SecurityException ex) {
             start = null;
         }
         if (start == null) {

@@ -5,57 +5,33 @@
  */
 package org.atalk.android.gui.chat;
 
-import android.graphics.drawable.Drawable;
-
-import org.atalk.android.util.AppImageUtil;
-
 /**
  * The <code>ChatContact</code> is a wrapping class for the <code>Contact</code> and <code>ChatRoomMember</code> interface.
  *
  * @param <T> the type of the descriptor
+ *
  * @author Yana Stamcheva
  * @author Lubomir Marinov
+ * @author Eng Chong Meng
  */
-public abstract class ChatContact<T>
-{
-    /**
-     * The height of the avatar icon.
-     */
-    public static final int AVATAR_ICON_HEIGHT = 25;
-
-    /**
-     * The width of the avatar icon.
-     */
-    public static final int AVATAR_ICON_WIDTH = 25;
-
-    /**
-     * The avatar image corresponding to the source contact in the form of an {@code ImageIcon}.
-     */
-    private Drawable avatar;
-
-    /**
-     * The avatar image corresponding to the source contact in the form of an array of bytes.
-     */
-    private byte[] avatarBytes;
-
+public abstract class ChatContact<T> {
     /**
      * The descriptor being adapted by this instance.
      */
-    protected final T descriptor;
+    protected final T mDescriptor;
 
     /**
      * If this instance is selected.
      */
-    private boolean selected;
+    private boolean mSelected;
 
     /**
      * Initializes a new <code>ChatContact</code> instance with a specific descriptor.
      *
      * @param descriptor the descriptor to be adapted by the new instance
      */
-    protected ChatContact(T descriptor)
-    {
-        this.descriptor = descriptor;
+    protected ChatContact(T descriptor) {
+        mDescriptor = descriptor;
     }
 
     /**
@@ -63,12 +39,12 @@ public abstract class ChatContact<T>
      * <code>ChatContact</code>.
      *
      * @param obj the <code>Object</code> to be checked for value equality with this <code>ChatContact</code>
+     *
      * @return <code>true</code> if <code>obj</code> represents the same value as this
      * <code>ChatContact</code>; otherwise, <code>false</code>.
      */
     @Override
-    public boolean equals(Object obj)
-    {
+    public boolean equals(Object obj) {
         if (this == obj)
             return true;
 
@@ -80,35 +56,13 @@ public abstract class ChatContact<T>
 
         @SuppressWarnings("unchecked")
         ChatContact<T> chatContact = (ChatContact<T>) obj;
-
         return getDescriptor().equals(chatContact.getDescriptor());
-    }
-
-    /**
-     * Returns the avatar image corresponding to the source contact. In the case of multi user
-     * chat contact returns null.
-     *
-     * @return the avatar image corresponding to the source contact. In the case of multi user
-     * chat contact returns null
-     */
-    public Drawable getAvatar()
-    {
-        byte[] avatarBytes = getAvatarBytes();
-
-        if (this.avatarBytes != avatarBytes) {
-            this.avatarBytes = avatarBytes;
-            this.avatar = null;
-        }
-        if ((this.avatar == null) && (this.avatarBytes != null) && (this.avatarBytes.length > 0))
-            this.avatar = AppImageUtil.getScaledRoundedIcon(this.avatarBytes,
-                    AVATAR_ICON_WIDTH, AVATAR_ICON_HEIGHT);
-        return this.avatar;
     }
 
     /**
      * Gets the avatar image corresponding to the source contact in the form of an array of bytes.
      *
-     * @return an array of bytes which represents the avatar image corresponding to the source contact
+     * @return Drawable represents the avatar image corresponding to the source contact
      */
     protected abstract byte[] getAvatarBytes();
 
@@ -118,9 +72,8 @@ public abstract class ChatContact<T>
      *
      * @return the descriptor object corresponding to this chat contact.
      */
-    public T getDescriptor()
-    {
-        return descriptor;
+    public T getDescriptor() {
+        return mDescriptor;
     }
 
     /**
@@ -143,8 +96,7 @@ public abstract class ChatContact<T>
      * @return a hash code value for this object
      */
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         /*
          * ChatContact is an adapter so two ChatContacts of the same runtime type with equal descriptors are equal.
          */
@@ -158,9 +110,8 @@ public abstract class ChatContact<T>
      * @return {@code true} if this is the currently selected contact in the list of contacts
      * for the chat, otherwise returns {@code false}.
      */
-    public boolean isSelected()
-    {
-        return selected;
+    public boolean isSelected() {
+        return mSelected;
     }
 
     /**
@@ -169,8 +120,7 @@ public abstract class ChatContact<T>
      * @param selected {@code true} to indicate that this contact would be the selected contact in the
      * list of chat window contacts; otherwise, {@code false}
      */
-    public void setSelected(boolean selected)
-    {
-        this.selected = selected;
+    public void setSelected(boolean selected) {
+        mSelected = selected;
     }
 }

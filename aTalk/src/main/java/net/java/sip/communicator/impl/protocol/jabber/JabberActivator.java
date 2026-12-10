@@ -15,12 +15,10 @@ import net.java.sip.communicator.service.hid.HIDService;
 import net.java.sip.communicator.service.netaddr.NetworkAddressManagerService;
 import net.java.sip.communicator.service.protocol.ProtocolNames;
 import net.java.sip.communicator.service.protocol.ProtocolProviderFactory;
-import net.java.sip.communicator.service.resources.ResourceManagementServiceUtils;
 import net.java.sip.communicator.util.ServiceUtils;
 
 import org.atalk.service.configuration.ConfigurationService;
 import org.atalk.service.neomedia.MediaService;
-import org.atalk.service.resources.ResourceManagementService;
 import org.atalk.service.version.VersionService;
 
 import org.osgi.framework.BundleActivator;
@@ -82,11 +80,6 @@ public class JabberActivator implements BundleActivator {
      * A reference to the currently valid <code>UIService</code>.
      */
     private static UIService uiService = null;
-
-    /**
-     * A reference to the currently valid <code>ResoucreManagementService</code> instance.
-     */
-    private static ResourceManagementService resourcesService = null;
 
     /**
      * A reference to the currently valid <code>HIDService</code> instance.
@@ -207,19 +200,6 @@ public class JabberActivator implements BundleActivator {
             uiService = (UIService) bundleContext.getService(uiServiceReference);
         }
         return uiService;
-    }
-
-    /**
-     * Returns a reference to the ResourceManagementService implementation currently registered in
-     * the bundle context or <code>null</code> if no such implementation was found.
-     *
-     * @return a reference to the ResourceManagementService implementation currently registered in
-     * the bundle context or <code>null</code> if no such implementation was found.
-     */
-    public static ResourceManagementService getResources() {
-        if (resourcesService == null)
-            resourcesService = ResourceManagementServiceUtils.getService(bundleContext);
-        return resourcesService;
     }
 
     /**

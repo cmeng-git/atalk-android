@@ -15,6 +15,7 @@
  */
 package net.java.sip.communicator.impl.muc;
 
+import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
 
 import java.util.LinkedList;
@@ -24,7 +25,6 @@ import net.java.sip.communicator.service.muc.ChatRoomProviderWrapper;
 import net.java.sip.communicator.service.muc.ChatRoomWrapper;
 import net.java.sip.communicator.service.protocol.ChatRoom;
 import net.java.sip.communicator.service.protocol.OperationSetMultiUserChat;
-import net.java.sip.communicator.service.protocol.ProtocolIcon;
 import net.java.sip.communicator.service.protocol.ProtocolProviderService;
 
 /**
@@ -54,9 +54,9 @@ public class ChatRoomProviderWrapperImpl implements ChatRoomProviderWrapper {
 
     /**
      * Creates an instance of <code>ChatRoomProviderWrapper</code> by specifying the protocol
-     * provider, corresponding to the multi user chat account.
+     * provider, corresponding to the multi-user chat account.
      *
-     * @param protocolProvider protocol provider, corresponding to the multi user chat account.
+     * @param protocolProvider protocol provider, corresponding to the multi-user chat account.
      */
     public ChatRoomProviderWrapperImpl(ProtocolProviderService protocolProvider) {
         this.protocolProvider = protocolProvider;
@@ -73,20 +73,8 @@ public class ChatRoomProviderWrapperImpl implements ChatRoomProviderWrapper {
         return protocolProvider.getProtocolDisplayName();
     }
 
-    public byte[] getIcon() {
-        return protocolProvider.getProtocolIcon().getIcon(ProtocolIcon.ICON_SIZE_64x64);
-    }
-
-    public byte[] getImage() {
-        byte[] logoImage = null;
-        ProtocolIcon protocolIcon = protocolProvider.getProtocolIcon();
-
-        if (protocolIcon.isSizeSupported(ProtocolIcon.ICON_SIZE_64x64))
-            logoImage = protocolIcon.getIcon(ProtocolIcon.ICON_SIZE_64x64);
-        else if (protocolIcon.isSizeSupported(ProtocolIcon.ICON_SIZE_48x48))
-            logoImage = protocolIcon.getIcon(ProtocolIcon.ICON_SIZE_48x48);
-
-        return logoImage;
+    public Drawable getIcon() {
+        return protocolProvider.getProtocolIcon();
     }
 
     /**

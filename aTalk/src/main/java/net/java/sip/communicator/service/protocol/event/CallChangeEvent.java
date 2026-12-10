@@ -91,6 +91,9 @@ public class CallChangeEvent extends PropertyChangeEvent {
     }
 
     private static String getCallChangeState(Object typeObj) {
+        if (typeObj == null)
+            return "null";
+
         String typeStr = typeObj.toString();
         typeStr = typeStr.substring(typeStr.lastIndexOf("CallState"));
         return typeStr;

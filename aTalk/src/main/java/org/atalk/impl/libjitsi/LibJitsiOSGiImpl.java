@@ -5,10 +5,10 @@
  */
 package org.atalk.impl.libjitsi;
 
+import java.util.Objects;
+
 import org.osgi.framework.BundleContext;
 import org.osgi.framework.ServiceReference;
-
-import java.util.Objects;
 
 /**
  * Represents an implementation of the <code>libjitsi</code> library which utilizes OSGi.
@@ -16,8 +16,7 @@ import java.util.Objects;
  * @author Lyubomir Marinov
  * @author Eng Chong Meng
  */
-public class LibJitsiOSGiImpl extends LibJitsiImpl
-{
+public class LibJitsiOSGiImpl extends LibJitsiImpl {
     /**
      * The <code>BundleContext</code> discovered by this instance during its initialization and
      * used to look for registered services.
@@ -30,8 +29,7 @@ public class LibJitsiOSGiImpl extends LibJitsiImpl
      * @param bundleContext the <code>BundleContext</code> to be used by the new
      * instance to look for registered services
      */
-    public LibJitsiOSGiImpl(BundleContext bundleContext)
-    {
+    public LibJitsiOSGiImpl(BundleContext bundleContext) {
         this.bundleContext = Objects.requireNonNull(bundleContext, "bundleContext");
     }
 
@@ -39,15 +37,15 @@ public class LibJitsiOSGiImpl extends LibJitsiImpl
      * Gets a service of a specific type associated with this implementation of the <code>libjitsi</code> library.
      *
      * @param serviceClass the type of the service to be retrieved
+     *
      * @return a service of the specified type if there is such an association known to this
      * implementation of the <code>libjitsi</code> library; otherwise, <code>null</code>
      */
     @Override
-    protected <T> T getService(Class<T> serviceClass)
-    {
-		@SuppressWarnings("rawtypes")
+    protected <T> T getService(Class<T> serviceClass) {
+        @SuppressWarnings("rawtypes")
         ServiceReference serviceReference = bundleContext.getServiceReference(serviceClass);
-		@SuppressWarnings("unchecked")
+        @SuppressWarnings("unchecked")
         T service = (serviceReference == null) ? null : (T) bundleContext.getService(serviceReference);
 
         if (service == null)

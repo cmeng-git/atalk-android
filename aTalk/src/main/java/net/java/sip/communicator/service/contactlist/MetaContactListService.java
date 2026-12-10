@@ -15,12 +15,12 @@
  */
 package net.java.sip.communicator.service.contactlist;
 
+import java.util.Iterator;
+
 import net.java.sip.communicator.service.contactlist.event.MetaContactListListener;
 import net.java.sip.communicator.service.protocol.Contact;
 import net.java.sip.communicator.service.protocol.ContactGroup;
 import net.java.sip.communicator.service.protocol.ProtocolProviderService;
-
-import java.util.Iterator;
 
 /**
  * The <code>MetaContactListService</code> handles the global project contact
@@ -64,8 +64,7 @@ import java.util.Iterator;
  * @author Emil Ivov
  * @author Eng Chong Meng
  */
-public interface MetaContactListService
-{
+public interface MetaContactListService {
     /**
      * This property is used to tell implementations of the
      * MetaContactListService that they are to only interact with providers
@@ -90,6 +89,7 @@ public interface MetaContactListService
      *
      * @param child the <code>MetaContactGroup</code> whose parent group we're
      * looking for. If no parent is found <code>null</code> is returned.
+     *
      * @return the <code>MetaContactGroup</code> that contains <code>child</code> or
      * null if no parent couldn't be found.
      */
@@ -100,6 +100,7 @@ public interface MetaContactListService
      * <code>child</code>. If no parent is found <code>null</code> is returned.
      *
      * @param child the <code>MetaContact</code> whose parent group we're looking for.
+     *
      * @return the <code>MetaContactGroup</code> that contains <code>child</code> or
      * null if no such group could be found.
      */
@@ -113,6 +114,7 @@ public interface MetaContactListService
      * <code>Contact</code> as its author.
      *
      * @param contact the contact whose encapsulating meta contact we're looking for.
+     *
      * @return the MetaContact containing the specified contact or <code>null</code>
      * if no such contact is present in this contact list.
      */
@@ -123,6 +125,7 @@ public interface MetaContactListService
      * group or null if no such MetaContactGroup was found.
      *
      * @param group the group whose encapsulating meta group we're looking for.
+     *
      * @return the MetaContact containing the specified contact or <code>null</code>
      * if no such contact is present in this contact list.
      */
@@ -132,6 +135,7 @@ public interface MetaContactListService
      * Returns the MetaContact that corresponds to the specified metaContactID.
      *
      * @param metaContactID a String identifier of a meta contact.
+     *
      * @return the MetaContact with the specified string identifier or
      * <code>null</code> if no such meta contact was found.
      */
@@ -141,6 +145,7 @@ public interface MetaContactListService
      * Returns the MetaContactGroup that corresponds to the specified metaGroupID.
      *
      * @param metaGroupID a String identifier of a meta contact group.
+     *
      * @return the MetaContactGroup with the specified string identifier or null
      * if no such meta contact was found.
      */
@@ -151,6 +156,7 @@ public interface MetaContactListService
      * from the given <code>ProtocolProviderService</code>.
      *
      * @param protocolProvider the <code>ProtocolProviderService</code> whose contacts we're looking for.
+     *
      * @return a list of all <code>MetaContact</code>s containing a protocol contact
      * from the given <code>ProtocolProviderService</code>.
      */
@@ -162,6 +168,7 @@ public interface MetaContactListService
      *
      * @param protocolProvider the <code>ProtocolProviderService</code> whose contacts we're looking for.
      * @param metaContactGroup the parent group.
+     *
      * @return a list of all <code>MetaContact</code>s containing a protocol contact
      * from the given <code>ProtocolProviderService</code>.
      */
@@ -173,6 +180,7 @@ public interface MetaContactListService
      * corresponding to the given <code>contactAddress</code> string.
      *
      * @param contactAddress the contact address for which we're looking for a parent <code>MetaContact</code>.
+     *
      * @return a list of all <code>MetaContact</code>s containing a protocol contact
      * corresponding to the given <code>contactAddress</code> string.
      */
@@ -202,6 +210,7 @@ public interface MetaContactListService
      *
      * @param contact the <code>Contact</code> to move to the
      * @param newParent the MetaContact where we'd like contact to be moved.
+     *
      * @throws MetaContactListException with an appropriate code if the
      * operation fails for some reason.
      */
@@ -219,6 +228,7 @@ public interface MetaContactListService
      *
      * @param contact the <code>Contact</code> to move to the
      * @param newParent the MetaContactGroup where we'd like contact to be moved.
+     *
      * @throws MetaContactListException with an appropriate code if the operation fails for some reason.
      */
     void moveContact(Contact contact, MetaContactGroup newParent)
@@ -231,6 +241,7 @@ public interface MetaContactListService
      * the given contact had no other children, it will be removed.
      *
      * @param contact the contact to remove.
+     *
      * @throws MetaContactListException with an appropriate code if the operation fails for some reason.
      */
     void removeContact(Contact contact)
@@ -245,6 +256,7 @@ public interface MetaContactListService
      * contact indicated by <code>contactID</code>.
      * @param metaContact the meta contact where that the newly created contact should be associated to.
      * @param contactID the identifier of the contact that the specified provider
+     *
      * @throws MetaContactListException with an appropriate code if the operation fails for some reason.
      */
     void addNewContactToMetaContact(ProtocolProviderService provider, MetaContact metaContact, String contactID)
@@ -267,7 +279,9 @@ public interface MetaContactListService
      * contact should be stored.
      * @param contactID a protocol specific string identifier indicating the
      * contact the protocol provider should create.
+     *
      * @return the newly created <code>MetaContact</code>
+     *
      * @throws MetaContactListException with an appropriate code if the
      * operation fails for some reason.
      */
@@ -279,6 +293,7 @@ public interface MetaContactListService
      *
      * @param metaContact the <code>MetaContact</code> to move.
      * @param newGroup the <code>MetaContactGroup</code> that should be the new parent of <code>contact</code>.
+     *
      * @throws MetaContactListException with an appropriate code if the operation fails for some reason.
      */
     void moveMetaContact(MetaContact metaContact, MetaContactGroup newGroup)
@@ -289,6 +304,7 @@ public interface MetaContactListService
      *
      * @param metaContact the <code>MetaContact</code> that we are renaming
      * @param newName a <code>String</code> containing the new display name for <code>metaContact</code>.
+     *
      * @throws IllegalArgumentException if <code>metaContact</code> is not an
      * instance that belongs to the underlying implementation.
      */
@@ -299,6 +315,7 @@ public interface MetaContactListService
      * Resets display name of the MetaContact to show the value from the underlying contacts.
      *
      * @param metaContact the <code>MetaContact</code> that we are operating on
+     *
      * @throws IllegalArgumentException if <code>metaContact</code> is not an
      * instance that belongs to the underlying implementation.
      */
@@ -309,6 +326,7 @@ public interface MetaContactListService
      * Removes the specified <code>metaContact</code> as well as all of its underlying contacts.
      *
      * @param metaContact the metaContact to remove.
+     *
      * @throws MetaContactListException with an appropriate code if the operation fails for some reason.
      */
     void removeMetaContact(MetaContact metaContact)
@@ -322,7 +340,9 @@ public interface MetaContactListService
      *
      * @param parentGroup the <code>MetaContactGroup</code> that should be the parent of the newly created group.
      * @param groupName the name of the <code>MetaContactGroup</code> to create.
+     *
      * @return the newly created <code>MetaContactGroup</code>
+     *
      * @throws MetaContactListException with an appropriate code if the operation fails for some reason.
      */
     MetaContactGroup createMetaContactGroup(MetaContactGroup parentGroup, String groupName)
@@ -335,6 +355,7 @@ public interface MetaContactListService
      *
      * @param group the <code>MetaContactGroup</code> to rename.
      * @param newGroupName the new name of the <code>MetaContactGroup</code> to rename.
+     *
      * @throws MetaContactListException with an appropriate code if the operation fails for some reason.
      */
     void renameMetaContactGroup(MetaContactGroup group, String newGroupName)
@@ -346,6 +367,7 @@ public interface MetaContactListService
      * server stored contact lists, they will be updated to not include the child contacts any more.
      *
      * @param groupToRemove the <code>MetaContactGroup</code> to have removed.
+     *
      * @throws MetaContactListException with an appropriate code if the operation fails for some reason.
      */
     void removeMetaContactGroup(MetaContactGroup groupToRemove)

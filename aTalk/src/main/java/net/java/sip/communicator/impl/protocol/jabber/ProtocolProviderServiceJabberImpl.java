@@ -6,9 +6,12 @@
 package net.java.sip.communicator.impl.protocol.jabber;
 
 import android.content.Context;
+import android.graphics.drawable.Drawable;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
+
+import androidx.core.content.ContextCompat;
 
 import java.io.File;
 import java.io.IOException;
@@ -80,7 +83,6 @@ import net.java.sip.communicator.service.protocol.OperationSetTLS;
 import net.java.sip.communicator.service.protocol.OperationSetThumbnailedFileFactory;
 import net.java.sip.communicator.service.protocol.OperationSetUserSearch;
 import net.java.sip.communicator.service.protocol.OperationSetVideoTelephony;
-import net.java.sip.communicator.service.protocol.ProtocolIcon;
 import net.java.sip.communicator.service.protocol.ProtocolNames;
 import net.java.sip.communicator.service.protocol.ProtocolProviderFactory;
 import net.java.sip.communicator.service.protocol.RegistrationState;
@@ -108,7 +110,6 @@ import org.atalk.service.neomedia.SrtpControlType;
 import org.atalk.util.OSUtils;
 
 import org.apache.commons.lang3.StringUtils;
-import org.minidns.dnsname.DnsName;
 import org.minidns.dnssec.DnssecValidationFailedException;
 import org.minidns.record.SRV;
 import org.osgi.framework.ServiceReference;
@@ -353,11 +354,6 @@ public class ProtocolProviderServiceJabberImpl extends AbstractProtocolProviderS
     // to be verified using DANE.
     private static final String DNSSEC_AND_DANE = "needsDnssecAndDane";
 
-    /*
-     * The name of the property under which the user may specify if the desktop streaming or sharing should be disabled.
-     */
-    // private static final String IS_DESKTOP_STREAMING_DISABLED = "protocol.jabber.DESKTOP_STREAMING_DISABLED";
-
     /**
      * The name of the property under which the user may specify if audio/video calls should be disabled.
      */
@@ -443,11 +439,6 @@ public class ProtocolProviderServiceJabberImpl extends AbstractProtocolProviderS
      * The resource we will use when connecting during this run.
      */
     private Resourcepart mResource = null;
-
-    /**
-     * The icon corresponding to the jabber protocol.
-     */
-    private ProtocolIconJabberImpl jabberIcon;
 
     /**
      * Persistent Storage for Roster Versioning support.
@@ -1065,7 +1056,7 @@ public class ProtocolProviderServiceJabberImpl extends AbstractProtocolProviderS
                 mInetSocketAddress = new InetSocketAddress(mAccountID.getService(), DEFAULT_PORT);
                 Timber.i("Connect using service SRV Resource Record: %s", mInetSocketAddress);
 
-                config.setHost((DnsName) null);
+                config.setHost(null);
                 config.setHostAddress(null);
             }
         }
@@ -1855,6 +1846,15 @@ public class ProtocolProviderServiceJabberImpl extends AbstractProtocolProviderS
     }
 
     /**
+     * Returns the jabber protocol icon.
+     *
+     * @return the jabber protocol icon
+     */
+    public Drawable getProtocolIcon() {
+        return ContextCompat.getDrawable(aTalkApp.getInstance(), R.drawable.jabber_logo);
+    }
+
+    /**
      * Setup a common avatarStoreDirectory store for all accounts during Smack initialization
      * state to support server avatar info persistent storage
      */
@@ -2318,18 +2318,13 @@ public class ProtocolProviderServiceJabberImpl extends AbstractProtocolProviderS
 
             // in case of modified account, we clear list of supported features and all state
             // change listeners, otherwise we can have two OperationSet for same feature and it
-            // can causes problem (i.e. two OperationSetBasicTelephony can launch two ICE
+            // can cause problem (i.e. two OperationSetBasicTelephony can launch two ICE
             // negotiations (with different ufrag/pwd) and peer will failed call. And by the way
             // user will see two dialog for answering/refusing the call
-            this.clearRegistrationStateChangeListener();
-            this.clearSupportedOperationSet();
+            clearRegistrationStateChangeListener();
+            clearSupportedOperationSet();
 
-            String protocolIconPath = accountID.getAccountPropertyString(ProtocolProviderFactory.PROTOCOL_ICON_PATH);
-            if (protocolIconPath == null)
-                protocolIconPath = "resources/images/protocol/jabber";
-
-            jabberIcon = new ProtocolIconJabberImpl(protocolIconPath);
-            jabberStatusEnum = JabberStatusEnum.getJabberStatusEnum(protocolIconPath);
+            jabberStatusEnum = JabberStatusEnum.getJabberStatusEnum();
 
             /*
              * Here are all the OperationSets that aTalk supported; to be queried by the
@@ -2699,15 +2694,6 @@ public class ProtocolProviderServiceJabberImpl extends AbstractProtocolProviderS
             }
             reRegister(failMode, reason);
         }
-    }
-
-    /**
-     * Returns the jabber protocol icon.
-     *
-     * @return the jabber protocol icon
-     */
-    public ProtocolIcon getProtocolIcon() {
-        return jabberIcon;
     }
 
     /**

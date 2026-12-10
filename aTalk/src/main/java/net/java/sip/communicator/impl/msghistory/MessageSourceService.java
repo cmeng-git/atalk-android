@@ -40,7 +40,6 @@ import net.java.sip.communicator.service.contactsource.ContactQuery;
 import net.java.sip.communicator.service.contactsource.ContactSourceService;
 import net.java.sip.communicator.service.contactsource.SourceContact;
 import net.java.sip.communicator.service.filehistory.FileRecord;
-import net.java.sip.communicator.service.msghistory.MessageSourceContactPresenceStatus;
 import net.java.sip.communicator.service.muc.ChatRoomPresenceStatus;
 import net.java.sip.communicator.service.protocol.ChatRoom;
 import net.java.sip.communicator.service.protocol.Contact;
@@ -70,12 +69,13 @@ import net.java.sip.communicator.service.protocol.event.SubscriptionEvent;
 import net.java.sip.communicator.service.protocol.event.SubscriptionListener;
 import net.java.sip.communicator.service.protocol.event.SubscriptionMovedEvent;
 
-import org.apache.commons.lang3.StringUtils;
 import org.atalk.android.R;
 import org.atalk.android.aTalkApp;
 import org.atalk.android.gui.chat.ChatMessage;
 import org.atalk.persistance.DatabaseBackend;
 import org.atalk.service.configuration.ConfigurationService;
+
+import org.apache.commons.lang3.StringUtils;
 import org.jetbrains.annotations.NotNull;
 
 import timber.log.Timber;
@@ -99,7 +99,7 @@ public class MessageSourceService extends MetaContactListAdapter implements Cont
     public static final String VERSION = "version";         // version
 
     /**
-     * Whether to show recent messages in history or in contactList. By default we show it in contactList.
+     * Whether to show recent messages in history or in contactList. By default, we show it in contactList.
      */
     private static final String IN_HISTORY_PROPERTY = "msghistory.contactsrc.IN_HISTORY";
     /**
@@ -352,7 +352,8 @@ public class MessageSourceService extends MetaContactListAdapter implements Cont
             try {
                 res = messageHistoryService.findRecentMessagesPerContact(numberOfMessages, accountId, contactId);
                 processEventObjects(res, cachedRecentMessages, isStatusChanged);
-            } catch (Exception e) { // IndexOutOfBound
+            }
+            catch (Exception e) { // IndexOutOfBound
                 Timber.w("Get cache recent message exception for: %s => %s", contactId, e.getMessage());
             }
         }

@@ -173,7 +173,7 @@ public class ChatSessionManager {
     }
 
     /**
-     * Sets the current chat session identifier i.e chat is focused and message pop-up is disabled.
+     * Sets the current chat session identifier i.e. chat is focused and message pop-up is disabled.
      *
      * @param chatId the identifier of the current chat session
      */
@@ -627,7 +627,7 @@ public class ChatSessionManager {
         ChatPanel chatPanel = new ChatPanel(metaContact);
         // The ContactResource to be selected in the newly created ChatPanel.
         ContactResource contactResource = ContactResource.BASE_RESOURCE;
-        Collection<ContactResource> resources = metaContact.getDefaultContact().getResources();
+        Collection<ContactResource> resources = metaContact.getDefaultContact().getContactResources();
         // cmeng: resources == null if user account not registered with server
         if (resources != null) {
             for (ContactResource res : resources) {

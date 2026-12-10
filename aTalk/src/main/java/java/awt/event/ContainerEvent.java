@@ -5,8 +5,6 @@ import java.awt.Container;
 
 public class ContainerEvent extends ComponentEvent {
     private static final long serialVersionUID = -4114942250539772041L;
-    public static final int CONTAINER_FIRST = 300;
-    public static final int CONTAINER_LAST = 301;
     public static final int COMPONENT_ADDED = 300;
     public static final int COMPONENT_REMOVED = 301;
 
@@ -23,12 +21,5 @@ public class ContainerEvent extends ComponentEvent {
 
     public Component getChild() {
         return child;
-    }
-
-    public String paramString() {
-        // Unlike Sun, we don't throw NullPointerException if child is illegally null.
-        return (id == COMPONENT_ADDED ? "COMPONENT_ADDED,child="
-                : id == COMPONENT_REMOVED ? "COMPONENT_REMOVED,child="
-                : "unknown type,child=") + (child == null ? "" : child.getName());
     }
 }

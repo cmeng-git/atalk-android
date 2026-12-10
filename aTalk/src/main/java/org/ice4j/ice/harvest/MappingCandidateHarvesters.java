@@ -15,12 +15,6 @@
  */
 package org.ice4j.ice.harvest;
 
-import org.atalk.util.concurrent.ExecutorFactory;
-import org.ice4j.StackProperties;
-import org.ice4j.Transport;
-import org.ice4j.TransportAddress;
-import org.jetbrains.annotations.NotNull;
-
 import java.net.Inet6Address;
 import java.net.InetAddress;
 import java.util.Arrays;
@@ -32,21 +26,25 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Future;
 import java.util.logging.Logger;
 
+import org.atalk.util.concurrent.ExecutorFactory;
+
+import org.ice4j.StackProperties;
+import org.ice4j.Transport;
+import org.ice4j.TransportAddress;
+import org.jetbrains.annotations.NotNull;
+
 /**
  * Manages a static list of {@link MappingCandidateHarvester} instances, created
  * according to configuration provided as system properties.
- *
  * The instances in the set are safe to use by any {@code Agent}s.
  *
  * @author Damian Minkov
  * @author Boris Grozev
  * @author Eng Chong Meng
  */
-public class MappingCandidateHarvesters
-{
+public class MappingCandidateHarvesters {
     /**
-     * The {@link Logger} used by the {@link MappingCandidateHarvesters}
-     * class for logging output.
+     * The {@link Logger} used by the {@link MappingCandidateHarvesters} class for logging output.
      */
     private static final Logger logger = Logger.getLogger(MappingCandidateHarvesters.class.getName());
 
@@ -101,8 +99,7 @@ public class MappingCandidateHarvesters
     /**
      * @return the list of configured harvesters.
      */
-    public static MappingCandidateHarvester[] getHarvesters()
-    {
+    public static MappingCandidateHarvester[] getHarvesters() {
         initialize();
         return harvesters;
     }
@@ -110,8 +107,7 @@ public class MappingCandidateHarvesters
     /**
      * @return the (first) mapping harvester which matches a given public address, or {@code null} if none match it.
      */
-    public static MappingCandidateHarvester findHarvesterForAddress(TransportAddress publicAddress)
-    {
+    public static MappingCandidateHarvester findHarvesterForAddress(TransportAddress publicAddress) {
         for (MappingCandidateHarvester harvester : harvesters) {
             if (harvester.publicAddressMatches(publicAddress)) {
                 return harvester;
@@ -123,14 +119,14 @@ public class MappingCandidateHarvesters
     /**
      * Initializes {@link #harvesters}.
      * First it reads the configuration and instantiates harvesters accordingly,
-     * waiting for their initialization (which may include network communication
-     * and thus take a long time). Then it removes harvesters which failed to
-     * initialize properly and remove any harvesters with duplicate addresses.
-     *
-     * Three types of mapping harvesters are supported: NAT (with pre-configured addresses), AWS and STUN.
+     * waiting for their initialization (which may include network communication and thus take a longer time).
+     * Then it removes harvesters which failed to initialize properly and remove any harvesters with duplicate addresses.
+     * Three types of mapping harvesters are supported:
+     * a. NAT (with pre-configured addresses): Network Address Translation (NAT).
+     * b. AWS: Amazon Web Services (AWS) service.
+     * c STUN: an ICE (Interactive Connectivity Establishment) networking agent.
      */
-    public static synchronized void initialize()
-    {
+    public static synchronized void initialize() {
         if (initialized)
             return;
         initialized = true;
@@ -190,11 +186,11 @@ public class MappingCandidateHarvesters
      * addresses and those with duplicate addresses.
      *
      * @param harvesters the list of harvesters.
+     *
      * @return the pruned list.
      */
     private static List<MappingCandidateHarvester> prune(
-            List<MappingCandidateHarvester> harvesters)
-    {
+            List<MappingCandidateHarvester> harvesters) {
         List<MappingCandidateHarvester> pruned = new LinkedList<>();
         for (MappingCandidateHarvester harvester : harvesters) {
             maybeAdd(harvester, pruned);
@@ -212,8 +208,7 @@ public class MappingCandidateHarvesters
      */
     private static void maybeAdd(
             MappingCandidateHarvester harvester,
-            List<MappingCandidateHarvester> harvesters)
-    {
+            List<MappingCandidateHarvester> harvesters) {
         TransportAddress face = harvester.getFace();
         TransportAddress mask = harvester.getMask();
         if (face == null || mask == null || face.equals(mask)) {
@@ -236,10 +231,10 @@ public class MappingCandidateHarvesters
      * waits for address discovery to finish for all of them.
      *
      * @param stunServers an array of STUN server addresses (ip_address:port pairs).
+     *
      * @return the list of those who were successful in discovering an address.
      */
-    private static List<StunMappingCandidateHarvester> createStunHarvesters(@NotNull List<String> stunServers)
-    {
+    private static List<StunMappingCandidateHarvester> createStunHarvesters(@NotNull List<String> stunServers) {
         List<StunMappingCandidateHarvester> stunHarvesters = new LinkedList<>();
 
         List<Callable<StunMappingCandidateHarvester>> tasks = new LinkedList<>();
@@ -258,7 +253,8 @@ public class MappingCandidateHarvesters
             int port;
             try {
                 port = Integer.parseInt(addressAndPort[1]);
-            } catch (NumberFormatException nfe) {
+            }
+            catch (NumberFormatException nfe) {
                 logger.severe("Invalid STUN server port: " + addressAndPort[1]);
                 continue;
             }
@@ -303,7 +299,8 @@ public class MappingCandidateHarvesters
             List<Future<StunMappingCandidateHarvester>> futures;
             try {
                 futures = es.invokeAll(tasks);
-            } catch (InterruptedException ie) {
+            }
+            catch (InterruptedException ie) {
                 Thread.currentThread().interrupt();
                 return stunHarvesters;
             }
@@ -316,14 +313,17 @@ public class MappingCandidateHarvesters
                     if (harvester.getMask() != null) {
                         stunHarvesters.add(harvester);
                     }
-                } catch (ExecutionException ee) {
+                }
+                catch (ExecutionException ee) {
                     // The harvester failed for some reason, discard it.
-                } catch (InterruptedException ie) {
+                }
+                catch (InterruptedException ie) {
                     Thread.currentThread().interrupt();
                     throw new RuntimeException(ie);
                 }
             }
-        } finally {
+        }
+        finally {
             es.shutdown();
         }
         return stunHarvesters;
@@ -332,7 +332,6 @@ public class MappingCandidateHarvesters
     /**
      * Prevent instance creation.
      */
-    private MappingCandidateHarvesters()
-    {
+    private MappingCandidateHarvesters() {
     }
 }

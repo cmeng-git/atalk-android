@@ -127,64 +127,6 @@ public class LoginManager implements ServiceListener, RegistrationStateChangeLis
         if (newState.equals(RegistrationState.REGISTERED)) {
             loginRenderer.protocolProviderConnected(protocolProvider, System.currentTimeMillis());
         }
-//        else {
-//            ResourceManagementService mRMS = UtilActivator.getResources();
-//            String msgText = null;
-//
-//            if (newState.equals(RegistrationState.AUTHENTICATION_FAILED)) {
-//                switch (evt.getReasonCode()) {
-//                    case RegistrationStateChangeEvent.REASON_RECONNECTION_RATE_LIMIT_EXCEEDED:
-//                        msgText = mRMS.getI18NString("service.gui.RECONNECTION_LIMIT_EXCEEDED",
-//                                new String[]{accountID.getUserID(), accountID.getService()});
-//                        break;
-//
-//                    case RegistrationStateChangeEvent.REASON_NON_EXISTING_USER_ID:
-//                        msgText = mRMS.getI18NString("service.gui.NON_EXISTING_USER_ID",
-//                                new String[]{protocolProvider.getProtocolDisplayName()});
-//                        break;
-//                    case RegistrationStateChangeEvent.REASON_TLS_REQUIRED:
-//                        msgText = mRMS.getI18NString("service.gui.NON_SECURE_CONNECTION",
-//                                new String[]{accountID.getAccountJid()});
-//                        break;
-//                    default:
-//                        break;
-//                }
-//                Timber.log(TimberLog.FINER, "%s", evt.getReason());
-//            }
-//            // CONNECTION_FAILED events are now dispatched in reconnect plugin
-//            else if (newState.equals(RegistrationState.CONNECTION_FAILED)) {
-//                loginRenderer.protocolProviderConnectionFailed(protocolProvider, this);
-//                Timber.log(TimberLog.FINER, evt.getReason());
-//            }
-//            else if (newState.equals(RegistrationState.EXPIRED)) {
-//                msgText = mRMS.getI18NString("service.gui.CONNECTION_EXPIRED_MSG",
-//                        new String[]{protocolProvider.getProtocolDisplayName()});
-//                Timber.e(evt.getReason());
-//            }
-//            else if (newState.equals(RegistrationState.UNREGISTERED)) {
-//                if (!manuallyDisconnected) {
-//                    switch (evt.getReasonCode()) {
-//                        case RegistrationStateChangeEvent.REASON_MULTIPLE_LOGIN:
-//                            msgText = aTalkApp.getResString(R.string.multiple_login,
-//                                    accountID.getUserID(), accountID.getService());
-//                            break;
-//                        case RegistrationStateChangeEvent.REASON_CLIENT_LIMIT_REACHED_FOR_IP:
-//                            msgText = mRMS.getI18NString("service.gui.LIMIT_REACHED_FOR_IP",
-//                                    new String[]{protocolProvider.getProtocolDisplayName()});
-//                            break;
-//                        case RegistrationStateChangeEvent.REASON_USER_REQUEST:
-//                            // do nothing
-//                            break;
-//                        default:
-//                            msgText = aTalkApp.getResString(R.string.unregistered_message,
-//                                    accountID.getUserID(), accountID.getServerAddress());
-//                    }
-//                    Timber.log(TimberLog.FINER, evt.getReason());
-//                }
-//            }
-//            if (msgText != null)
-//                DialogActivity.showDialog(aTalkApp.getInstance(), aTalkApp.getResString(R.string.error), msgText);
-//        }
     }
 
     /**

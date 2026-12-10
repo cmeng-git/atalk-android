@@ -5,11 +5,6 @@
  */
 package org.atalk.service.neomedia;
 
-import org.atalk.service.configuration.ConfigurationService;
-import org.atalk.service.libjitsi.LibJitsi;
-import org.atalk.service.neomedia.event.VolumeChangeEvent;
-import org.atalk.service.neomedia.event.VolumeChangeListener;
-
 import java.awt.Component;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
@@ -21,6 +16,11 @@ import javax.media.GainChangeEvent;
 import javax.media.GainChangeListener;
 import javax.media.GainControl;
 
+import org.atalk.service.configuration.ConfigurationService;
+import org.atalk.service.libjitsi.LibJitsi;
+import org.atalk.service.neomedia.event.VolumeChangeEvent;
+import org.atalk.service.neomedia.event.VolumeChangeListener;
+
 import timber.log.Timber;
 
 /**
@@ -31,8 +31,7 @@ import timber.log.Timber;
  * @author Lyubomir Marinov
  * @author Eng Chong Meng
  */
-public class BasicVolumeControl implements VolumeControl, GainControl
-{
+public class BasicVolumeControl implements VolumeControl, GainControl {
     /**
      * The maximum volume level accepted by <code>AbstractVolumeControl</code>.
      */
@@ -62,8 +61,7 @@ public class BasicVolumeControl implements VolumeControl, GainControl
      * @param offset the start of the samples of the signal in <code>buffer</code>
      * @param length the number of samples of the signal given in <code>buffer</code>
      */
-    public static void applyGain(GainControl gainControl, byte[] buffer, int offset, int length)
-    {
+    public static void applyGain(GainControl gainControl, byte[] buffer, int offset, int length) {
         if (gainControl.getMute())
             Arrays.fill(buffer, offset, offset + length, (byte) 0);
         else {
@@ -99,10 +97,10 @@ public class BasicVolumeControl implements VolumeControl, GainControl
      *
      * @param powerLevelRequired The power level wished for the signal (corresponds to the measured power level).
      * @param referencePowerLevel The reference power level.
+     *
      * @return The gain in Db.
      */
-    private static float getDbFromPowerRatio(float powerLevelRequired, float referencePowerLevel)
-    {
+    private static float getDbFromPowerRatio(float powerLevelRequired, float referencePowerLevel) {
         float powerRatio = powerLevelRequired / referencePowerLevel;
 
         // Limits the lowest power ratio to be 0.0001.
@@ -116,8 +114,7 @@ public class BasicVolumeControl implements VolumeControl, GainControl
      *
      * @return The default volume level.
      */
-    protected static float getDefaultVolumeLevel()
-    {
+    protected static float getDefaultVolumeLevel() {
         return MIN_VOLUME_LEVEL + (MAX_VOLUME_LEVEL - MIN_VOLUME_LEVEL)
                 / ((MAX_VOLUME_PERCENT - MIN_VOLUME_PERCENT) / 100);
     }
@@ -127,8 +124,7 @@ public class BasicVolumeControl implements VolumeControl, GainControl
      *
      * @return The reference volume level for computing the gain.
      */
-    protected static float getGainReferenceLevel()
-    {
+    protected static float getGainReferenceLevel() {
         return getDefaultVolumeLevel();
     }
 
@@ -138,10 +134,10 @@ public class BasicVolumeControl implements VolumeControl, GainControl
      *
      * @param gainInDb The gain in Db.
      * @param referencePowerLevel The reference power level.
+     *
      * @return The power level the signal, which corresponds to the measured power level.
      */
-    private static float getPowerRatioFromDb(float gainInDb, float referencePowerLevel)
-    {
+    private static float getPowerRatioFromDb(float gainInDb, float referencePowerLevel) {
         return (float) Math.pow(10, (gainInDb / 20)) * referencePowerLevel;
     }
 
@@ -196,8 +192,7 @@ public class BasicVolumeControl implements VolumeControl, GainControl
      * @param volumeLevelConfigurationPropertyName the name of the configuration property
      * which specifies the value of the volume level of the new instance
      */
-    public BasicVolumeControl(String volumeLevelConfigurationPropertyName)
-    {
+    public BasicVolumeControl(String volumeLevelConfigurationPropertyName) {
         // Initializes default values.
         this.volumeLevel = getDefaultVolumeLevel();
         this.gainReferenceLevel = getGainReferenceLevel();
@@ -213,8 +208,7 @@ public class BasicVolumeControl implements VolumeControl, GainControl
      *
      * @param listener The object to deliver events to.
      */
-    public void addGainChangeListener(GainChangeListener listener)
-    {
+    public void addGainChangeListener(GainChangeListener listener) {
         if (listener != null) {
             if (gainChangeListeners == null)
                 gainChangeListeners = new ArrayList<>();
@@ -227,8 +221,7 @@ public class BasicVolumeControl implements VolumeControl, GainControl
      *
      * @param listener volume change listener.
      */
-    public void addVolumeChangeListener(VolumeChangeListener listener)
-    {
+    public void addVolumeChangeListener(VolumeChangeListener listener) {
         synchronized (volumeChangeListeners) {
             Iterator<WeakReference<VolumeChangeListener>> i = volumeChangeListeners.iterator();
             boolean contains = false;
@@ -250,8 +243,7 @@ public class BasicVolumeControl implements VolumeControl, GainControl
      * Fires a new <code>GainChangeEvent</code> to the <code>GainChangeListener</code>s added to this
      * instance to notify about a change in the level of this <code>GainControl</code>.
      */
-    private void fireGainChange()
-    {
+    private void fireGainChange() {
         if (gainChangeListeners != null) {
             GainChangeEvent ev = new GainChangeEvent(this, mute, db, volumeLevel);
 
@@ -264,8 +256,7 @@ public class BasicVolumeControl implements VolumeControl, GainControl
      * Fires a new <code>VolumeChangeEvent</code> to the <code>VolumeChangeListener</code>s added to this
      * instance to notify about a change in the volume (level) of this <code>VolumeControl</code>.
      */
-    private void fireVolumeChange()
-    {
+    private void fireVolumeChange() {
         List<VolumeChangeListener> ls;
 
         synchronized (volumeChangeListeners) {
@@ -291,8 +282,7 @@ public class BasicVolumeControl implements VolumeControl, GainControl
      *
      * @return null
      */
-    public Component getControlComponent()
-    {
+    public Component getControlComponent() {
         return null;
     }
 
@@ -301,8 +291,7 @@ public class BasicVolumeControl implements VolumeControl, GainControl
      *
      * @return The gain in dB.
      */
-    public float getDB()
-    {
+    public float getDB() {
         return this.db;
     }
 
@@ -310,10 +299,10 @@ public class BasicVolumeControl implements VolumeControl, GainControl
      * Get the current gain set for this object as a value between 0.0 and 1.0
      *
      * @return The gain in the level scale (0.0-1.0).
+     *
      * @see javax.media.GainControl
      */
-    public float getLevel()
-    {
+    public float getLevel() {
         return volumeLevel;
     }
 
@@ -321,10 +310,10 @@ public class BasicVolumeControl implements VolumeControl, GainControl
      * Returns the maximum allowed volume value.
      *
      * @return the maximum allowed volume value.
+     *
      * @see VolumeControl
      */
-    public float getMaxValue()
-    {
+    public float getMaxValue() {
         return MAX_VOLUME_LEVEL;
     }
 
@@ -332,10 +321,10 @@ public class BasicVolumeControl implements VolumeControl, GainControl
      * Returns the minimum allowed volume value.
      *
      * @return the minimum allowed volume value.
+     *
      * @see VolumeControl
      */
-    public float getMinValue()
-    {
+    public float getMinValue() {
         return MIN_VOLUME_LEVEL;
     }
 
@@ -344,8 +333,7 @@ public class BasicVolumeControl implements VolumeControl, GainControl
      *
      * @return mute state of sound.
      */
-    public boolean getMute()
-    {
+    public boolean getMute() {
         return mute;
     }
 
@@ -353,18 +341,17 @@ public class BasicVolumeControl implements VolumeControl, GainControl
      * Current volume value.
      *
      * @return the current volume level.
+     *
      * @see VolumeControl
      */
-    public float getVolume()
-    {
+    public float getVolume() {
         return volumeLevel;
     }
 
     /**
      * Reads the initial volume level from the system.
      */
-    protected void loadVolume()
-    {
+    protected void loadVolume() {
         try {
             ConfigurationService cfg = LibJitsi.getConfigurationService();
 
@@ -376,7 +363,8 @@ public class BasicVolumeControl implements VolumeControl, GainControl
                     Timber.d("Restored volume: %s", volumeLevel);
                 }
             }
-        } catch (Throwable t) {
+        }
+        catch (Throwable t) {
             Timber.w(t, "Failed to restore volume");
         }
     }
@@ -386,8 +374,7 @@ public class BasicVolumeControl implements VolumeControl, GainControl
      *
      * @param listener The object that has been receiving events.
      */
-    public void removeGainChangeListener(GainChangeListener listener)
-    {
+    public void removeGainChangeListener(GainChangeListener listener) {
         if (listener != null && gainChangeListeners != null)
             gainChangeListeners.remove(listener);
     }
@@ -397,8 +384,7 @@ public class BasicVolumeControl implements VolumeControl, GainControl
      *
      * @param listener the volume change listener to be removed.
      */
-    public void removeVolumeChangeListener(VolumeChangeListener listener)
-    {
+    public void removeVolumeChangeListener(VolumeChangeListener listener) {
         synchronized (volumeChangeListeners) {
             Iterator<WeakReference<VolumeChangeListener>> i = volumeChangeListeners.iterator();
 
@@ -417,11 +403,12 @@ public class BasicVolumeControl implements VolumeControl, GainControl
      * values attenuate the signal.
      *
      * @param gain The new gain in dB.
+     *
      * @return The gain that was actually set.
+     *
      * @see javax.media.GainControl
      */
-    public float setDB(float gain)
-    {
+    public float setDB(float gain) {
         if (this.db != gain) {
             this.db = gain;
             float volumeLevel = getPowerRatioFromDb(gain, gainReferenceLevel);
@@ -436,11 +423,12 @@ public class BasicVolumeControl implements VolumeControl, GainControl
      * 1.0 is the loudest useful level that this <code>GainControl</code> supports.
      *
      * @param level The new gain value specified in the level scale.
+     *
      * @return The level that was actually set.
+     *
      * @see javax.media.GainControl
      */
-    public float setLevel(float level)
-    {
+    public float setLevel(float level) {
         return this.setVolumeLevel(level);
     }
 
@@ -449,8 +437,7 @@ public class BasicVolumeControl implements VolumeControl, GainControl
      *
      * @param mute mutes/unmutes.
      */
-    public void setMute(boolean mute)
-    {
+    public void setMute(boolean mute) {
         if (this.mute != mute) {
             this.mute = mute;
 
@@ -463,11 +450,12 @@ public class BasicVolumeControl implements VolumeControl, GainControl
      * Changes volume level.
      *
      * @param value the new level to set.
+     *
      * @return the actual level which was set.
+     *
      * @see VolumeControl
      */
-    public float setVolume(float value)
-    {
+    public float setVolume(float value) {
         return setVolumeLevel(value);
     }
 
@@ -475,10 +463,10 @@ public class BasicVolumeControl implements VolumeControl, GainControl
      * Internal implementation combining setting level from JMF and from outside Media Service.
      *
      * @param value the new value, changed if different from current volume settings.
+     *
      * @return the value that was changed or just the current one if the same.
      */
-    private float setVolumeLevel(float value)
-    {
+    private float setVolumeLevel(float value) {
         if (value < MIN_VOLUME_LEVEL)
             value = MIN_VOLUME_LEVEL;
         else if (value > MAX_VOLUME_LEVEL)
@@ -512,8 +500,7 @@ public class BasicVolumeControl implements VolumeControl, GainControl
      * function for AbstractVolumeControl since it does not have any connection to hardware volume.
      * But, this function must be redefined by any extending class.
      */
-    protected void updateHardwareVolume()
-    {
+    protected void updateHardwareVolume() {
         /*
          * AbstractVolumeControl does not implement such functionality, the method is defined and
          * invoked in order to allow extenders to provide such functionality.

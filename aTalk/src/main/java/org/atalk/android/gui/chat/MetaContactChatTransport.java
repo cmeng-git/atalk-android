@@ -36,7 +36,6 @@ import net.java.sip.communicator.service.protocol.event.ContactPresenceStatusCha
 import net.java.sip.communicator.service.protocol.event.ContactPresenceStatusListener;
 import net.java.sip.communicator.service.protocol.event.FileTransferStatusChangeEvent;
 import net.java.sip.communicator.service.protocol.event.MessageListener;
-import net.java.sip.communicator.util.ConfigurationUtils;
 
 import org.atalk.android.R;
 import org.atalk.android.aTalkApp;
@@ -197,7 +196,6 @@ public class MetaContactChatTransport implements ChatTransport, ContactPresenceS
                     httpFileUploadManager = HttpFileUploadManager.getInstanceFor(connection);
                     isDeliveryReceiptSupported = checkDeliveryReceiptSupport(connection);
                 }
-                checkImCaps();
             }
         }.start();
     }
@@ -230,17 +228,6 @@ public class MetaContactChatTransport implements ChatTransport, ContactPresenceS
             Timber.d("isDeliveryReceiptSupported for: %s = %s", fullJid, isSupported);
         }
         return isSupported;
-    }
-
-    /**
-     * If sending im is supported check it for supporting html messages if a font is set.
-     * As it can be slow make sure its not on our way
-     */
-    private void checkImCaps() {
-        if ((ConfigurationUtils.getChatDefaultFontFamily() != null)
-                && (ConfigurationUtils.getChatDefaultFontSize() > 0)) {
-            imOpSet.isContentTypeSupported(IMessage.ENCODE_HTML, mContact);
-        }
     }
 
     /**
@@ -851,7 +838,7 @@ public class MetaContactChatTransport implements ChatTransport, ContactPresenceS
      */
     private void updateContactStatus() {
         // Update the status of the given contact in the "send via" selector box.
-        parentChatSession.getChatSessionRenderer().updateChatTransportStatus(this);
+        parentChatSession.getChatPanel().updateChatTransportStatus(this);
     }
 
     /**

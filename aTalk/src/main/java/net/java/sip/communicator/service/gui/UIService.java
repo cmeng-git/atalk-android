@@ -17,6 +17,11 @@ package net.java.sip.communicator.service.gui;
 
 import android.graphics.Point;
 
+import java.awt.Dimension;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+
 import net.java.sip.communicator.service.contactlist.MetaContact;
 import net.java.sip.communicator.service.gui.event.ChatListener;
 import net.java.sip.communicator.service.muc.ChatRoomWrapper;
@@ -26,11 +31,6 @@ import net.java.sip.communicator.service.protocol.Contact;
 import net.java.sip.communicator.service.protocol.ProtocolProviderService;
 import net.java.sip.communicator.service.protocol.SecurityAuthority;
 import net.java.sip.communicator.util.account.LoginManager;
-
-import java.awt.Dimension;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
 
 /**
  * The <code>UIService</code> offers generic access to the graphical user interface
@@ -68,8 +68,7 @@ import java.util.List;
  * @author Hristo Terezov
  * @author Eng Chong Meng
  */
-public interface UIService
-{
+public interface UIService {
     /**
      * Returns TRUE if the application is visible and FALSE otherwise. This
      * method is meant to be used by the systray service in order to detect the
@@ -77,6 +76,7 @@ public interface UIService
      *
      * @return <code>true</code> if the application is visible and
      * <code>false</code> otherwise.
+     *
      * @see #setVisible(boolean)
      */
     boolean isVisible();
@@ -88,6 +88,7 @@ public interface UIService
      *
      * @param visible if <code>true</code>, shows the main application window;
      * otherwise, hides the main application window.
+     *
      * @see #isVisible()
      */
     void setVisible(boolean visible);
@@ -188,7 +189,9 @@ public interface UIService
      * obtained by the <code>getSupportedExportedWindows</code> method.
      *
      * @param windowID One of the WINDOW_XXX WindowID-s.
+     *
      * @return the window to be shown.
+     *
      * @throws IllegalArgumentException if the specified <code>windowID</code> is
      * not recognized by the implementation (note that
      * implementations MUST properly handle all WINDOW_XXX ID-s.
@@ -204,7 +207,9 @@ public interface UIService
      *
      * @param windowID One of the WINDOW_XXX WindowID-s.
      * @param params The parameters to be passed to the returned exported window.
+     *
      * @return the window to be shown.
+     *
      * @throws IllegalArgumentException if the specified <code>windowID</code> is
      * not recognized by the implementation (note that
      * implementations MUST properly handle all WINDOW_XXX ID-s.
@@ -218,6 +223,7 @@ public interface UIService
      * user for simple one field input or to question the user.
      *
      * @return a <code>PopupDialog</code>.
+     *
      * @see PopupDialog
      */
     PopupDialog getPopupDialog();
@@ -226,6 +232,7 @@ public interface UIService
      * Returns the <code>Chat</code> corresponding to the given <code>Contact</code>.
      *
      * @param contact the <code>Contact</code> for which the searched chat is about.
+     *
      * @return the <code>Chat</code> corresponding to the given <code>Contact</code>.
      */
     Chat getChat(Contact contact);
@@ -234,6 +241,7 @@ public interface UIService
      * Returns the <code>Chat</code> corresponding to the given <code>ChatRoom</code>.
      *
      * @param chatRoom the <code>ChatRoom</code> for which the searched chat is about.
+     *
      * @return the <code>Chat</code> corresponding to the given <code>ChatRoom</code>.
      */
     Chat getChat(ChatRoom chatRoom);
@@ -251,6 +259,7 @@ public interface UIService
      * group chat an exception will be thrown.
      *
      * @param chat The chat to get the MetaContact from
+     *
      * @return The MetaContact corresponding to the chat.
      */
     MetaContact getChatContact(Chat chat);
@@ -288,6 +297,7 @@ public interface UIService
      *
      * @param protocolProvider the <code>ProtocolProviderService</code> for which
      * the authentication window is about.
+     *
      * @return a default implementation of the <code>SecurityAuthority</code>
      * interface that can be used by non-UI components that would like
      * to launch the registration process for a protocol provider.
@@ -313,6 +323,7 @@ public interface UIService
      *
      * @param windowID one of the <code>WindowID</code>-s, defined in the
      * <code>ExportedWindow</code> interface.
+     *
      * @return <code>true</code> if the component with the given
      * <code>WindowID</code> is contained in the current UI implementation,
      * <code>false</code> otherwise.
@@ -338,27 +349,12 @@ public interface UIService
      * from the current UI implementation.
      *
      * @param containderID One of the CONTAINER_XXX Container-s.
+     *
      * @return <code>true</code> if the container with the given
      * <code>Container</code> is supported from the current UI
      * implementation, <code>false</code> otherwise.
      */
     boolean isContainerSupported(Container containderID);
-
-    /**
-     * Determines whether the Mac OS X screen menu bar is being used by the UI for
-     * its main menu instead of the Windows-like menu bars at the top of the windows.
-     * <p>
-     * A common use of the returned indicator is for the purposes of
-     * platform-sensitive UI since Mac OS X employs a single screen menu bar,
-     * Windows and Linux/GTK+ use per-window menu bars and it is inconsistent on
-     * Mac OS X to have the Window-like menu bars.
-     * </p>
-     *
-     * @return <code>true</code> if the Mac OS X screen menu bar is being used by
-     * the UI for its main menu instead of the Windows-like menu bars at
-     * the top of the windows; otherwise, <code>false</code>
-     */
-    boolean useMacOSXScreenMenuBar();
 
     /**
      * Provides all currently instantiated <code>Chats</code>.
@@ -380,12 +376,6 @@ public interface UIService
      * @param listener listener to be unregistered
      */
     void removeChatListener(ChatListener listener);
-
-    /**
-     * Repaints and revalidates the whole UI. This method is meant to be used
-     * to runtime apply a skin and refresh automatically the user interface.
-     */
-    void repaintUI();
 
     /**
      * Creates a new <code>Call</code> with a specific set of participants.

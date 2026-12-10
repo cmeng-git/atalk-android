@@ -6,11 +6,9 @@
 package org.atalk.impl.configuration;
 
 import java.beans.PropertyChangeListener;
-import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.OutputStream;
+import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -18,22 +16,16 @@ import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Properties;
 import java.util.Set;
-import java.util.StringTokenizer;
 import java.util.regex.Pattern;
 
-import org.atalk.impl.configuration.xml.XMLConfigurationStore;
 import org.atalk.impl.timberlog.TimberLog;
 import org.atalk.service.configuration.ConfigPropertyVetoException;
 import org.atalk.service.configuration.ConfigVetoableChangeListener;
 import org.atalk.service.configuration.ConfigurationService;
-import org.atalk.service.fileaccess.FailSafeTransaction;
-import org.atalk.service.fileaccess.FileAccessService;
-import org.atalk.service.libjitsi.LibJitsi;
-import org.atalk.util.OSUtils;
-import org.atalk.util.PasswordUtil;
-import org.atalk.util.xml.XMLException;
+
 import org.jivesoftware.smack.util.StringUtils;
 
 import timber.log.Timber;
@@ -55,40 +47,12 @@ public class ConfigurationServiceImpl implements ConfigurationService {
      * The name of the <code>ConfigurationStore</code> class to be used as the default when no
      * specific <code>ConfigurationStore</code> class is determined as necessary.
      */
-    private static final String DEFAULT_CONFIGURATION_STORE_CLASS_NAME
-            = "net.java.sip.communicator.impl.configuration.SQLiteConfigurationStore";
+    private static final String DEFAULT_CONFIGURATION_STORE_CLASS_NAME = "org.atalk.impl.configuration.SQLiteConfigurationStore";
 
     /**
-     * Name of the system file name property.
+     * Name of the file containing aTalk default properties.
      */
-    private static final String SYS_PROPS_FILE_NAME_PROPERTY = "net.java.sip.communicator.SYS_PROPS_FILE_NAME";
-
-    /**
-     * Name of the file containing default properties.
-     */
-    private static final String DEFAULT_PROPS_FILE_NAME = "atalk-defaults.properties";
-
-    /**
-     * Name of the file containing overrides (possibly set by the developer) for any of the default properties.
-     */
-    private static final String DEFAULT_OVERRIDES_PROPS_FILE_NAME = "atalk-default-overrides.properties";
-
-    /**
-     * Specify names of command line arguments which are password, so that their values will be
-     * masked when 'sun.java.command' is printed to the logs. Separate each name with a comma.
-     */
-    private static String PASSWORD_CMD_LINE_ARGS;
-
-    /**
-     * Set this filed value to a regular expression which will be used to select system
-     * properties mKeys whose values should be masked when printed out to the logs.
-     */
-    private static String PASSWORD_SYS_PROPS;
-
-    /**
-     * A reference to the currently used configuration file.
-     */
-    private File configurationFile = null;
+    private static final String DEFAULT_PROPS_FILE_NAME = "resources/atalk-defaults.properties";
 
     /**
      * A set of immutable properties deployed with the application during install time. The
@@ -112,39 +76,25 @@ public class ConfigurationServiceImpl implements ConfigurationService {
     private final ChangeEventDispatcher changeEventDispatcher = new ChangeEventDispatcher(this);
 
     /**
-     * A (cached) reference to a <code>FileAccessService</code> implementation used by this
-     * <code>ConfigurationService</code> implementation.
-     */
-    private FileAccessService faService;
-
-    /**
-     * The indicator which determines whether this instance has assigned a value to
-     * {@link #faService}. Introduced in order to avoid multiple attempts to query for a
-     * <code>FileAccessService</code> implementation while still delaying the initial query.
-     */
-    private boolean faServiceIsAssigned = false;
-
-    /**
      * The {@code ConfigurationStore} implementation which contains the property name-value
-     * associations of this {@code ConfigurationService} and performs their actual storing in
-     * {@code configurationFile}.
+     * associations of this {@code ConfigurationService} and performs their actual storing.
      */
     private ConfigurationStore store;
 
     public ConfigurationServiceImpl() {
         /*
          * XXX We explicitly delay the query for the FileAccessService implementation because
-         * FileAccessServiceImpl looks for properties set by methods of ConfigurationServiceImpl
-         * and we want to make sure that we have given the  chance to this ConfigurationServiceImpl
+         * FileAccessServiceImpl looks for properties set by methods of ConfigurationServiceImpl.
+         * We want to make sure that we have given the  chance to this ConfigurationServiceImpl
          * to set these properties before FileAccessServiceImpl looks for them.
          */
 
         try {
             debugPrintSystemProperties();
-            preloadSystemPropertyFiles();
             loadDefaultProperties();
             reloadConfiguration();
-        } catch (IOException ex) {
+        }
+        catch (IOException ex) {
             Timber.e(ex, "Failed to load the configuration file");
         }
     }
@@ -171,11 +121,11 @@ public class ConfigurationServiceImpl implements ConfigurationService {
      * first trigger a PropertyChangeEvent that will be dispatched to all VetoableChangeListeners.
      * In case no complaints (PropertyVetoException) have been received, the property will be
      * actually changed and a PropertyChangeEvent will be dispatched. This method also allows the
-     * caller to specify whether or not the specified property is a system one.
+     * caller to specify whether the specified property is a system one.
      *
      * @param propertyName the name of the property to change.
      * @param property the new value of the specified property.
-     * @param isSystem specifies whether or not the property being is a System property and should be
+     * @param isSystem specifies whether the property being is a System property and should be
      * resolved against the system property set. If the property has previously been
      * specified as system then this value is internally forced to true.
      *
@@ -195,7 +145,8 @@ public class ConfigurationServiceImpl implements ConfigurationService {
         doSetProperty(propertyName, property, isSystem);
         try {
             storeConfiguration();
-        } catch (IOException ex) {
+        }
+        catch (IOException ex) {
             Timber.e("Failed to store configuration after a property change");
         }
 
@@ -228,7 +179,8 @@ public class ConfigurationServiceImpl implements ConfigurationService {
 
         try {
             storeConfiguration();
-        } catch (IOException ex) {
+        }
+        catch (IOException ex) {
             Timber.e("Failed to store configuration after property changes");
         }
 
@@ -300,7 +252,8 @@ public class ConfigurationServiceImpl implements ConfigurationService {
 
         try {
             storeConfiguration();
-        } catch (IOException ex) {
+        }
+        catch (IOException ex) {
             Timber.e("Failed to store configuration after a property change");
         }
         return size;
@@ -323,7 +276,7 @@ public class ConfigurationServiceImpl implements ConfigurationService {
             changeEventDispatcher.fireVetoableChange(propertyName, oldValue, null);
 
         // no exception was thrown - lets change the property and fire a change event
-        Timber.log(TimberLog.FINER, "Will remove prop: %", propertyName);
+        Timber.log(TimberLog.FINER, "Will remove prop: %s", propertyName);
 
         store.removeProperty(propertyName);
         if (changeEventDispatcher.hasPropertyChangeListeners(propertyName))
@@ -461,13 +414,10 @@ public class ConfigurationServiceImpl implements ConfigurationService {
     /**
      * Returns a <code>List</code> of <code>String</code>s containing the property names that have the
      * specified suffix. A suffix is considered to be everything after the last dot in the property name.
-     *
      * For example, imagine a configuration service instance containing two properties only:
-     *
      * {@code
      * net.java.sip.communicator.PROP1=value1
      * net.java.sip.communicator.service.protocol.PROP1=value2
-     * }
      *
      * A call to this method with <code>suffix</code> equal to "PROP1" will return both properties,
      * whereas the call with <code>suffix</code> equal to "communicator.PROP1" or "PROP2" will return
@@ -581,28 +531,8 @@ public class ConfigurationServiceImpl implements ConfigurationService {
     @Override
     public void reloadConfiguration()
             throws IOException {
-        this.configurationFile = null;
-        File file = getConfigurationFile();
-        if (file != null) {
-            FileAccessService faService = getFileAccessService();
-
-            if (faService != null) {
-                // Restore the file if necessary.
-                FailSafeTransaction trans = faService.createFailSafeTransaction(file);
-
-                try {
-                    trans.restoreFile();
-                } catch (Exception e) {
-                    Timber.e(e, "Failed to restore configuration file %s", file);
-                }
-            }
-        }
-
-        try {
-            store.reloadConfiguration(file);
-        } catch (XMLException xmle) {
-            throw new IOException(xmle);
-        }
+        initConfiguration();
+        store.reloadConfiguration(null);
     }
 
     /*
@@ -611,55 +541,6 @@ public class ConfigurationServiceImpl implements ConfigurationService {
     @Override
     public synchronized void storeConfiguration()
             throws IOException {
-        storeConfiguration(getConfigurationFile());
-    }
-
-    /**
-     * Stores local properties in the specified configuration file.
-     *
-     * @param file a reference to the configuration file where properties should be stored.
-     *
-     * @throws IOException if there was a problem writing to the specified file.
-     */
-    private void storeConfiguration(File file)
-            throws IOException {
-        /*
-         * If the configuration file is forcibly considered read-only, do not write it.
-         */
-        String readOnly = System.getProperty(PNAME_CONFIGURATION_FILE_IS_READ_ONLY);
-        if ((readOnly != null) && Boolean.parseBoolean(readOnly))
-            return;
-
-        // write the file.
-        FailSafeTransaction trans = null;
-
-        if (file != null) {
-            FileAccessService faService = getFileAccessService();
-
-            if (faService != null)
-                trans = faService.createFailSafeTransaction(file);
-        }
-
-        Throwable exception = null;
-
-        try {
-            if (trans != null)
-                trans.beginTransaction();
-
-            try (OutputStream stream = (file == null) ? null : new FileOutputStream(file)) {
-                store.storeConfiguration(stream);
-            }
-
-            if (trans != null)
-                trans.commit();
-        } catch (IllegalStateException | IOException ex) {
-            exception = ex;
-        }
-        if (exception != null) {
-            Timber.e(exception, "can't write data in the configuration file");
-            if (trans != null)
-                trans.rollback();
-        }
     }
 
     /**
@@ -670,13 +551,6 @@ public class ConfigurationServiceImpl implements ConfigurationService {
      */
     @Override
     public String getConfigurationFilename() {
-        try {
-            File file = getConfigurationFile();
-            if (file != null)
-                return file.getName();
-        } catch (IOException ex) {
-            Timber.e(ex, "Error loading configuration file");
-        }
         return null;
     }
 
@@ -688,133 +562,18 @@ public class ConfigurationServiceImpl implements ConfigurationService {
     /**
      * Returns the configuration file currently used by the implementation. If there is no such
      * file or this is the first time we reference it a new one is created.
-     *
-     * @return the configuration File currently used by the implementation.
      */
-    private File getConfigurationFile()
-            throws IOException {
-        if (this.configurationFile == null) {
-            createConfigurationFile();
-            /*
-             * Make sure that the properties SC_HOME_DIR_LOCATION and SC_HOME_DIR_NAME are
-             * available in the store of this instance so that users don't have to ask the system
-             * properties again.
-             */
-            getScHomeDirLocation();
-            getScHomeDirName();
-        }
-        return this.configurationFile;
-    }
+    private void initConfiguration() {
+        Class<? extends ConfigurationStore> defaultConfigurationStoreClass = getDefaultConfigurationStoreClass();
+        setConfigurationStore(defaultConfigurationStoreClass);
 
-    /**
-     * Determines the name and the format of the configuration file to be used and initializes the
-     * {@link #configurationFile} and {@link #store} fields of this instance.
-     */
-    private void createConfigurationFile()
-            throws IOException {
         /*
-         * Choose the format of the configuration file so with the slow and fast XML format when necessary.
+         * Make sure that the properties SC_HOME_DIR_LOCATION and SC_HOME_DIR_NAME are
+         * available in the store of this instance so that users don't have to ask the system
+         * properties again.
          */
-        File configurationFile = getConfigurationFile("xml", false);
-        if (configurationFile == null) {
-            /*
-             * It's strange that there's no configuration file name but let it play out as it did
-             * when the configuration file was in XML format.
-             */
-            setConfigurationStore(XMLConfigurationStore.class);
-        }
-        else {
-            /*
-             * Figure out the format of the configuration file by looking at its extension.
-             */
-            String name = configurationFile.getName();
-            int extensionBeginIndex = name.lastIndexOf('.');
-            String extension = (extensionBeginIndex > -1) ? name.substring(extensionBeginIndex) : null;
-
-            /*
-             * Obviously, a file with the .properties extension is in the properties format. Since
-             * there's no file with the .xml extension, the case is simple.
-             */
-            if (".properties".equalsIgnoreCase(extension)) {
-                this.configurationFile = configurationFile;
-                if (!(this.store instanceof PropertyConfigurationStore))
-                    this.store = new PropertyConfigurationStore();
-            }
-            else {
-                /*
-                 * But if we're told that the configuration file name is with the .xml extension,
-                 * we may also have a .properties file or the .xml extension may be only the
-                 * default and not forced on us so it may be fine to create a .properties file
-                 * and use the properties format anyway.
-                 */
-                File newConfigurationFile = new File(configurationFile.getParentFile(),
-                        ((extensionBeginIndex > -1) ? name.substring(0, extensionBeginIndex) : name) + ".properties");
-
-                /*
-                 * If there's an actual file with the .properties extension, then we've previously
-                 * migrated the configuration from the XML format to the properties format. We
-                 * may have failed to delete the migrated .xml file but it's fine because the
-                 * .properties file is there to signal that we have to use it instead of the .xml file.
-                 */
-                if (newConfigurationFile.exists()) {
-                    this.configurationFile = newConfigurationFile;
-                    if (!(this.store instanceof PropertyConfigurationStore))
-                        this.store = new PropertyConfigurationStore();
-                }
-                /*
-                 * Otherwise, the lack of an existing .properties file doesn't help us much and we
-                 * have the .xml extension for the file name so we have to determine whether
-                 * it's just the default or it's been forced on us.
-                 */
-                else if (getSystemProperty(PNAME_CONFIGURATION_FILE_NAME) == null) {
-                    Class<? extends ConfigurationStore> defaultConfigurationStoreClass
-                            = getDefaultConfigurationStoreClass();
-
-                    /*
-                     * The .xml is not forced on us so we allow ourselves to not obey the default
-                     * and use the properties format. If a configuration file in the XML format
-                     * exists already, we have to migrate it  to the properties format.
-                     */
-                    if (configurationFile.exists()) {
-                        ConfigurationStore xmlStore = new XMLConfigurationStore();
-                        try {
-                            xmlStore.reloadConfiguration(configurationFile);
-                        } catch (XMLException xmlex) {
-                            throw new IOException(xmlex);
-                        }
-                        setConfigurationStore(defaultConfigurationStoreClass);
-                        if (this.store != null)
-                            copy(xmlStore, this.store);
-
-                        Throwable exception = null;
-                        try {
-                            storeConfiguration(this.configurationFile);
-                        } catch (IllegalStateException | IOException ex) {
-                            exception = ex;
-                        }
-                        if (exception == null)
-                            configurationFile.delete();
-                        else {
-                            this.configurationFile = configurationFile;
-                            this.store = xmlStore;
-                        }
-                    }
-                    else {
-                        setConfigurationStore(defaultConfigurationStoreClass);
-                    }
-                }
-                else {
-                    /*
-                     * The .xml extension is forced on us so we have to assume that whoever forced
-                     * it knows what she wants to get so we have to obey and use the XML format.
-                     */
-                    this.configurationFile = configurationFile.exists()
-                            ? configurationFile : getConfigurationFile("xml", true);
-                    if (!(this.store instanceof XMLConfigurationStore))
-                        this.store = new XMLConfigurationStore();
-                }
-            }
-        }
+        getScHomeDirLocation();
+        getScHomeDirName();
     }
 
     /**
@@ -880,81 +639,6 @@ public class ConfigurationServiceImpl implements ConfigurationService {
     }
 
     /**
-     * Returns a reference to the configuration file that the service should load. The method
-     * would try to load a file with the name sip-communicator.xml unless a different one is
-     * specified in the system property net.java .sip.communicator.PROPERTIES_FILE_NAME. The
-     * method would first try to load the file from the current directory if it exists this is not
-     * the case a load would be attempted from the $HOME/.sip-communicator directory. In case it
-     * was not found there either we'll look for it in all locations currently present in the
-     * $CLASSPATH. In case we find it in there we will copy it to the $HOME/.sip-communicator
-     * directory in case it was in a jar archive and return the reference to the newly created
-     * file. In case the file is to be found nowhere - a new empty file in the user home
-     * directory and returns a link to that one.
-     *
-     * @param extension the extension of the file name of the configuration file. The specified extension may
-     * not be taken into account if the the configuration file name is forced through a system property.
-     * @param create <code>true</code> to create the configuration file with the determined file name if it
-     * does not exist; <code>false</code> to only figure out the file name of the configuration file without creating it
-     *
-     * @return the configuration file currently used by the implementation.
-     */
-    private File getConfigurationFile(String extension, boolean create)
-            throws IOException {
-        // see whether we have a user specified name for the conf file
-        String pFileName = getSystemProperty(PNAME_CONFIGURATION_FILE_NAME);
-        if (pFileName == null)
-            pFileName = "sip-communicator." + extension;
-
-        // try to open the file in current directory
-        File configFileInCurrentDir = new File(pFileName);
-        if (configFileInCurrentDir.exists()) {
-            Timber.d("Using config file in current dir: %s", configFileInCurrentDir.getAbsolutePath());
-            return configFileInCurrentDir;
-        }
-
-        // we didn't find it in ".", try the SIP Communicator home directory first check whether a
-        // custom SC home directory is specified
-
-        File configDir = new File(getScHomeDirLocation(), getScHomeDirName());
-        File configFileInUserHomeDir = new File(configDir, pFileName);
-
-        if (configFileInUserHomeDir.exists()) {
-            Timber.d("Using config file in $HOME/.sip-communicator: %s", configFileInUserHomeDir.getAbsolutePath());
-            return configFileInUserHomeDir;
-        }
-
-        // If we are in a jar - copy config file from jar to user home.
-        InputStream in = getClass().getClassLoader().getResourceAsStream(pFileName);
-
-        // Return an empty file if there wasn't any in the jar null check report from John J.Barton - IBM
-        if (in == null) {
-            if (create) {
-                configDir.mkdirs();
-                configFileInUserHomeDir.createNewFile();
-                Timber.d("Created an empty file in $HOME: %s", configFileInUserHomeDir.getAbsolutePath());
-            }
-            return configFileInUserHomeDir;
-        }
-
-        Timber.log(TimberLog.FINER, "Copying config file from JAR into %s", configFileInUserHomeDir.getAbsolutePath());
-        configDir.mkdirs();
-        try {
-            copy(in, configFileInUserHomeDir);
-        } finally {
-            try {
-                in.close();
-            } catch (IOException ioex) {
-                /*
-                 * Ignore it because it doesn't matter and, most importantly, it shouldn't prevent
-                 * us from using the configuration file.
-                 */
-                ioex.printStackTrace();
-            }
-        }
-        return configFileInUserHomeDir;
-    }
-
-    /**
      * Gets the <code>ConfigurationStore</code> <code>Class</code> to be used as the default when no
      * specific <code>ConfigurationStore</code> <code>Class</code> is determined as necessary.
      *
@@ -965,48 +649,16 @@ public class ConfigurationServiceImpl implements ConfigurationService {
     private static Class<? extends ConfigurationStore> getDefaultConfigurationStoreClass() {
         Class<? extends ConfigurationStore> defaultConfigurationStoreClass = null;
 
-        if (DEFAULT_CONFIGURATION_STORE_CLASS_NAME != null) {
-            Class<?> clazz = null;
-
-            try {
-                clazz = Class.forName(DEFAULT_CONFIGURATION_STORE_CLASS_NAME);
-            } catch (ClassNotFoundException ignore) {
-            }
-            if ((clazz != null) && ConfigurationStore.class.isAssignableFrom(clazz))
-                defaultConfigurationStoreClass = (Class<? extends ConfigurationStore>) clazz;
+        Class<?> clazz = null;
+        try {
+            clazz = Class.forName(DEFAULT_CONFIGURATION_STORE_CLASS_NAME);
         }
-        if (defaultConfigurationStoreClass == null)
-            defaultConfigurationStoreClass = PropertyConfigurationStore.class;
+        catch (ClassNotFoundException ignore) {
+        }
+
+        if ((clazz != null) && ConfigurationStore.class.isAssignableFrom(clazz))
+            defaultConfigurationStoreClass = (Class<? extends ConfigurationStore>) clazz;
         return defaultConfigurationStoreClass;
-    }
-
-    private static void copy(ConfigurationStore src, ConfigurationStore dest) {
-        for (String name : src.getPropertyNames(""))
-            if (src.isSystemProperty(name))
-                dest.setSystemProperty(name);
-            else
-                dest.setNonSystemProperty(name, src.getProperty(name));
-    }
-
-    /**
-     * Copies the contents of a specific {@code InputStream} as bytes into a specific output {@code File}.
-     *
-     * @param inputStream the {@code InputStream} the contents of which is to be output in the specified {@code File}
-     * @param outputFile the {@code File} to write the contents of the specified {@code InputStream} into
-     *
-     * @throws IOException IO Exception
-     */
-    private static void copy(InputStream inputStream, File outputFile)
-            throws IOException {
-
-        try (OutputStream outputStream = new FileOutputStream(outputFile)) {
-            byte[] bytes = new byte[4 * 1024];
-            int bytesRead;
-
-            while ((bytesRead = inputStream.read(bytes)) != -1) {
-                outputStream.write(bytes, 0, bytesRead);
-            }
-        }
     }
 
     /**
@@ -1074,20 +726,6 @@ public class ConfigurationServiceImpl implements ConfigurationService {
     }
 
     /**
-     * Gets a (cached) reference to a <code>FileAccessService</code> implementation to be used by this
-     * <code>ConfigurationService</code> implementation.
-     *
-     * @return a (cached) reference to a <code>FileAccessService</code> implementation
-     */
-    private synchronized FileAccessService getFileAccessService() {
-        if ((faService == null) && !faServiceIsAssigned) {
-            faService = LibJitsi.getFileAccessService();
-            faServiceIsAssigned = true;
-        }
-        return faService;
-    }
-
-    /**
      * Gets the value of a specific property as a signed decimal integer. If the specified
      * property name is associated with a value in this <code>ConfigurationService</code>, the string
      * representation of the value is parsed into a signed decimal integer according to the rules
@@ -1113,7 +751,8 @@ public class ConfigurationServiceImpl implements ConfigurationService {
         if ((stringValue != null) && (!stringValue.isEmpty())) {
             try {
                 intValue = Integer.parseInt(stringValue);
-            } catch (NumberFormatException ex) {
+            }
+            catch (NumberFormatException ex) {
                 Timber.e(ex, " %sdoes not appear to be an integer. Defaulting to %s",
                         propertyName, defaultValue);
             }
@@ -1132,7 +771,8 @@ public class ConfigurationServiceImpl implements ConfigurationService {
         if ((stringValue != null) && (!stringValue.isEmpty())) {
             try {
                 doubleValue = Double.parseDouble(stringValue);
-            } catch (NumberFormatException ex) {
+            }
+            catch (NumberFormatException ex) {
                 Timber.e(ex, "%s does not appear to be a double. Defaulting to %s",
                         propertyName, defaultValue);
             }
@@ -1167,7 +807,8 @@ public class ConfigurationServiceImpl implements ConfigurationService {
         if ((stringValue != null) && (!stringValue.isEmpty())) {
             try {
                 longValue = Long.parseLong(stringValue);
-            } catch (NumberFormatException ex) {
+            }
+            catch (NumberFormatException ex) {
                 Timber.e(ex, "%s does not appear to be a longinteger. Defaulting to %s",
                         propertyName, defaultValue);
             }
@@ -1194,13 +835,10 @@ public class ConfigurationServiceImpl implements ConfigurationService {
      */
     @Override
     public void purgeStoredConfiguration() {
-        if (configurationFile != null) {
-            configurationFile.delete();
-            configurationFile = null;
-        }
-        if (store != null)
+        if (store != null) {
             for (String name : store.getPropertyNames(""))
                 store.removeProperty(name);
+        }
     }
 
     /**
@@ -1210,30 +848,13 @@ public class ConfigurationServiceImpl implements ConfigurationService {
      */
     private void debugPrintSystemProperties() {
         try {
-            // Password system properties
-            Pattern exclusion = null;
-            if (PASSWORD_SYS_PROPS != null) {
-                exclusion = Pattern.compile(PASSWORD_SYS_PROPS, Pattern.CASE_INSENSITIVE);
-            }
-            // Password command line arguments
-            String[] passwordArgs = null;
-            if (PASSWORD_CMD_LINE_ARGS != null)
-                passwordArgs = PASSWORD_CMD_LINE_ARGS.split(",");
-
             for (Map.Entry<Object, Object> e : System.getProperties().entrySet()) {
                 String key = String.valueOf(e.getKey());
                 String value = String.valueOf(e.getValue());
-                // Check if this key value should be masked
-                if (exclusion != null && exclusion.matcher(key).find()) {
-                    value = "**********";
-                }
-                // Mask command line arguments
-                if (passwordArgs != null && "sun.java.command".equals(key)) {
-                    value = PasswordUtil.replacePasswords(value, passwordArgs);
-                }
-                Timber.i("%s = %s", key, value);
+                Timber.i("System property: %s = %s", key, value);
             }
-        } catch (RuntimeException e) {
+        }
+        catch (RuntimeException e) {
             Timber.w(e, "An exception occurred while writing debug info");
         }
     }
@@ -1266,127 +887,42 @@ public class ConfigurationServiceImpl implements ConfigurationService {
     }
 
     /**
-     * The method scans the contents of the SYS_PROPS_FILE_NAME_PROPERTY where it expects to find
-     * a comma separated list of names of files that should be loaded as system properties. The
-     * method then parses these files and loads their contents as system properties. All such
-     * files have to be in a location that's in the classpath.
-     */
-    private void preloadSystemPropertyFiles() {
-        String propFilesListStr = StringUtils.returnIfNotEmptyTrimmed(System.getProperty(SYS_PROPS_FILE_NAME_PROPERTY));
-        if (propFilesListStr == null)
-            return;
-
-        StringTokenizer tokenizer = new StringTokenizer(propFilesListStr, ";,", false);
-        while (tokenizer.hasMoreTokens()) {
-            String fileName = tokenizer.nextToken();
-            try {
-                fileName = fileName.trim();
-                Properties fileProps = new Properties();
-                try (InputStream stream = ClassLoader.getSystemResourceAsStream(fileName)) {
-                    fileProps.load(stream);
-                }
-
-                // now set all of this file's properties as system properties
-                for (Map.Entry<Object, Object> entry : fileProps.entrySet())
-                    System.setProperty((String) entry.getKey(), (String) entry.getValue());
-            } catch (Exception ex) {
-                // this is an insignificant method that should never affect the rest of the
-                // application so we'll afford ourselves to kind of silence all possible
-                // exceptions (which would most often be IOExceptions). We will however log them
-                // in case anyone would be interested.
-                Timber.e(ex, "Failed to load property file: %s", fileName);
-            }
-        }
-    }
-
-    /**
      * Specifies the configuration store that this instance of the configuration service
      * implementation must use.
      *
-     * @param clazz the {@link ConfigurationStore} that this configuration service instance instance has to use.
-     *
-     * @throws IOException if loading properties from the specified store fails.
+     * @param clazz the {@link ConfigurationStore} that this configuration service instance has to use.
      */
-    private void setConfigurationStore(Class<? extends ConfigurationStore> clazz)
-            throws IOException {
-        String extension = null;
-
-        if (PropertyConfigurationStore.class.isAssignableFrom(clazz))
-            extension = "properties";
-        else if (XMLConfigurationStore.class.isAssignableFrom(clazz))
-            extension = "xml";
-
-        this.configurationFile = (extension == null) ? null : getConfigurationFile(extension, true);
-
-        if (!clazz.isInstance(this.store)) {
+    private void setConfigurationStore(Class<? extends ConfigurationStore> clazz) {
+        if (!clazz.isInstance(store)) {
             Throwable exception = null;
             try {
-                this.store = clazz.newInstance();
-            } catch (IllegalAccessException | InstantiationException ex) {
+                var constructor = clazz.getDeclaredConstructor();
+                store = constructor.newInstance();
+            }
+            catch (IllegalAccessException | InstantiationException | NoSuchMethodException |
+                   InvocationTargetException ex) {
                 exception = ex;
             }
 
             if (exception != null)
                 throw new RuntimeException(exception);
         }
-
-    }
-
-    /**
-     * Loads the default property maps from the Jitsi installation directory then overrides them
-     * with the default override values.
-     */
-    private void loadDefaultProperties() {
-        loadDefaultProperties(DEFAULT_PROPS_FILE_NAME);
-        loadDefaultProperties(DEFAULT_OVERRIDES_PROPS_FILE_NAME);
-    }
-
-    /**
-     * Tests whether the application has been launched using Java WebStart
-     */
-    private boolean isLaunchedByWebStart() {
-        boolean hasJNLP;
-        try {
-            Class.forName("javax.jnlp.ServiceManager");
-            hasJNLP = true;
-        } catch (ClassNotFoundException ex) {
-            hasJNLP = false;
-        }
-        String jwsVersion = System.getProperty("javawebstart.version");
-        if (jwsVersion != null && !jwsVersion.isEmpty()) {
-            hasJNLP = true;
-        }
-        return hasJNLP;
     }
 
     /**
      * Loads the specified default properties maps from the Jitsi installation directory.
-     * Typically this file is to be called for the default properties and the admin overrides.
-     *
-     * @param fileName the name of the file we need to load.
+     * Typically, this file is to be called for the default properties and the admin overrides.
      */
-    private void loadDefaultProperties(String fileName) {
+    private void loadDefaultProperties() {
+        String fileName = DEFAULT_PROPS_FILE_NAME;
         try {
-            Properties fileProps = new Properties();
-
-            InputStream fileStream;
-            if (OSUtils.IS_ANDROID) {
-                fileStream = getClass().getClassLoader().getResourceAsStream(fileName);
-            }
-            else if (isLaunchedByWebStart()) {
-                Timber.i("WebStart classloader");
-                fileStream = Thread.currentThread().getContextClassLoader().getResourceAsStream(fileName);
-            }
-            else {
-                Timber.i("Normal classloader");
-                fileStream = ClassLoader.getSystemResourceAsStream(fileName);
-            }
-
+            InputStream fileStream = Objects.requireNonNull(getClass().getClassLoader()).getResourceAsStream(fileName);
             if (fileStream == null) {
                 Timber.i("Failed to find '%s' with class loader, will continue without it.", fileName);
                 return;
             }
 
+            Properties fileProps = new Properties();
             fileProps.load(fileStream);
             fileStream.close();
 
@@ -1419,7 +955,8 @@ public class ConfigurationServiceImpl implements ConfigurationService {
                     immutableDefaultProperties.remove(name);
                 }
             }
-        } catch (Exception ex) {
+        }
+        catch (Exception ex) {
             // we can function without defaults so we are just logging those.
             Timber.i("No defaults property file loaded: %s. Not a problem.", fileName);
             Timber.d(ex, "load exception");

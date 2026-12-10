@@ -103,7 +103,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_below="@id/iceStateLabel"
-                android:text="@string/callinfo_ice_state_running" />
+                android:text="@string/callinfo_ice_state_Running" />
 
             <TextView
                 android:id="@+id/totalHarvestLabel"

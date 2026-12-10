@@ -18,8 +18,7 @@ import java.util.Map;
  * @author Dmitri Melnikov
  * @author Eng Chong Meng
  */
-public interface ConfigurationService
-{
+public interface ConfigurationService {
     /**
      * The name of the property that indicates the name of the directory where aTalk is to store
      * user specific data such as configuration files, message and call history.
@@ -40,14 +39,7 @@ public interface ConfigurationService
     /**
      * The name of the property that indicates the location of the directory where aTalk is to store cached data.
      */
-    String PNAME_SC_LOG_DIR_LOCATION  = "net.java.sip.communicator.SC_LOG_DIR_LOCATION";
-
-    /**
-     * The name of the boolean system property which indicates whether the configuration file is
-     * to be considered read-only. The default value is <code>false</code> which means that the
-     * configuration file is considered writable.
-     */
-    String PNAME_CONFIGURATION_FILE_IS_READ_ONLY = "net.java.sip.communicator.CONFIGURATION_FILE_IS_READ_ONLY";
+    String PNAME_SC_LOG_DIR_LOCATION = "net.java.sip.communicator.SC_LOG_DIR_LOCATION";
 
     /**
      * The name of the system property that stores the name of the configuration file.
@@ -67,6 +59,7 @@ public interface ConfigurationService
      *
      * @param propertyName the name of the property to change.
      * @param property the new value of the specified property.
+     *
      * @throws ConfigPropertyVetoException in case the changed has been refused by at least one propertyChange listener.
      */
     void setProperty(String propertyName, Object property);
@@ -78,11 +71,11 @@ public interface ConfigurationService
      * actually changed and a PropertyChangeEvent will be dispatched. This method also allows the
      * caller to specify whether or not the specified property is a system one.
      *
-     *
      * @param propertyName the name of the property to change.
      * @param property the new value of the specified property.
      * @param isSystem specifies whether or not the property being is a System property and should be
      * resolved against the system property set
+     *
      * @throws ConfigPropertyVetoException in case the changed has been refused by at least one propertyChange listener.
      */
     void setProperty(String propertyName, Object property, boolean isSystem);
@@ -99,6 +92,7 @@ public interface ConfigurationService
      * setting of multiple properties.
      *
      * @param properties a <code>Map</code> of property names to their new values to be set
+     *
      * @throws ConfigPropertyVetoException if a change in at least one of the properties has been refused by
      * at least one of the <code>VetoableChangeListener</code>s
      */
@@ -108,6 +102,7 @@ public interface ConfigurationService
      * Returns the value of the property with the specified name or null if no such property exists.
      *
      * @param propertyName the name of the property that is being queried.
+     *
      * @return the value of the property with the specified name.
      */
     Object getProperty(String propertyName);
@@ -119,8 +114,8 @@ public interface ConfigurationService
      * changed and a PropertyChangeEvent will be dispatched. All properties with prefix
      * propertyName will also be removed.
      *
-     *
      * @param propertyName the name of the property to change.
+     *
      * @throws ConfigPropertyVetoException in case the changed has been refused by at least one propertyChange listener.
      */
     int removeProperty(String propertyName);
@@ -137,25 +132,22 @@ public interface ConfigurationService
      * that have the specified prefix. Depending on the value of the <code>exactPrefixMatch</code>
      * parameter the method will (when false) or will not (when exactPrefixMatch is true) include
      * property names that have prefixes longer than the specified <code>prefix</code> param.
-     *
-     * Example:
-     * Imagine a configuration service instance containing 2 properties only:<br>
+     * e.g. Imagine a configuration service instance containing 2 properties only:<br>
      * <code>
      * net.java.sip.communicator.PROP1=value1<br>
      * net.java.sip.communicator.service.protocol.PROP1=value2
      * </code>
-     *
      * A call to this method with a prefix="net.java.sip.communicator" and exactPrefixMatch=true
      * would only return the first property - net.java.sip.communicator.PROP1, whereas the same
      * call with exactPrefixMatch=false would return both properties as the second prefix
      * includes the requested prefix string.
-     *
      *
      * @param prefix a String containing the prefix (the non dotted non-caps part of a property name) that
      * we're looking for.
      * @param exactPrefixMatch a boolean indicating whether the returned property names should all have a prefix that
      * is an exact match of the the <code>prefix</code> param or whether properties with
      * prefixes that contain it but are longer than it are also accepted.
+     *
      * @return a <code>java.util.List</code>containing all property name String-s matching the specified conditions.
      */
     List<String> getPropertyNamesByPrefix(String prefix, boolean exactPrefixMatch);
@@ -163,20 +155,17 @@ public interface ConfigurationService
     /**
      * Returns a <code>List</code> of <code>String</code>s containing the property names that have the
      * specified suffix. A suffix is considered to be everything after the last dot in the property name.
-     *
      * For example, imagine a configuration service instance containing two properties only:
-     *
      * <code>
      * net.java.sip.communicator.PROP1=value1
      * net.java.sip.communicator.service.protocol.PROP1=value2
      * </code>
-     *
      * A call to this method with <code>suffix</code> equal to "PROP1" will return both properties,
      * whereas the call with <code>suffix</code> equal to "communicator.PROP1" or "PROP2" will return
      * an empty <code>List</code>. Thus, if the <code>suffix</code> argument contains a dot, nothing will be found.
      *
-     *
      * @param suffix the suffix for the property names to be returned
+     *
      * @return a <code>List</code> of <code>String</code>s containing the property names which contain the
      * specified <code>suffix</code>
      */
@@ -188,6 +177,7 @@ public interface ConfigurationService
      * zero length or contained whitespaces only.
      *
      * @param propertyName the name of the property that is being queried.
+     *
      * @return the result of calling the property's toString method and null in case there was no
      * value mapped against the specified <code>propertyName</code>, or the returned string had zero
      * length or contained whitespaces only.
@@ -202,6 +192,7 @@ public interface ConfigurationService
      * @param propertyName the name of the property that is being queried.
      * @param defaultValue the value to be returned if the specified property name is not associated with a value
      * in this <code>ConfigurationService</code>
+     *
      * @return the result of calling the property's toString method and <code>defaultValue</code>
      * in case there was no value mapped against the specified <code>propertyName</code>, or the
      * returned string had zero length or contained whitespaces only.
@@ -217,6 +208,7 @@ public interface ConfigurationService
      * @param propertyName the name of the property to get the value of as a boolean
      * @param defaultValue the value to be returned if the specified property name is not associated with a value
      * in this <code>ConfigurationService</code>
+     *
      * @return the value of the property with the specified name in this
      * <code>ConfigurationService</code> as a boolean;
      * <code>defaultValue</code> if the property with the specified name is not associated with a
@@ -236,6 +228,7 @@ public interface ConfigurationService
      * @param defaultValue the value to be returned if parsing the value of the specified property name as a
      * signed decimal integer fails or there is no value associated with the specified
      * property name in this <code>ConfigurationService</code>
+     *
      * @return the value of the property with the specified name in this
      * <code>ConfigurationService</code> as a signed decimal integer; <code>defaultValue</code> if
      * parsing the value of the specified property name fails or no value is associated in this
@@ -252,6 +245,7 @@ public interface ConfigurationService
      *
      * @param propertyName the name of the property.
      * @param defaultValue the default value to be returned.
+     *
      * @return the value of the property with the specified name in this
      * <code>ConfigurationService</code> as a double, or <code>defaultValue</code>.
      */
@@ -269,6 +263,7 @@ public interface ConfigurationService
      * @param defaultValue the value to be returned if parsing the value of the specified property name as a
      * signed decimal long integer fails or there is no value associated with the specified
      * property name in this <code>ConfigurationService</code>
+     *
      * @return the value of the property with the specified name in this
      * <code>ConfigurationService</code> as a signed
      * decimal long integer; <code>defaultValue</code> if parsing the value of the specified property

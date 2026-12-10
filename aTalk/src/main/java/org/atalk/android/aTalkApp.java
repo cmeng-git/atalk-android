@@ -375,21 +375,6 @@ public class aTalkApp extends Application implements LifecycleEventObserver {
         return mInstance.getString(id, arg);
     }
 
-    /**
-     * Returns Android string resource for given <code>id</code> and format arguments that will be used for substitution.
-     *
-     * @param aString the string identifier.
-     *
-     * @return Android string resource for given <code>id</code> and format arguments.
-     */
-    public static String getResStringByName(String aString) {
-        String packageName = mInstance.getPackageName();
-        @SuppressLint("DiscouragedApi")
-        int resId = mInstance.getResources().getIdentifier(aString, "string", packageName);
-
-        return (resId != 0) ? mInstance.getString(resId) : "";
-    }
-
     private static Toast toast = null;
 
     /**
@@ -489,7 +474,7 @@ public class aTalkApp extends Application implements LifecycleEventObserver {
      * @return <code>true</code> if aTalk notification icon should be displayed.
      */
     public static boolean isIconEnabled() {
-        return (getConfig() == null) || getConfig().getBoolean(SHOW_ICON_PROPERTY_NAME, false);
+        return false;
     }
 
     /**

@@ -21,7 +21,6 @@ import timber.log.Timber;
  * <br/>
  * atalk.resource://{Integer drawable id}, example: atalk.resource://2130837599 <br/>
  * <br/>
- * This format is used by Android <code>ResourceManagementService</code> to return image URLs.
  *
  * @author Pawel Domas
  * @author Eng Chong Meng

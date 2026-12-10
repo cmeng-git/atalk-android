@@ -31,11 +31,7 @@ public class CoreAudioDevice
         boolean isLoaded = false;
 
         try {
-            if (OSUtils.IS_MAC) {
-                System.loadLibrary("jnmaccoreaudio");
-                isLoaded = true;
-            }
-            else if (OSUtils.IS_WINDOWS) {
+            if (OSUtils.IS_WINDOWS) {
                 System.loadLibrary("jnwincoreaudio");
                 isLoaded = true;
             }

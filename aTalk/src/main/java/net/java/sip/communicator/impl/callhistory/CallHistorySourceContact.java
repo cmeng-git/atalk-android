@@ -42,6 +42,7 @@ import net.java.sip.communicator.util.GuiUtils;
 
 import org.atalk.android.R;
 import org.atalk.android.aTalkApp;
+import org.atalk.android.util.AppImageUtil;
 
 /**
  * The <code>CallHistorySourceContact</code> is an implementation of the
@@ -68,24 +69,6 @@ public class CallHistorySourceContact extends DataObject implements SourceContac
     private final CallRecord callRecord;
 
     /**
-     * The incoming call icon.
-     */
-    private static final byte[] incomingIcon
-            = CallHistoryActivator.getResources().getImageInBytes("gui.icons.INCOMING_CALL");
-
-    /**
-     * The outgoing call icon.
-     */
-    private static final byte[] outgoingIcon
-            = CallHistoryActivator.getResources().getImageInBytes("gui.icons.OUTGOING_CALL");
-
-    /**
-     * The missed call icon.
-     */
-    private static final byte[] missedCallIcon
-            = CallHistoryActivator.getResources().getImageInBytes("gui.icons.MISSED_CALL");
-
-    /**
      * A list of all contact details.
      */
     private final List<ContactDetail> contactDetails = new LinkedList<>();
@@ -110,10 +93,8 @@ public class CallHistorySourceContact extends DataObject implements SourceContac
         this.contactSource = contactSource;
         this.callRecord = callRecord;
 
-        this.initPeerDetails();
-
-        this.displayDetails
-                = aTalkApp.getResString(R.string.at) + ": "
+        initPeerDetails();
+        displayDetails = aTalkApp.getResString(R.string.at) + ": "
                 + getDateString(callRecord.getStartTime().getTime())
                 + " " + aTalkApp.getResString(R.string.duration) + ": "
                 + GuiUtils.formatTime(callRecord.getStartTime(), callRecord.getEndTime());
@@ -123,21 +104,11 @@ public class CallHistorySourceContact extends DataObject implements SourceContac
      * Initializes peer details.
      */
     private void initPeerDetails() {
-        boolean stripAddress = false;
-        String stripAddressProp = CallHistoryActivator.getResources().getSettingsString(STRIP_ADDRESSES_TO_NUMBERS);
-
-        if (stripAddressProp != null && Boolean.parseBoolean(stripAddressProp))
-            stripAddress = true;
-
         for (CallPeerRecord peerRecord : callRecord.getPeerRecords()) {
             String peerAddress = peerRecord.getPeerAddress();
             String peerSecondaryAddress = peerRecord.getPeerSecondaryAddress();
 
             if (peerAddress != null) {
-                if (stripAddress && !peerAddress.startsWith("@")) {
-                    peerAddress = peerAddress.split("@")[0];
-                }
-
                 String peerRecordDisplayName = peerRecord.getDisplayName();
                 if (peerRecordDisplayName == null || peerRecordDisplayName.isEmpty())
                     peerRecordDisplayName = peerAddress;
@@ -178,9 +149,7 @@ public class CallHistorySourceContact extends DataObject implements SourceContac
                 // the protocol provider property had been introduced.
                 else {
                     preferredProtocols = new Hashtable<>();
-
                     preferredProtocols.put(OperationSetBasicTelephony.class, ProtocolNames.SIP);
-
                     contactDetail.setPreferredProtocols(preferredProtocols);
                 }
 
@@ -265,19 +234,20 @@ public class CallHistorySourceContact extends DataObject implements SourceContac
      * @return the byte array of the image or null if no image is available
      */
     public byte[] getImage() {
+        int resId = 0;
         if (callRecord.getDirection().equals(CallRecord.IN)) {
             // if the call record has reason for normal call clearing
             // means it was answered somewhere else, then we don't mark it as missed
             if (callRecord.getStartTime().equals(callRecord.getEndTime())
                     && (callRecord.getEndReason() != CallPeerChangeEvent.NORMAL_CALL_CLEARING))
-                return missedCallIcon;
+                resId = R.drawable.call_incoming_missed;
             else
-                return incomingIcon;
+                resId = R.drawable.call_incoming;
         }
         else if (callRecord.getDirection().equals(CallRecord.OUT))
-            return outgoingIcon;
+            resId = R.drawable.call_outgoing;
 
-        return null;
+        return resId == 0 ? null : AppImageUtil.getImageBytes(aTalkApp.getInstance(), resId);
     }
 
     /**

@@ -8,14 +8,15 @@ package net.java.sip.communicator.util;
 import android.content.Context;
 import android.content.res.AssetManager;
 
-import org.atalk.service.osgi.OSGiService;
-import org.atalk.util.OSUtils;
-import org.osgi.framework.BundleContext;
-
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.logging.LogManager;
+
+import org.atalk.service.osgi.OSGiService;
+import org.atalk.util.OSUtils;
+
+import org.osgi.framework.BundleContext;
 
 /**
  * Implements the class which is to have its name specified to {@link LogManager} via the system property
@@ -23,11 +24,9 @@ import java.util.logging.LogManager;
  *
  * @author Lyubomir Marinov
  */
-public class JavaUtilLoggingConfig
-{
+public class JavaUtilLoggingConfig {
     public JavaUtilLoggingConfig()
-            throws IOException
-    {
+            throws IOException {
         InputStream is = null;
         try {
             String propertyName = "java.util.logging.config.class";
@@ -56,9 +55,11 @@ public class JavaUtilLoggingConfig
                 LogManager.getLogManager().reset();
                 LogManager.getLogManager().readConfiguration(is);
             }
-        } catch (Throwable t) {
+        }
+        catch (Throwable t) {
             t.printStackTrace();
-        } finally {
+        }
+        finally {
             if (is != null)
                 is.close();
         }

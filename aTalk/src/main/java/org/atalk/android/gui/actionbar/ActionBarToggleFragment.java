@@ -10,6 +10,7 @@ import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
+import android.view.View;
 import android.widget.CompoundButton;
 import android.widget.TextView;
 
@@ -44,8 +45,8 @@ public class ActionBarToggleFragment extends BaseFragment implements MenuProvide
     private CompoundButton mToggleCB;
 
     /**
-     * Creates new instance of <code>ActionBarToggleFragment</code> with given description(can be
-     * empty but not <code>null</code>).
+     * Creates new instance of <code>ActionBarToggleFragment</code>
+     * with given description(can be empty but not <code>null</code>).
      *
      * @param labelText toggle button's description(can be empty, but not <code>null</code>).
      *
@@ -76,14 +77,14 @@ public class ActionBarToggleFragment extends BaseFragment implements MenuProvide
     public void onCreateMenu(@NonNull Menu menu, @NonNull MenuInflater menuInflater) {
         menuInflater.inflate(R.menu.actionbar_toggle_menu, menu);
 
-        // Binds the button
-        mToggleCB = menu.findItem(R.id.toggleView).getActionView().findViewById(android.R.id.toggle);
-        mToggleCB.setOnCheckedChangeListener((cb, checked) -> model.setChecked(checked));
-        // Set label text
-        ((TextView) menu.findItem(R.id.toggleView).getActionView().findViewById(android.R.id.text1))
-                .setText(getArguments().getString(ARG_LABEL_TEXT));
-
-        updateChecked();
+        View actionView = menu.findItem(R.id.toggleView).getActionView();
+        if (actionView != null) {
+            mToggleCB = actionView.findViewById(R.id.toggle);
+            mToggleCB.setOnCheckedChangeListener((cb, checked) -> model.setChecked(checked));
+            assert getArguments() != null;
+            ((TextView) actionView.findViewById(R.id.text1)).setText(getArguments().getString(ARG_LABEL_TEXT));
+            updateChecked();
+        }
     }
 
     @Override

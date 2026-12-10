@@ -306,7 +306,6 @@ public class ChatActivity extends BaseActivity
             return;
         }
         // Synchronize ChatActivity & ChatPager
-        // setCurrentChatId(chatPanel.getChatSession().getChatId());
         setCurrentChatId(chatId);
         chatPager.setCurrentItem(chatPagerAdapter.getChatIdx(chatId));
 
@@ -757,7 +756,7 @@ public class ChatActivity extends BaseActivity
                 return true;
             }
             else if (itemId == R.id.chatroom_info_change) {
-                new ChatRoomInfoChangeDialog().show(chatRoomWrapper);
+                new ChatRoomInfoChangeDialog(this).show(chatRoomWrapper);
                 return true;
             }
             else if (itemId == R.id.chatroom_config) {

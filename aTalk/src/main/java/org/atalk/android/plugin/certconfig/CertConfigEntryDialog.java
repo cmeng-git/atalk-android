@@ -384,7 +384,6 @@ public class CertConfigEntryDialog extends BaseDialogFragment
                 mEntry.setSavePassword(false);
                 mEntry.setKeyStorePassword(null);
             }
-
             closeDialog(true);
         }
         else if (id == R.id.button_Cancel) {

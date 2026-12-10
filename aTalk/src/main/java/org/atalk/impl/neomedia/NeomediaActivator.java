@@ -16,7 +16,6 @@ import net.java.sip.communicator.service.notification.NotificationData;
 import net.java.sip.communicator.service.notification.NotificationHandler;
 import net.java.sip.communicator.service.notification.NotificationService;
 import net.java.sip.communicator.service.notification.PopupMessageNotificationHandler;
-import net.java.sip.communicator.service.resources.ResourceManagementServiceUtils;
 import net.java.sip.communicator.service.systray.SystrayService;
 import net.java.sip.communicator.util.ServiceUtils;
 
@@ -29,7 +28,6 @@ import org.atalk.service.configuration.ConfigurationService;
 import org.atalk.service.fileaccess.FileAccessService;
 import org.atalk.service.libjitsi.LibJitsi;
 import org.atalk.service.neomedia.MediaService;
-import org.atalk.service.resources.ResourceManagementService;
 
 import org.osgi.framework.BundleActivator;
 import org.osgi.framework.BundleContext;
@@ -106,12 +104,6 @@ public class NeomediaActivator implements BundleActivator {
     private static MediaServiceImpl mediaServiceImpl;
 
     /**
-     * The <code>ResourceManagementService</code> registered in {@link #bundleContext} and representing
-     * the resources such as internationalized and localized text and images used by the neomedia bundle.
-     */
-    private static ResourceManagementService resources;
-
-    /**
      * A listener to the click on the popup message concerning device configuration changes.
      */
     private AudioDeviceConfigurationListener deviceConfigurationPropertyChangeListener;
@@ -132,7 +124,7 @@ public class NeomediaActivator implements BundleActivator {
         NeomediaActivator.bundleContext = bundleContext;
         mediaServiceImpl = (MediaServiceImpl) LibJitsi.getMediaService();
         if (mediaServiceImpl == null) {
-            Timber.w("Media Service startup failed - jnlibffmpeg failed to load?");
+            Timber.w("Media Service startup failed; invokeGetServiceOnImpl(clazz) failed to load");
             return;
         }
         bundleContext.registerService(MediaService.class.getName(), mediaServiceImpl, null);
@@ -173,7 +165,6 @@ public class NeomediaActivator implements BundleActivator {
             configurationService = null;
             fileAccessService = null;
             mediaServiceImpl = null;
-            resources = null;
         }
     }
 
@@ -210,20 +201,6 @@ public class NeomediaActivator implements BundleActivator {
      */
     public static MediaServiceImpl getMediaServiceImpl() {
         return mediaServiceImpl;
-    }
-
-    /**
-     * Gets the <code>ResourceManagementService</code> instance which represents the resources such as
-     * internationalized and localized text and images used by the neomedia bundle.
-     *
-     * @return the <code>ResourceManagementService</code> instance which represents the resources such
-     * as internationalized and localized text and images used by the neomedia bundle
-     */
-    public static ResourceManagementService getResources() {
-        if (resources == null) {
-            resources = ResourceManagementServiceUtils.getService(bundleContext);
-        }
-        return resources;
     }
 
     /**
@@ -300,9 +277,7 @@ public class NeomediaActivator implements BundleActivator {
                     }
 
                     // Fires the popup notification.
-                    ResourceManagementService resources = NeomediaActivator.getResources();
                     Map<String, Object> extras = new HashMap<>();
-
                     extras.put(NotificationData.POPUP_MESSAGE_HANDLER_TAG_EXTRA, this);
                     notificationService.fireNotification(DEVICE_CONFIGURATION_HAS_CHANGED, SystrayService.NONE_MESSAGE_TYPE,
                             aTalkApp.getResString(R.string.media_configform_audio_device_config_changed),

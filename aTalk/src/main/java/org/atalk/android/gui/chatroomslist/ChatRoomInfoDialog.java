@@ -52,15 +52,15 @@ import timber.log.Timber;
  */
 public class ChatRoomInfoDialog extends BaseDialogFragment {
     private View contentView;
-    private ChatRoomWrapper mChatRoomWrapper;
+    protected ChatRoomWrapper mChatRoomWrapper;
 
     public ChatRoomInfoDialog() {
     }
 
     public static ChatRoomInfoDialog newInstance(ChatRoomWrapper chatRoomWrapper) {
-        ChatRoomInfoDialog dialog = new ChatRoomInfoDialog();
-        dialog.mChatRoomWrapper = chatRoomWrapper;
-        return dialog;
+        ChatRoomInfoDialog crInfoDialog = new ChatRoomInfoDialog();
+        crInfoDialog.mChatRoomWrapper = chatRoomWrapper;
+        return crInfoDialog;
     }
 
     @Override
@@ -182,7 +182,7 @@ public class ChatRoomInfoDialog extends BaseDialogFragment {
                 textView.setText(XmppStringUtils.parseLocalpart(mChatRoomWrapper.getChatRoomId()));
 
                 textView = contentView.findViewById(R.id.roominfo_subject);
-                // Must not use getResources.getColor()
+                // Must not use getContactResources.getColor()
                 textView.setTextColor(Color.RED);
                 textView.setText(errMsg);
             }

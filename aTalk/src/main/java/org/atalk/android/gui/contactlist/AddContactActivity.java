@@ -120,7 +120,11 @@ public class AddContactActivity extends BaseActivity {
         if (pps == null) {
             Timber.e("No provider registered for account %s", selectedAcc.getAccountName());
             return;
+        } else if (!pps.isRegistered()) {
+            aTalkApp.showToastMessage(R.string.add_contact_error_not_connected);
+            return;
         }
+
         View content = findViewById(android.R.id.content);
         String contactAddress = ViewUtil.getTextViewValue(content, R.id.editContactName);
 

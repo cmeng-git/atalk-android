@@ -13,8 +13,7 @@ import org.atalk.service.neomedia.event.VolumeChangeListener;
  * @author Damian Minkov
  * @author Eng Chong Meng
  */
-public interface VolumeControl
-{
+public interface VolumeControl {
     /**
      * The name of the configuration property which specifies the volume level of audio input.
      */
@@ -81,6 +80,7 @@ public interface VolumeControl
      * Sets the current volume value/level.
      *
      * @param value the volume value/level to set on this instance
+     *
      * @return the actual/current volume value/level set on this instance
      */
     float setVolume(float value);

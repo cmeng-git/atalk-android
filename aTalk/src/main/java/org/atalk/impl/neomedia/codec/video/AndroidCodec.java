@@ -170,10 +170,17 @@ abstract class AndroidCodec extends AbstractCodec2 {
      * Any RuntimeException will close remote view container.
      */
     protected int doProcess(Buffer inputBuffer, Buffer outputBuffer) {
+        if (codec == null) {
+            return BUFFER_PROCESSED_FAILED;
+        }
+
         try {
             return doProcessImpl(inputBuffer, outputBuffer);
+        } catch (IllegalStateException e) {
+            Timber.w("Do process Codec is illegal state: %s", e.getMessage());
+            return BUFFER_PROCESSED_FAILED;
         } catch (Exception e) {
-            Timber.e(e, "Do process for codec: %s; Exception: %s", codec.getName(), e.getMessage());
+            Timber.e(e, "Do process codec: %s; Exception: %s", codec.getName(), e.getMessage());
             throw new RuntimeException(e);
         }
     }

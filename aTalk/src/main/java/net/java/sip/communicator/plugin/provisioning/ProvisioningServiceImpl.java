@@ -76,7 +76,7 @@ public class ProvisioningServiceImpl implements ProvisioningService {
     /**
      * Name of the property, whether provisioning is mandatory.
      */
-    private static final String PROVISIONING_MANDATORY_PROP = "plugin.provisioning.MANDATORY";
+    private static final boolean PROVISIONING_MANDATORY = false;
 
     /**
      * Name of the property that contains enforce prefix list (separated by pipe) for the provisioning.
@@ -351,7 +351,7 @@ public class ProvisioningServiceImpl implements ProvisioningService {
                 // if there was an error in retrieving, then stop
                 // if canceled, lets check whether provisioning is mandatory
                 if (responseBody == null) {
-                    if (configService.getBoolean(PROVISIONING_MANDATORY_PROP, false)) {
+                    if (PROVISIONING_MANDATORY) {
                         DialogActivity.showDialog(aTalkApp.getInstance(), R.string.provisioning_failed,
                                 R.string.provisioning_failed_message, errorMsg);
 

@@ -201,23 +201,19 @@ public class MessageHistoryServiceImpl implements MessageHistoryService,
         ServiceReference<?> refConfig = bundleContext.getServiceReference(ConfigurationService.class.getName());
         configService = (ConfigurationService) bundleContext.getService(refConfig);
 
-        // Check if the message history is enabled in the configuration service;
-        // if not, then do not register the service.
-        boolean isMessageHistoryEnabled = configService.getBoolean(PNAME_IS_MESSAGE_HISTORY_ENABLED,
-                Boolean.parseBoolean(MessageHistoryActivator.getResources().getSettingsString(PNAME_IS_MESSAGE_HISTORY_ENABLED)));
-
-        // Load the "IS_MESSAGE_HISTORY_ENABLED" property.
-        isHistoryLoggingEnabled = configService.getBoolean(PNAME_IS_MESSAGE_HISTORY_ENABLED,
-                Boolean.parseBoolean(UtilActivator.getResources().getSettingsString(PNAME_IS_MESSAGE_HISTORY_ENABLED)));
-
         // We are adding a property change listener in order to
         // listen for modifications of the isMessageHistoryEnabled property.
         msgHistoryPropListener = new MessageHistoryPropertyChangeListener();
         configService.addPropertyChangeListener(PNAME_IS_MESSAGE_HISTORY_ENABLED, msgHistoryPropListener);
 
-        if (isMessageHistoryEnabled) {
+        // Load the "IS_MESSAGE_HISTORY_ENABLED" property from DB.
+        isHistoryLoggingEnabled = configService.getBoolean(PNAME_IS_MESSAGE_HISTORY_ENABLED, true);
+
+        // Check if the message history is enabled in the configuration service;
+        // if not, then do not register the service.
+        if (isHistoryLoggingEnabled) {
             // Timber.d("Starting the msg history implementation.");
-            this.loadMessageHistoryService();
+            loadMessageHistoryService();
         }
     }
 

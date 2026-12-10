@@ -30,7 +30,6 @@
     <string name="account_delete_on_server_unregistered">Odstránenie účtu na serveri zlyhalo, používateľ nie je zaregistrovaný!</string>
     <string name="account_delete_on_server_failed">Odstránenie účtu na serveri zlyhalo:\n%1$s</string>
     <string name="account_delete_on_server_successful">Úspešné odstránenie účtu na serveri:\n%1$s</string>
-    <string name="account_show_password">Ukázať heslo</string>
     <string name="account_server_override">Prestaviť pripojenie servera</string>
     <string name="account_ibr_on_server">Zaregistrujte nový účet na serveri</string>
     <string name="account_server_ip">Meno alebo IP adresa servera</string>
@@ -45,27 +44,22 @@
     <string name="captcha_ibr_retry">Kliknutím na tlačidlo „OK“ skúste znova alebo kliknutím na tlačidlo „Zrušiť“ skončíte</string>
 
     <string name="captcha_challenge">Captcha výzva</string>
-    <string name="captcha_protected">Diskusnej miestnosť je chránená výzvou captcha</string>
     <string name="captcha_text_empty">Text captcha nemôže byť prázdny</string>
     <string name="captcha_verification_valid">Overenie CAPTCHA je platné</string>
     <string name="captcha_verification_failed">Overenie CAPTCHA zlyhalo</string>
     <string name="captcha_wait_timeout">%1$s CAPTCHA vypršal časový limit výzvy;\nProsim znovu sa pripojte k diskusnej miestnosti a skúste to znova.</string>
 
     <string name="choose_network">Vyberte sieť</string>
-    <string name="encrypt_tooltip">Šifrovať rozhovor</string>
     <string name="encrypt_choices">Možnosti šifrovania</string>
     <string name="encrypt_unencrypted">nešifrované</string>
-    <string name="network">sieť</string>
     <string name="notification_setting">Nastavenia upozornení&#8230;</string>
     <string name="open_file_no_application">Nenašli sa žiadne aplikácie na otvorenie súboru</string>
     <string name="password">heslo</string>
     <string name="password_change_on_server_failed">Zmena hesla na serveri zlyhala:\n%1$s</string>
     <string name="password_change_on_server_successful">Zmena hesla na serveri úspešná!</string>
     <string name="password_">Heslo:</string>
-    <string name="send_process_signal">Poslať procesný signál</string>
     <string name="call_info">Informácie o hovore</string>
     <string name="call_info_zrtp">"Informácie o ZRTP</string>
-    <string name="osgi_framework_stop">Zastaviť OSGi knižnicu</string>
     <string name="save_password">Uložiť heslo</string>
     <string name="system_settings">Nastavenie&#8230;</string>
     <string name="username_hint">pouzivatel@napriklad.sk</string>
@@ -86,7 +80,6 @@
     <string name="attach_video">Videá</string>
     <string name="attach_record_video">Zaznamenajte video</string>
     <string name="attach_file">Zdieľať súbor</string>
-    <string name="copy">Kopírovať</string>
     <string name="delete">Vymazať</string>
     <string name="edit">Editovať</string>
     <string name="forward">Ďalej…</string>
@@ -101,7 +94,6 @@
     <string name="retract_remote">Táto správa bola vymazaná</string>
     <string name="select_all">Vybrať všetko</string>
     <string name="subject">Predmet</string>
-    <string name="settings">Nastavenie</string>
 
     <!-- Block Command -->
     <string name="contact_block_text">Chceli by ste zablokovať prijímanie správ od %1$s?</string>
@@ -124,7 +116,6 @@
     <string name="add">Pridať</string>
     <string name="add_contact">Pridať kontakt</string>
     <string name="add_contact_to_list">Pridajte %1$s do svojho zoznamu kontaktov</string>
-    <string name="add_contact_to">Pridajte kontakt do</string>
     <string name="add_contact_failed">Nepodarilo sa pridať kontakt s ID: %1$s</string>
     <string name="add_contact_error">Chyba pridávania kontaktu</string>
     <string name="add_contact_error_exist">Kontakt %1$s už vo vašom zozname kontaktov existuje.</string>
@@ -136,19 +127,17 @@
     <string name="add_group_error_network">Nepodarilo sa pridať skupinu s názvom: %1$s . Problém nastal kvôli zlyhaniu siete. Skontrolujte sieťové pripojenie a skúste to znova.</string>
     <string name="add_group_failed">Nepodarilo sa pridať skupinu s názvom: %1$s .</string>
     <string name="add_group_error_empty_name">Názov skupiny nesmie byť prázdny.</string>
-    <string name="add_group_create">Vytvoriť skupinu</string>
     <string name="add_group_name">Zadajte názov skupiny</string>
+    <string name="answer">Odpoveď…</string>
     <string name="apply">Použiť</string>
     <string name="apply_changes">Použiť nastavenia účtu (~60S) &#8230;</string>
     <string name="at">na</string>
     <string name="authentication_failed">Autorizácia zlyhala pre %1$s . Zadané heslo nie je platné.</string>
-    <string name="authentication_requested">Vyžaduje sa overenie</string>
     <string name="authentication_requested_by_server">Server %1$s požiadal o vaše prihlásenie.</string>
     <string name="authentication_title">Autentifikácia %1$s</string>
     <string name="authorize">Povoliť</string>
     <string name="authorization_accepted">Kontakt prijal vašu žiadosť o autorizáciu.</string>
     <string name="authorization_rejected">Kontakt zamietol vašu žiadosť o autorizáciu.</string>
-    <string name="authorization_requested">Požiadavka o autorizáciu</string>
     <string name="authorization_request_info">Kontakt %1$s Vás prosí o vašu autorizáciu.</string>
     <string name="authorization_request">Žiadosť o autorizáciu</string>
     <string name="avatar_size_hint">Odporúčaná ikona: 64 * 64 (maximálne 96 * 96 px)</string>
@@ -179,11 +168,7 @@
     <string name="call_no_audio_device">Nie je nakonfigurované žiadne zvukové zariadenie.</string>
     <string name="call_no_audio_codec">Nie je povolený žiadny zvukový kodek.</string>
     <string name="call_no_device_codec_H">Zariadenie alebo kodek nie je správne nakonfigurovaný v \'Nastaveniach…\': %1$s</string>
-    <string name="call_no_device_codec_Q">Chcete pokračovať v hovore?</string>
     <string name="call_no_matching_format">V ponuke %1$s sa nenašli žiadne zodpovedajúce formáty médií, ktoré by mohli prijať hovor. Skontrolujte nastavenie zariadenia a kodeku v časti \'Nastavenia…\'.</string>
-    <string name="call_outgoing">Odchádzajúci hovor</string>
-    <string name="call_outgoing_with">Volanie s %1$s&#8230;</string>
-    <string name="call_via_">Hovor cez: %1$s</string>
     <string name="call_video">Videohovor</string>
     <string name="call_with">Volajte s:</string>
 
@@ -201,52 +186,29 @@
 
     <!-- ExoPlayer -->
     <string name="playback_error">Nie je možné nájsť žiadny mediálny obsah na prehrávanie</string>
-    <string name="playback_buffering">Ukladanie do vyrovnávacej pamäte&#8230;</string>
     <string name="playback_completed">Koniec prehrávania médií</string>
     <string name="playback_rate">Rýchlosť prehrávania: %1$s</string>
 
     <!-- Conference Chat -->
-    <string name="auto_join">Automatické pripojenie</string>
-    <string name="change_nickname">Zmena prezývky</string>
-    <string name="change_nickname_">Zmena prezývky&#8230;</string>
-    <string name="change_nickname_error_conflict">Prezývka už existuje</string>
     <string name="change_nickname_error">Chyba pri zmene prezývky pre %1$s: %2$s</string>
-    <string name="change_nickname_label">Do poľa nižšie môžete zadať svoju novú prezývku.</string>
     <string name="change_nickname_null">Obsah poľa Prezývka nemôže byť prázdny</string>
     <string name="chatroom_change_info">Zmeniť informácie o diskusií</string>
-    <string name="chatroom_change_subject">Do poľa nižšie môžete zadať nový predmet pre túto miestnosť.</string>
-    <string name="change_video_remote_quality">Zmeňte kvalitu vzdialeného videa</string>
-    <string name="chatroom_conference_item">Konferencia používateľa %1$s</string>
-    <string name="chatroom_conference">Konferencie</string>
     <string name="chatroom">Diskusná miestnosť</string>
     <string name="chatroom_already_joined">Už ste sa pripojili k diskusnej miestnosti %1$s.</string>
     <string name="chatroom_configuration">Konfigurácia diskusnej miestnosti</string>
-    <string name="chatroom_configuration_failed">Nepodarilo sa získať konfiguračný formulár diskusnej miestnosti %1$s.</string>
-    <string name="chatroom_configuration_forbidden">Nepodarilo sa získať konfiguračný formulár diskusnej miestnosti %1$s. Konfiguračný formulár môžu vidieť a meniť iba vlastníci diskusnej miestnosti.</string>
-    <string name="chatroom_configuration_members_edit_description">Zoznam napravo obsahuje používateľov, ktorí majú v tejto diskusnej miestnosti úlohu člena. Ak je diskusná miestnosť iba pre členov, budú to používatelia, ktorí sa môžu pripojiť.</string>
-    <string name="chatroom_configuration_members_edit_title">Upraviť zoznam členov</string>
-    <string name="chatroom_configuration_submit_failed">Pri pokuse o odoslanie konfiguračného formulára pre diskusnú miestnosť %1$s sa vyskytla chyba.</string>
-    <string name="chatroom_remove_tooltip">Odstráni vybratú miestnosť zo zoznamu uložených miestností</string>
-    <string name="chatroom_save_tooltip">Uloží diskusnú miestnosť pre budúce použitie</string>
     <string name="chatroom_send_message_forbidden">Odosielanie správ je zakázané (hlas odvolaný)</string>
     <string name="chatroom_user_joined">sa pripojil k %1$s</string>
     <string name="chatroom_user_kicked">bol vyhodený z %1$s</string>
     <string name="chatroom_user_left">opustil %1$s</string>
     <string name="chatroom_user_quit">Používateľ skončil %1$s</string>
-    <string name="chatroom_name">Názov miestnosti na rozhovor</string>
-    <string name="chatroom_name_info">Do poľa nižšie zadajte názov miestnosti, ktorú chcete vytvoriť.</string>
     <string name="chatroom_not_exist">Miestnosť %1$s sa nenašla na serveri %2$s. Skontrolujte, či je zadané meno správne.</string>
     <string name="chatroom_not_connected">Ak sa chcete pripojiť k diskusnej miestnosti %1$s, musíte byť online.</string>
     <string name="chatroom_leave_not_connected">Aby ste mohli opustiť miestnosť, musíte byť online.</string>
     <string name="chatroom_not_joined">Aby ste s ňou mohli robiť ďalšie operácie, musíte sa pripojiť k diskusnej miestnosti.</string>
-    <string name="chatroom_options">Možnosti diskusnej miestnosti</string>
     <string name="chatroom_required_password">Diskusná miestnosť %1$s požiadala o heslo.</string>
     <string name="chatroom_status_disable">Zakázať stav miestnosti</string>
     <string name="chatroom_status_enable">Zakázať stav miestnosti</string>
     <string name="chatroom_subject_changed">Predmet miestnosti zmenený: \'%1$s \' => \'%2$s \'</string>
-    <string name="chatroom_nickname_changed">%1$s je teraz známy ako %2$s</string>
-    <string name="clear_custom_messages">Vymazať vlastné správy</string>
-    <string name="close">Zavrieť</string>
     <string name="close_all_active_chats">Zatvorte všetky aktívne rozhovory</string>
     <string name="close_current_chat">Zatvorte aktuálnu reláciu rozhovoru</string>
     <string name="connected">Spojený</string>
@@ -267,25 +229,19 @@
     <string name="contact_rename">Kontaktovať nové meno:</string>
     <string name="contact_rename_tooltip">Zadajte nové meno kontaktu</string>
     <string name="contact_rename_title">Zmeniť meno kontaktu</string>
-    <string name="contacts">Kontakty</string>
     <string name="contact_offline_hide">Skryť odpojené kontakty</string>
     <string name="contact_offline_show">Zobraziť vypnuté kontakty</string>
-    <string name="copy_message_text">Skopírujte text správy</string>
 
     <string name="create">Vytvoriť</string>
     <string name="create_call_failed">Hovor sa nepodarilo vytvoriť.</string>
-    <string name="create_conference_call">Vytvorte konferenčný hovor&#8230;</string>
-    <string name="create_conference_chat">Vytvorte konferenčnú diskusiu&#8230;</string>
     <string name="create_group">Vytvoriť skupinu&#8230;</string>
     <string name="create_group_name_invalid">Neveljavno ime skupine: %1$s</string>
     <string name="create_group_name">Do poľa nižšie zadajte názov skupiny, ktorú chcete vytvoriť.</string>
-    <string name="create_group_first_wizard">Váš zoznam kontaktov neobsahuje žiadne skupiny. Najskôr vytvorte skupinu (Súbor/Vytvoriť skupinu).</string>
 
     <!-- About Dialog -->
     <string name="aboutDialog_help"><a href="https://cmeng-git.github.io/atalk">Online pomoc</a></string>
     <string name="About">O programe</string>
     <string name="version_">Verzia %1$s</string>
-    <string name="help">Pomoc</string>
     <string name="check_new_version">Skontrolujte aktualizáciu</string>
     <string name="show_history_log">História</string>
     <string name="online_help">Online pomoc</string>
@@ -293,18 +249,12 @@
     <!-- HTTP Authorization Request Dialog -->
     <string name="http_authorization_request">Žiadosť o autorizáciu HTTP</string>
     <string name="http_authorization_request_instruction">HTTP (%1$s) autorizácia pre %2$s\nOverovací kód: %3$s\nPrijali ste túto žiadosť o účet:\n%4$s?\n\nOverte stránku s identifikáciami ID, ak sú k dispozícii</string>
-
-    <string name="app_authors_fmt">Autori: %1$s</string>
     <string name="app_libraries">aTalk používa nasledujúce knižnice tretích strán: %1$s</string>
-    <string name="app_revision_fmt">Informácie o revízii: %1$s</string>
-    <string name="app_xep">aTalk podporuje nasledujúce XEP: %1$s</string>
     <string name="atalk_doap">aTalk deluje brezhibno s skoraj vsemi strežniki XMPP, ki so na voljo v omrežju, omejeno pa je le s podprtimi funkcijami strežnikov. Za seznam podprtih XEP-jev in standardov za odjemalce XMPP glejte &lt;a href="https://xmpp.org/doap/atalk.doap">atalk.doap&lt;/a>.</string>
     <string name="powered_by">Poháňaný atalk.org</string>
 
     <!-- PTT Chat -->
-    <string name="chat_audio_buddy_offline">Zvukový rozhovor s odpojeným príjemcom nie je povolený.</string>
     <string name="chat_audio_cancel">&lt; posunutím doľava\n zrušíte</string>
-    <string name="chat_audio_start_record">Spustite nahrávanie</string>
 
     <!-- GPS Location -->
     <string name="latitude">Zemepisná šírka:</string>
@@ -321,12 +271,7 @@
     <string name="follow_me_stop">Prestaň ma sledovať (%1$dm) @%2$dS</string>
 
     <!-- Google Map -->
-    <string name="google_map">GoogleMap</string>
-    <string name="legal_info">Právne informácie</string>
-    <string name="play_service_not_installed">Na tomto zariadení nie sú nainštalované služby Google Play.</string>
-    <string name="split_street_view_panorama_and_map_description">Ukazuje, ako zobraziť panorámu a mapu Street View.</string>
     <string name="split_street_view_panorama_and_map_label">Panoráma a mapa ulíc</string>
-    <string name="map">Mapa</string>
 
     <!-- Location Permissions -->
     <string name="permission_location_rationale">Prístup k službe určovania polohy je potrebný na preukázanie funkcie \'moja poloha\', ktorá zobrazuje vašu aktuálnu polohu na mape.</string>
@@ -346,7 +291,6 @@
     <string name="refresh_store_roster">XEP-0237: Roster</string>
     <string name="refresh_store_omemo">XEP-0384: OMEMO Encryption</string>
 
-    <string name="unregistered_message">Prihlásenie k účtu zlyhalo:\nUžívateľské meno: %1$s\nServer Name: %2$s\nÚčet je odpojený.</string>
     <string name="video_format_not_supported">Nepodarilo sa nastaviť ukážku kamery na: %1$s; Výnimka: %2$s.</string>
     <string name="disconnected">Odpojený</string>
     <string name="disconnecting_">Odpojuje sa %1$s</string>
@@ -382,33 +326,21 @@
 
     <string name="purge">Očistiť</string>
     <string name="estimated_time_">Odhadovaný čas: %1$s</string>
-    <string name="file">Súbor</string>
     <string name="file_delivery_error">Vybratý súbor sa nepodarilo odoslať. %1$s</string>
     <string name="file_does_not_exist">Zadaný súbor sa nepodarilo nájsť. Bol odstránený alebo presunutý</string>
-    <string name="file_open_failed">Nepodarilo sa otvoriť súbor. Môže sa odstrániť alebo presunúť</string>
     <string name="file_open_no_application">Aplikáciu spojenú s týmto typom súboru sa nepodarilo nájsť</string>
     <string name="file_open_no_permission">Nemáte dostatok povolení na otvorenie tohto súboru. Skontrolujte svoje oprávnenia na čítanie a skúste to znova</string>
-    <string name="file_open_not_supported">Operácia otvoreného súboru nie je súčasnou platformou zariadenia podporovaná</string>
     <string name="file_send_client_error">Chyba vzdialeného klienta v odoslanom súbore: %1$s</string>
     <string name="file_send_failed">Nepodarilo sa odoslať súbor: %1$s</string>
-    <string name="file_send_not_allow">Počas konferenčného hovoru nie je možné odoslať súbor!</string>
     <string name="file_attachment">Odoslať prílohu</string>
     <string name="file_size_too_big">Veľkosť súboru presahuje maximum povolené pre tento protokol: %1$s</string>
     <string name="file_transfer_active">Prebieha prenos súborov. Sledovanie stavu @%1$s sa stratilo!</string>
     <string name="file_transfer_not_secure">XEP-0096: Protokol SI File Transfer nepodporuje odosielanie šifrovaných súborov!</string>
     <string name="file_transfer_not_supported">Obráťte sa na klienta (%1$s) alebo server nepodporuje prenos súborov ani požadované protokoly</string>
 
-    <string name="finish">Skončiť</string>
-    <string name="folder_not_exist">Priečinok obsahujúci tento súbor sa nepodarilo nájsť. Bol odstránený alebo presunutý</string>
-    <string name="folder_open_failed">Nepodarilo sa otvoriť priečinok</string>
-    <string name="folder_open_no_permission">Na otvorenie tohto priečinka nemáte dostatok povolení. Skontrolujte svoje oprávnenia na čítanie a skúste to znova</string>
-    <string name="folder_open_no_application">Nepodarilo sa nájsť aplikáciu na otvorenie tohto priečinka</string>
     <string name="group_chat">Skupinová diskusia</string>
-    <string name="hide">Skryť</string>
     <string name="history">História</string>
     <string name="history_contact">História -%1$s</string>
-    <string name="history_off_for_contact">Vypnite históriu pre tento kontakt</string>
-    <string name="history_off_all">Vypnite históriu pre všetky diskusie a kontakty</string>
     <string name="history_erase_for_contact">Vymazať históriu pre tento kontakt</string>
     <string name="history_erase_all">Vymazať históriu rozhovorov všetkých kontaktov</string>
     <string name="history_purge_for_contact_warning">Naozaj chcete vymazať všetky vybraté správy pre %1$s?</string>
@@ -416,7 +348,6 @@
     <string name="history_purge_count">Počet ovplyvnených záznamov histórie: %1$s</string>
     <string name="history_purge_error">Chyba pri odstraňovaní lokálne uložených správ pre %1$s.</string>
     <string name="history_purge_media">Odstrániť médiá z môjho telefónu</string>
-    <string name="history_offline_warning">Zatvorte a otvorte túto reláciu rozhovoru, aby ste si mohli prezerať správy MAM a offline, keď ste online</string>
 
     <string name="chatroom_alternate_venue">Miesto konania:</string>
     <string name="chatroom_alternate_address">V konverzácii môžete pokračovať v nasledujúcej miestnosti: %1$s</string>
@@ -428,7 +359,6 @@
     <string name="chatroom_occupant">Účastníci diskusie</string>
     <string name="chatroom_history_erase_per">Vymazať history tejto diskusie</string>
     <string name="chatroom_history_erase_all">Vymazať históriu všetkých diskusií</string>
-    <string name="chatroom_history_off_per">Vypnite históriu pre túto diskusiu</string>
     <string name="chatroom_info">Info o diskusií</string>
     <string name="chatroom_info_name">Názov</string>
     <string name="chatroom_info_subject">Predmet</string>
@@ -445,10 +375,8 @@
     <string name="chatroom_info_language">Jazyk</string>
     <string name="chatroom_info_ldap_group">Skupina LDAP</string>
 
-    <string name="chatroom_create">Vytvorte diskusnú miestnosť&#8230;</string>
     <string name="chatroom_create_error">Nepodarilo sa vytvoriť diskusnú miestnosť pre:\n%1$s</string>
     <string name="chatroom_create_join">Vytvorte/Pripojte sa k diskusii</string>
-    <string name="chatroom_create_wizard">Vytvorte sprievodcu diskusnou miestnosťou</string>
 
     <string name="chatroom_destroy">Zrušte diskusnú miestnosť</string>
     <string name="chatroom_destroy_exception">Pri rušení diskusnej miestnosti sa vyskytla chyba:\n%1$s</string>
@@ -464,10 +392,7 @@
     <string name="chatroom_join_failed_reason">Nepodarilo sa pripojiť k diskusnej miestnosti %1$s:\n%2$s</string>
     <string name="chatroom_join_password">Diskusná miestnosť požaduje heslo.</string>
     <string name="chatroom_join_failed_registration">Diskusná miestnosť vyžaduje registráciu.</string>
-    <string name="chatroom_join_title">Pripojte sa k diskusnej miestnosti</string>
     <string name="chatroom_join_name">Zadajte názov diskusnej miestnosti, ku ktorej sa chcete pripojiť.</string>
-    <string name="chatroom_join_subject_null">Zadajte názov chatovacej miestnosti, do ktorej sa chcete pripojiť.</string>
-    <string name="chatroom_join_wizard">Pripojte sa k sprievodcovi diskusnou miestnosťou</string>
 
     <string name="cr_member_start_conversation">Začnite konverzáciu</string>
     <string name="cr_member_grant_owner_privilege">Udeliť privilégiá vlastníka</string>
@@ -479,10 +404,7 @@
     <string name="invitation_received_message">Používateľ %1$s vás pozval do diskusnej miestnosti %2$s. Túto pozvánku môžete prijať, odmietnuť alebo ignorovať.</string>
     <string name="invitation_rejected">%1$s odmietol vaše pozvanie na pripojenie sa k miestnosti. Dôvod: %2$s.</string>
     <string name="invite">Pozvať</string>
-    <string name="invite_contact_message">Vyberte mená kontaktov, ktoré chcete pridať do tejto konverzácie, a potom kliknite na položku Pozvať.</string>
-    <string name="invite_contact_to_call">Pozvite kontakty na volanie</string>
     <string name="invite_contact_to_chat">Pozvite kontakty na rozhovor</string>
-    <string name="invite_contact_to_videoBridge">Pozvať kontakty (videobridge)</string>
     <string name="invite_group_chat">Pozvánka na skupinový rozhovor</string>
     <string name="invite_reason">Dôvod pozvania:</string>
     <string name="invite_reject_reason">Dôvod (pri zamietnutí):</string>
@@ -491,33 +413,13 @@
     <string name="info">Info</string>
 
     <string name="address">Adresa</string>
-    <string name="city">Mesto</string>
-    <string name="country">Krajina</string>
-    <string name="email">E-mail</string>
-    <string name="emails">E-maily</string>
-    <string name="fax">Fax</string>
     <string name="home">Domov</string>
-    <string name="home_page">Domovská stránka</string>
-    <string name="invalid_address">Neplatná adresa: %1$s</string>
+        <string name="invalid_address">Neplatná adresa: %1$s</string>
     <string name="join">Pripojiť</string>
-    <string name="join_as">Pripojte sa ako</string>
-    <string name="join_existing_video_conference">Pripojte sa k existujúcej videokonferencii</string>
-    <string name="join_video">Pripojte sa k videu</string>
-    <string name="job_title">Názov práce</string>
 
     <string name="join_automatically">Pripojte sa automaticky</string>
-    <string name="do_not_join_automatically">Nepripájajte sa automaticky</string>
-    <string name="kick">Vykopnuť</string>
-    <string name="kick_failed">Vykopnutie zlýhalo</string>
-    <string name="kick_failed_general_error">Nepodarilo sa vykopnúť %1$s. Vyskytla sa všeobecná chyba servera.</string>
-    <string name="kick_failed_not_allowed">Nepodarilo sa vykopnúť %1$s. Majiteľa a správcu miestnosti nebolo možné kopnúť.</string>
-    <string name="kick_failed_not_enough_permission">Nepodarilo sa vykopnúť %1$s. Na to nemáte dostatočné privilégiá.</string>
-    <string name="last">Posledná</string>
-    <string name="last_message_correction">Oprava poslednej správy</string>
     <string name="lmc_not_supported">Príjemca nepodporuje opravu poslednej správy</string>
-    <string name="last_name">Priezvisko</string>
     <string name="last_seen">Dnes:%1$s</string>
-    <string name="leave">Opustiť</string>
     <string name="leave_chat_room">Opustiť diskusnú miestnosť</string>
     <string name="locally_on_hold">Lokálne podržané</string>
     <string name="login_credential">Prihlasovacie poverenia používateľa</string>
@@ -526,17 +428,10 @@
     <string name="mobile">Mobilné</string>
     <string name="move">Presunúť</string>
     <string name="move_contact">Presunúť kontakt</string>
-    <string name="move_contact_error">Kontakt nie je možné presunúť</string>
-    <string name="move_contact_message">Vyberte kontakt alebo skupinu, do ktorej chcete vybraný kontakt presunúť.</string>
-    <string name="move_contact_failed">Kontakt, ktorý ste si vybrali, je rovnaký ako ten, ktorý ste vybrali ako zdroj. Vyberte iný kontakt!</string>
-    <string name="move_contact_prompt">Naozaj chcete presunúť %1$s na %2$s?</string>
     <string name="move_contact_to_group">Presunúť do skupiny</string>
     <string name="nickname">Prezývka</string>
-    <string name="chatroom_open_automatically">Otvorte túto miestnosť automaticky, keď</string>
-    <string name="personal">Osobné</string>
 
     <string name="message_delivery_error">Nepodarilo sa doručiť správu.</string>
-    <string name="message_delivery_failed">Uvedenú správu nebolo možné doručiť</string>
     <string name="message_delivery_internal_error">Vyskytla sa interná chyba. Toto je pravdepodobne chyba. Nahláste to prostredníctvom protokolu ladenia.</string>
     <string name="message_delivery_not_supported">Protokol, ktorý používate, nepodporuje správy bez pripojenia. Mohli by ste sa pokúsiť dosiahnuť %1$s pomocou iného protokolu alebo počkať, kým sa nestane online.</string>
     <string name="message_delivery_unknown_error">Pri doručovaní správy sa vyskytla neznáma chyba.</string>
@@ -545,32 +440,21 @@
     <string name="message_received">Napísal (-a) %1$s</string>
     <string name="message_delivery_not_registered">Ak chcete poslať správu, musíte sa najprv prihlásiť.</string>
 
-    <string name="multiple_login">Nie je povolené viacnásobné prihlásenie. Nasledujúci účet: Meno používateľa: %1$s, Názov servera: %2$s bol odpojený.</string>
     <string name="mutually_on_hole">Vzájomne pozastavené</string>
     <string name="name">Meno</string>
     <string name="add_new_account">Pridajte nový účet</string>
     <string name="network_assert_error">Pred komunikáciou musí byť poskytovateľ Jabber prihlásený.</string>
     <string name="no">žiadny</string>
-    <string name="no_online_telephony_account">Na uskutočnenie hovoru je potrebný aspoň jeden účet online telefonovania. Prihláste sa do jedného zo svojich telefónnych účtov a skúste to znova.</string>
     <string name="not_authorized">Nie je povolené</string>
     <string name="not_authorized_hint">Nemáte oprávnenie na prístup na server. Skontrolujte nastavenia účtu, heslo alebo povoľte registráciu IB a skúste to znova:\n%1$s "</string>
-    <string name="off">preč</string>
     <string name="offline">Odpojený</string>
     <string name="ok">OK</string>
-    <string name="on">na</string>
     <string name="online">Pripojený</string>
-    <string name="open">Otvorené</string>
     <string name="open_file_vai_image">Kliknutím otvorte súbor.</string>
-    <string name="folder">zložka</string>
-    <string name="other">ostatné</string>
-    <string name="organization">Organizácia</string>
     <string name="play">hrať</string>
-    <string name="postal_code">poštové smerovacie číslo</string>
     <string name="rename">premenovanie</string>
     <string name="registration_required">Chyba pri registrácii účtu na serveri:\n%1$s "</string>
     <string name="save">Uložiť</string>
-    <string name="show_stack_trace">Zobraziť sledovanie stopy</string>
-    <string name="street">pouličné</string>
     <string name="submit">Predložiť</string>
     <string name="user_login">Prosím prihláste sa</string>
     <string name="work">Práca</string>
@@ -593,7 +477,6 @@
     <string name="remove_account_prompt">Naozaj chcete odstrániť účet:\n%1$s?</string>
     <string name="remove_contact">Odstrániť kontakt</string>
     <string name="remove_contact_prompt">Vlastník kontaktov: %1$s.\n\nNaozaj chcete odstrániť kontakt: \'%2$s \' z vášho zoznamu kontaktov?</string>
-    <string name="remove_contact_not_connected">Na odstránenie tohto kontaktu musíte byť pripojení. Prihláste sa a skúste to znova.</string>
     <string name="remove_group">Odstrániť skupinu</string>
     <string name="remove_group_prompt">Naozaj chcete odstrániť skupinu: \'%1$s \' a všetky súvisiace kontakty z vášho zoznamu kontaktov?</string>
     <string name="remotely_on_hold">Diaľkovo podržané</string>
@@ -604,8 +487,6 @@
     <string name="request_authorization">Vyžiadajte si autorizáciu</string>
     <string name="request_authorization_prompt">Vlastník kontaktov: %1$s\n\nPotrebujete autorizáciu od \'%2$s \' a pridajte ho do svojho zoznamu kontaktov. Zadajte svoju požiadavku znova.</string>
     <string name="retry">Skúsiť znova</string>
-    <string name="search">Vyhľadávanie</string>
-    <string name="search_contact">Vyhľadajte kontakt</string>>
     <string name="security">zabezpečenia</string>
     <string name="select_account_owner">Vyberte vlastníka účtu</string>
     <string name="assign_group">Priradená skupina:</string>
@@ -621,13 +502,8 @@
         2. Aký bol problém, ktorý vidíte, zahrňte snímku obrazovky, ak je k dispozícii?\n\n\n
         3. Môžete alebo ako problém reprodukovať?</string>
 
-    <string name="send_message">Poslať správu</string>
     <string name="send_message_failed">Nepodarilo sa odoslať správu: %1$s</string>
     <string name="send_message_not_supported">Subjekt, ktorý ste vybrali, nepodporuje okamžité diskusné správy: %1$s</string>
-    <string name="send_message_as_sms">Poslať ako SMS</string>
-    <string name="send_message_private">Poslať súkromnú správu</string>
-    <string name="send_via">Poslať cez</string>
-    <string name="sent">Zaslaná</string>
     <string name="server_chatroom">Diskusné miestnosti servera</string>
     <string name="shutting_down">Vypínanie&#8230;</string>
     <string name="status">Postavenie</string>
@@ -646,11 +522,8 @@
 
     <!-- Sign in -->
     <string name="account_create_failed">Vytvorenie nového účtu zlyhalo z dôvodu chyby: %1$s</string>
-    <string name="create_account">Vytvoriť účet</string>
     <string name="general_error">Všeobecná chyba</string>
     <string name="network_failure">Zlyhanie siete</string>
-    <string name="select_avatar">Vyberte nový obrázok avatar</string>
-    <string name="set_status">Zmeniť stav</string>
     <string name="sign_in">Prihlásiť sa</string>
     <string name="sign_out">Odhlásiť sa</string>
     <string name="server_info_not_complete">Vyplňte serverovú časť svojho účtu.</string>
@@ -705,7 +578,6 @@
     <string name="callinfo_view_certificate">Zobraziť certifikát</string>
     <string name="callinfo_video_size">Veľkosť videa</string>
     <string name="callinfo_video_info">Informácie o videu</string>
-
     <string name="callinfo_adaptive_jitter_buffer">Adaptívny jitter buffer:</string>
     <string name="callinfo_decoded_with_fec">Pakety dekódované pomocou FEC:</string>
     <string name="callinfo_discarded_percent">Balíky, ktoré sa momentálne vyraďujú:</string>
@@ -722,10 +594,10 @@
     <string name="callinfo_ice_remote_reflexive_address">Diaľkové reflexné IP / Port:</string>
     <string name="callinfo_ice_remote_relayed_address">Vzdialene prenášané IP / Port:</string>
     <string name="callinfo_ice_state">Spracovateľský štát ICE:</string>
-    <string name="callinfo_ice_state_completed">dokončený</string>
-    <string name="callinfo_ice_state_failed">neúspešný</string>
-    <string name="callinfo_ice_state_running">Kontroly pripojenia</string>
-    <string name="callinfo_ice_state_waiting">Zhromaždite kandidátov</string>
+    <string name="callinfo_ice_state_Completed">dokončený</string>
+    <string name="callinfo_ice_state_Failed">neúspešný</string>
+    <string name="callinfo_ice_state_Running">Kontroly pripojenia</string>
+    <string name="callinfo_ice_state_Waiting">Zhromaždite kandidátov</string>
     <string name="callinfo_ice_state_jitter_buffer_delay">Jitter buffer:</string>
     <string name="callinfo_total_harvesting_time">Celková doba zberu:</string>
 
@@ -754,13 +626,13 @@
     <string name="proceed">pokračovať</string>
     <string name="cert_info_issued_to">&lt;b>Vydané pre&lt;/b></string>
     <string name="cert_info_chain">Reťaz certifikátu:</string>
-    <string name="cert_info_cn">Spoločný názov:</string>
-    <string name="cert_info_O">Organizácia:</string>
     <string name="cert_info_C">Názov krajiny:</string>
-    <string name="cert_info_ST">Názov štátu alebo provincie:</string>
+    <string name="cert_info_CN">Spoločný názov:</string>
     <string name="cert_info_L">Názov lokality:</string>
-    <string name="cert_info_issued_by">&lt;b>Vydal:&lt;b></string>
+    <string name="cert_info_O">Organizácia:</string>
     <string name="cert_info_OU">Organizačná jednotka:</string>
+    <string name="cert_info_ST">Názov štátu alebo provincie:</string>
+    <string name="cert_info_issued_by">&lt;b>Vydal:&lt;b></string>
     <string name="cert_info_validity">platnosť</string>
     <string name="cert_info_issued_on">Dátum vydania:</string>
     <string name="cert_info_expires_on">Vyprší:</string>
@@ -772,18 +644,14 @@
     <string name="cert_info_pubkey_info">Informácie o verejnom kľúči</string>
     <string name="cert_info_algo">algoritmus:</string>
     <string name="cert_info_pubkey">Verejný kľúč:</string>
-    <string name="cert_info_key_bytes">Bajty: %1$s:%2$s</string>
     <string name="cert_info_key_bits">Bity %1$s</string>
     <string name="cert_info_exponent">Exponent:</string>
     <string name="cert_info_key_size">Veľkosť kľúča:</string>
     <string name="cert_info_signature">podpis:</string>
-    <string name="service_gui_CONTINUE">ďalej</string>
     <string name="certificate_show">Zobraziť certifikát</string>
-    <string name="certificate_hide">Skryť certifikát</string>
     <string name="unsaved_changes">Máte neuložené zmeny. Uloženie alebo zrušenie a ukončenie.</string>
     <string name="unsaved_changes_title">Neuložené zmeny</string>
     <string name="please_wait">Prosím čakajte&#8230;</string>
-    <string name="server_info_fetching">Načítavajú sa funkcie a informácie oznamované serverom&#8230;</string>
 
     <!-- Security info -->
     <string name="security_audio_not_secure">Zvuk nie je zabezpečený</string>
@@ -817,8 +685,7 @@
     <string name="update_up_to_date">Vaša aktuálna nainštalovaná verzia: (%1$s-%2$s) je aktuálna. Online dostupná verzia: (%3$s-%4$s).</string>
     <string name="update_new_version_none">Žiadna nová verzia</string>
     <string name="update_install_update">Nainštalujte aktualizácie</string>
-    <string name="update_download_failed">Nepodarilo sa stiahnuť novú aktualizáciu!</string>
-    <string name="update_check_update">Skontroluj aktualizácie</string>
+    <string name="update_download_failed">Nepodarilo sa stiahnuť novú aktualizáciu (%s)!</string>
     <string name="update_version_invalid">Stiahnutý súbor apk sa nezhoduje; skutočné: %1$s (%2$s)</string>
     <string name="update_new_version_available">K dispozícii je nová verzia softvéru (%1$s).</string>
 
@@ -827,33 +694,25 @@
     <string name="accountinfo_about_me_hint">Do tohto poľa zadajte stručný popis svojej osoby</string>
     <string name="accountinfo_age">Vek:</string>
     <string name="accountinfo_birth_date">Dátum narodenia:</string>
-    <string name="accountinfo_change">zmena</string>
     <string name="accountinfo_city">mesto:</string>
     <string name="accountinfo_country">Krajina:</string>
     <string name="accountinfo_discard_change">Používateľ sa prepne do odpojeného režimu - zahodí všetky zmeny informácií o účte.</string>
     <string name="accountinfo_display_name">Zobraziť meno:</string>
     <string name="accountinfo_email">E-mail:</string>
-    <string name="accountinfo_extended">predĺžený</string>
     <string name="accountinfo_first_name">Krstné meno:</string>
     <string name="accountinfo_gender">Rod:</string>
-    <string name="accountinfo_global_icon">Použiť globálnu ikonu</string>
     <string name="accountinfo_job_title">Názov práce:</string>
     <string name="accountinfo_last_name">Priezvisko:</string>
-    <string name="accountinfo_local_icon">Použite túto ikonu:</string>
     <string name="accountinfo_middle_name">Stredné meno:</string>
     <string name="accountinfo_mobile_phone">Mobilný telefón:</string>
     <string name="accountinfo_nickname">prezývka:</string>
     <string name="accountinfo_not_registered_message">Účet je odpojený - ak chcete zmeniť informácie o účte, musíte byť pripojený.</string>
-    <string name="accountinfo_not_supported">Informácie o účte nie sú k dispozícii.</string>
-    <string name="accountinfo_only_message">Iba správy</string>
     <string name="accountinfo_organisation">Názov organizácie:</string>
     <string name="accountinfo_phone">telefón:</string>
     <string name="accountinfo_postcode">Poštové smerovacie číslo:</string>
     <string name="accountinfo_region">región:</string>
-    <string name="accountinfo_select_account">Vyberte účet:</string>
     <string name="accountinfo_street">Ulica:</string>
     <string name="accountinfo_title">Informácie o účte</string>
-    <string name="accountinfo_user_picture">Obrázky používateľov</string>
     <string name="accountinfo_work_email">Pracovný e-mail:</string>
     <string name="accountinfo_work_phone">Pracovný telefón:</string>
 
@@ -888,34 +747,23 @@
     <string name="contactinfo_user_pictures">Obrázky používateľov</string>
     <string name="contactinfo_status_message">Správa o stave</string>
 
-    <!-- Notification strings (do not change; getI18NString(NotificationSettings.NOTICE_PREFIX + eventType))-->
+    <!-- Notification strings -->
     <string name="notificationconfig_event_BusyCall">Obsadené volanie</string>
-    <string name="notificationconfig_event_BusyCall_description">Popis obsadeného hovoru</string>
     <string name="notificationconfig_event_CallSaved">Hovor bol uložený</string>
     <string name="notificationconfig_event_CallSecurityError">Chyba zabezpečenia hovoru</string>
-    <string name="notificationconfig_event_CallSecurityError_description">Popis chyby volania hovoru</string>
     <string name="notificationconfig_event_CallSecurityOn">Zavolajte na Zabezpečenie</string>
-    <string name="notificationconfig_event_CallSecurityOn_description">Zavolajte bezpečnosť na popis</string>
     <string name="notificationconfig_event_Dialing">vytáčanie</string>
-    <string name="notificationconfig_event_Dialing_description">Opis vytáčania</string>
     <string name="notificationconfig_event_HangUp">Zložiť</string>
-    <string name="notificationconfig_event_HangUp_description">Zaveste popis</string>
     <string name="notificationconfig_event_IncomingCall">Prichádzajúci hovor</string>
-    <string name="notificationconfig_event_IncomingCall_description">Popis prichádzajúceho hovoru.</string>
     <string name="notificationconfig_event_IncomingFile">Prichádzajúci súbor</string>
     <string name="notificationconfig_event_IncomingInvitation">Prichádzajúce pozvanie</string>
     <string name="notificationconfig_event_IncomingMessage">Prichádzajúca správa</string>
-    <string name="notificationconfig_event_IncomingMessage_description">Popis prichádzajúcej správy</string>
     <string name="notificationconfig_event_LogFilesArchived">Archivované súbory denníka</string>
     <string name="notificationconfig_event_MissedCall">Zmeškaný hovor</string>
     <string name="notificationconfig_event_NetworkNotifications">Sieťové upozornenia</string>
-    <string name="notificationconfig_event_NetworkNotifications_description">Opis sieťového oznámenia</string>
     <string name="notificationconfig_event_ProactiveNotification">Oznámenia o písaní</string>
-    <string name="notificationconfig_event_ProactiveNotification_description">Popis upozornenia na aktívny stav rozhovoru</string>
     <string name="notificationconfig_event_OutgoingCall">Odchádzajúci hovor</string>
-    <string name="notificationconfig_event_OutgoingCall_description">Popis odchádzajúceho hovoru</string>
     <string name="notificationconfig_event_SecurityMessage">Bezpečnostná správa</string>
-    <string name="notificationconfig_event_SecurityMessage_description">Popis bezpečnostnej správy</string>
     <string name="notificationconfig_notification_sound">Zvuk na oznamovacom zariadení</string>
     <string name="notificationconfig_playback_sound">Zvuk na prehrávacom zariadení</string>
     <string name="notificationconfig_popup_notification">Vyskakovacie okno</string>
@@ -934,9 +782,6 @@
     <string name="media_security_data_send_failed">&lt;html>Failed to send encryption data. Internet data connection or peer is down.&lt;br/>&lt;b>Your call is not secure&lt;/b>&lt;br/>Error code: %1$s&lt;/html></string>
     <string name="imedia_security_retry_rate_exceeded">&lt;html>Too much retries during security negotiation. This may mean that the other party has internet connection problems.&lt;br/>&lt;b>Your call is not secure&lt;/b>&lt;br/>Error code: %1$s&lt;/html></string>
     <string name="media_security_internal_protocol_error">&lt;html>Internal protocol error occurred.&lt;br/>&lt;b>Your call is not secure&lt;/b>&lt;br/>Error code: %1$s&lt;/html></string>
-    <string name="media_security_off">Vypnúť podporu šifrovania</string>
-    <string name="media_security_on">Zapnúť podporu šifrovania</string>
-    <string name="media_security_severe_generic_message">&lt;html>A severe security problem was detected.&lt;br/>&lt;b>Your call is not secure&lt;/b>&lt;br/>Error code: %1$s&lt;/html></string>
     <string name="media_security_warning_no_rs_match">&lt;html>No retained shared secret available.&lt;br/>&lt;b>SAS verification is recommended&lt;/b>&lt;/html></string>
     <string name="media_security_warning_no_expected_rs_match">&lt;html>An expected retained shared secret is missing.&lt;br/>&lt;b>SAS verification is required&lt;/b>&lt;br/>If SAS codes do not match then hangup and try again&lt;/html></string>
     <string name="media_security_zrtp_generic_message">&lt;html>A severe ZRTP problem was detected.&lt;br/>&lt;b>Your call is not secure&lt;/b>&lt;br/>Error code: %1$s&lt;/html></string>
@@ -962,14 +807,12 @@
     <string name="omemo_send_error">Odoslanie správy zlyhalo. Skúste znova po odstránení všetkých chýb: %1$s</string>
     <string name="omemo_menu_unauthenticated">OMEMO neautentizované</string>
     <string name="omemo_menu_untrusted">OMEMO nedôveryhodné</string>
-    <string name="omemo_rebuild_session">Znovu vytvorte novú reláciu pre chýbajúce: %1$s</string>
     <string name="omemo_purge_inactive_device_error">Nepodarilo sa odstrániť neaktívne OMEMO zariadenie pre: %1$s.</string>
 
     <!-- Account proxy settings -->
     <string name="settings_bosh_proxy_summary">Nastaviť pripojenie cez BOSH / Proxy pre účet</string>
     <string name="bosh_proxy_url_null">Obsah poľa adresy URL BOSH nemôže byť prázdny</string>
     <string name="bosh_proxy_host_port_null">Obsah polí Proxy Host a Port nemôže byť prázdny</string>
-
     <string name="bosh_proxy_type">Proxy-typ:</string>
     <string name="bosh_proxy_url">Adresa URL BOSH:</string>
     <string name="bosh_proxy_use_http">Použite HTTP Proxy</string>
@@ -977,13 +820,7 @@
     <string name="bosh_proxy_port">Proxy Port:</string>
 
     <!-- Provisioning Plugin-->
-    <string name="provisioning_auto">Automaticky objaví URI provizórnych služieb</string>
-    <string name="provisioning_bonjour">Bonjour</string>
-    <string name="provisioning_clipboard_failed">Nepodarilo sa skopírovať UUID do schránky</string>
-    <string name="provisioning_copy_to_clipboard">Skopírovať UUID do schránky</string>
     <string name="provisioning_credentials">Posledné uložené poverovacie oprávnenia</string>
-    <string name="provisioning_enable">Povoliť tvorbu rezerv</string>
-    <string name="provisioning_exit_on_failed">Ak dotácia zlyhá, aplikáciu ukončite</string>
     <string name="provisioning_forget_password">Zabudnuté heslo</string>
     <string name="provisioning_manual">Ručne určte URI dotácie</string>
     <string name="provisioning_method">Spôsob poskytovania</string>
@@ -992,40 +829,9 @@
     <string name="provisioning">Provisioning</string>
     <string name="provisioning_summary">Nakonfigurujte nastavenia poskytovania</string>
     <string name="provisioning_remove_credentials_message">Naozaj chcete odstrániť heslo na spravovanie účtu?</string>
-    <string name="provisioning_restart_alert">Upozorňujeme, že vaše zmeny sa prejavia až pri ďalšom spustení aTalk!</string>
 
     <!-- DNS config -->
     <string name="settings_dnssec_dane">Zabezpečenie SSL / DNSSEC / DANE</string>
-    <string name="settings_dns">DNS</string>
-    <string name="settings_dns_summary">Nakonfigurujte nastavenia DNS</string>
-    <string name="dnsconfig_dnssec">Zabezpečenie DNS (DNSSEC)</string>
-    <string name="dnsconfig_dnssec_domain_name">doména</string>
-    <string name="dnsconfig_dnssec_enable_failed">Zmena stavu zlyhala</string>
-    <string name="dnsconfig_dnssec_enable_failed_message">Zmena stavu povoleného DNSSEC zlyhala.</string>
-    <string name="dnsconfig_dnssec_mode">Správanie</string>
-    <string name="dnsconfig_dnssec_restart_alert">&lt;html>Note that enabling or disabling DNSSEC disables the parallel resolver and will only take effect the next time you start aTalk.&lt;/html></string>
-    <string name="dnsconfig_dnssec_title">Zálohovací prekladač</string>
-    <string name="dnsconfig_dnssec_check_absolute">Zaobchádzajte so všetkými názvami domén ako s absolútnymi</string>
-    <string name="dnsconfig_dnssec_check_enable">Povoliť prekladač DNSSEC</string>
-    <string name="dnsconfig_dnssec_label_default">Predvolené správanie</string>
-    <string name="dnsconfig_dnssec_label_name_servers">Vlastné menové servery</string>
-    <string name="dnsconfig_dnssec_label_name_servers_hint">&lt;html>Multiple servers can be delimited with a comma, e.g. 149.20.64.20, 149.20.64.21 (OARC\'s Open DNSSEC Validating Resolver)&lt;/html></string>
-
-    <string name="dns_insecure_answer_title">Zlyhanie DNSSEC</string>
-    <string name="dns_insecure_answer_message_insecure">Odpoveď DNS pre %1$s je neistá.</string>
-    <string name="dns_insecure_answer_message_reason">Odpoveď DNS pre %1$s je neistá.\n Dôvod: %2$s</string>
-    <string name="dns_dnssec_advanced_options">Zobraziť rozšírené možnosti</string>
-    <string name="dns_dnssec_advanced_reason_invalid">&lt;html>DNSSEC signed zone %1$s returned invalid data.&lt;br/>%2$s&lt;/html></string>
-    <string name="dns_dnssec_advanced_reason_unsigned">Dopyt %1$s pre %2$s nie je podpísaný.</string>
-    <string name="dns_dnssec_warning">&lt;html>&lt;div width="600">%1$s has tried to connect to the server at &lt;b>%2$s&lt;&lt;/b>,
-        which is a domain that carries a strong protection called DNSSEC. The information that %1$s has obtained
-        from the DNS server is not in accordance with the information DNSSEC provides about this domain.&lt;br/>&lt;br/>&lt;b>
-        This should not happen unless very serious mistakes were made at %2$s. It therefore is a very strong indication that something is
-        seriously wrong with the trustworthiness of your network connection.&lt;/b>&lt;br/>&lt;br/>
-        If you are on someone else\'s internet connection (like a WiFi hotspot) or if there are special circumstances that make you distrust
-        your regular internet provider, we strongly advise you to stop using it immediately and look for an alternative internet access point.
-        When you are safely connected to another network, the problem should be resolved automatically. If this is not the case, contact your
-        service provider to inform them about the issue. &lt;/div>&lt;/html></string>
 
     <!-- SSL Certificates -->
     <string name="settings_ssl_certificate">Certifikát SSL</string>
@@ -1049,13 +855,10 @@
     <string name="settings_not_set">(Nie je nastavené)</string>
 
     <!-- Encoding settings -->
-    <string name="enc_audio_title">Audio kódovanie</string>
     <string name="enc_override_global">Prepísať globálne</string>
-    <string name="enc_video_title">Kódovanie videa</string>
 
     <!-- Security protocols dialog -->
     <string name="none">nikto</string>
-    <string name="sec_encryption">Šifrovanie</string>
     <string name="sec_protocols_title">Bezpečnostné protokoly</string>
     <string name="sec_protocols_message">Vyberte požadované protokoly v poradí</string>
     <string name="discard">Zrušiť</string>
@@ -1095,7 +898,6 @@
     <string name="video_enc_global_override_summary">Prepísať globálne definované formáty videa pre tento účet</string>
 
     <!-- Jabber preferences -->
-    <string name="jbr_auto_sign_in">Pripojiť pri spustení</string>
     <string name="jbr_auto_stun_discovery">Automatické zistenie serverov STUN / TURN</string>
     <string name="jbr_connection_summary">Nastavte podrobnosti pripojenia&#8230;</string>
     <string name="jbr_connection">Nastavenia pripojenia</string>
@@ -1112,7 +914,6 @@
     <string name="jbr_jingle_list_summary">Užívateľ definoval ďalšie uzly spojenia na použitie</string>
     <string name="jbr_jingle_nodes">Uzly jingle</string>
     <string name="jbr_jingle_use">Použite uzlové uzly</string>
-    <string name="jbr_keep_alive">Udržať nažive</string>
     <string name="jbr_keep_alive_enable">Povoliť možnosť Ponechať nažive</string>
     <string name="jbr_keep_alive_summary">Povoliť, ak dochádza k častému odpojeniu mobilnej siete</string>
     <string name="jbr_tls_ver_min">Minimálna verzia TLS</string>
@@ -1142,7 +943,6 @@
     <string name="jbr_telephony_summary">Nakonfigurujte možnosti telefonovania&#8230;</string>
     <string name="jbr_use_default_stun">Použite server Jitsi STUN (záložný server)</string>
     <string name="jbr_use_ice">Použite ICE</string>
-    <string name="jbr_use_google_ice">Použite Jingle / ICE spoločnosti Google (experimentálne)</string>
     <string name="jbr_use_upnp">Použite UPnP</string>
     <string name="jbr_user_id">ID POUŽÍVATEĽA</string>
     <string name="jbr_user_name_password">Používateľské meno a heslo</string>
@@ -1154,8 +954,7 @@
     <string name="recipient_error_non_ascii">Špeciálne znaky momentálne nie sú podporované!</string>
     <string name="domain_not_in_roster">Zadaná telefónna doména \'%1$s \' nie je členom zoznamu kontaktov</string>
     <string name="not_in_call_group">%1$s nepatrí do definovanej skupiny hovorov</string>
-    <string name="jingle_not_supported">%1$s\n nepodporuje protokol Jingle</string>
-    <string name="recipient_error_parse_failed">Chyba pri analýze adresy!</string>
+    <string name="disco_info_failed">Vzdialený server nebol nájdený alebo\n%1$s nepodporuje protokol Jingle</string>
     <string name="unknown_recipient"><![CDATA[<Neznámy príjemca>]]></string>
 
     <!-- General settings -->
@@ -1171,9 +970,6 @@
     <string name="settings_messaging">správy</string>
 
     <!-- Group messages in one window -->
-    <string name="settings_multichat_off">Samostatné okno pre konverzáciu ech</string>
-    <string name="settings_multichat_on">Zoskupte správy z chatu do jedného okna</string>
-    <string name="settings_multichat_window">Multidiskusné okno</string>
 
     <!-- Log chat history -->
     <string name="settings_history_log_off">História rozhovoru je zakázaná</string>
@@ -1207,7 +1003,6 @@
 
     <!-- Bring chat window to front(not sure if this makes sense on Android, so omitted) -->
     <!-- Use task bar/dock alerts on incoming calls and chats -->
-    <string name="settings_chat_notifications">Zobraziť upozornenia na stavovom riadku</string>
 
     <!-- Leave chat rooms when closing window(omitted on Android for now) -->
 
@@ -1218,7 +1013,6 @@
     <string name="settings_notifications">oznámenia</string>
 
     <!-- Popup notifications type -->
-    <string name="settings_auto_update_check_enable">Povoliť kontrolu automatickej aktualizácie SW</string>
     <string name="settings_popup_handler">Typ upozornení automaticky otváraných okien</string>
 
     <string name="pref_heads_up_notifications">Upozornenia na heads-up</string>
@@ -1226,7 +1020,6 @@
 
     <!-- Status bar notifications handler -->
     <string name="popup_auto">Auto</string>
-    <string name="popup_status_bar">Upozornenia na stavovom riadku</string>
 
     <!-- Events -->
     <string name="settings_event_summary">Konfigurovať jednotlivé oznámenia</string>
@@ -1265,11 +1058,9 @@
     <string name="tts_enable">Enable Text &#x27A1; Speech</string>
     <string name="tts_synthesis">Zadajte text, ktorý chcete vysloviť alebo syntetizovať, a uložte ho do súboru:</string>
     <string name="tts_voice">Predvolený hlas TTS:</string>
-
     <string name="loading_wait">Načitáva sa, prosím čakajte…</string>
 
     <!-- Call settings -->
-    <string name="call">volanie</string>
     <string name="media_call">Mediálny hovor</string>
 
     <!-- Audio settings -->
@@ -1292,10 +1083,6 @@
 
     <!-- Video settings -->
     <string name="video">Video</string>
-
-    <!-- Video system -->
-    <string name="settings_system_android_camera">AndroidCamera</string>
-    <string name="settings_system_media_recorder">MediaRecorder</string>
 
     <!-- Camera used -->
     <string name="settings_camera">fotoaparát</string>
@@ -1338,6 +1125,7 @@
     <string name="omemo2_optout_reason">Odjava od klepeta OMEMO.\n Žal mi je, zaradi skladnosti s predpisi potrebujem trajen zapis našega pogovora na strani strežnika.</string>
     <string name="omemo2_subscription_failed">Naročanje na pakete OMEMO in vozlišča za objavo naprav ni uspelo!</string>
     <string name="omemo2_summary">Podpora za imenski prostor elementov XEP-0384 OMEMO: \'urn:xmpp:omemo:2\'</string>
+
     <!-- OMEMO device screen -->
     <string name="omemo_blind_trust_before_verification">Slepá dôvera pred overením</string>
     <string name="omemo_blind_trust_before_verification_summary">Automaticky veriť všetkým novým zariadeniam kontaktov, ktoré ešte neboli overené; výzva na manuálne potvrdenie, keď overený kontakt pridá nové zariadenia.</string>
@@ -1383,7 +1171,6 @@
 
     <string name="crypto_fingerprint_status">Overené: %1$s</string>
     <string name="crypto_no_key_present">Nie je prítomný žiadny kľúč</string>
-
     <string name="crypto_fingerprint_copy">Odtlačok prsta bol skopírovaný do schránky!</string>
     <string name="crypto_omemo_distrust_messaging_stop">Prestaňte ďalej posielať správu OMEMO kamarátovi: %1$s</string>
     <string name="crypto_omemo_trust_messaging_resume">Pokračujte v odosielaní správy OMEMO kamarátovi: %1$s</string>
@@ -1427,7 +1214,7 @@
     <string name="silk_fec_sat">Prahová hodnota reči (0–1)</string>
     <string name="silk_fec_advertise">Propagujte podporu FEC v SDP</string>
 
-    <!-- Android Battery Usage Optimization -->
+    <!-- Android Battery Usage Optimization and Full Screen Alert -->
     <string name="battery_optimization">Optimalizácia batérie</string>
     <string name="battery_optimization_summary">Ak je na zariadení zapnutá optimalizácia spotreby batérie, môže to viesť k oneskoreniu upozornení alebo strate správ. \n\nOdporúča sa túto optimalizáciu pre aplikáciu aTalk vypnúť.</string>
 
@@ -1448,7 +1235,6 @@
     <string name="permission_video">Foto a video</string>
     <string name="permission_storage">Ukladovanie</string>
     <string name="permission_hint">Na podporu všetkých funkcií aTalk sa vyžaduje, aby ste udelili povolenia pre nasledujúce služby. Bez nich nemusia funkcie aTalk fungovať alebo môžu mať neočakávané správanie!</string>
-
     <string name="permission_denied">NEPOVOLENÉ</string>
     <string name="permission_granted">POVOLENÉ</string>
     <string name="permission_denied_permanently">TRVALO ZAMIETNUTÉ</string>
@@ -1486,7 +1272,7 @@
     <string name="permission_rationale_settings_button_text">NASTAVENIE</string>
     <string name="permission_rationale_title">aTalk potrebuje povolenie</string>
 
-	<!--Location string constant -->
+    <!--Location string constant -->
     <string name="location_permission_dialog_title">Povolenie pre určenie polohy</string>
     <string name="location_permission_dialog_message">Povoliť zisťovanie polohy?</string>
     <string name="location_services_off">Služba určovania polohy je VYPNUTÁ</string>

@@ -15,44 +15,44 @@
  */
 package net.java.sip.communicator.impl.callhistory;
 
+import java.util.Date;
+
 import net.java.sip.communicator.service.callhistory.CallPeerRecord;
 import net.java.sip.communicator.service.protocol.CallPeerState;
 
-import java.util.Date;
-
 /**
  * Added some setters to CallPeerRecord
+ *
  * @author Damian Minkov
  * @author Eng Chong Meng
  */
-public class CallPeerRecordImpl extends CallPeerRecord
-{
+public class CallPeerRecordImpl extends CallPeerRecord {
     /**
      * Creates CallPeerRecord
+     *
      * @param peerAddress String
      * @param startTime Date
      * @param endTime Date
      */
-    public CallPeerRecordImpl(String peerAddress, Date startTime, Date endTime)
-    {
+    public CallPeerRecordImpl(String peerAddress, Date startTime, Date endTime) {
         super(peerAddress, startTime, endTime);
     }
 
     /**
      * Sets the time the peer joined the call
+     *
      * @param startTime Date
      */
-    public void setStartTime(Date startTime)
-    {
+    public void setStartTime(Date startTime) {
         this.startTime = startTime;
     }
 
     /**
      * Sets the participant's address - entityFullJid
+     *
      * @param peerAddress String
      */
-    public void setPeerAddress(String peerAddress)
-    {
+    public void setPeerAddress(String peerAddress) {
         this.peerAddress = peerAddress;
     }
 
@@ -61,26 +61,25 @@ public class CallPeerRecordImpl extends CallPeerRecord
      *
      * @param displayName the display name to set
      */
-    public void setDisplayName(String displayName)
-    {
+    public void setDisplayName(String displayName) {
         this.displayName = displayName;
     }
 
     /**
      * Sets the time peer leaves the call
+     *
      * @param endTime Date
      */
-    public void setEndTime(Date endTime)
-    {
+    public void setEndTime(Date endTime) {
         this.endTime = endTime;
     }
 
     /**
      * Sets the peer state
+     *
      * @param state CallPeerState
      */
-    public void setState(CallPeerState state)
-    {
+    public void setState(CallPeerState state) {
         this.state = state;
     }
 }

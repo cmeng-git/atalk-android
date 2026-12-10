@@ -5,7 +5,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android">
 
     <item android:id="@+id/toggleView"
-        app:actionLayout="@layout/actionbar_toggle_button"
+        app:actionLayout="@layout/toggle_button"
         app:showAsAction="always"
         tools:ignore="MenuTitle" />
 </menu>

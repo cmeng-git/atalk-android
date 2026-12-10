@@ -1,22 +1,11 @@
 package java.awt.event;
 
-public abstract interface ComponentListener
-{
-  public abstract void componentResized(ComponentEvent paramComponentEvent);
-  
-  public abstract void componentMoved(ComponentEvent paramComponentEvent);
-  
-  public abstract void componentShown(ComponentEvent paramComponentEvent);
-  
-  public abstract void componentHidden(ComponentEvent paramComponentEvent);
+public abstract interface ComponentListener {
+    void componentResized(ComponentEvent paramComponentEvent);
+
+    void componentMoved(ComponentEvent paramComponentEvent);
+
+    void componentShown(ComponentEvent paramComponentEvent);
+
+    void componentHidden(ComponentEvent paramComponentEvent);
 }
-
-
-
-/* Location:           D:\workspace\Android\soTalk\sotalk\libs\java-stubs.jar
-
- * Qualified Name:     ComponentListener
-
- * JD-Core Version:    0.7.0.1
-
- */

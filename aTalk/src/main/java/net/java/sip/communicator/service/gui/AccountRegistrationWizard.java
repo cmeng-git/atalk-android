@@ -33,12 +33,12 @@ import org.jxmpp.jid.Jid;
  * through a protocol account registration. Each <code>AccountRegistrationWizard</code> should
  * provide a set of <code>WizardPage</code>s, an icon, the name and the description of the
  * corresponding protocol.
- *
+ * <p>
  * Note that the <code>AccountRegistrationWizard</code> is NOT a real wizard, it doesn't handle
  * wizard events. Each UI Service implementation should provide its own wizard UI control, which
  * should manage all the events, panels and buttons, etc.
- *
- * It depends on the wizard implementation in the UI for whether or not a summary will be shown
+ * <p>
+ * It depends on the wizard implementation in the UI for whether a summary will be shown
  * to the user before "Finish".
  *
  * @author Yana Stamcheva
@@ -190,7 +190,6 @@ public abstract class AccountRegistrationWizard {
     /**
      * Defines the operation that will be executed when user clicks on the "Sign up" link with
      * the "Register new account on server" checked.
-     *
      * Registration is executed in Asynchronous task and the result will be returned in
      *
      * @see TaskCompleted#onRegistrationCompleted(Boolean)
@@ -272,14 +271,12 @@ public abstract class AccountRegistrationWizard {
     }
 
     /**
-     * Indicates if this wizard is for the preferred protocol.
+     * Indicates if this wizard is for the preferred protocol. Only Jabber implementation in aTalk, so always true.
      *
      * @return <code>true</code> if this wizard corresponds to the preferred protocol, otherwise returns <code>false</code>
      */
     public boolean isPreferredProtocol() {
-        // Check for preferred account through the PREFERRED_ACCOUNT_WIZARD property.
-        String prefWName = UtilActivator.getResources().getSettingsString("gui.PREFERRED_ACCOUNT_WIZARD");
-        return (StringUtils.isNotEmpty(prefWName) && prefWName.equals(this.getClass().getName()));
+        return true;
     }
 
     /**

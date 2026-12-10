@@ -183,7 +183,7 @@ public abstract class Devices
                             return activeDevice;
                         }
                         // If the "none" device is the "preferred" device among "active" device.
-                        else if (devicePreference.equals(NoneAudioSystem.LOCATOR_PROTOCOL)) {
+                        else if (devicePreference.equals(NoneAudioSystem.PROTOCOL_NONE)) {
                             return null;
                         }
                     }
@@ -220,7 +220,7 @@ public abstract class Devices
                     String oldProperty = audioSystem.getPropertyName(property);
                     deviceIdentifiersString = cfg.getString(oldProperty);
                     if ((deviceIdentifiersString != null)
-                            && !NoneAudioSystem.LOCATOR_PROTOCOL.equalsIgnoreCase(deviceIdentifiersString)) {
+                            && !NoneAudioSystem.PROTOCOL_NONE.equalsIgnoreCase(deviceIdentifiersString)) {
                         devicePreferences.clear();
                         devicePreferences.add(deviceIdentifiersString);
                     }
@@ -278,7 +278,7 @@ public abstract class Devices
     private void saveDevice(String property, CaptureDeviceInfo2 device, boolean isSelected)
     {
         String selectedDeviceIdentifier = (device == null)
-                ? NoneAudioSystem.LOCATOR_PROTOCOL : device.getModelIdentifier();
+                ? NoneAudioSystem.PROTOCOL_NONE : device.getModelIdentifier();
 
         // Sorts the user preferences to put the selected device on top.
         addToDevicePreferences(selectedDeviceIdentifier, isSelected);

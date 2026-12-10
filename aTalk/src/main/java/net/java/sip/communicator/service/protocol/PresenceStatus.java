@@ -5,6 +5,12 @@
  */
 package net.java.sip.communicator.service.protocol;
 
+import android.graphics.drawable.Drawable;
+
+import androidx.appcompat.content.res.AppCompatResources;
+
+import org.atalk.android.aTalkApp;
+
 /**
  * The class is used to represent the state of the connection of a given ProtocolProvider or
  * Contact. It is up to the implementation to determine the exact states that an object might go
@@ -21,6 +27,7 @@ package net.java.sip.communicator.service.protocol;
  * ConnectivityStatus instance is conveyed to the user through a notification event.
  *
  * @author Emil Ivov
+ * @author Eng Chong Meng
  */
 public class PresenceStatus implements Comparable<PresenceStatus> {
     public static final int OFFLINE = 0;
@@ -34,8 +41,7 @@ public class PresenceStatus implements Comparable<PresenceStatus> {
     /**
      * An integer above which all values of the status coefficient indicate both connectivity and
      * availability but the person is away from the computer. This value has special meaning, it is
-     * the border between dnd and away and statuses with this value are normally considered on the
-     * phone.
+     * the border between dnd and away and statuses with this value are normally considered on the phone.
      */
     public static final int EXTENDED_AWAY_THRESHOLD = 31;
 
@@ -46,8 +52,7 @@ public class PresenceStatus implements Comparable<PresenceStatus> {
     public static final int AWAY_THRESHOLD = 36;
 
     /**
-     * An integer above which all values of the status coefficient indicate both connectivity and
-     * availability.
+     * An integer above which all values of the status coefficient indicate both connectivity and availability.
      */
     public static final int AVAILABLE_THRESHOLD = 50;
 
@@ -60,11 +65,6 @@ public class PresenceStatus implements Comparable<PresenceStatus> {
      * An integer indicating the maximum possible value of the status field.
      */
     public static final int MAX_STATUS_VALUE = 100;
-
-    /**
-     * An image that graphically represents the status.
-     */
-    private final byte[] statusIcon;
 
     /**
      * Represents the connectivity status on a scale from 0 to 100 with 0 indicating complete
@@ -85,13 +85,18 @@ public class PresenceStatus implements Comparable<PresenceStatus> {
     protected final String statusName;
 
     /**
+     * An image that graphically represents the status.
+     */
+    private final int statusIcon;
+
+    /**
      * Creates an instance of this class using the specified parameters.
      *
      * @param status the status variable representing the new instance
      * @param statusName the name of this PresenceStatus
      */
     protected PresenceStatus(int status, String statusName) {
-        this(status, statusName, null);
+        this(status, statusName, 0);
     }
 
     /**
@@ -101,7 +106,7 @@ public class PresenceStatus implements Comparable<PresenceStatus> {
      * @param statusName the name of this PresenceStatus
      * @param statusIcon an image that graphically represents the status or null if no such image is available.
      */
-    protected PresenceStatus(int status, String statusName, byte[] statusIcon) {
+    protected PresenceStatus(int status, String statusName, int statusIcon) {
         this.status = status;
         this.statusName = statusName;
         this.statusIcon = statusIcon;
@@ -126,6 +131,15 @@ public class PresenceStatus implements Comparable<PresenceStatus> {
     }
 
     /**
+     * Return a ResId that graphically represents the status.
+     *
+     * @return the image ResId that graphically represents the status or 0 if no such image is available.
+     */
+    public Drawable getStatusIcon() {
+        return AppCompatResources.getDrawable(aTalkApp.getInstance(), statusIcon);
+    }
+
+    /**
      * Returns a string representation of this provider status. Strings returned by this method have
      * the following format: PresenceStatus:<STATUS_STRING>: <MESSAGE_STATUS> and are meant to be
      * used for logging/debugging purposes.
@@ -140,7 +154,7 @@ public class PresenceStatus implements Comparable<PresenceStatus> {
     /**
      * Indicates whether the user is Online (can be reached) or not.
      *
-     * @return true if the the status coefficient is higher than the ONLINE_THRESHOLD and false otherwise
+     * @return true if the status coefficient is higher than the ONLINE_THRESHOLD and false otherwise
      */
     public boolean isOnline() {
         return getStatus() >= ONLINE_THRESHOLD;
@@ -149,7 +163,7 @@ public class PresenceStatus implements Comparable<PresenceStatus> {
     /**
      * Indicates whether the user is both Online and available (can be reached and is likely to respond) or not.
      *
-     * @return true if the the status coefficient is higher than the AVAILABLE_THRESHOLD and false otherwise
+     * @return true if the status coefficient is higher than the AVAILABLE_THRESHOLD and false otherwise
      */
     public boolean isAvailable() {
         return getStatus() >= AVAILABLE_THRESHOLD;
@@ -159,7 +173,7 @@ public class PresenceStatus implements Comparable<PresenceStatus> {
      * Indicates whether the user is Online, available and eager to communicate (can be reached and
      * is likely to become annoyingly talkative if contacted).
      *
-     * @return true if the the status coefficient is higher than the EAGER_TO_COMMUNICATE_THRESHOLD
+     * @return true if the status coefficient is higher than the EAGER_TO_COMMUNICATE_THRESHOLD
      * and false otherwise
      */
     public boolean isEagerToCommunicate() {
@@ -211,15 +225,5 @@ public class PresenceStatus implements Comparable<PresenceStatus> {
     @Override
     public int hashCode() {
         return getStatusName().hashCode();
-    }
-
-    /**
-     * Returns an image that graphically represents the status.
-     *
-     * @return a byte array containing the image that graphically represents the status or null if
-     * no such image is available.
-     */
-    public byte[] getStatusIcon() {
-        return statusIcon;
     }
 }

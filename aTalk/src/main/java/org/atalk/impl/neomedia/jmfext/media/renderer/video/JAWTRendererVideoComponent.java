@@ -79,22 +79,6 @@ public class JAWTRendererVideoComponent extends Canvas
 				// should be possible to do it immediately after the method addNotify().
 				try {
 					paint(null);
-
-					if (OSUtils.IS_MAC) {
-						// XXX After JAWT is told about the CALayer via assignment to
-						// JAWT_SurfaceLayers, JAWT does not automatically place the CALayer in
-						// the necessary location and no video is drawn. A resize was observed to
-						// fix the two issues.
-						int x = getX(), y = getY();
-						int width = getWidth(), height = getHeight();
-
-						setBounds(
-								x - SwScale.MIN_SWS_SCALE_HEIGHT_OR_WIDTH,
-								y - SwScale.MIN_SWS_SCALE_HEIGHT_OR_WIDTH,
-								width + SwScale.MIN_SWS_SCALE_HEIGHT_OR_WIDTH,
-								height + SwScale.MIN_SWS_SCALE_HEIGHT_OR_WIDTH);
-						setBounds(x, y, width, height);
-					}
 				} finally {
 					// Well, we explicitly invoked the method paint(Graphics) which is kind of
 					// extraordinary.
@@ -152,11 +136,6 @@ public class JAWTRendererVideoComponent extends Canvas
 					}
 					else {
 						zOrder = parent.getComponentZOrder(this);
-						// CALayer is used in the implementation of JAWTRenderer
-						// on OS X and its zPosition is the reverse of AWT's
-						// componentZOrder (in terms of what appears above and bellow).
-						if (OSUtils.IS_MAC && (zOrder != -1))
-							zOrder = parent.getComponentCount() - 1 - zOrder;
 					}
 
 					wantsPaint = JAWTRenderer.paint(handle, this, g, zOrder);
@@ -166,7 +145,7 @@ public class JAWTRendererVideoComponent extends Canvas
 	}
 
 	/**
-	 * Overrides {@link Component#removeNotify()} to reset the indicator which determines whether
+	 * Overrides {@link Component# removeNotify()} to reset the indicator which determines whether
 	 * the native counterpart of this <code>JAWTRenderer</code> wants <code>paint</code> calls on its AWT
 	 * <code>Component</code> to be delivered.
 	 */

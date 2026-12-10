@@ -15,8 +15,6 @@
  */
 package org.atalk.util.swing;
 
-import java.awt.LayoutManager;
-
 import javax.swing.JPanel;
 
 /**
@@ -24,27 +22,14 @@ import javax.swing.JPanel;
  * during its initialization.
  *
  * @author Yana Stamcheva
+ * @author Eng Chong Meng
  */
-public class TransparentPanel extends JPanel
-{
-    private static final long serialVersionUID = 0L;
-
+public class TransparentPanel extends JPanel {
     /**
      * Initializes a new <code>TransparentPanel</code> instance.
      */
-    public TransparentPanel()
-    {
-        setOpaque(false);
-    }
-
-    /**
-     * Initializes a new <code>TransparentPanel</code> instance which is to use a specific <code>LayoutManager</code>.
-     *
-     * @param layout the <code>LayoutManager</code> to be used by the new instance
-     */
-    public TransparentPanel(LayoutManager layout)
-    {
-        super(layout);
+    public TransparentPanel() {
         setOpaque(false);
     }
 }
+

@@ -121,10 +121,8 @@ public class AudioRecordSystem extends AudioSystem {
      *
      * @return the input stream to audio data.
      *
-     * @throws java.io.IOException if an I/O exception occurs
      */
-    public InputStream getAudioInputStream(String url)
-            throws IOException {
+    public InputStream getAudioInputStream(String url) {
         return AudioStreamUtils.getAudioInputStream(url);
     }
 

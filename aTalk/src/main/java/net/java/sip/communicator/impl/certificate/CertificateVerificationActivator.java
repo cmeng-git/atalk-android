@@ -22,7 +22,7 @@ import net.java.sip.communicator.service.gui.AuthenticationWindowService;
 import net.java.sip.communicator.util.ServiceUtils;
 
 import org.atalk.service.configuration.ConfigurationService;
-import org.atalk.service.resources.ResourceManagementService;
+
 import org.osgi.framework.BundleActivator;
 import org.osgi.framework.BundleContext;
 
@@ -42,11 +42,6 @@ public class CertificateVerificationActivator implements BundleActivator {
      * The configuration service.
      */
     private static ConfigurationService configService;
-
-    /**
-     * The service giving access to all resources.
-     */
-    private static ResourceManagementService resourcesService;
 
     /**
      * The service to store and access passwords.
@@ -85,7 +80,6 @@ public class CertificateVerificationActivator implements BundleActivator {
     public void stop(BundleContext bc)
             throws Exception {
         configService = null;
-        resourcesService = null;
         credService = null;
         certificateDialogService = null;
     }
@@ -100,18 +94,6 @@ public class CertificateVerificationActivator implements BundleActivator {
             configService = ServiceUtils.getService(bundleContext, ConfigurationService.class);
         }
         return configService;
-    }
-
-    /**
-     * Returns the <code>ResourceManagementService</code>, through which we will access all resources.
-     *
-     * @return the <code>ResourceManagementService</code>, through which we will access all resources.
-     */
-    public static ResourceManagementService getResources() {
-        if (resourcesService == null) {
-            resourcesService = ServiceUtils.getService(bundleContext, ResourceManagementService.class);
-        }
-        return resourcesService;
     }
 
     /**

@@ -8,14 +8,13 @@ package org.atalk.service.audionotifier;
 import java.util.concurrent.Callable;
 
 /**
- * Represents an audio clip which could be played (optionally, in a loop) and stopped..
+ * Represents an audio clip which could be played (optionally, in a loop) and stopped.
  *
  * @author Yana Stamcheva
  * @author Lyubomir Marinov
  * @author Eng Chong Meng
  */
-public interface SCAudioClip
-{
+public interface SCAudioClip {
     /**
      * Starts playing this audio once only. The method behaves as if {@link #play(int, Callable)}
      * was invoked with a negative <code>loopInterval</code> and/or <code>null</code> <code>loopCondition</code>.

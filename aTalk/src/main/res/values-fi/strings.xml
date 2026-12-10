@@ -5,7 +5,6 @@
     <string name="account_delete_on_server_unregistered">Tilin poisto palvelimelta epäonnistui, käyttäjää ei ole rekisteröity!</string>
     <string name="account_delete_on_server_failed">Tilin poisto palvelimelta epäonnistui:\n%1$s</string>
     <string name="account_delete_on_server_successful">Tilin poisto palvelimelta onnistui:\n%1$s</string>
-    <string name="account_show_password">Näytä salasana</string>
     <string name="account_server_override">Ohita palvelinasetus</string>
     <string name="account_ibr_on_server">Rekisteröi uusi tili palvelimelle</string>
     <string name="account_server_ip">Yhdistettävän palvelimen IP</string>
@@ -20,27 +19,22 @@
     <string name="captcha_ibr_retry">Paina \'OK\' yrittääksesi uudelleen tai \'Peruuta\' lopettaaksesi</string>
 
     <string name="captcha_challenge">Captcha-varmistus</string>
-    <string name="captcha_protected">Keskusteluhuone on salattu Captcha-varmennuksella</string>
     <string name="captcha_text_empty">Captcha-varmennuksen tekstikenttä ei voi olla tyhjä</string>
     <string name="captcha_verification_valid">CAPTCHA-varmennus on hyväksytty</string>
     <string name="captcha_verification_failed">CAPTCHA-varmennus epäonnistui</string>
     <string name="captcha_wait_timeout">%1$s chatRoom CAPTCHA-varmennuksen aikakatkaisu;\nliity uudelleen chatRoom ja yritä uudelleen.</string>
 
     <string name="choose_network">Valitse verkko</string>
-    <string name="encrypt_tooltip">Salaa keskustelu</string>
     <string name="encrypt_choices">Salaa Valinnat</string>
     <string name="encrypt_unencrypted">Salaamaton</string>
-    <string name="network">Verkko</string>
     <string name="notification_setting">Ilmoitusasetukset…</string>
     <string name="open_file_no_application">Sovellusta ei löytynyt tiedoston avaamiseen</string>
     <string name="password">salasana</string>
     <string name="password_change_on_server_failed">Salasanan vaihto palvelimella epäonnistui:\n%1$s</string>
     <string name="password_change_on_server_successful">Salasanan vaihto palvelimella onnistui!</string>
     <string name="password_">Salasana:</string>
-    <string name="send_process_signal">Lähetä Prosessisignaali</string>
     <string name="call_info">Puhelutiedot</string>
     <string name="call_info_zrtp">ZRTP-puhelutiedot</string>
-    <string name="osgi_framework_stop">Pysäytä OSGi-ohjelmistokehys</string>
     <string name="save_password">Tallenna salasana</string>
     <string name="system_settings">Asetukset…</string>
     <string name="username_hint">käyttäjänimi@esimerkki.fi</string>
@@ -61,7 +55,6 @@
     <string name="attach_video">Video</string>
     <string name="attach_record_video">Nauhoita video</string>
     <string name="attach_file">Jaa tiedosto</string>
-    <string name="copy">Kopio</string>
     <string name="delete">Poista</string>
     <string name="edit">Muokkaa</string>
     <string name="forward">Lähetä eteenpäin…</string>
@@ -76,7 +69,6 @@
     <string name="retract_remote">Tämä viesti poistettiin</string>
     <string name="select_all">Valitse kaikki</string>
     <string name="subject">Aihe</string>
-    <string name="settings">Asetukset</string>
 
     <!-- Block Command -->
     <string name="contact_block_text">Haluatko estää \'%1$s\' lähettämästä sinulle viestejä?</string>
@@ -99,7 +91,6 @@
     <string name="add">Lisää</string>
     <string name="add_contact">Lisää yhteystieto</string>
     <string name="add_contact_to_list">Lisää %1$s sinun yhteystietoluetteloon</string>
-    <string name="add_contact_to">Lisää yhteystieto kohteeseen</string>
     <string name="add_contact_failed">Ei voitu lisätä yhteystietoa id:llä: %1$s</string>
     <string name="add_contact_error">Yhteystiedon Lisäyksen Virhe</string>
     <string name="add_contact_error_exist">Yhteystieto %1$s löytyy jo luettelostasi.</string>
@@ -111,7 +102,6 @@
     <string name="add_group_error_network">Ryhmää ei voitu lisätä nimellä: %1$s. Ongelma johtui verkkovirheestä. Tarkista verkkoyhteys ja yritä uudelleen.</string>
     <string name="add_group_failed">Ryhmää ei voitu lisätä nimellä: %1$s.</string>
     <string name="add_group_error_empty_name">Ryhmän nimi ei voi olla tyhjä.</string>
-    <string name="add_group_create">Luo ryhmä</string>
     <string name="add_group_name">Syötä ryhmän nimi</string>
     <string name="answer">Vastaa…</string>
     <string name="apply">Toteuta</string>
@@ -119,12 +109,10 @@
     <string name="at">\@</string>
     <string name="authentication_failed">Todentaminen epäonnistui kohteelle %1$s. Syöttämäsi salasana ei ole oikein.</string>
     <string name="authentication_requested_by_server">Palvelin %1$s pyytää todennustasi.</string>
-    <string name="authentication_requested">Todentaminen pyydetty</string>
     <string name="authentication_title">%1$s todentaminen</string>
     <string name="authorize">Valtuuta</string>
     <string name="authorization_accepted">yhteystieto on hyväksynyt valtuutuspyyntösi.</string>
     <string name="authorization_rejected">yhteystieto on hylännyt valtuutuspyyntösi.</string>
-    <string name="authorization_requested">Valtuutus pyydetty</string>
     <string name="authorization_request_info">Yhteystieto %1$s pyytää valtuutustasi.</string>
     <string name="authorization_request">Valtuutuspyyntö</string>
     <string name="avatar_size_hint">Pikkukuva suositellaan olevan: 64*64 (96*96 pikselin neliö on maksimi)</string>
@@ -155,11 +143,7 @@
     <string name="call_no_audio_device">Äänilaitetta ei ole määritetty.</string>
     <string name="call_no_audio_codec">Mitään äänikoodekkia ei ole otettu käyttöön.</string>
     <string name="call_no_device_codec_H">Laite tai koodekki ei ole määritetty oikein kohdassa \'Asetukset…\'. %1$s</string>
-    <string name="call_no_device_codec_Q">Haluatko jatkaa puhelua?</string>
     <string name="call_no_matching_format">Vastaavaa mediamuotoa ehdotetulle %1$s ei löytynyt puhelun vastaanottamiseksi. Tarkista laitteen ja koodekin määrittelyt kohdassa \'Asetukset…\'.</string>
-    <string name="call_outgoing">Lähtevä puhelu</string>
-    <string name="call_outgoing_with">Puhelun luonti %1$s kanssa…</string>
-    <string name="call_via_">Puhelu %1$s:n yli</string>
     <string name="call_video">Videopuhelu</string>
     <string name="call_with">Puhelu kohteen kanssa:</string>
 
@@ -177,52 +161,29 @@
 
     <!-- ExoPlayer -->
     <string name="playback_error">Mediasisältöä ei löydetty toistettavaksi</string>
-    <string name="playback_buffering">Puskuroidaan…</string>
     <string name="playback_completed">Median toisto loppui</string>
     <string name="playback_rate">Toistonopeus: %1$s</string>
 
     <!-- Conference Chat -->
-    <string name="auto_join">Automaattinen liittyminen</string>
-    <string name="change_nickname">Vaihda lempinimi</string>
-    <string name="change_nickname_">Vaihda lempinimi…</string>
-    <string name="change_nickname_error_conflict">Sama nimi on jo olemassa</string>
     <string name="change_nickname_error">Virhe nimeä vaihdettaessa kohteelle %1$s: %2$s</string>
-    <string name="change_nickname_label">Voit syöttää uuden lempinimesi allaolevaan kenttään.</string>
     <string name="change_nickname_null">Nimikenttä ei voi olla tyhjä</string>
     <string name="chatroom_change_info">Keskusteluhuoneen tietojen muuttaminen</string>
-    <string name="chatroom_change_subject">Voit kirjoittaa uuden aiheen tälle huoneelle allaolevaan kenttään.</string>
-    <string name="change_video_remote_quality">Muuta videokuvan laatu vastapuolelle</string>
-    <string name="chatroom_conference_item">%1$s:n kokous</string>
-    <string name="chatroom_conference">Kokoukset</string>
     <string name="chatroom">Keskusteluhuone</string>
     <string name="chatroom_already_joined">Olet jo liittynyt keskusteluhuoneeseen %1$s .</string>
     <string name="chatroom_configuration">Keskusteluhuoneen määritykset</string>
-    <string name="chatroom_configuration_failed">Keskusteluhuoneen %1$s määrittelylomakkeen saaminen epäonnistui.</string>
-    <string name="chatroom_configuration_forbidden">Keskusteluhuoneen %1$s määrittelylomakkeen saanti epäonnistui. Vain keskusteluhuoneen omistajat voivat katsella ja muokata lomaketta.</string>
-    <string name="chatroom_configuration_members_edit_description">Oikeallaoleva lista sisältää käyttäjät joilla on jäsenrooli tässä keskusteluhuoneessa. Kun keskusteluhuone on \'Vain jäsenet\' tilassa, vain nämä käyttäjät voivat liittyä.</string>
-    <string name="chatroom_configuration_members_edit_title">Muokkaa Jäsenlistaa</string>
-    <string name="chatroom_configuration_submit_failed">Tapahtui virhe lähettäessä määrittelylomaketta keskusteluhuoneelle %1$s.</string>
-    <string name="chatroom_remove_tooltip">Poistaa valitun huoneen tallennettujen huoneiden listalta</string>
-    <string name="chatroom_save_tooltip">Tallentaa keskusteluhuoneen myöhempää käyttöä varten</string>
     <string name="chatroom_send_message_forbidden">Viestien lähetys on estetty (äänilupa evätty)</string>
     <string name="chatroom_user_joined">on liittynyt kohteeseen %1$s</string>
     <string name="chatroom_user_kicked">on potkittu kohteesta %1$s</string>
     <string name="chatroom_user_left">on poistunut kohteesta %1$s</string>
     <string name="chatroom_user_quit">on lähtenyt kohteesta %1$s</string>
-    <string name="chatroom_name">Keskusteluhuoneen nimi</string>
-    <string name="chatroom_name_info">Kirjoita allaolevaan kenttään keskusteluhuoneen nimi, jonka haluat luoda.</string>
     <string name="chatroom_not_exist">Huone %1$s ei löytynyt %2$s palvelimelta. Tarkista että kirjoittamasi nimi on oikein.</string>
     <string name="chatroom_not_connected">Sinun pitää olla online-tilassa jotta voit liittyä keskusteluhuoneeseen %1$s .</string>
     <string name="chatroom_leave_not_connected">Sinun täytyy olla online-tilassa jotta voit lähteä keskusteluhuoneesta.</string>
     <string name="chatroom_not_joined">Sinun pitää olla liittynyt keskusteluhuoneeseen jotta voit käyttää toimintoja sen kanssa.</string>
-    <string name="chatroom_options">Keskusteluhuoneen asetukset</string>
     <string name="chatroom_required_password">Keskusteluhuone %1$s pyytää salasanaa.</string>
     <string name="chatroom_status_disable">Poista Huonetila Käytöstä</string>
     <string name="chatroom_status_enable">Ota Huonetila Käyttöön</string>
     <string name="chatroom_subject_changed">Huoneen aihe on muutettu: \'%1$s\' =&gt; \'%2$s\'</string>
-    <string name="chatroom_nickname_changed">%1$s tunnetaan nyt nimellä %2$s</string>
-    <string name="clear_custom_messages">Tyhjennä mukautetut viestit</string>
-    <string name="close">Sulje</string>
     <string name="close_all_active_chats">Sulje kaikki aktiiviset keskustelut</string>
     <string name="close_current_chat">Sulje nykyinen keskusteluistunto</string>
     <string name="connected">Yhdistetty</string>
@@ -242,25 +203,19 @@
     <string name="contact_rename">Uusi Nimi yhteystiedolle:</string>
     <string name="contact_rename_tooltip">Syötä uusi Nimi yhteystiedolle</string>
     <string name="contact_rename_title">Vaihda Yhteystiedon Nimi</string>
-    <string name="contacts">Yhteystietoluettelo</string>
     <string name="contact_offline_hide">Piilota offline-tilassa olevat yhteystiedot</string>
     <string name="contact_offline_show">Näytä offline-tilassa olevat yhteystiedot</string>
-    <string name="copy_message_text">Kopioi viestin teksti</string>
 
     <string name="create">Luo</string>
     <string name="create_call_failed">Puhelua ei voitu luoda.</string>
-    <string name="create_conference_call">Luo kokouspuhelu…</string>
-    <string name="create_conference_chat">Luo kokouskeskustelu…</string>
     <string name="create_group">Luo ryhmä…</string>
     <string name="create_group_name_invalid">Virheellinen ryhmän nimi: %1$s</string>
     <string name="create_group_name">Syötä allaolevaan kenttään ryhmän nimi, jonka haluat luoda.</string>
-    <string name="create_group_first_wizard">Yhteystietoluettelosi ei sisällä yhtään ryhmää. Luo ryhmä ensin (Tiedosto/Luo ryhmä).</string>
 
     <!-- About Dialog -->
     <string name="aboutDialog_help"><a href="https://cmeng-git.github.io/atalk">Verkkoapu</a></string>
     <string name="About">Tietoa</string>
     <string name="version_">Versio %1$s</string>
-    <string name="help">Apua</string>
     <string name="check_new_version">Tarkista Päivitykset</string>
     <string name="show_history_log">Historialokit</string>
     <string name="online_help">Verkkoapu</string>
@@ -268,17 +223,12 @@
     <!-- HTTP Authorization Request Dialog -->
     <string name="http_authorization_request">HTTP-valtuutuspyyntö</string>
     <string name="http_authorization_request_instruction">HTTP (%1$s) Valtuutus kohteelle %2$s\nVarmistuskoodi: %3$s\nHaluatko hyväksyä tämän pyynnön tilille:\n%4$s?\n\nTarkista että annettu ID vastaa sivustoa jos mahdollista</string>
-    <string name="app_authors_fmt">Tekijät: %1$s</string>
     <string name="app_libraries">aTalk käyttää seuraavia kolmannen osapuolen kirjastoja: %1$s</string>
-    <string name="app_revision_fmt">Muutoksen Tiedot: %1$s</string>
-    <string name="app_xep">aTalk tukee seuraavia XEP-standardeja: %1$s</string>
     <string name="atalk_doap">aTalk toimii saumattomasti lähes kaikkien verkossa saatavilla olevien XMPP-palvelimien kanssa, rajoituksina vain tuetut palvelinominaisuudet. Katso tuettujen XEP-palvelimien ja XMPP-asiakasohjelmien standardien luettelo osoitteesta &lt;a href="https://xmpp.org/doap/atalk.doap">atalk.doap&lt;/a>.</string>
     <string name="powered_by">Voimanlähteenä atalk.org</string>
 
     <!-- PTT Chat -->
-    <string name="chat_audio_buddy_offline">Äänikeskustelu offline-tilassa olevan vastaanottajan kanssa ei ole sallittua.</string>
     <string name="chat_audio_cancel">&lt; liu\'uta vasemmalle\nperuuttaaksesi</string>
-    <string name="chat_audio_start_record">Aloita Nauhoitus</string>
 
     <!-- GPS Location -->
     <string name="latitude">Leveysaste:</string>
@@ -296,12 +246,7 @@
     <string name="follow_me_stop">Lopeta seuraamasta (%1$dm) @%2$dS</string>
 
     <!-- Google Map -->
-    <string name="google_map">GoogleKartta</string>
-    <string name="legal_info">Lakitiedot</string>
-    <string name="play_service_not_installed">Google Play-palveluita ei ole asennettu tälle laitteelle.</string>
-    <string name="split_street_view_panorama_and_map_description">Osoittaa miten KatuNäkymän panoraama sekä kartta voidaan näyttää.</string>
     <string name="split_street_view_panorama_and_map_label">KatuNäkymän Panoraama sekä Kartta</string>
-    <string name="map">Kartta</string>
 
     <!-- Location Permissions -->
     <string name="permission_location_rationale">Paikannuspalvelun käyttöoikeus vaaditaan \'oma sijainti\' -toiminnon havainnollistamiseen, joka näyttää nykyisen sijaintisi kartalla.</string>
@@ -321,7 +266,6 @@
     <string name="refresh_store_roster">XEP-0237: Luetteloiden versiointi</string>
     <string name="refresh_store_omemo">XEP-0384: OMEMO-Salaus</string>
 
-    <string name="unregistered_message">Tilin kirjautumisen yhteys epäonnistui:\nKäyttäjän nimi: %1$s\nPalvelimen nimi: %2$s\nTämä tili on offline-tilassa.</string>
     <string name="video_format_not_supported">Ei voitu asettaa laitekameran esikatselua kohteeseen: %1$s; Poikkeus: %2$s.</string>
     <string name="disconnected">Yhteys katkaistu</string>
     <string name="disconnecting_">Yhteyttä katkaistaan %1$s</string>
@@ -357,33 +301,21 @@
 
     <string name="purge">Tyhjennä</string>
     <string name="estimated_time_">Arvioitu aika: %1$s</string>
-    <string name="file">Tiedosto</string>
     <string name="file_delivery_error">Valitun tiedoston lähetys epäonnistui. %1$s</string>
     <string name="file_does_not_exist">Valittua tiedostoa ei löytynyt. Se voi olla joko poistettu tai siirretty muualle</string>
-    <string name="file_open_failed">Tiedostoa ei voitu avata. Se voi olla poistettu tai siirretty muualle</string>
     <string name="file_open_no_permission">Sinulla ei ole tarpeeksi oikeuksia avata tätä tiedostoa. Tarkista lukuoikeutesi ja yritä uudestaan</string>
     <string name="file_open_no_application">Emme löytäneet sovellusta joka olisi rekisteröity tälle tiedostotyypille</string>
-    <string name="file_open_not_supported">Tiedostonavaustoiminto ei ole tuettu laitteesi nykyisellä alustalla</string>
     <string name="file_send_client_error">Vastapuolen asiakassovelluksen virhe lähetetylle tiedostolle: %1$s</string>
     <string name="file_send_failed">Tiedoston lähetys epäonnistui: %1$s</string>
-    <string name="file_send_not_allow">Tiedostoa ei voi lähettää kokouspuhelun aikana!</string>
     <string name="file_attachment">Lähetä Liite</string>
     <string name="file_size_too_big">Tiedostonkoko ylittää protokollan sallitun maksimikoon: %1$s</string>
     <string name="file_transfer_active">Käynnissäolevaa tiedostonsiirtoa keskeytettiin. Tilan seuranta @ %1$s menetetty!</string>
     <string name="file_transfer_not_secure">XEP-0096: SI-tiedonsiirtoprotokolla ei voi tukea salattujen tiedostojen lähetystä!</string>
     <string name="file_transfer_not_supported">Yhteystiedon asiakassovellus (%1$s) tai palvelin ei tue tiedostonsiirtoa tai tarvittavia protokollia</string>
 
-    <string name="finish">Valmista</string>
-    <string name="folder_not_exist">Kansiota jonka sisällä tiedosto sijaitsee ei löytynyt. Se on joko poistettu tai siirretty muualle</string>
-    <string name="folder_open_failed">Kansion avaaminen epäonnistui</string>
-    <string name="folder_open_no_permission">Sinulla ei ole tarpeeksi oikeuksia kansion avaamiseksi. Tarkista lukuoikeutesi ja yritä uudelleen</string>
-    <string name="folder_open_no_application">Emme löytäneet sovellusta tämän kansion avaamiseen</string>
     <string name="group_chat">Ryhmäkeskustelu</string>
-    <string name="hide">Piilota</string>
     <string name="history">Historia</string>
     <string name="history_contact">Historia - %1$s</string>
-    <string name="history_off_for_contact">Poista historia käytöstä tälle yhteystiedolle</string>
-    <string name="history_off_all">Poista historia käytöstä kaikille keskusteluille ja yhteystiedoille</string>
     <string name="history_erase_for_contact">Pyyhi historia tälle yhteystiedolle</string>
     <string name="history_erase_all">Pyyhi keskusteluhistoria kaikille yhteystiedoille</string>
     <string name="history_purge_for_contact_warning">Oletko varma että haluat tyhjentää kaikki valitut viestit kohteelle %1$s?</string>
@@ -391,7 +323,6 @@
     <string name="history_purge_count">Vaikuttavien historiatietojen määrä: %1$s</string>
     <string name="history_purge_error">Virhe poistaessa paikallisesti talletettuja viestejä kohteelle %1$s.</string>
     <string name="history_purge_media">Poista kaikki media puhelimestani</string>
-    <string name="history_offline_warning">Sulje ja avaa tämä keskusteluistunto nähdäksesi MAM sekä Offline-viestit ollessasi online-tilassa</string>
 
     <string name="chatroom_alternate_venue">Vaihtoehtoinen Tapahtumapaikka:</string>
     <string name="chatroom_alternate_address">Voit jatkaa keskustelua seuraavassa keskusteluhuoneessa: %1$s</string>
@@ -403,7 +334,6 @@
     <string name="chatroom_occupant">Keskusteluhuoneen paikallaolevat</string>
     <string name="chatroom_history_erase_per">Pyyhi tämän keskusteluhuoneen historia</string>
     <string name="chatroom_history_erase_all">Pyyhi kaikkien keskusteluhuoneiden historia</string>
-    <string name="chatroom_history_off_per">Ota historia pois käytöstä tälle keskusteluhuoneelle</string>
     <string name="chatroom_info">Keskusteluhuoneen tiedot</string>
     <string name="chatroom_info_name">Nimi</string>
     <string name="chatroom_info_subject">Aihe</string>
@@ -420,10 +350,8 @@
     <string name="chatroom_info_language">Kieli</string>
     <string name="chatroom_info_ldap_group">LDAP-ryhmä</string>
 
-    <string name="chatroom_create">Luo keskusteluhuone…</string>
     <string name="chatroom_create_error">Keskusteluhuoneen luonti epäonnistui kohteelle:\n%1$s</string>
     <string name="chatroom_create_join">Luo/Liity keskusteluhuoneeseen</string>
-    <string name="chatroom_create_wizard">Keskusteluhuoneen luontityökalu</string>
 
     <string name="chatroom_destroy">Tuhoa tämä keskusteluhuone</string>
     <string name="chatroom_destroy_exception">Virhe tapahtui keskusteluhuonetta tuhotessa:\n%1$s</string>
@@ -439,10 +367,7 @@
     <string name="chatroom_join_failed_reason">Liittyminen epäonnistui keskusteluhuoneeseen %1$s:\n%2$s</string>
     <string name="chatroom_join_password">Keskusteluhuone pyytää salasanaa.</string>
     <string name="chatroom_join_failed_registration">Keskusteluhuone vaatii rekisteröitymistä.</string>
-    <string name="chatroom_join_title">Liity keskusteluhuoneeseen</string>
     <string name="chatroom_join_name">Syötä keskusteluhuoneen nimi, johon haluat liittyä.</string>
-    <string name="chatroom_join_subject_null">Syötä aihe keskusteluhuoneelle</string>
-    <string name="chatroom_join_wizard">Keskusteluhuoneeseen liittymistyökalu</string>
 
     <string name="cr_member_start_conversation">Aloita keskustelu</string>
     <string name="cr_member_grant_owner_privilege">Anna omistajan valtuudet</string>
@@ -454,10 +379,7 @@
     <string name="invitation_received_message">%1$s kutsui sinut liittymään %2$s keskusteluhuoneeseen. Voit hyväksyä, hylätä, tai jättää huomiotta tämän kutsun.</string>
     <string name="invitation_rejected">%1$s hylkäsi kutsusi keskusteluhuoneeseen liittymisestä. Syy: %2$s.</string>
     <string name="invite">Kutsu</string>
-    <string name="invite_contact_message">Valitse yhteystietojen nimet jotka haluat lisätä tähän keskusteluun ja paina Kutsu.</string>
-    <string name="invite_contact_to_call">Kutsu yhteystietoja puheluun</string>
     <string name="invite_contact_to_chat">Kutsu yhteystietoja keskusteluun</string>
-    <string name="invite_contact_to_videoBridge">Kutsu yhteystietoja (videosilta)</string>
     <string name="invite_group_chat">Ryhmäkeskustelun kutsu</string>
     <string name="invite_reason">Kutsun Syy:</string>
     <string name="invite_reject_reason">Syy (hylättäessä):</string>
@@ -466,33 +388,13 @@
     <string name="info">Tiedot</string>
 
     <string name="address">Osoite</string>
-    <string name="city">Kaupunki</string>
-    <string name="country">Maa</string>
-    <string name="email">Sähköposti</string>
-    <string name="emails">Sähköpostit</string>
-    <string name="fax">Faksi</string>
     <string name="home">Koti</string>
-    <string name="home_page">Kotisivu</string>
-    <string name="invalid_address">Virheellinen osoite: %1$s</string>
+        <string name="invalid_address">Virheellinen osoite: %1$s</string>
     <string name="join">Liity</string>
-    <string name="join_as">Liity käyttäjänä</string>
-    <string name="join_existing_video_conference">Liity olemassa olevaan videoneuvotteluun</string>
-    <string name="join_video">Liity videolla</string>
-    <string name="job_title">Työnimike</string>
 
     <string name="join_automatically">Liity automaattisesti</string>
-    <string name="do_not_join_automatically">Älä liity automaattisesti</string>
-    <string name="kick">Heitä ulos</string>
-    <string name="kick_failed">Potkiminen epäonnistui</string>
-    <string name="kick_failed_not_enough_permission">Kohteen %1$s potkiminen epäonnistui. Sinulla ei ole tarpeeksi oikeuksia siihen.</string>
-    <string name="kick_failed_not_allowed">Kohteen %1$s potkaiseminen epäonnistui. Huoneen omistajaa ja ylläpitäjää ei voida potkia.</string>
-    <string name="kick_failed_general_error">Kohteen %1$s potkaiseminen epäonnistui. Tapahtui yleinen palvelinvirhe.</string>
-    <string name="last">Viimeinen</string>
-    <string name="last_message_correction">Viimeisimmän viestin korjaus</string>
     <string name="lmc_not_supported">Vastaanottaja ei tue viimeisen viestin korjausta</string>
-    <string name="last_name">Sukunimi</string>
     <string name="last_seen">Tänään:%1$s</string>
-    <string name="leave">Lähde</string>
     <string name="leave_chat_room">Lähde keskusteluhuoneesta</string>
     <string name="locally_on_hold">Paikallisesti pidossa</string>
     <string name="login_credential">Sisäänkirjautumisen Käyttäjätunnukset</string>
@@ -501,17 +403,10 @@
     <string name="mobile">Mobiili</string>
     <string name="move">Siirrä</string>
     <string name="move_contact">Siirrä Yhteystieto</string>
-    <string name="move_contact_error">Yhteystietoa ei voi siirtää</string>
-    <string name="move_contact_message">Valitse yhteystieto tai ryhmä, johon haluat siirtää valitun yhteystiedon.</string>
-    <string name="move_contact_failed">Valitsemasi yhteystieto on sama kuin\nlähde. Valitse toinen yhteystieto!</string>
-    <string name="move_contact_prompt">Oletko varma että haluat siirtää kohteen %1$s kohteeseen %2$s?</string>
     <string name="move_contact_to_group">Siirrä ryhmään</string>
     <string name="nickname">Lempinimi</string>
-    <string name="chatroom_open_automatically">Avaa tämä huone automaattisesti, kun</string>
-    <string name="personal">Henkilökohtainen</string>
 
     <string name="message_delivery_error">Viestin toimittaminen epäonnistui.</string>
-    <string name="message_delivery_failed">Yllä olevaa viestiä ei voitu toimittaa</string>
     <string name="message_delivery_internal_error">Tapahtui sisäinen virhe. Tämä voi olla bugi. Raportoi se virheenkorjauslokin avulla.</string>
     <string name="message_delivery_not_supported">Käyttämäsi protokolla ei tue offline-viestejä. Voit yrittää tavoittaa kohteen %1$s toisen protokollan kautta tai odottaa, kunnes hän tulee online-tilaan.</string>
     <string name="message_delivery_unknown_error">Tuntematon virhe tapahtui viestisi toimittamisen aikana.</string>
@@ -520,32 +415,21 @@
     <string name="message_received">%1$s kirjoitti</string>
     <string name="message_delivery_not_registered">Sinun on ensin kirjauduttava sisään lähettääksesi viestin.</string>
 
-    <string name="multiple_login">Useita kirjautumisia ei sallita. Seuraavalle tilille: Käyttäjänimi: %1$s, Palvelimen nimi: %2$s on katkaistu yhteys.</string>
     <string name="mutually_on_hole">Molemminpuolisesti pidossa</string>
     <string name="name">Nimi</string>
     <string name="add_new_account">Lisää uusi käyttäjätili</string>
     <string name="network_assert_error">Jabber-palveluntarjoajaan on kirjaututtava sisään ennen kuin kommunikointi voi tapahtua.</string>
     <string name="no">Ei</string>
-    <string name="no_online_telephony_account">Puheluun tarvitaan vähintään yksi verkkopuhelintili. Kirjaudu sisään yhdelle puhelintileistäsi ja yritä uudelleen.</string>
     <string name="not_authorized">Valtuuttamaton</string>
     <string name="not_authorized_hint">Sinulla ei ole oikeutta käyttää palvelinta. Tarkista tilin asetukset, salasana, tai koita kaistansisäistä rekisteröitymistä ja yritä uudelleen:\n%1$s</string>
-    <string name="off">Pois</string>
     <string name="offline">Offline-tila</string>
     <string name="ok">OK</string>
-    <string name="on">Päällä</string>
     <string name="online">Online-tila</string>
-    <string name="open">Avaa</string>
     <string name="open_file_vai_image">Klikkaa avataksesi tiedoston.</string>
-    <string name="folder">Kansio</string>
-    <string name="other">Muu</string>
-    <string name="organization">Organisaatio</string>
     <string name="play">Toista</string>
-    <string name="postal_code">Postinumero</string>
     <string name="rename">Nimeä uudelleen</string>
     <string name="registration_required">Virhe tilin rekisteröinnissä palvelimella:\n%1$s</string>
     <string name="save">Tallenna</string>
-    <string name="show_stack_trace">Näytä kutsupino (Stack trace)</string>
-    <string name="street">Katu</string>
     <string name="submit">Lähetä</string>
     <string name="user_login">Kirjaudu sisään</string>
     <string name="work">Työ</string>
@@ -568,7 +452,6 @@
     <string name="remove_account_prompt">Oletko varma että haluat poistaa käyttäjätilin:\n%1$s?</string>
     <string name="remove_contact">Poista yhteystieto</string>
     <string name="remove_contact_prompt">Yhteystiedon omistaja: %1$s.\n\nOletko varma että haluat poistaa yhteystiedon: \'%2$s\' luettelostasi?</string>
-    <string name="remove_contact_not_connected">Sinun täytyy olla yhdistettynä poistaaksesi tämän yhteystiedon. Kirjaudu sisään ja yritä uudelleen.</string>
     <string name="remove_group">Poista ryhmä</string>
     <string name="remove_group_prompt">Haluatko varmasti poistaa ryhmän \'%1$s\' ja kaikki siihen liitetyt yhteystiedot luettelostasi?</string>
     <string name="remotely_on_hold">Vastapuolen pidossa</string>
@@ -579,8 +462,6 @@
     <string name="request_authorization">Pyydä valtuutusta</string>
     <string name="request_authorization_prompt">Yhteystiedon omistaja: %1$s\n\nTarvitsee valtuutusta kohteelta \'%2$s\' lisätäkseen hänet yhteystietoluetteloosi. Syötä pyyntösi uudelleen.</string>
     <string name="retry">Yritä uudelleen</string>
-    <string name="search">Etsi</string>
-    <string name="search_contact">Etsi yhteystietoa</string>&gt;
     <string name="security">Turvallisuus</string>
     <string name="select_account_owner">Valitse tilin omistaja</string>
     <string name="assign_group">Yhteystiedon määritetty ryhmä:</string>
@@ -593,13 +474,8 @@
     <string name="send_log_title">aTalk-bukit raportoi sähköpostitse</string>
     <string name="send_log_info">Allaolevat tiedot voivat auttaa kehittäjää ongelman korjauksessa:\n\n 1. Mikä oli viimeisin asia jonka teit ennen ongelman tapahtumista?\n\n\n 2. Mikä on ongelma jonka näit, liitätkö kuvankaappauksen jos mahdollista?\n\n\n 3. Voitko toistaa ongelman ja miten?</string>
 
-    <string name="send_message">Lähetä viesti</string>
     <string name="send_message_failed">Viestin lähettäminen epäonnistui: %1$s</string>
     <string name="send_message_not_supported">Valitsemasi kohde ei tue pikaviestejä keskustelussa: %1$s</string>
-    <string name="send_message_as_sms">Lähetä tekstiviestinä (SMS)</string>
-    <string name="send_message_private">Lähetä yksityisviesti</string>
-    <string name="send_via">Lähetä käyttäen</string>
-    <string name="sent">lähetetty</string>
     <string name="server_chatroom">Palvelimen Keskusteluhuoneet</string>
     <string name="shutting_down">sammutetaan…</string>
     <string name="status">Tila</string>
@@ -618,11 +494,8 @@
 
     <!-- Sign in -->
     <string name="account_create_failed">Uuden tilin luominen epäonnistui virheen vuoksi: %1$s</string>
-    <string name="create_account">Luo tili</string>
     <string name="general_error">Yleinen virhe</string>
     <string name="network_failure">Verkkovirhe</string>
-    <string name="select_avatar">Valitse uusi avatar-kuva</string>
-    <string name="set_status">Muuta tilaa</string>
     <string name="sign_in">Sisäänkirjautuminen</string>
     <string name="sign_out">Kirjaudu ulos</string>
     <string name="server_info_not_complete">Täydennä käyttäjätilisi palvelinosio.</string>
@@ -693,30 +566,30 @@
     <string name="callinfo_ice_remote_reflexive_address">(Etä) Heijastava IP-osoite/Portti:</string>
     <string name="callinfo_ice_remote_relayed_address">(Etä) Välitetty IP-osoite/Portti:</string>
     <string name="callinfo_ice_state">ICE-Käsittelyn Tila:</string>
-    <string name="callinfo_ice_state_completed">Valmis</string>
-    <string name="callinfo_ice_state_failed">Epäonnistui</string>
-    <string name="callinfo_ice_state_running">Yhdistettävyyden tarkastukset</string>
-    <string name="callinfo_ice_state_waiting">Kerää ehdokkaat</string>
+    <string name="callinfo_ice_state_Completed">Valmis</string>
+    <string name="callinfo_ice_state_Failed">Epäonnistui</string>
+    <string name="callinfo_ice_state_Running">Yhdistettävyyden tarkastukset</string>
+    <string name="callinfo_ice_state_Waiting">Kerää ehdokkaat</string>
     <string name="callinfo_ice_state_jitter_buffer_delay">Heilahtelun puskuri:</string>
     <string name="callinfo_total_harvesting_time">Sadonkorjuun kokonaisaika:</string>
 
     <!-- Security certificates -->
     <string name="trust_always">Luota aina tähän varmenteeseen</string>
     <string name="cert_dialog_title">Varmenteen tarkistus</string>
-    <string name="cert_dialog_description"><html>%1$s ei voi tarkistaa palvelimen identiteettiä yhdistäessä kohteeseen <br/><b>%2$s</b><br/><br/>Varmenne ei ole luotettava (itse allekirjoitettu varmenne), tarkoittaen että palvelimen identiteettiä ei voida automaattisesti varmistaa.<br/><br/>Jatketaanko yhdistämistä vain tämän kerran?<br/>Saadaksesi lisävaihtoehtoja ja tietoja, klikkaa Näytä Varmenne.</html></string>
-    <string name="cert_dialog_description_no_host"><html>%1$s ei voi varmistaa palvelimen varmenteen identiteettiä.<br/><br/> Varmenne ei ole luotettu (itse allekirjoitettu varmenne), tarkoittaen että palvelimen identiteettiä ei voida automaattisesti todentaa.<br/><br/> Jatketaanko yhdistämistä vain tämän kerran?<br/> Klikkaa Näytä Varmenne saadaksesi lisää vaihtoehtoja ja tietoa.</html></string>
-    <string name="cert_dialog_client_description"><html>%1$s ei voi varmistaa yhdistävän asiakasohjelman identiteettiä.<br/><br/> Varmenne ei ole luotettu (itse allekirjoitettu varmenne), tarkoittaen että asiakasohjelman identiteettiä ei voida automaattisesti varmistaa.<br/><br/> Jatketaanko yhdistämistä vain tämän kerran?<br/> Klikkaa Näytä Varmenne saadaksesi lisää vaihtoehtoja ja tietoa.</html></string>
-    <string name="cert_dialog_peer_description"><html>%1$s ei voi varmistaa vertaisen identiteettiä %2$s.<br/><br/> Varmenne ei ole luotettu (itse allekirjoitettu varmenne), tarkoittaen että vertaisen identiteettiä ei voida automaattisesti varmistaa.<br/><br/> Jatketaanko yhdistämistä vain tämän kerran?<br/> Klikkaa Näytä Varmenne saadaksesi lisää vaihtoehtoja ja tietoa.</html></string>
+    <string name="cert_dialog_description"><html>%1$s ei voi tarkistaa palvelimen identiteettiä yhdistäessä kohteeseen <br /><b>%2$s</b><br /><br />Varmenne ei ole luotettava (itse allekirjoitettu varmenne), tarkoittaen että palvelimen identiteettiä ei voida automaattisesti varmistaa.<br /><br />Jatketaanko yhdistämistä vain tämän kerran?<br />Saadaksesi lisävaihtoehtoja ja tietoja, klikkaa Näytä Varmenne.</html></string>
+    <string name="cert_dialog_description_no_host"><html>%1$s ei voi varmistaa palvelimen varmenteen identiteettiä.<br /><br /> Varmenne ei ole luotettu (itse allekirjoitettu varmenne), tarkoittaen että palvelimen identiteettiä ei voida automaattisesti todentaa.<br /><br /> Jatketaanko yhdistämistä vain tämän kerran?<br /> Klikkaa Näytä Varmenne saadaksesi lisää vaihtoehtoja ja tietoa.</html></string>
+    <string name="cert_dialog_client_description"><html>%1$s ei voi varmistaa yhdistävän asiakasohjelman identiteettiä.<br /><br /> Varmenne ei ole luotettu (itse allekirjoitettu varmenne), tarkoittaen että asiakasohjelman identiteettiä ei voida automaattisesti varmistaa.<br /><br /> Jatketaanko yhdistämistä vain tämän kerran?<br /> Klikkaa Näytä Varmenne saadaksesi lisää vaihtoehtoja ja tietoa.</html></string>
+    <string name="cert_dialog_peer_description"><html>%1$s ei voi varmistaa vertaisen identiteettiä %2$s.<br /><br /> Varmenne ei ole luotettu (itse allekirjoitettu varmenne), tarkoittaen että vertaisen identiteettiä ei voida automaattisesti varmistaa.<br /><br /> Jatketaanko yhdistämistä vain tämän kerran?<br /> Klikkaa Näytä Varmenne saadaksesi lisää vaihtoehtoja ja tietoa.</html></string>
     <string name="proceed">Jatka</string>
     <string name="cert_info_issued_to"><b>Myönnetty kohteelle</b></string>
     <string name="cert_info_chain">Varmenneketju:</string>
-    <string name="cert_info_cn">Yleinen nimi:</string>
-    <string name="cert_info_O">Organisaatio:</string>
     <string name="cert_info_C">Maan nimi:</string>
-    <string name="cert_info_ST">Osavaltion tai maakunnan nimi:</string>
+    <string name="cert_info_CN">Yleinen nimi:</string>
     <string name="cert_info_L">Paikan nimi:</string>
-    <string name="cert_info_issued_by"><b>Myöntäjä:</b></string>
+    <string name="cert_info_O">Organisaatio:</string>
     <string name="cert_info_OU">Organisaatioyksikkö:</string>
+    <string name="cert_info_ST">Osavaltion tai maakunnan nimi:</string>
+    <string name="cert_info_issued_by"><b>Myöntäjä:</b></string>
     <string name="cert_info_validity"><b>Voimassaolo</b></string>
     <string name="cert_info_issued_on">Myöntämisen ajankohta:</string>
     <string name="cert_info_expires_on">Vanhenee:</string>
@@ -728,18 +601,14 @@
     <string name="cert_info_pubkey_info"><b>Julkisen avaimen tiedot</b></string>
     <string name="cert_info_algo">Algoritmi:</string>
     <string name="cert_info_pubkey">Julkinen avain:</string>
-    <string name="cert_info_key_bytes">%1$s tavua: %2$s</string>
     <string name="cert_info_key_bits">%1$s bittiä</string>
     <string name="cert_info_exponent">Potenssi:</string>
     <string name="cert_info_key_size">Avainkoko:</string>
     <string name="cert_info_signature">Allekirjoitus:</string>
-    <string name="service_gui_CONTINUE">Jatka</string>
     <string name="certificate_show">Näytä Varmenne</string>
-    <string name="certificate_hide">Piilota Varmenne</string>
     <string name="unsaved_changes">Sinulla on tallentamattomia muutoksia. Tallenna tai Peruuta ja poistu.</string>
     <string name="unsaved_changes_title">Tallentamattomat muutokset</string>
     <string name="please_wait">Odota…</string>
-    <string name="server_info_fetching">Noudetaan palvelimen mainostettuja ominaisuuksia/tietoja…</string>
 
     <!-- Security info -->
     <string name="security_audio_not_secure">Ääntä ei ole suojattu</string>
@@ -773,8 +642,7 @@
     <string name="update_up_to_date">Nykyinen asennettu versiosi: (%1$s-%2$s) on ajan tasalla. Verkossa saatavilla oleva versio: (%3$s-%4$s).</string>
     <string name="update_new_version_none">Ei uutta versiota</string>
     <string name="update_install_update">Asenna päivitykset</string>
-    <string name="update_download_failed">Uuden päivityksen lataaminen epäonnistui!</string>
-    <string name="update_check_update">Tarkista päivitykset</string>
+    <string name="update_download_failed">Uuden päivityksen lataaminen epäonnistui (%s)!</string>
     <string name="update_version_invalid">Ladattu apk ei täsmää; todellinen: %1$s (%2$s)</string>
     <string name="update_new_version_available">Uusi ohjelmistoversio (%1$s) on saatavilla.</string>
 
@@ -783,33 +651,25 @@
     <string name="accountinfo_about_me_hint">Kirjoita lyhyt kuvaus itsestäsi tähän laatikkoon</string>
     <string name="accountinfo_age">Ikä:</string>
     <string name="accountinfo_birth_date">Syntymäaika:</string>
-    <string name="accountinfo_change">Muuta</string>
     <string name="accountinfo_city">Kaupunki:</string>
     <string name="accountinfo_country">Maa:</string>
     <string name="accountinfo_discard_change">Käyttäjä siirtyy offline-tilaan - Kaikki tilitietojen muutokset on hylätty.</string>
     <string name="accountinfo_display_name">Näyttönimi:</string>
     <string name="accountinfo_email">Sähköposti:</string>
-    <string name="accountinfo_extended">Laajennettu</string>
     <string name="accountinfo_first_name">Etunimi:</string>
     <string name="accountinfo_gender">Sukupuoli:</string>
-    <string name="accountinfo_global_icon">Käytä globaalia kuvaketta</string>
     <string name="accountinfo_job_title">Työnimike:</string>
     <string name="accountinfo_last_name">Sukunimi:</string>
-    <string name="accountinfo_local_icon">Käytä tätä kuvaketta:</string>
     <string name="accountinfo_middle_name">Toinen nimi:</string>
     <string name="accountinfo_mobile_phone">Matkapuhelin:</string>
     <string name="accountinfo_nickname">Lempinimi:</string>
     <string name="accountinfo_not_registered_message">Tili on offline-tilassa - sen on oltava online-tilassa, jotta tilitietoja voidaan muuttaa.</string>
-    <string name="accountinfo_not_supported">Tilitietoja ei ole saatavilla.</string>
-    <string name="accountinfo_only_message">Vain viestit</string>
     <string name="accountinfo_organisation">Organisaation nimi:</string>
     <string name="accountinfo_phone">Puhelin:</string>
     <string name="accountinfo_postcode">Postinumero:</string>
     <string name="accountinfo_region">Alue:</string>
-    <string name="accountinfo_select_account">Valitse tili:</string>
     <string name="accountinfo_street">Katuosoite:</string>
     <string name="accountinfo_title">Tilitiedot</string>
-    <string name="accountinfo_user_picture">Käyttäjän kuvat</string>
     <string name="accountinfo_work_email">Työsähköposti:</string>
     <string name="accountinfo_work_phone">Työpuhelin:</string>
 
@@ -844,34 +704,23 @@
     <string name="contactinfo_user_pictures">Käyttäjän kuvat</string>
     <string name="contactinfo_status_message">Tilaviesti</string>
 
-    <!-- Notification strings (do not change; getI18NString(NotificationSettings.NOTICE_PREFIX + eventType))-->
+    <!-- Notification strings -->
     <string name="notificationconfig_event_BusyCall">Varattu puhelu</string>
-    <string name="notificationconfig_event_BusyCall_description">Varattu puhelu kuvaus</string>
     <string name="notificationconfig_event_CallSaved">Puhelu tallennettu</string>
     <string name="notificationconfig_event_CallSecurityError">Puhelun turvallisuusvirhe</string>
     <string name="notificationconfig_event_CallSecurityOn">Turvallinen puhelu päällä</string>
-    <string name="notificationconfig_event_CallSecurityOn_description">Turvallinen puhelu päällä -kuvaus</string>
-    <string name="notificationconfig_event_CallSecurityError_description">Puhelun turvallisuusvirhe -kuvaus</string>
     <string name="notificationconfig_event_Dialing">Soitetaan</string>
-    <string name="notificationconfig_event_Dialing_description">Soitetaan -kuvaus</string>
     <string name="notificationconfig_event_HangUp">Katkaise Puhelu</string>
-    <string name="notificationconfig_event_HangUp_description">Katkaise Puhelu -kuvaus</string>
     <string name="notificationconfig_event_IncomingCall">Saapuva Puhelu</string>
-    <string name="notificationconfig_event_IncomingCall_description">Saapuvan puhelun kuvaus.</string>
     <string name="notificationconfig_event_IncomingFile">Saapuva tiedosto</string>
     <string name="notificationconfig_event_IncomingInvitation">Saapuva kutsu</string>
     <string name="notificationconfig_event_IncomingMessage">Saapuva viesti</string>
-    <string name="notificationconfig_event_IncomingMessage_description">Saapuvan viestin kuvaus</string>
     <string name="notificationconfig_event_LogFilesArchived">Lokitiedostot arkistoitu</string>
     <string name="notificationconfig_event_MissedCall">Vastaamaton puhelu</string>
     <string name="notificationconfig_event_NetworkNotifications">Verkko-ilmoitukset</string>
-    <string name="notificationconfig_event_NetworkNotifications_description">Verkko-ilmoituksien kuvaus</string>
     <string name="notificationconfig_event_ProactiveNotification">Kirjoitusilmoitukset</string>
-    <string name="notificationconfig_event_ProactiveNotification_description">Ennakoiva keskustelutilan ilmoituksen kuvaus</string>
     <string name="notificationconfig_event_OutgoingCall">Lähtevä puhelu</string>
-    <string name="notificationconfig_event_OutgoingCall_description">Lähtyvän puhelun kuvaus</string>
     <string name="notificationconfig_event_SecurityMessage">Turvallisuusviesti</string>
-    <string name="notificationconfig_event_SecurityMessage_description">Turvallisuusviestin kuvaus</string>
     <string name="notificationconfig_notification_sound">Ilmoituslaitteen ääni</string>
     <string name="notificationconfig_playback_sound">Toistolaitteen ääni</string>
     <string name="notificationconfig_popup_notification">Ponnahdusilmoitus</string>
@@ -886,16 +735,13 @@
     <string name="media_configform_audio_device_config_changed">Äänilaitteiden määrittelyt muutettu</string>
     <string name="media_configform_audio_device_config_management_click">Klikkaa tästä päästäksesi laitehallintaan</string>
     <string name="media_configform_preview">Esikatselu</string>
-    <string name="media_security_checksum_mismatch"><html>Sisäisen ZRTP-paketin tarkistussumma ei täsmää.<br/>Jos näet tämän viestin usein, se voi tarkoittaa palvelunestohyökkäystä!</html></string>
-    <string name="media_security_data_send_failed"><html> Salaustietojen lähettäminen epäonnistui. Internet-datayhteys tai vertainen on alhaalla. <br/><b>Puhelusi ei ole turvallinen</b><br/>Virhekoodi: %1$s</html></string>
-    <string name="imedia_security_retry_rate_exceeded"><html>Liian monta uudelleenyritystä turvallisuuskättelyn aikana. Tämä voi tarkoittaa, että vastapuolella on internetyhteysongelmia. <br/><b>Puhelusi ei ole turvallinen</b><br/>Virhekoodi: %1$s</html></string>
-    <string name="media_security_internal_protocol_error"><html>Tapahtui sisäinen protokollavirhe.<br/><b>Puheluasi ei ole suojattu</b><br/>Virhekoodi: %1$s</html></string>
-    <string name="media_security_off">Puhelun salauksen tuki pois päältä</string>
-    <string name="media_security_on">Puhelun salauksen tuki päällä</string>
-    <string name="media_security_severe_generic_message"><html>Havaittiin vakava turvallisuusongelma.<br/><b>Puheluasi ei ole suojattu</b><br/>Virhekoodi: %1$s</html></string>
-    <string name="media_security_warning_no_rs_match"><html>Säilytettyä jaettua salaisuutta ei ole saatavilla.<br/><b> SAS-vahvistusta suositellaan</b></html></string>
-    <string name="media_security_warning_no_expected_rs_match"><html>Odotettu säilytetty jaettu salaisuus puuttuu.<br/><b>SAS-vahvistus vaaditaan</b><br/>Jos SAS-koodit eivät täsmää, katkaise puhelu ja yritä uudelleen</html></string>
-    <string name="media_security_zrtp_generic_message"><html>Vakava ZRTP-ongelma havaittiin.<br/><b>Puheluasi ei ole suojattu</b><br/>Virhekoodi: %1$s</html></string>
+    <string name="media_security_checksum_mismatch"><html>Sisäisen ZRTP-paketin tarkistussumma ei täsmää.<br />Jos näet tämän viestin usein, se voi tarkoittaa palvelunestohyökkäystä!</html></string>
+    <string name="media_security_data_send_failed"><html> Salaustietojen lähettäminen epäonnistui. Internet-datayhteys tai vertainen on alhaalla. <br /><b>Puhelusi ei ole turvallinen</b><br />Virhekoodi: %1$s</html></string>
+    <string name="imedia_security_retry_rate_exceeded"><html>Liian monta uudelleenyritystä turvallisuuskättelyn aikana. Tämä voi tarkoittaa, että vastapuolella on internetyhteysongelmia. <br /><b>Puhelusi ei ole turvallinen</b><br />Virhekoodi: %1$s</html></string>
+    <string name="media_security_internal_protocol_error"><html>Tapahtui sisäinen protokollavirhe.<br /><b>Puheluasi ei ole suojattu</b><br />Virhekoodi: %1$s</html></string>
+    <string name="media_security_warning_no_rs_match"><html>Säilytettyä jaettua salaisuutta ei ole saatavilla.<br /><b> SAS-vahvistusta suositellaan</b></html></string>
+    <string name="media_security_warning_no_expected_rs_match"><html>Odotettu säilytetty jaettu salaisuus puuttuu.<br /><b>SAS-vahvistus vaaditaan</b><br />Jos SAS-koodit eivät täsmää, katkaise puhelu ja yritä uudelleen</html></string>
+    <string name="media_security_zrtp_generic_message"><html>Vakava ZRTP-ongelma havaittiin.<br /><b>Puheluasi ei ole suojattu</b><br />Virhekoodi: %1$s</html></string>
     <string name="media_security_zrtp_handshake_timeout">Puhelu ei ole suojattu; RTP-kättelyn aikakatkaisu:%1$s</string>
 
     <!-- DTLS-SRTP Securing -->
@@ -918,7 +764,6 @@
     <string name="omemo_send_error">Viestin lähettäminen epäonnistui. Yritä uudelleen, kun kaikki virheet on korjattu: %1$s</string>
     <string name="omemo_menu_unauthenticated">OMEMO Todentamaton</string>
     <string name="omemo_menu_untrusted">OMEMO Luottamaton</string>
-    <string name="omemo_rebuild_session">Luo uusi istunto puuttuvalle: %1$s</string>
     <string name="omemo_purge_inactive_device_error">Epäaktiivisen omemo-laitteen poistaminen epäonnistui kohteelle: %1$s.</string>
 
     <!-- Account proxy settings -->
@@ -933,13 +778,7 @@
     <string name="bosh_proxy_port">Välityspalvelimen portti:</string>
 
     <!-- Provisioning Plugin-->
-    <string name="provisioning_auto">Etsi provisiointi URI automaattisesti</string>
-    <string name="provisioning_bonjour">Bonjour</string>
-    <string name="provisioning_clipboard_failed">UUID:n kopiointi leikepöydälle epäonnistui</string>
-    <string name="provisioning_copy_to_clipboard">Kopioi UUID leikepöydälle</string>
     <string name="provisioning_credentials">Viimeksi tallennetut provisiointitodistukset</string>
-    <string name="provisioning_enable">Ota provisiointi käyttöön</string>
-    <string name="provisioning_exit_on_failed">Poistu sovelluksesta, jos provisiointi epäonnistuu</string>
     <string name="provisioning_forget_password">Unohda salasana</string>
     <string name="provisioning_manual">Määritä provisioinnin URI manuaalisesti</string>
     <string name="provisioning_method">Provisiointimenetelmä</string>
@@ -948,33 +787,9 @@
     <string name="provisioning">Provisiointi</string>
     <string name="provisioning_summary">Määritä provisioinnin asetukset</string>
     <string name="provisioning_remove_credentials_message">Haluatko varmasti poistaa provisiointisalasanan?</string>
-    <string name="provisioning_restart_alert">Huomaa, että muutoksesi tulevat voimaan vasta seuraavalla kerralla, kun käynnistät aTalkin!</string>
 
     <!-- DNS config -->
     <string name="settings_dnssec_dane">SSL/DNSSEC/DANE-turvallisuus</string>
-    <string name="settings_dns">DNS</string>
-    <string name="settings_dns_summary">Määritä DNS-asetukset</string>
-    <string name="dnsconfig_dnssec">DNS-turvallisuus (DNSSEC)</string>
-    <string name="dnsconfig_dnssec_domain_name">Verkkotunnus</string>
-    <string name="dnsconfig_dnssec_enable_failed">Tilan muutos epäonnistui</string>
-    <string name="dnsconfig_dnssec_enable_failed_message">DNSSEC päälle-tilan muutos epäonnistui.</string>
-    <string name="dnsconfig_dnssec_mode">Käytös</string>
-    <string name="dnsconfig_dnssec_restart_alert"><html>Huomaa, että DNSSEC:n ottaminen käyttöön tai poistaminen käytöstä poistaa rinnakkaisratkaisijan käytöstä ja se tulee voimaan vasta seuraavalla kerralla, kun käynnistät aTalkin. </html></string>
-    <string name="dnsconfig_dnssec_title">Vara-ratkaisija</string>
-    <string name="dnsconfig_dnssec_check_absolute">Käsittele kaikkia verkkotunnuksia absoluuttisina</string>
-    <string name="dnsconfig_dnssec_check_enable">Ota DNSSEC-ratkaisija käyttöön</string>
-    <string name="dnsconfig_dnssec_label_default">Oletuskäyttäytyminen</string>
-    <string name="dnsconfig_dnssec_label_name_servers">Mukautetut nimipalvelimet</string>
-    <string name="dnsconfig_dnssec_label_name_servers_hint"><html>Useat palvelimet voidaan erotella pilkulla, esim. 149.20.64.20, 149.20.64.21 (OARC:n Avoin DNSSEC-tarkistava Ratkaisija)</html></string>
-
-    <string name="dns_insecure_answer_title">DNSSEC-virhe</string>
-    <string name="dns_insecure_answer_message_insecure">DNS-vastaus %1$s on epäturvallinen.</string>
-    <string name="dns_insecure_answer_message_reason">DNS-vastaus %1$s on epäturvallinen.\nSyy: %2$s</string>
-    <string name="dns_dnssec_advanced_options">Näytä lisäasetukset</string>
-    <string name="dns_dnssec_advanced_reason_invalid"><html>DNSSEC allekirjoitettu vyöhyke %1$s palautti virheellisiä tietoja. <br/>%2$s</html></string>
-    <string name="dns_dnssec_advanced_reason_unsigned">%1$s kysely kohteelle %2$s on allekirjoittamaton.</string>
-    <string name="dns_dnssec_warning">&lt;html&gt;&lt;div width=600&gt;%1$s on yrittänyt muodostaa yhteyden palvelimeen osoitteessa &lt;b&gt;%2$s&lt;&lt;/b&gt;, joka on verkkotunnus, jolla on vahva suojaus nimeltä DNSSEC. Tiedot, jotka %1$s on saanut DNS-palvelimelta, eivät ole DNSSEC:n tarjoaman tietojen mukaisia tälle verkkotunnukselle. Tämä ei saisi tapahtua, ellei erittäin vakavia virheitä ole tehty kohteessa %2$s. Siksi se on erittäin vahva merkki siitä, että jokin on vakavasti vialla verkkoyhteytesi luotettavuudessa.&lt;/b&gt;&lt;br/&gt;&lt;br/&gt; Jos käytät jonkun toisen Internet-yhteyttä (kuten WiFi-hotspot) tai jos on erityiset olosuhteet, joiden vuoksi et luota tavalliseen Internet-palveluntarjoajaasi, suosittelemme, että lopetat sen käytön välittömästi ja etsit vaihtoehtoisen Internet-yhteyspisteen. Kun olet turvallisesti yhteydessä toiseen verkkoon, ongelma pitäisi ratketa automaattisesti. Jos näin ei ole, ota yhteyttä palveluntarjoajaan ja ilmoita heille ongelmasta. &lt;/div&gt;&lt;/html&gt;</string>
-
 
     <!-- SSL Certificates -->
     <string name="settings_ssl_certificate">SSL-varmenne</string>
@@ -998,13 +813,10 @@
     <string name="settings_not_set">(Ei asetettu)</string>
 
     <!-- Encoding settings -->
-    <string name="enc_audio_title">Äänen koodaus</string>
     <string name="enc_override_global">Ohita globaali</string>
-    <string name="enc_video_title">Videon koodaus</string>
 
     <!-- Security protocols dialog -->
     <string name="none">Ei mitään</string>
-    <string name="sec_encryption">Salaus</string>
     <string name="sec_protocols_title">Turvallisuusprotokollat</string>
     <string name="sec_protocols_message">Valitse haluamiesi protokollien järjestys</string>
     <string name="discard">Hylkää</string>
@@ -1044,7 +856,6 @@
     <string name="video_enc_global_override_summary">Ohita tämän tilin globaalisti määritetyt videomuodot</string>
 
     <!-- Jabber preferences -->
-    <string name="jbr_auto_sign_in">Yhdistä automaattisesti käynnistettäessä</string>
     <string name="jbr_auto_stun_discovery">Etsi automaattisesti STUN/TURN-palvelimet</string>
     <string name="jbr_connection_summary">Aseta yhteden tiedot…</string>
     <string name="jbr_connection">Yhteysasetukset</string>
@@ -1061,7 +872,6 @@
     <string name="jbr_jingle_list_summary">Käyttäjän määrittelemät Jingle Nodet käyttöä varten</string>
     <string name="jbr_jingle_nodes">Jingle Nodet</string>
     <string name="jbr_jingle_use">Käytä Jingle Nodeja</string>
-    <string name="jbr_keep_alive">Pidä elossa</string>
     <string name="jbr_keep_alive_enable">Ota käyttöön Pidä elossa-vaihtoehto</string>
     <string name="jbr_keep_alive_summary">Ota käyttöön, jos matkapuhelinverkon yhteys katkeilee usein</string>
     <string name="jbr_tls_ver_min">TLS-minimiversio</string>
@@ -1091,7 +901,6 @@
     <string name="jbr_telephony_summary">Määritä puhelinasetukset…</string>
     <string name="jbr_use_default_stun">Käytä Jitsi STUN-palvelinta (varalla)</string>
     <string name="jbr_use_ice">Käytä ICE:ä</string>
-    <string name="jbr_use_google_ice">Käytä Googlen Jingle/ICE:ä (kokeellinen)</string>
     <string name="jbr_use_upnp">Käytä UPnP:tä</string>
     <string name="jbr_user_id">KÄYTTÄJÄTUNNUS</string>
     <string name="jbr_user_name_password">Käyttäjätunnus ja salasana</string>
@@ -1103,8 +912,7 @@
     <string name="recipient_error_non_ascii">Erikoismerkkejä ei tällä hetkellä tueta!</string>
     <string name="domain_not_in_roster">Määritetty puhelinverkkotunnus \"%1$s\" ei ole yhteystietoluettelon jäsen</string>
     <string name="not_in_call_group">%1$s ei kuulu määritettyyn puheluryhmään</string>
-    <string name="jingle_not_supported">%1$s\nei tue Jingle-protokollaa</string>
-    <string name="recipient_error_parse_failed">Virhe jäsennettäessä osoitetta!</string>
+    <string name="disco_info_failed">Etäpalvelinta ei löytynyt tai\n%1$s ei tue Jingle-protokollaa</string>
     <string name="unknown_recipient"><![CDATA[<Tuntematon Vastaanottaja>]]></string>
 
     <!-- General settings -->
@@ -1120,9 +928,6 @@
     <string name="settings_messaging">Viestintä</string>
 
     <!-- Group messages in one window -->
-    <string name="settings_multichat_off">Erillinen ikkuna joka keskustelulle</string>
-    <string name="settings_multichat_on">Ryhmäkeskustelun viestit yhdessä ikkunassa</string>
-    <string name="settings_multichat_window">Useampi keskustelu samassa ikkunassa</string>
 
     <!-- Log chat history -->
     <string name="settings_history_log_off">Keskusteluhistoria poistettu käytöstä</string>
@@ -1156,7 +961,6 @@
 
     <!-- Bring chat window to front(not sure if this makes sense on Android, so omitted) -->
     <!-- Use task bar/dock alerts on incoming calls and chats -->
-    <string name="settings_chat_notifications">Näytä tilapalkin ilmoitukset</string>
 
     <!-- Leave chat rooms when closing window(omitted on Android for now) -->
 
@@ -1167,7 +971,6 @@
     <string name="settings_notifications">Ilmoitukset</string>
 
     <!-- Popup notifications type -->
-    <string name="settings_auto_update_check_enable">Ota automaattinen ohjelmistopäivityksen tarkistus käyttöön</string>
     <string name="settings_popup_handler">Ponnahdusilmoitusten tyyppi</string>
 
     <string name="pref_heads_up_notifications">Heads-up ilmoitukset</string>
@@ -1175,7 +978,6 @@
 
     <!-- Status bar notifications handler -->
     <string name="popup_auto">Automaattinen</string>
-    <string name="popup_status_bar">Tilapalkin ilmoitukset</string>
 
     <!-- Events -->
     <string name="settings_event_summary">Määritä yksittäiset ilmoitukset</string>
@@ -1217,7 +1019,6 @@
     <string name="loading_wait">Ladataan, odota…</string>
 
     <!-- Call settings -->
-    <string name="call">Puhelu</string>
     <string name="media_call">Mediapuhelu</string>
 
     <!-- Audio settings -->
@@ -1240,10 +1041,6 @@
 
     <!-- Video settings -->
     <string name="video">Video</string>
-
-    <!-- Video system -->
-    <string name="settings_system_android_camera">AndroidinKamera</string>
-    <string name="settings_system_media_recorder">MedianNauhoittaja</string>
 
     <!-- Camera used -->
     <string name="settings_camera">Kamera</string>
@@ -1374,7 +1171,7 @@
     <string name="silk_fec_sat">Puheenaktiivisuuden kynnys (0–1)</string>
     <string name="silk_fec_advertise">Mainosta FEC-tukea SDP:ssä</string>
 
-    <!-- Android Battery Usage Optimization -->
+    <!-- Android Battery Usage Optimization and Full Screen Alert -->
     <string name="battery_optimization">Akunkäytön optimointi</string>
     <string name="battery_optimization_summary">Jos laitteessa on käytössä akun käytön optimointi, seurauksena voi olla ilmoitusten viivästyminen tai viestien katoaminen. \n\nOn suositeltavaa poistaa tämä optimointi käytöstä aTalk-sovelluksen kohdalla.</string>
 

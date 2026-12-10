@@ -23,13 +23,13 @@
 # you can proceed to translate these string replacing {0}, {1} with %1$s, %2$s etc
 #
 -->
+
 <resources>
     <string name="accept_call_video">用视频接听电话</string>
     <string name="account_delete_on_server">删除服务器上的帐户</string>
     <string name="account_delete_on_server_unregistered">在服务器上删除帐户失败，用户未注册！</string>
     <string name="account_delete_on_server_failed">在服务器上删除帐户失败：\n%1$s</string>
     <string name="account_delete_on_server_successful">在服务器上删除帐户成功：\n%1$s</string>
-    <string name="account_show_password">显示密码</string>
     <string name="account_server_override">覆盖服务器设置</string>
     <string name="account_ibr_on_server">在服务器上注册新账号</string>
     <string name="account_server_ip">连接服务器IP</string>
@@ -44,27 +44,22 @@
     <string name="captcha_ibr_retry">点击“确定”重试或“取消”结束</string>
 
     <string name="captcha_challenge">验证码挑战</string>
-    <string name="captcha_protected">聊天室受验证码挑战保护</string>
     <string name="captcha_text_empty">验证码输入不能为空</string>
     <string name="captcha_verification_valid">验证码有效</string>
     <string name="captcha_verification_failed">验证码验证失败</string>
     <string name="captcha_wait_timeout">%1$s 聊天室验证码挑战超时；\n请重新加入聊天室并重试。</string>
 
     <string name="choose_network">选择网络</string>
-    <string name="encrypt_tooltip">加密聊天</string>
     <string name="encrypt_choices">加密选项</string>
     <string name="encrypt_unencrypted">未加密</string>
-    <string name="network">网络</string>
     <string name="notification_setting">通知设置…</string>
     <string name="open_file_no_application">没有找到打开文件的应用程序</string>
     <string name="password">密码</string>
     <string name="password_change_on_server_failed">服务器上的密码更改失败:\n%1$s</string>
     <string name="password_change_on_server_successful">服务器密码修改成功！</string>
     <string name="password_">密码：</string>
-    <string name="send_process_signal">发送过程信号</string>
     <string name="call_info">通话信息</string>
     <string name="call_info_zrtp">"调用 ZRTP 信息</string>
-    <string name="osgi_framework_stop">停止 OSGi 框架</string>
     <string name="save_password">保存密码</string>
     <string name="system_settings">设置…</string>
     <string name="username_hint">username@example.com</string>
@@ -85,7 +80,6 @@
     <string name="attach_video">视频</string>
     <string name="attach_record_video">录制视频</string>
     <string name="attach_file">共享文件</string>
-    <string name="copy">复制</string>
     <string name="delete">删除</string>
     <string name="edit">编辑</string>
     <string name="forward">转发…</string>
@@ -100,7 +94,6 @@
     <string name="retract_remote">此信息已被删除</string>
     <string name="select_all">全选</string>
     <string name="subject">主题</string>
-    <string name="settings">设置</string>
 
     <!-- Block Command -->
     <string name="contact_block_text">要封禁“%1$s”向您传送信息吗？</string>
@@ -123,7 +116,6 @@
     <string name="add">添加</string>
     <string name="add_contact">添加联系人</string>
     <string name="add_contact_to_list">将 %1$s 添加到您的联系人列表</string>
-    <string name="add_contact_to">添加联系人</string>
     <string name="add_contact_failed">无法添加 ID 为 %1$s 的联系人</string>
     <string name="add_contact_error">添加联系人错误</string>
     <string name="add_contact_error_exist">联系人 %1$s 已存在于您的联系人列表中。</string>
@@ -135,20 +127,17 @@
     <string name="add_group_error_network">无法添加名称为：%1$s 的群组。该问题是由于网络故障而发生的。请检查您的网络连接并重试。</string>
     <string name="add_group_failed">无法添加名称为：%1$s 的群组。</string>
     <string name="add_group_error_empty_name">群组名不能为空。</string>
-    <string name="add_group_create">创建群组</string>
     <string name="add_group_name">输入群组名</string>
     <string name="answer">接听来电…</string>
     <string name="apply">更改</string>
     <string name="apply_changes">应用帐户更改（~60S）…</string>
     <string name="at">在</string>
     <string name="authentication_failed">%1$s 的身份验证失败。您输入的密码无效。</string>
-    <string name="authentication_requested">请求身份验证</string>
     <string name="authentication_requested_by_server">%1$s 服务器已请求您的身份验证。</string>
     <string name="authentication_title">%1$s 身份验证</string>
     <string name="authorize">授权</string>
     <string name="authorization_accepted">联系人已接受您的授权请求。</string>
     <string name="authorization_rejected">联系人已拒绝您的授权请求。</string>
-    <string name="authorization_requested">请求授权</string>
     <string name="authorization_request_info">%1$s 联系人请求您的授权。</string>
     <string name="authorization_request">授权请求</string>
     <string name="avatar_size_hint">推荐图标：64*64 (96*96 最大像素平方)</string>
@@ -179,11 +168,7 @@
     <string name="call_no_audio_device">没有配置音频设备。</string>
     <string name="call_no_audio_codec">没有启用音频编解码器。</string>
     <string name="call_no_device_codec_H">设备或编解码器未在“设置…”中正确配置。%1$s</string>
-    <string name="call_no_device_codec_Q">是否继续通话？</string>
     <string name="call_no_matching_format">未找到与要约 %1$s 相匹配的媒体格式以接听电话。请在“设置…”中验证设备和编解码器设置。</string>
-    <string name="call_outgoing">拨出电话</string>
-    <string name="call_outgoing_with">正在与 %1$s 通话…</string>
-    <string name="call_via_">通话方式：%1$s</string>
     <string name="call_video">启动视频通话</string>
     <string name="call_with">调用方式：</string>
 
@@ -201,52 +186,29 @@
 
     <!-- ExoPlayer -->
     <string name="playback_error">找不到要播放的媒体内容</string>
-    <string name="playback_buffering">缓冲…</string>
     <string name="playback_completed">媒体播放结束</string>
     <string name="playback_rate">播放速率：%1$s</string>
 
     <!-- Conference Chat -->
-    <string name="auto_join">自动加入</string>
-    <string name="change_nickname">更改昵称</string>
-    <string name="change_nickname_">更改昵称…</string>
-    <string name="change_nickname_error_conflict">昵称已经存在</string>
     <string name="change_nickname_error">更改 %1$s 的昵称时出错：%2$s</string>
-    <string name="change_nickname_label">在下面的字段中，您可以输入您的新昵称。</string>
     <string name="change_nickname_null">昵称字段内容不能为空</string>
     <string name="chatroom_change_info">聊天室信息更改</string>
-    <string name="chatroom_change_subject">在下面的字段中，您可以输入该房间的新主题。</string>
-    <string name="change_video_remote_quality">更改远程视频质量</string>
-    <string name="chatroom_conference_item">%1$s 的会议</string>
-    <string name="chatroom_conference">会议</string>
     <string name="chatroom">聊天室</string>
     <string name="chatroom_already_joined">您已经加入了 %1$s 聊天室。</string>
     <string name="chatroom_configuration">聊天室配置</string>
-    <string name="chatroom_configuration_failed">获取 %1$s 聊天室配置表单失败。</string>
-    <string name="chatroom_configuration_forbidden">无法获取 %1$s 聊天室配置表单。只有聊天室的所有者才能查看和更改配置表。</string>
-    <string name="chatroom_configuration_members_edit_description">右侧的列表包含在此聊天室中具有成员角色的用户。当聊天室是“仅限会员”时，那些将是允许加入的用户。</string>
-    <string name="chatroom_configuration_members_edit_title">编辑成员列表</string>
-    <string name="chatroom_configuration_submit_failed">尝试提交聊天室 %1$s 的配置表单时发生错误。</string>
-    <string name="chatroom_remove_tooltip">从已保存房间列表中删除所选聊天室</string>
-    <string name="chatroom_save_tooltip">保存聊天室以备将来使用</string>
     <string name="chatroom_send_message_forbidden">禁止发送信息（语音撤销）</string>
     <string name="chatroom_user_joined">已加入 %1$s</string>
     <string name="chatroom_user_kicked">已被驱逐 %1$s</string>
     <string name="chatroom_user_left">已离开 %1$s</string>
     <string name="chatroom_user_quit">已退出 %1$s</string>
-    <string name="chatroom_name">聊天室名称</string>
-    <string name="chatroom_name_info">在下面的字段中输入您要创建的聊天室的名称。</string>
     <string name="chatroom_not_exist">在 %2$s 服务器中找不到 %1$s 聊天室。请验证您输入的名称是否正确。</string>
     <string name="chatroom_not_connected">您需要在线才能加入 %1$s 聊天室。</string>
     <string name="chatroom_leave_not_connected">您需要在线才能离开聊天室。</string>
     <string name="chatroom_not_joined">您需要加入聊天室才能对其进行进一步操作。</string>
-    <string name="chatroom_options">聊天室选项</string>
     <string name="chatroom_required_password">%1$s 聊天室要求密码。</string>
     <string name="chatroom_status_disable">禁用聊天室状态</string>
     <string name="chatroom_status_enable">启用聊天室状态</string>
     <string name="chatroom_subject_changed">聊天室主题已更改：\'%1$s\' ➡ \'%2$s\'</string>
-    <string name="chatroom_nickname_changed">%1$s 现在称为 %2$s</string>
-    <string name="clear_custom_messages">删除自定义信息</string>
-    <string name="close">关闭</string>
     <string name="close_all_active_chats">关闭所有在线的的聊天</string>
     <string name="close_current_chat">关闭当前聊天会话</string>
     <string name="connected">已连接</string>
@@ -267,25 +229,19 @@
     <string name="contact_rename">联系新姓名：</string>
     <string name="contact_rename_tooltip">输入新联系人姓名</string>
     <string name="contact_rename_title">更改联系人姓名</string>
-    <string name="contacts">联系人</string>
     <string name="contact_offline_hide">隐藏离线联系人</string>
     <string name="contact_offline_show">显示离线联系人</string>
-    <string name="copy_message_text">复制信息文本</string>
 
     <string name="create">创建</string>
     <string name="create_call_failed">创建通话失败。</string>
-    <string name="create_conference_call">创建电话会议…</string>
-    <string name="create_conference_chat">创建会议聊天…</string>
     <string name="create_group">创建群组…</string>
     <string name="create_group_name_invalid">无效的群组名：%1$s</string>
     <string name="create_group_name">在下面的字段中输入您要创建的群组的名称。</string>
-    <string name="create_group_first_wizard">您的联系人列表不包含任何群组。请先创建一个群组（文件/创建群组）。</string>
 
     <!-- About Dialog -->
     <string name="aboutDialog_help"><a href="https://cmeng-git.github.io/atalk">在线帮助</a></string>
     <string name="About">关于</string>
     <string name="version_">版本 %1$s</string>
-    <string name="help">帮助</string>
     <string name="check_new_version">检查更新</string>
     <string name="show_history_log">历史日志</string>
     <string name="online_help">在线帮助</string>
@@ -293,18 +249,12 @@
     <!-- HTTP Authorization Request Dialog -->
     <string name="http_authorization_request">HTTP 授权请求</string>
     <string name="http_authorization_request_instruction">%2$s 的 HTTP (%1$s) 授权\n验证码：%3$s\n你是否接受帐户的此请求：\n%4$s？\n \n验证给定的 ID 匹配站点（如果可用）</string>
-
-    <string name="app_authors_fmt">作者：%1$s</string>
     <string name="app_libraries">aTalk 使用以下第三方库：%1$s</string>
-    <string name="app_revision_fmt">修订信息：%1$s</string>
-    <string name="app_xep">aTalk 支持以下 XEP：%1$s</string>
     <string name="atalk_doap">aTalk 几乎可以与网络上所有可用的 XMPP 服务器无缝协作，仅受限于服务器支持的功能。有关支持的 XEP（XMPP 客户端标准）列表，请参阅 <a href="https://xmpp.org/doap/atalk.doap">atalk.doap</a>。</string>
     <string name="powered_by">由 atalk.org 提供支持</string>
 
     <!-- PTT Chat -->
-    <string name="chat_audio_buddy_offline">不允许与离线联系人进行音频聊天。</string>
     <string name="chat_audio_cancel">&lt; 向左滑动\n取消</string>
-    <string name="chat_audio_start_record">开始录音</string>
 
     <!-- GPS Location -->
     <string name="latitude">纬度：</string>
@@ -322,12 +272,7 @@
     <string name="follow_me_stop">停止跟踪 (%1$dm) @%2$dS</string>
 
     <!-- Google Map -->
-    <string name="google_map">谷歌地图</string>
-    <string name="legal_info">法律信息</string>
-    <string name="play_service_not_installed">此设备上未安装 Google Play 服务。</string>
-    <string name="split_street_view_panorama_and_map_description">演示如何显示街景全景图和地图。</string>
     <string name="split_street_view_panorama_and_map_label">街景全景图和地图</string>
-    <string name="map">地图</string>
 
     <!-- Location Permissions -->
     <string name="permission_location_rationale">需要访问定位服务来演示“我的位置”功能，该功能会在地图上显示您的当前位置。</string>
@@ -347,7 +292,6 @@
     <string name="refresh_store_roster">XEP-0237：名册</string>
     <string name="refresh_store_omemo">XEP-0384：OMEMO 加密</string>
 
-    <string name="unregistered_message">账户连接登录失败：\n用户名：%1$s\n服务器名：%2$s\n账户离线。</string>
     <string name="video_format_not_supported">无法将设备相机预览设置为：%1$s； 异常：%2$s.</string>
     <string name="disconnected">断开连接</string>
     <string name="disconnecting_">正在断开 %1$s</string>
@@ -383,33 +327,21 @@
 
     <string name="purge">删除</string>
     <string name="estimated_time_">预计时间：%1$s</string>
-    <string name="file">文件</string>
     <string name="file_delivery_error">发送所选文件失败。%1$s</string>
     <string name="file_does_not_exist">找不到指定的文件。它已被删除或移动</string>
-    <string name="file_open_failed">打开文件失败。它可能被删除或移动</string>
     <string name="file_open_no_application">我们无法找到与此类文件关联的应用程序</string>
     <string name="file_open_no_permission">您没有足够的权限打开此文件。请检查您的阅读权限并重试</string>
-    <string name="file_open_not_supported">您的设备当前平台不支持打开文件操作</string>
     <string name="file_send_client_error">远程客户端发送文件错误：%1$s</string>
     <string name="file_send_failed">发送文件失败：%1$s</string>
-    <string name="file_send_not_allow">无法在电话会议中发送文件！</string>
     <string name="file_attachment">发送附件</string>
     <string name="file_size_too_big">文件大小超过此协议允许的最大值：%1$s</string>
     <string name="file_transfer_active">正在进行的文件传输被中断。状态跟踪 @ %1$s 丢失！</string>
     <string name="file_transfer_not_secure">XEP-0096：SI 文件传输协议不支持加密文件发送！</string>
     <string name="file_transfer_not_supported">联系客户端（%1$s）或服务器不支持文件传输或要求的协议</string>
 
-    <string name="finish">完成</string>
-    <string name="folder_not_exist">找不到包含此文件的文件夹。它已被删除或移动</string>
-    <string name="folder_open_failed">无法打开文件夹</string>
-    <string name="folder_open_no_permission">您没有足够的权限打开此文件夹。请检查您的阅读权限并重试</string>
-    <string name="folder_open_no_application">我们找不到打开此文件夹的应用程序</string>
     <string name="group_chat">群聊</string>
-    <string name="hide">隐藏</string>
     <string name="history">历史</string>
     <string name="history_contact">历史 - %1$s</string>
-    <string name="history_off_for_contact">关闭此联系人的历史记录</string>
-    <string name="history_off_all">关闭所有聊天和联系人的历史记录</string>
     <string name="history_erase_for_contact">删除此联系历史</string>
     <string name="history_erase_all">删除所有联系人聊天记录</string>
     <string name="history_purge_for_contact_warning">您确定要删除 %1$s 的所有选定信息吗？</string>
@@ -417,7 +349,6 @@
     <string name="history_purge_count">受影响的历史记录数条：%1$s</string>
     <string name="history_purge_error">删除 %1$s 的本地存储信息时出错。</string>
     <string name="history_purge_media">从我的手机中删除媒体</string>
-    <string name="history_offline_warning">在线时关闭并打开此聊天会话以查看 MAM 和离线信息</string>
 
     <string name="chatroom_alternate_venue">备用地点：</string>
     <string name="chatroom_alternate_address">您可以在以下聊天室继续对话：%1$s</string>
@@ -429,7 +360,6 @@
     <string name="chatroom_occupant">聊天室占用者</string>
     <string name="chatroom_history_erase_per">删除这个聊天室历史</string>
     <string name="chatroom_history_erase_all">删除所有聊天室历史</string>
-    <string name="chatroom_history_off_per">关闭此聊天室的历史记录</string>
     <string name="chatroom_info">聊天室信息</string>
     <string name="chatroom_info_name">姓名</string>
     <string name="chatroom_info_subject">主题</string>
@@ -446,10 +376,8 @@
     <string name="chatroom_info_language">语言</string>
     <string name="chatroom_info_ldap_group">LDAP 群组</string>
 
-    <string name="chatroom_create">创建聊天室…</string>
     <string name="chatroom_create_error">无法为以下对象创建聊天室：\n%1$s</string>
     <string name="chatroom_create_join">创建/加入聊天室</string>
-    <string name="chatroom_create_wizard">创建聊天室向导</string>
 
     <string name="chatroom_destroy">销毁这个聊天室</string>
     <string name="chatroom_destroy_exception">销毁聊天室时出错：\n%1$s</string>
@@ -465,10 +393,7 @@
     <string name="chatroom_join_failed_reason">无法加入聊天室 %1$s:\n%2$s</string>
     <string name="chatroom_join_password">聊天室请求密码。</string>
     <string name="chatroom_join_failed_registration">聊天室需要注册。</string>
-    <string name="chatroom_join_title">加入聊天室</string>
     <string name="chatroom_join_name">请输入您想加入的聊天室的名称。</string>
-    <string name="chatroom_join_subject_null">请输入聊天室的主题</string>
-    <string name="chatroom_join_wizard">加入聊天室向导</string>
 
     <string name="cr_member_start_conversation">开始对话</string>
     <string name="cr_member_grant_owner_privilege">授予所有者权限</string>
@@ -480,10 +405,7 @@
     <string name="invitation_received_message">%1$s 邀请您加入 %2$s 聊天室。您可以接受、拒绝或忽略此邀请。</string>
     <string name="invitation_rejected">%1$s 拒绝了您加入聊天室的邀请。原因：%2$s.</string>
     <string name="invite">邀请加入聊天群组</string>
-    <string name="invite_contact_message">选择您要添加到此对话中的联系人姓名，然后单击邀请。</string>
-    <string name="invite_contact_to_call">邀请联系人通话</string>
     <string name="invite_contact_to_chat">邀请联系人聊天</string>
-    <string name="invite_contact_to_videoBridge">邀请联系人（videobridge）</string>
     <string name="invite_group_chat">群聊邀请</string>
     <string name="invite_reason">邀请原因：</string>
     <string name="invite_reject_reason">原因（拒绝）：</string>
@@ -492,33 +414,13 @@
     <string name="info">信息</string>
 
     <string name="address">地址</string>
-    <string name="city">城市</string>
-    <string name="country">国家</string>
-    <string name="email">邮箱</string>
-    <string name="emails">电子邮件</string>
-    <string name="fax">传真</string>
     <string name="home">主页</string>
-    <string name="home_page">首页</string>
-    <string name="invalid_address">无效地址：%1$s</string>
+        <string name="invalid_address">无效地址：%1$s</string>
     <string name="join">加入</string>
-    <string name="join_as">加入为</string>
-    <string name="join_existing_video_conference">加入现有的视频会议</string>
-    <string name="join_video">加入视频</string>
-    <string name="job_title">职位名称</string>
 
     <string name="join_automatically">自动加入</string>
-    <string name="do_not_join_automatically">不要自动加入</string>
-    <string name="kick">驱逐</string>
-    <string name="kick_failed">驱逐失败</string>
-    <string name="kick_failed_general_error">驱逐 %1$s 失败。发生一般服务器错误。</string>
-    <string name="kick_failed_not_allowed">驱逐 %1$s 失败。不能踢房间的主人和管理员。</string>
-    <string name="kick_failed_not_enough_permission">驱逐 %1$s 失败。您没有足够的权限执行此操作。</string>
-    <string name="last">姓氏</string>
-    <string name="last_message_correction">最后一条信息更正</string>
     <string name="lmc_not_supported">收件人不支持最后一条信息的更正</string>
-    <string name="last_name">姓氏</string>
     <string name="last_seen">今天：%1$s</string>
-    <string name="leave">离开</string>
     <string name="leave_chat_room">离开聊天室</string>
     <string name="locally_on_hold">本地暂停</string>
     <string name="login_credential">登录用户凭证</string>
@@ -527,17 +429,10 @@
     <string name="mobile">手机</string>
     <string name="move">移动</string>
     <string name="move_contact">移动联系人</string>
-    <string name="move_contact_error">无法移动联系人</string>
-    <string name="move_contact_message">选择要将所选联系人移动到的联系人或群组。</string>
-    <string name="move_contact_failed">您选择的联系人与来源联系人相同。\n 请选择其他联系人！</string>
-    <string name="move_contact_prompt">你确定要将 %1$s 移动到 %2$s 吗？</string>
     <string name="move_contact_to_group">移至群组</string>
     <string name="nickname">昵称</string>
-    <string name="chatroom_open_automatically">自动打开房间</string>
-    <string name="personal">个人</string>
 
     <string name="message_delivery_error">发送信息失败。</string>
-    <string name="message_delivery_failed">以上信息无法送达</string>
     <string name="message_delivery_internal_error">发生内部错误。这很可能是一个错误。请通过调试日志报告。</string>
     <string name="message_delivery_not_supported">您使用的协议不支持离线信息。您可以尝试通过其他协议联系 %1$s 或等到他/她上线。</string>
     <string name="message_delivery_unknown_error">传递您的信息时发生未知错误。</string>
@@ -546,32 +441,21 @@
     <string name="message_received">%1$s 写了</string>
     <string name="message_delivery_not_registered">您必须先登录才能发送信息。</string>
 
-    <string name="multiple_login">不允许多次登录。以下帐户：用户名：%1$s，服务器名称：%2$s 已断开连接。</string>
     <string name="mutually_on_hole">相互搁置</string>
     <string name="name">名称</string>
     <string name="add_new_account">添加新账户</string>
     <string name="network_assert_error">Jabber 提供网络服务必须先登录才能进行通信。</string>
     <string name="no">否</string>
-    <string name="no_online_telephony_account">至少需要一个在线电话帐户才能拨打电话。请登录您的其中一个电话帐户，然后重试。</string>
     <string name="not_authorized">未授权</string>
     <string name="not_authorized_hint">您无权访问服务器。检查账户设置、密码或启用 IB 注册并重试：\n%1$s"</string>
-    <string name="off">关闭</string>
     <string name="offline">离线</string>
     <string name="ok">确定</string>
-    <string name="on">开启</string>
     <string name="online">在线</string>
-    <string name="open">打开</string>
     <string name="open_file_vai_image">点击打开文件。</string>
-    <string name="folder">文件夹</string>
-    <string name="other">其他</string>
-    <string name="organization">组织</string>
     <string name="play">播放</string>
-    <string name="postal_code">邮政编码</string>
     <string name="rename">重命名</string>
     <string name="registration_required">服务器账户注册错误：\n%1$s"</string>
     <string name="save">保存</string>
-    <string name="show_stack_trace">显示堆栈跟踪</string>
-    <string name="street">地址</string>
     <string name="submit">提交</string>
     <string name="user_login">请登录</string>
     <string name="work">工作</string>
@@ -594,7 +478,6 @@
     <string name="remove_account_prompt">您确定要删除帐户：\n%1$s?</string>
     <string name="remove_contact">删除联系人</string>
     <string name="remove_contact_prompt">联系人所有者：%1$s。\n\n您确定要从您的联系人列表中删除联系人：\'%2$s\'吗？</string>
-    <string name="remove_contact_not_connected">您需要连接才能删除此联系人。请登录并重试。</string>
     <string name="remove_group">移除群组</string>
     <string name="remove_group_prompt">您确定要从您的联系人列表中删除群组：\'%1$s\' 及其所有关联的联系人吗？</string>
     <string name="remotely_on_hold">远程保持</string>
@@ -605,8 +488,6 @@
     <string name="request_authorization">请求授权</string>
     <string name="request_authorization_prompt">联系人所有者：%1$s\n\n需要 \'%2$s\' 的授权才能将他/她添加到您的联系人列表中。请再次输入您的请求。</string>
     <string name="retry">重试</string>
-    <string name="search">搜索</string>
-    <string name="search_contact">搜索联系人</string>
     <string name="security">加密</string>
     <string name="select_account_owner">选择账户所有者</string>
     <string name="assign_group">联系分配的群组：</string>
@@ -622,13 +503,8 @@
          2. 您看到的问题是什么，包括显示的快照（如果有）？\n\n\n
          3. 能否或如何重现问题？</string>
 
-    <string name="send_message">发送信息</string>
     <string name="send_message_failed">发送信息失败：%1$s</string>
     <string name="send_message_not_supported">您选择的实体不支持即时聊天信息：%1$s</string>
-    <string name="send_message_as_sms">以信息形式发送</string>
-    <string name="send_message_private">发送私信</string>
-    <string name="send_via">发送方式</string>
-    <string name="sent">已发送</string>
     <string name="server_chatroom">服务器聊天室</string>
     <string name="shutting_down">正在关闭…</string>
     <string name="status">状态</string>
@@ -647,11 +523,8 @@
 
     <!-- Sign in -->
     <string name="account_create_failed">由于错误无法创建新帐户：%1$s</string>
-    <string name="create_account">创建账户</string>
     <string name="general_error">一般错误</string>
     <string name="network_failure">网络故障</string>
-    <string name="select_avatar">选择新头像</string>
-    <string name="set_status">更改状态</string>
     <string name="sign_in">登录服务器</string>
     <string name="sign_out">登出服务器</string>
     <string name="server_info_not_complete">请填写您帐户的服务器部分。</string>
@@ -706,7 +579,6 @@
     <string name="callinfo_view_certificate">查看证书</string>
     <string name="callinfo_video_size">视频大小</string>
     <string name="callinfo_video_info">视频信息</string>
-
     <string name="callinfo_adaptive_jitter_buffer">自适应抖动缓冲区：</string>
     <string name="callinfo_decoded_with_fec">使用 FEC 解码的数据包：</string>
     <string name="callinfo_discarded_percent">当前被丢弃的数据包：</string>
@@ -723,10 +595,10 @@
     <string name="callinfo_ice_remote_reflexive_address">远程自反IP/端口：</string>
     <string name="callinfo_ice_remote_relayed_address">远程中继IP/端口：</string>
     <string name="callinfo_ice_state">ICE 处理状态：</string>
-    <string name="callinfo_ice_state_completed">完成</string>
-    <string name="callinfo_ice_state_failed">失败</string>
-    <string name="callinfo_ice_state_running">连接检查</string>
-    <string name="callinfo_ice_state_waiting">收集候选人</string>
+    <string name="callinfo_ice_state_Completed">完成</string>
+    <string name="callinfo_ice_state_Failed">失败</string>
+    <string name="callinfo_ice_state_Running">连接检查</string>
+    <string name="callinfo_ice_state_Waiting">收集候选人</string>
     <string name="callinfo_ice_state_jitter_buffer_delay">抖动缓冲区：</string>
     <string name="callinfo_total_harvesting_time">总收获时间：</string>
 
@@ -755,13 +627,13 @@
     <string name="proceed">继续</string>
     <string name="cert_info_issued_to"><b>颁发给</b></string>
     <string name="cert_info_chain">证书链：</string>
-    <string name="cert_info_cn">通用名称：</string>
-    <string name="cert_info_O">组织：</string>
     <string name="cert_info_C">国家名称：</string>
-    <string name="cert_info_ST">州或省名称：</string>
+    <string name="cert_info_CN">通用名称：</string>
     <string name="cert_info_L">地区名称：</string>
-    <string name="cert_info_issued_by"><b>颁发者</b></string>
+    <string name="cert_info_O">组织：</string>
     <string name="cert_info_OU">组织单位：</string>
+    <string name="cert_info_ST">州或省名称：</string>
+    <string name="cert_info_issued_by"><b>颁发者</b></string>
     <string name="cert_info_validity">&lt;b&gt;有效期&lt;&lt;/b&gt;</string>
     <string name="cert_info_issued_on">颁发于：</string>
     <string name="cert_info_expires_on">过期时间：</string>
@@ -773,18 +645,14 @@
     <string name="cert_info_pubkey_info"><b>公钥信息</b></string>
     <string name="cert_info_algo">算法：</string>
     <string name="cert_info_pubkey">公钥：</string>
-    <string name="cert_info_key_bytes">%1$s 字节：%2$s</string>
     <string name="cert_info_key_bits">%1$s 位</string>
     <string name="cert_info_exponent">指数：</string>
     <string name="cert_info_key_size">密钥大小：</string>
     <string name="cert_info_signature">签名：</string>
-    <string name="service_gui_CONTINUE">继续</string>
     <string name="certificate_show">显示证书</string>
-    <string name="certificate_hide">隐藏证书</string>
     <string name="unsaved_changes">您有未保存的更改。保存或取消并退出。</string>
     <string name="unsaved_changes_title">未保存的更改</string>
     <string name="please_wait">请稍候…</string>
-    <string name="server_info_fetching">获取服务器公布的功能/信息…</string>
 
     <!-- Security info -->
     <string name="security_audio_not_secure">音频不安全</string>
@@ -818,8 +686,7 @@
     <string name="update_up_to_date">您当前安装的版本：(%1$s-%2$s) 是最新的。在线可用版本： (%3$s-%4$s).</string>
     <string name="update_new_version_none">没有新版本</string>
     <string name="update_install_update">安装更新</string>
-    <string name="update_download_failed">无法下载新更新！</string>
-    <string name="update_check_update">检查更新</string>
+    <string name="update_download_failed">无法下载新更新 (%s)！</string>
     <string name="update_version_invalid">下载的apk不匹配； 实际：%1$s (%2$s)</string>
     <string name="update_new_version_available">有新的软件版本 (%1$s) 可用。</string>
 
@@ -828,33 +695,25 @@
     <string name="accountinfo_about_me_hint">在此框中输入您的简短描述</string>
     <string name="accountinfo_age">年龄：</string>
     <string name="accountinfo_birth_date">出生日期：</string>
-    <string name="accountinfo_change">更改</string>
     <string name="accountinfo_city">城市：</string>
     <string name="accountinfo_country">国家：</string>
     <string name="accountinfo_discard_change">用户离线 - 放弃所有帐户信息更改。</string>
     <string name="accountinfo_display_name">显示名称：</string>
     <string name="accountinfo_email">电子邮箱：</string>
-    <string name="accountinfo_extended">扩展</string>
     <string name="accountinfo_first_name">名字：</string>
     <string name="accountinfo_gender">性别：</string>
-    <string name="accountinfo_global_icon">使用全局图标</string>
     <string name="accountinfo_job_title">职位：</string>
     <string name="accountinfo_last_name">姓氏：</string>
-    <string name="accountinfo_local_icon">使用这个图标：</string>
     <string name="accountinfo_middle_name">中间名：</string>
     <string name="accountinfo_mobile_phone">手机：</string>
     <string name="accountinfo_nickname">昵称：</string>
     <string name="accountinfo_not_registered_message">帐户离线 - 必须在线才能更改帐户信息。</string>
-    <string name="accountinfo_not_supported">帐户信息不可用。</string>
-    <string name="accountinfo_only_message">仅信息</string>
     <string name="accountinfo_organisation">组织名称：</string>
     <string name="accountinfo_phone">电话：</string>
     <string name="accountinfo_postcode">邮政编码：</string>
     <string name="accountinfo_region">地区：</string>
-    <string name="accountinfo_select_account">请选择一个账户：</string>
     <string name="accountinfo_street">街道地址：</string>
     <string name="accountinfo_title">账户信息</string>
-    <string name="accountinfo_user_picture">用户图片</string>
     <string name="accountinfo_work_email">工作邮箱：</string>
     <string name="accountinfo_work_phone">工作电话：</string>
 
@@ -889,34 +748,23 @@
     <string name="contactinfo_user_pictures">用户图片</string>
     <string name="contactinfo_status_message">状态信息</string>
 
-    <!-- Notification strings (do not change; getI18NString(NotificationSettings.NOTICE_PREFIX + eventType))-->
+    <!-- Notification strings -->
     <string name="notificationconfig_event_BusyCall">通话忙</string>
-    <string name="notificationconfig_event_BusyCall_description">忙线说明</string>
     <string name="notificationconfig_event_CallSaved">通话已保存</string>
     <string name="notificationconfig_event_CallSecurityError">调用安全错误</string>
-    <string name="notificationconfig_event_CallSecurityError_description">调用安全错误描述</string>
     <string name="notificationconfig_event_CallSecurityOn">调用安全性</string>
-    <string name="notificationconfig_event_CallSecurityOn_description">调用安全描述</string>
     <string name="notificationconfig_event_Dialing">拨号</string>
-    <string name="notificationconfig_event_Dialing_description">拨号说明</string>
     <string name="notificationconfig_event_HangUp">挂断</string>
-    <string name="notificationconfig_event_HangUp_description">挂机说明</string>
     <string name="notificationconfig_event_IncomingCall">来电</string>
-    <string name="notificationconfig_event_IncomingCall_description">来电说明。</string>
     <string name="notificationconfig_event_IncomingFile">传入文件</string>
     <string name="notificationconfig_event_IncomingInvitation">传入邀请</string>
     <string name="notificationconfig_event_IncomingMessage">传入信息</string>
-    <string name="notificationconfig_event_IncomingMessage_description">传入信息描述</string>
     <string name="notificationconfig_event_LogFilesArchived">存档的日志文件</string>
     <string name="notificationconfig_event_MissedCall">未接来电</string>
     <string name="notificationconfig_event_NetworkNotifications">网络通知</string>
-    <string name="notificationconfig_event_NetworkNotifications_description">网络通知描述</string>
     <string name="notificationconfig_event_ProactiveNotification">输入通知</string>
-    <string name="notificationconfig_event_ProactiveNotification_description">主动聊天状态通知描述</string>
     <string name="notificationconfig_event_OutgoingCall">去电</string>
-    <string name="notificationconfig_event_OutgoingCall_description">去电说明</string>
     <string name="notificationconfig_event_SecurityMessage">安全信息</string>
-    <string name="notificationconfig_event_SecurityMessage_description">安全信息描述</string>
     <string name="notificationconfig_notification_sound">通知设备上的声音</string>
     <string name="notificationconfig_playback_sound">播放设备上的声音</string>
     <string name="notificationconfig_popup_notification">弹出通知</string>
@@ -931,13 +779,10 @@
     <string name="media_configform_audio_device_config_changed">音频设备配置已更改</string>
     <string name="media_configform_audio_device_config_management_click">点击此处进行设备管理</string>
     <string name="media_configform_preview">预览</string>
-    <string name="media_security_checksum_mismatch"><html>内部 ZRTP 数据包校验和不匹配。<br/>如果您经常看到此信息，这可能意味着拒绝服务攻击！</html></string>
-    <string name="media_security_data_send_failed"><html>发送加密数据失败。互联网数据连接或对等端已关闭。<br/><b>您的通话不安全</b><br/>错误代码：%1$s</html></string>
-    <string name="imedia_security_retry_rate_exceeded"><html>安全协商期间重试次数过多。这可能意味着对方有网络连接问题。<br/><b>您的通话不安全</b><br/>错误代码：%1$s</html></string>
+    <string name="media_security_checksum_mismatch"><html>内部 ZRTP 数据包校验和不匹配。<br />如果您经常看到此信息，这可能意味着拒绝服务攻击！</html></string>
+    <string name="media_security_data_send_failed"><html>发送加密数据失败。互联网数据连接或对等端已关闭。<br /><b>您的通话不安全</b><br />错误代码：%1$s</html></string>
+    <string name="imedia_security_retry_rate_exceeded"><html>安全协商期间重试次数过多。这可能意味着对方有网络连接问题。<br /><b>您的通话不安全</b><br />错误代码：%1$s</html></string>
     <string name="media_security_internal_protocol_error">&lt;html&gt;出现内部协议错误。&lt;br/&gt;&lt;b&gt;你的调用不安全&lt;/b&gt;&lt;br/&gt;错误代码：%1$s&lt;/html &gt;</string>
-    <string name="media_security_off">关闭通话加密支持</string>
-    <string name="media_security_on">调用加密支持</string>
-    <string name="media_security_severe_generic_message">&lt;html&gt;检测到严重的安全问题。&lt;br/&gt;&lt;b&gt;你的通话不安全&lt;/b&gt;&lt;br/&gt;错误代码：%1$s&lt;/html&gt;</string>
     <string name="media_security_warning_no_rs_match">&lt;html&gt;没有可用的保留共享秘密。&lt;br/&gt;&lt;b&gt;建议使用 SAS 验证&lt;/b&gt;&lt;/html&gt;</string>
     <string name="media_security_warning_no_expected_rs_match">&lt;html&gt;缺少预期的保留共享机密。&lt;br/&gt;&lt;b&gt;需要 SAS 验证&lt;/b&gt;&lt;br/&gt;如果 SAS 代码不匹配，则挂断 然后重试&lt;/html&gt;</string>
     <string name="media_security_zrtp_generic_message">&lt;html&gt;检测到严重的 ZRTP 问题。&lt;br/&gt;&lt;b&gt;您的通话不安全&lt;/b&gt;&lt;br/&gt;错误代码：%1$s&lt;/html&gt;</string>
@@ -963,7 +808,6 @@
     <string name="omemo_send_error">信息发送失败。请在更正所有错误后重试：%1$s</string>
     <string name="omemo_menu_unauthenticated">OMEMO 未认证</string>
     <string name="omemo_menu_untrusted">OMEMO 不受信任</string>
-    <string name="omemo_rebuild_session">重建丢失的新会话：%1$s</string>
     <string name="omemo_purge_inactive_device_error">无法删除不活动的 omemo 设备：%1$s。</string>
 
     <!-- Account proxy settings -->
@@ -971,7 +815,6 @@
     <string name="settings_bosh_proxy_summary">通过 BOSH/Proxy 为帐户设置连接</string>
     <string name="bosh_proxy_url_null">BOSH URL 字段内容不能为空</string>
     <string name="bosh_proxy_host_port_null">代理主机和端口字段内容不能为空</string>
-
     <string name="bosh_proxy_type">类型：</string>
     <string name="bosh_proxy_url">BOSH 网址：</string>
     <string name="bosh_proxy_use_http">使用 HTTP 代理</string>
@@ -979,13 +822,7 @@
     <string name="bosh_proxy_port">代理端口：</string>
 
     <!-- Provisioning Plugin-->
-    <string name="provisioning_auto">自动发现配置 URI</string>
-    <string name="provisioning_bonjour">卓悦</string>
-    <string name="provisioning_clipboard_failed">复制 UUID 到剪贴板失败</string>
-    <string name="provisioning_copy_to_clipboard">复制 UUID 到剪贴板</string>
     <string name="provisioning_credentials">最后存储的配置凭证</string>
-    <string name="provisioning_enable">启用配置</string>
-    <string name="provisioning_exit_on_failed">如果配置失败则退出应用</string>
     <string name="provisioning_forget_password">忘记密码</string>
     <string name="provisioning_manual">手动指定配置 URI</string>
     <string name="provisioning_method">配置方法</string>
@@ -994,40 +831,9 @@
     <string name="provisioning">供应</string>
     <string name="provisioning_summary">配置供应设置</string>
     <string name="provisioning_remove_credentials_message">您确定要删除配置密码吗？</string>
-    <string name="provisioning_restart_alert">请注意，您的更改只会在您下次开始通话时生效！</string>
 
     <!-- DNS config -->
     <string name="settings_dnssec_dane">SSL/DNSSEC/DANE 安全</string>
-    <string name="settings_dns">DNS</string>
-    <string name="settings_dns_summary">配置 DNS 设置</string>
-    <string name="dnsconfig_dnssec">DNS 安全 (DNSSEC)</string>
-    <string name="dnsconfig_dnssec_domain_name">域</string>
-    <string name="dnsconfig_dnssec_enable_failed">状态更改失败</string>
-    <string name="dnsconfig_dnssec_enable_failed_message">更改 DNSSEC 启用状态失败。</string>
-    <string name="dnsconfig_dnssec_mode">行为</string>
-    <string name="dnsconfig_dnssec_restart_alert">&lt;html&gt;请注意，启用或禁用 DNSSEC 会禁用并行解析器，并且只会在您下次启动 aTalk 时生效。&lt;/html&gt;</string>
-    <string name="dnsconfig_dnssec_title">备份解析器</string>
-    <string name="dnsconfig_dnssec_check_absolute">将所有域名视为绝对域名</string>
-    <string name="dnsconfig_dnssec_check_enable">启用 DNSSEC 解析器</string>
-    <string name="dnsconfig_dnssec_label_default">默认行为</string>
-    <string name="dnsconfig_dnssec_label_name_servers">自定义名称服务器</string>
-    <string name="dnsconfig_dnssec_label_name_servers_hint">&lt;html&gt;多个服务器可以用逗号分隔，例如 149.20.64.20、149.20.64.21（OARC 的开放式 DNSSEC 验证解析器）&lt;/html&gt;</string>
-
-    <string name="dns_insecure_answer_title">DNSSEC 失败</string>
-    <string name="dns_insecure_answer_message_insecure">%1$s 的 DNS 应答不安全。</string>
-    <string name="dns_insecure_answer_message_reason">%1$s 的 DNS 应答不安全。\n原因：%2$s</string>
-    <string name="dns_dnssec_advanced_options">显示高级选项</string>
-    <string name="dns_dnssec_advanced_reason_invalid">&lt;html&gt;DNSSEC 签名区域 %1$s 返回了无效数据。&lt;br/&gt;%2$s&lt;/html&gt;</string>
-    <string name="dns_dnssec_advanced_reason_unsigned">%1$s 对 %2$s 的查询未签名。</string>
-    <string name="dns_dnssec_warning">&lt;html&gt;&lt;div width=600&gt; %1$s 已尝试连接到位于的 &lt;b&gt;%2$s&lt;&lt;/b&gt;服务器，
-     这是一个具有称为 DNSSEC 的强大保护的域。%1$s 获取自 DNS
-     服务器的信息与 DNSSEC 提供的有关此域的信息不一致。&lt;br/&gt;&lt;br/&gt;&lt;b&gt;
-     除非在 %2$s 处犯了非常严重的错误，否则这不应该发生。因此，这是一个非常强烈的迹象，表明某事是
-     您的网络连接的可信度严重错误。&lt;/b&gt;&amp;lt;br/&amp;gt;&amp;lt;br/&amp;gt;
-     如果您使用的是其他人的互联网连接（如 WiFi 热点），或者如果有特殊情况让您不信任
-     您的常规互联网提供商，我们强烈建议您立即停止使用它并寻找替代的互联网接入点。
-     当您安全地连接到另一个网络时，问题应该会自动解决。如果不是这种情况，请联系您的
-     服务提供商通知他们有关该问题。&lt;/div&gt;&lt;/html&gt;</string>
 
     <!-- SSL Certificates -->
     <string name="settings_ssl_certificate">SSL 证书</string>
@@ -1051,13 +857,10 @@
     <string name="settings_not_set">（未设置）</string>
 
     <!-- Encoding settings -->
-    <string name="enc_audio_title">音频编码</string>
     <string name="enc_override_global">覆盖全局</string>
-    <string name="enc_video_title">视频编码</string>
 
     <!-- Security protocols dialog -->
     <string name="none">无</string>
-    <string name="sec_encryption">加密</string>
     <string name="sec_protocols_title">安全协议</string>
     <string name="sec_protocols_message">请选择所需的协议顺序</string>
     <string name="discard">丢弃</string>
@@ -1097,7 +900,6 @@
     <string name="video_enc_global_override_summary">为此帐户覆盖全局定义的视频格式</string>
 
     <!-- Jabber preferences -->
-    <string name="jbr_auto_sign_in">启动时连接</string>
     <string name="jbr_auto_stun_discovery">自动发现 STUN/TURN 服务器</string>
     <string name="jbr_connection_summary">设置连接细节…</string>
     <string name="jbr_connection">连接设置</string>
@@ -1114,7 +916,6 @@
     <string name="jbr_jingle_list_summary">用户定义的附加 Jingle 节点以供使用</string>
     <string name="jbr_jingle_nodes">Jingle 节点</string>
     <string name="jbr_jingle_use">使用 jingle 节点</string>
-    <string name="jbr_keep_alive">保持活力</string>
     <string name="jbr_keep_alive_enable">启用保活选项</string>
     <string name="jbr_keep_alive_summary">如果遇到频繁的移动网络断开连接则启用</string>
     <string name="jbr_tls_ver_min">最低 TLS 版本</string>
@@ -1144,7 +945,6 @@
     <string name="jbr_telephony_summary">配置电话选项…</string>
     <string name="jbr_use_default_stun">使用 Jitsi STUN 服务器（回退）</string>
     <string name="jbr_use_ice">使用 ICE</string>
-    <string name="jbr_use_google_ice">使用 Google 的 Jingle/ICE（实验性）</string>
     <string name="jbr_use_upnp">使用 UPnP</string>
     <string name="jbr_user_id">用户 ID</string>
     <string name="jbr_user_name_password">用户名和密码</string>
@@ -1156,8 +956,7 @@
     <string name="recipient_error_non_ascii">目前不支持特殊字符！</string>
     <string name="domain_not_in_roster">指定的电话域\'%1$s\'不是联系人列表的成员</string>
     <string name="not_in_call_group">%1$s 不属于定义的调用群组</string>
-    <string name="jingle_not_supported">%1$s\n不支持 Jingle 协议</string>
-    <string name="recipient_error_parse_failed">地址解析错误！</string>
+    <string name="disco_info_failed">未找到远程服务器，或者 %1$s 不支持 Jingle 协议</string>
     <string name="unknown_recipient"><![CDATA[<Unknown Recipient>]]></string>
 
     <!-- General settings -->
@@ -1173,9 +972,6 @@
     <string name="settings_messaging">信息</string>
 
     <!-- Group messages in one window -->
-    <string name="settings_multichat_off">每个对话的单独窗口</string>
-    <string name="settings_multichat_on">一窗群聊信息</string>
-    <string name="settings_multichat_window">多聊天窗口</string>
 
     <!-- Log chat history -->
     <string name="settings_history_log_off">禁用聊天记录</string>
@@ -1209,7 +1005,6 @@
 
     <!-- Bring chat window to front(not sure if this makes sense on Android, so omitted) -->
     <!-- Use task bar/dock alerts on incoming calls and chats -->
-    <string name="settings_chat_notifications">显示状态栏通知</string>
 
     <!-- Leave chat rooms when closing window(omitted on Android for now) -->
 
@@ -1220,7 +1015,6 @@
     <string name="settings_notifications">通知</string>
 
     <!-- Popup notifications type -->
-    <string name="settings_auto_update_check_enable">启用自动软件更新检查</string>
     <string name="settings_popup_handler">弹出通知类型</string>
 
     <string name="pref_heads_up_notifications">提示通知</string>
@@ -1228,7 +1022,6 @@
 
     <!-- Status bar notifications handler -->
     <string name="popup_auto">自动</string>
-    <string name="popup_status_bar">状态栏通知</string>
 
     <!-- Events -->
     <string name="settings_event_summary">配置个别通知</string>
@@ -1267,11 +1060,9 @@
     <string name="tts_enable">启用文本 ➡ 言语</string>
     <string name="tts_synthesis">输入语音或合成文本并保存到文件：</string>
     <string name="tts_voice">默认 TTS 语音：</string>
-
     <string name="loading_wait">加载中，请稍候…</string>
 
     <!-- Call settings -->
-    <string name="call">调用</string>
     <string name="media_call">媒体通话</string>
 
     <!-- Audio settings -->
@@ -1294,10 +1085,6 @@
 
     <!-- Video settings -->
     <string name="video">视频</string>
-
-    <!-- Video system -->
-    <string name="settings_system_android_camera">安卓相机</string>
-    <string name="settings_system_media_recorder">媒体记录器</string>
 
     <!-- Camera used -->
     <string name="settings_camera">相机</string>
@@ -1340,6 +1127,7 @@
     <string name="omemo2_optout_reason">OMEMO 聊天退出。\n抱歉，出于合规性原因，我需要永久保存我们对话的服务器端记录。</string>
     <string name="omemo2_subscription_failed">订阅 OMEMO 参数包和设备列表发布节点失败！</string>
     <string name="omemo2_summary">支持 XEP-0384 OMEMO 元素命名空间：\'urn:xmpp:omemo:2\'</string>
+
     <!-- OMEMO device screen -->
     <string name="omemo_blind_trust_before_verification">验证前盲目信任</string>
     <string name="omemo_blind_trust_before_verification_summary">自动信任之前未验证过的联系人的所有新设备； 当已验证的联系人添加新设备时提示手动确认。</string>
@@ -1385,7 +1173,6 @@
 
     <string name="crypto_fingerprint_status">已验证：%1$s</string>
     <string name="crypto_no_key_present">没有密钥存在</string>
-
     <string name="crypto_fingerprint_copy">指纹已复制到剪贴板！</string>
     <string name="crypto_omemo_distrust_messaging_stop">停止向好友发送 OMEMO 信息：%1$s</string>
     <string name="crypto_omemo_trust_messaging_resume">继续向好友发送 OMEMO 信息：%1$s</string>
@@ -1429,7 +1216,7 @@
     <string name="silk_fec_sat">语音活动阈值 (0–1)</string>
     <string name="silk_fec_advertise">在 SDP 中通告 FEC 支持</string>
 
-    <!-- Android Battery Usage Optimization -->
+    <!-- Android Battery Usage Optimization and Full Screen Alert -->
     <string name="battery_optimization">电池优化</string>
     <string name="battery_optimization_summary">如果设备开启了电池使用优化功能，可能会导致通知延迟或信息丢失。\n\n建议您针对 aTalk 禁用此优化功能。</string>
 
@@ -1450,7 +1237,6 @@
     <string name="permission_video">照片和视频</string>
     <string name="permission_storage">存储空间</string>
     <string name="permission_hint">为了应用程序的最佳性能和完整的功能支持，aTalk 需要您授予以下服务的权限。没有它们，aTalk 可能无法工作或出现意外行为！</string>
-
     <string name="permission_denied">拒绝</string>
     <string name="permission_granted">已授权</string>
     <string name="permission_denied_permanently">永久拒绝</string>

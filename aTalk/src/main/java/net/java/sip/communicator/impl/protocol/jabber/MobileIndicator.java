@@ -110,7 +110,7 @@ public class MobileIndicator implements RegistrationStateChangeListener, UserCap
         int highestPriority = Integer.MIN_VALUE;
         List<ContactResource> highestPriorityResources = new ArrayList<>();
 
-        Collection<ContactResource> resources = contact.getResources();
+        Collection<ContactResource> resources = contact.getContactResources();
         // sometimes volatile contacts do not have resources
         if (resources == null)
             return;

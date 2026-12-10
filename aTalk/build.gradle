@@ -41,6 +41,7 @@ configurations.implementation {
     exclude group: "org.igniterealtime.smack", module: "smack-extensions"
     exclude group: "org.igniterealtime.smack", module: "smack-experimental"
     exclude group: "org.igniterealtime.smack", module: "smack-omemo"
+    // exclude group: 'org.igniterealtime.jbosh', module: 'jbosh'
 
     // Exclude the redundant variants from pulling into the project
     exclude group: 'xpp3', module: 'xpp3'
@@ -62,8 +63,8 @@ android {
         namespace = 'org.atalk.android'
         applicationId = 'org.atalk.android'
 
-        versionCode 605020
-        versionName "6.5.2"
+        versionCode 606000
+        versionName "6.6.0"
 
         minSdkVersion rootProject.minSdk
         targetSdkVersion rootProject.compileSdk
@@ -84,6 +85,7 @@ android {
         }
     }
     ndkVersion = '28.2.13676358'
+    useLibrary 'org.apache.http.legacy'
 
     /*
      * Is OK for release version, but when build for debug it throws the following message and hangs aTalk:
@@ -130,16 +132,17 @@ android {
 
     buildTypes {
         release {
-            // cannot enable for aTalk string resource as not all usages are per android style
-            shrinkResources = false
-            // too many missing references when enable
-            minifyEnabled = false
+            // AGP 9.3: Enables code shrinking, obfuscation, and optimization
+            // minifyEnabled = true
+            // shrinkResources = false
+            optimization { enable = true }
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
 
         debug {
             debuggable = true
-            minifyEnabled = false
+            optimization { enable = true }
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
 
@@ -236,8 +239,8 @@ dependencies {
     }
     implementation 'com.karumi:dexter:6.2.3'
 
-    annotationProcessor 'com.github.bumptech.glide:compiler:5.0.9'
-    implementation 'com.github.bumptech.glide:glide:5.0.9'
+    annotationProcessor 'com.github.bumptech.glide:compiler:5.0.10'
+    implementation 'com.github.bumptech.glide:glide:5.0.10'
     implementation 'com.github.seancfoley:ipaddress:5.6.2'
     implementation 'com.github.evgenyneu:js-evaluator-for-android:v6.0.0'
 
@@ -245,7 +248,7 @@ dependencies {
     implementation 'com.google.android.material:material:1.14.0'
 
     implementation 'com.splitwise:tokenautocomplete:4.0.0-beta05'
-    implementation 'com.squareup.okhttp3:okhttp:5.5.0'
+    implementation 'com.squareup.okhttp3:okhttp:5.5.1'
     implementation 'de.cketti.library.changelog:ckchangelog:1.2.2'
     // implementation 'com.github.cketti:ckchangelog-core:2.0.0-beta02'
 
@@ -254,7 +257,7 @@ dependencies {
 
     // commons-codec:1.16.x not compatible with Note10, crashes with No static method isEmpty([B)Z in class org/apache/commons/codec/binary/BinaryCodec;
     // or its super classes (declaration of 'org.apache.commons.codec.binary.BinaryCodec' appears in /system/framework/org.apache.http.legacy.jar)
-    implementation 'commons-codec:commons-codec:1.22.1'
+    implementation 'commons-codec:commons-codec:1.23.0'
     implementation 'org.apache.commons:commons-text:1.15.0'
     implementation 'org.apache.james:apache-mime4j-core:0.8.15'
     implementation 'org.bitlet:weupnp:0.1.4'
@@ -270,18 +273,18 @@ dependencies {
 
     // Need to add android.jetifier.ignorelist in gradle.properties when using 1.83
     // see https://issuetracker.google.com/issues/294342862
-    implementation 'org.bouncycastle:bcpg-jdk18on:1.86'   // zrtp
-    implementation 'org.bouncycastle:bcpkix-jdk18on:1.86' // CertificateServiceImpl jcajce
-    // implementation 'org.bouncycastle:bcprov-jdk18on:1.81' // SHA3-256 - auto included.
-    implementation 'org.bouncycastle:bctls-jdk18on:1.86.1'  // dtls-srtp
+    implementation 'org.bouncycastle:bcpg-jdk18on:1.87'   // zrtp
+    implementation 'org.bouncycastle:bcpkix-jdk18on:1.87' // CertificateServiceImpl jcajce
+    implementation 'org.bouncycastle:bcprov-jdk18on:1.87' // SHA3-256 - auto included.
+    implementation 'org.bouncycastle:bctls-jdk18on:1.87'  // dtls-srtp
 
     // For debug and tracing for bouncycastle - AS allows direct copy and replacement of bc source for debug
 //    implementation jarjar.repackage {
-//        from('org.bouncycastle:bctls-jdk18on:1.79') {
+//        from('org.bouncycastle:bctls-jdk18on:1.87') {
 //            transitive = false
 //        }
 //        destinationDir new File("${projectDir}/libs")
-//        destinationName "bctls-jdk18on-1.79.jar"
+//        destinationName "bctls-jdk18on-1.87.jar"
 //
 //        classDelete 'org.bouncycastle.tls.DTLSServerProtocol**'
 //        classDelete 'org.bouncycastle.tls.DTLSClientProtocol**'
@@ -295,12 +298,13 @@ dependencies {
     implementation 'org.jitsi:zrtp4j-light:4.1.3'
 
     // Required for provisioning discovery
-    implementation 'org.jmdns:jmdns:3.6.3'
+    implementation 'org.jmdns:jmdns:3.6.5'
     implementation 'org.opentelecoms.sdp:sdp-api:1.0'
+    //noinspection DuplicatePlatformClasses
+    implementation 'commons-logging:commons-logging:1.4.0' // required by BOSH with optimization
 
+    // implementation "org.igniterealtime.jbosh:jbosh:0.9.2"
     implementation "org.igniterealtime.smack:smack-android-extensions:$smackVersion"
-    implementation "org.igniterealtime.jbosh:jbosh:0.9.2"
-
     implementation "org.igniterealtime.smack:smack-bosh:$smackVersion"
     implementation "org.igniterealtime.smack:smack-core:$smackVersion"
     // implementation "org.igniterealtime.smack:smack-experimental:$smackVersion"
@@ -323,8 +327,8 @@ dependencies {
 
     implementation 'org.whispersystems:signal-protocol-java:2.8.1'
 
-    implementation 'com.google.code.gson:gson:2.14.0'
-    implementation 'org.projectlombok:lombok:1.18.48'
+    implementation 'com.google.code.gson:gson:2.15.0'
+    compileOnly 'org.projectlombok:lombok:1.18.48'
     // implementation 'net.clojars.dulouser:libretranslate-java:1.0.7'
     // implementation "space.dynomake:libretranslate-java:1.0.9" // inaccessible
     // implementation 'com.github.stokito:libretranslate-java:v1.2.2'
@@ -337,7 +341,7 @@ dependencies {
     }
 
     // playStore version use google map services
-    playstoreImplementation "com.google.android.gms:play-services-maps:20.0.0"
+    playstoreImplementation "com.google.android.gms:play-services-maps:20.1.0"
     playstoreImplementation "com.google.android.gms:play-services-panorama:17.1.0"
     // playstoreImplementation "com.google.android.gms:play-services-location:21.3.0"
 
@@ -357,10 +361,12 @@ dependencies {
 
         // remove extracted modules for changes
         classDelete 'net.sf.fmj.media.RegistryDefaults'
+        classDelete 'net.sf.fmj.media.rtp.BufferControlImpl**'
         classDelete 'javax.media.format.RGBFormat'
         classDelete 'javax.media.format.VideoFormat'
         classDelete 'javax.media.format.YUVFormat'
         classDelete 'javax.media.Manager**'
+        classDelete 'javax.media.PackageManager**'
         classDelete 'javax.media.Player'
     }
 
@@ -416,6 +422,16 @@ dependencies {
         // throw SocketNotFoundException instead of IllegalArgumentException in sendMessage()
         classDelete 'org.ice4j.stack.NetAccessManager**'
     }
+
+    // smack jbosh
+//    implementation jarjar.repackage("jbosh-0.9.2.jar") {
+//        from("org.igniterealtime.jbosh:jbosh:0.9.2") {
+//            transitive = false
+//        }
+//
+//        // Fix jbosh-Bosh phrase error on http error
+//        classDelete 'org.igniterealtime.jbosh.ApacheHTTPResponse**'
+//    }
 
     // smack-experimental
     implementation jarjar.repackage("smack-experimental-${smackVersion}.jar") {

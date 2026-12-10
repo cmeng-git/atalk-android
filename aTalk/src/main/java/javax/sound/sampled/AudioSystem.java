@@ -3,8 +3,7 @@ package javax.sound.sampled;
 import java.io.IOException;
 import java.net.URL;
 
-public class AudioSystem
-{
+public class AudioSystem {
     /**
      * An integer that stands for an unknown numeric value.
      * This value is appropriate only for signed quantities that do not
@@ -20,25 +19,22 @@ public class AudioSystem
      * Obtains an audio input stream from the URL provided.  The URL must
      * point to valid audio file data.
      *
-     * @param url
-     *         the URL for which the <code>AudioInputStream</code> should be
-     *         constructed
+     * @param url the URL for which the <code>AudioInputStream</code> should be
+     * constructed
+     *
      * @return an <code>AudioInputStream</code> object based on the audio file data pointed
      * to by the URL
-     * @throws UnsupportedAudioFileException
-     *         if the URL does not point to valid audio
-     *         file data recognized by the system
-     * @throws IOException
-     *         if an I/O exception occurs
+     *
+     * @throws UnsupportedAudioFileException if the URL does not point to valid audio
+     * file data recognized by the system
+     * @throws IOException if an I/O exception occurs
      */
     public static AudioInputStream getAudioInputStream(URL url)
-            throws UnsupportedAudioFileException, IOException
-    {
+            throws UnsupportedAudioFileException, IOException {
         return null;
     }
 
-    public static AudioFormat[] getTargetFormats(AudioFormat.Encoding targetEncoding, AudioFormat sourceFormat)
-    {
+    public static AudioFormat[] getTargetFormats(AudioFormat.Encoding targetEncoding, AudioFormat sourceFormat) {
         return new AudioFormat[0];
     }
 }

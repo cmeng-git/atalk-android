@@ -5,9 +5,6 @@
  */
 package org.atalk.impl.neomedia.codec;
 
-import org.atalk.impl.timberlog.TimberLog;
-import org.atalk.impl.neomedia.MediaServiceImpl;
-
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.Collection;
@@ -21,6 +18,9 @@ import javax.media.Multiplexer;
 import javax.media.PackageManager;
 import javax.media.PlugInManager;
 
+import org.atalk.impl.neomedia.MediaServiceImpl;
+import org.atalk.impl.timberlog.TimberLog;
+
 import timber.log.Timber;
 
 /**
@@ -31,8 +31,7 @@ import timber.log.Timber;
  * @author Boris Grozev
  * @author Eng Chong Meng
  */
-public class FMJPlugInConfiguration
-{
+public class FMJPlugInConfiguration {
     /**
      * Whether the custom codecs have been registered with FMJ.
      */
@@ -96,21 +95,12 @@ public class FMJPlugInConfiguration
      * therefore only be used when ffmpeg is enabled.
      */
     private static final String[] CUSTOM_CODECS_FFMPEG = {
-            // MP3 - cmeng (not working)
-            // "org.atalk.impl.neomedia.codec.audio.mp3.JNIEncoder",
-
             // h264
             "org.atalk.impl.neomedia.codec.video.h264.DePacketizer",
             "org.atalk.impl.neomedia.codec.video.h264.JNIDecoder",
             "org.atalk.impl.neomedia.codec.video.h264.JNIEncoder",
             "org.atalk.impl.neomedia.codec.video.h264.Packetizer",
-            "org.atalk.impl.neomedia.codec.video.SwScale",
-
-            // Adaptive Multi-Rate Wideband (AMR-WB) - codec libraries not included in ffmpeg build.
-            // "org.atalk.impl.neomedia.codec.audio.amrwb.DePacketizer",
-            // "org.atalk.impl.neomedia.codec.audio.amrwb.JNIDecoder",
-            // "org.atalk.impl.neomedia.codec.audio.amrwb.JNIEncoder",
-            //  "org.atalk.impl.neomedia.codec.audio.amrwb.Packetizer",
+            "org.atalk.impl.neomedia.codec.video.SwScale"
     };
 
     /**
@@ -137,10 +127,9 @@ public class FMJPlugInConfiguration
     /**
      * Register in JMF the custom codecs we provide
      *
-     * @param enableFfmpeg whether codecs which depend of ffmpeg should be registered.
+     * @param enableFfmpeg whether codecs which depend on ffmpeg should be registered.
      */
-    public static void registerCustomCodecs(boolean enableFfmpeg)
-    {
+    public static void registerCustomCodecs(boolean enableFfmpeg) {
         if (codecsRegistered)
             return;
 
@@ -151,14 +140,14 @@ public class FMJPlugInConfiguration
         boolean commit = false;
 
         // Remove JavaRGBToYUV.
-        PlugInManager.removePlugIn("com.sun.media.codec.video.colorspace.JavaRGBToYUV", PlugInManager.CODEC);
+        boolean removed = PlugInManager.removePlugIn("com.sun.media.codec.video.colorspace.JavaRGBToYUV", PlugInManager.CODEC);
         PlugInManager.removePlugIn("com.sun.media.codec.video.colorspace.JavaRGBConverter", PlugInManager.CODEC);
         PlugInManager.removePlugIn("com.sun.media.codec.video.colorspace.RGBScaler", PlugInManager.CODEC);
 
         // Remove JMF's GSM codec. As working only on some OS.
         String gsmCodecPackage = "com.ibm.media.codec.audio.gsm.";
 
-        String[] gsmCodecClasses = new String[]{
+        String[] gsmCodecClasses = new String[] {
                 "JavaDecoder",
                 "JavaDecoder_ms",
                 "JavaEncoder",
@@ -207,7 +196,8 @@ public class FMJPlugInConfiguration
 
                     Timber.log(TimberLog.FINER, "Codec %s is successfully registered", className);
                     // Timber.d("Codec %s is successfully registered", className);
-                } catch (Throwable ex) {
+                }
+                catch (Throwable ex) {
                     Timber.w("Codec %s is NOT successfully registered: %s", className, ex.getMessage());
                 }
             }
@@ -237,7 +227,8 @@ public class FMJPlugInConfiguration
         if (commit && !MediaServiceImpl.isJmfRegistryDisableLoad()) {
             try {
                 PlugInManager.commit();
-            } catch (IOException ex) {
+            }
+            catch (IOException ex) {
                 Timber.e(ex, "Cannot commit to PlugInManager");
             }
         }
@@ -247,8 +238,7 @@ public class FMJPlugInConfiguration
     /**
      * Register in JMF the custom packages we provide
      */
-    public static void registerCustomPackages()
-    {
+    public static void registerCustomPackages() {
         if (packagesRegistered)
             return;
 
@@ -260,7 +250,7 @@ public class FMJPlugInConfiguration
             String customPackage = CUSTOM_PACKAGES[i];
 
             /*
-             * Linear search in a loop but it doesn't have to scale since the list is always short.
+             * Linear search in a loop, but it doesn't have to scale since the list is always short.
              */
             if (!packages.contains(customPackage)) {
                 packages.add(0, customPackage);
@@ -278,8 +268,7 @@ public class FMJPlugInConfiguration
      * Registers custom libjitsi <code>Multiplexer</code> implementations.
      */
     @SuppressWarnings("unchecked")
-    public static void registerCustomMultiplexers()
-    {
+    public static void registerCustomMultiplexers() {
         if (multiplexersRegistered)
             return;
 
@@ -307,7 +296,8 @@ public class FMJPlugInConfiguration
                         PlugInManager.MULTIPLEXER);
                 Timber.log(TimberLog.FINER, "Codec %s is successfully registered", className);
 
-            } catch (Throwable ex) {
+            }
+            catch (Throwable ex) {
                 Timber.w("Codec %s is NOT successfully registered: %s", className, ex.getMessage());
                 registered = false;
             }
@@ -317,7 +307,8 @@ public class FMJPlugInConfiguration
         if (commit && !MediaServiceImpl.isJmfRegistryDisableLoad()) {
             try {
                 PlugInManager.commit();
-            } catch (IOException ex) {
+            }
+            catch (IOException ex) {
                 Timber.e(ex, "Cannot commit to PlugInManager");
             }
         }

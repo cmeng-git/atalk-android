@@ -8,6 +8,8 @@ package org.atalk.android.gui.contactlist.model;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 
+import androidx.appcompat.content.res.AppCompatResources;
+
 import java.util.Iterator;
 
 import net.java.sip.communicator.service.contactlist.MetaContact;
@@ -62,12 +64,12 @@ public class MetaContactRenderer implements UIContactRenderer {
     }
 
     @Override
-    public Drawable getAvatarImage(Object contactImpl) {
-        return getAvatarDrawable((MetaContact) contactImpl);
+    public byte[] getAvatarImage(Object contactImpl) {
+        return getAvatarImage((MetaContact) contactImpl);
     }
 
     @Override
-    public Drawable getStatusImage(Object contactImpl) {
+    public Drawable getStatusIcon(Object contactImpl) {
         return getStatusDrawable((MetaContact) contactImpl);
     }
 
@@ -166,8 +168,8 @@ public class MetaContactRenderer implements UIContactRenderer {
      *
      * @return a <code>BitmapDrawable</code> object representing the status of the given <code>MetaContact</code>
      */
-    public static BitmapDrawable getAvatarDrawable(MetaContact metaContact) {
-        return getCachedAvatarFromBytes(metaContact.getAvatar());
+    public static byte[] getAvatarImage(MetaContact metaContact) {
+        return metaContact.getAvatar();
     }
 
     /**
@@ -203,20 +205,6 @@ public class MetaContactRenderer implements UIContactRenderer {
      * @return a <code>Drawable</code> object representing the status of the given <code>MetaContact</code>
      */
     public static Drawable getStatusDrawable(MetaContact metaContact) {
-        byte[] statusImage = getStatusImage(metaContact);
-
-        if ((statusImage != null) && (statusImage.length > 0))
-            return AppImageUtil.drawableFromBytes(statusImage);
-
-        return null;
-    }
-
-    /**
-     * Returns the array of bytes representing the status image of the given <code>MetaContact</code>.
-     *
-     * @return the array of bytes representing the status image of the given <code>MetaContact</code>
-     */
-    private static byte[] getStatusImage(MetaContact metaContact) {
         PresenceStatus status = null;
         Iterator<Contact> contactsIter = metaContact.getContacts();
         while (contactsIter.hasNext()) {
@@ -227,6 +215,6 @@ public class MetaContactRenderer implements UIContactRenderer {
             else
                 status = (contactStatus.compareTo(status) > 0) ? contactStatus : status;
         }
-        return StatusUtil.getContactStatusIcon(status);
+       return StatusUtil.getContactStatusIcon(status);
     }
 }

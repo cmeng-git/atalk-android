@@ -364,9 +364,9 @@ public class OperationSetBasicTelephonyJabberImpl
         // check if the remote client supports telephony.
         DiscoverInfo di = mPPS.getScHelper().discoverInfo(discoInfoJid);
         if (di == null) {
-            Timber.i("%s: jingle not supported?", discoInfoJid);
-            throw new OperationFailedException(aTalkApp.getResString(R.string.jingle_not_supported,
-                    discoInfoJid), OperationFailedException.NOT_SUPPORTED_OPERATION);
+            Timber.i("%s: jingle not supported?", calleeAddress);
+            throw new OperationFailedException(aTalkApp.getResString(R.string.disco_info_failed,
+                    calleeAddress), OperationFailedException.NOT_SUPPORTED_OPERATION);
         }
 
         /*
@@ -662,10 +662,15 @@ public class OperationSetBasicTelephonyJabberImpl
         String message = aTalkApp.getResString(R.string.call_error, (err != null) ? err.getCondition() : "Unknown");
         Timber.e(message);
 
-        if (getActiveCalls().hasNext()) {
-            CallPeerJabberImpl callPeer = getActiveCalls().next().getCallPeers().next();
-            if ((callPeer != null) && callPeer.getPeerJid().isParentOf(stanza.getFrom())) {
-                callPeer.setState(CallPeerState.FAILED, message);
+        Iterator<CallJabberImpl> activeCalls = getActiveCalls();
+        if (activeCalls.hasNext()) {
+            CallJabberImpl call = activeCalls.next();
+            Iterator<CallPeerJabberImpl> callPeers = call.getCallPeers();
+            if (callPeers.hasNext()) {
+                CallPeerJabberImpl callPeer = callPeers.next();
+                if ((callPeer != null) && callPeer.getPeerJid().isParentOf(stanza.getFrom())) {
+                    callPeer.setState(CallPeerState.FAILED, message);
+                }
             }
         }
     }

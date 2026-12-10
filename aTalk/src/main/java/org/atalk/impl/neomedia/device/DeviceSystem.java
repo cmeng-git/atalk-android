@@ -55,20 +55,12 @@ public abstract class DeviceSystem extends PropertyChangeNotifier {
 
     public static final String LOCATOR_PROTOCOL_ANDROIDCAMERA = "androidcamera";
 
-    public static final String LOCATOR_PROTOCOL_CIVIL = "civil";
-
-    public static final String LOCATOR_PROTOCOL_DIRECTSHOW = "directshow";
-
     public static final String LOCATOR_PROTOCOL_IMGSTREAMING = "imgstreaming";
 
     /**
      * The protocol of the <code>MediaLocator</code>s identifying <code>MediaRecorder</code> capture devices.
      */
     public static final String LOCATOR_PROTOCOL_MEDIARECORDER = "mediarecorder";
-
-    public static final String LOCATOR_PROTOCOL_QUICKTIME = "quicktime";
-
-    public static final String LOCATOR_PROTOCOL_VIDEO4LINUX2 = "video4linux2";
 
     /**
      * The list of <code>CaptureDeviceInfo</code>s representing the devices of this instance at the time
@@ -92,7 +84,7 @@ public abstract class DeviceSystem extends PropertyChangeNotifier {
      */
     protected static List<CaptureDeviceInfo> filterDeviceListByLocatorProtocol(
             List<CaptureDeviceInfo> deviceList, String locatorProtocol) {
-        if ((deviceList != null) && (deviceList.size() > 0)) {
+        if ((deviceList != null) && (!deviceList.isEmpty())) {
             Iterator<CaptureDeviceInfo> deviceListIter = deviceList.iterator();
 
             while (deviceListIter.hasNext()) {
@@ -534,17 +526,14 @@ public abstract class DeviceSystem extends PropertyChangeNotifier {
                 List<CaptureDeviceInfo> postInitializeDevices = new ArrayList<>(cdis);
 
                 if (preInitializeDevices != null) {
-                    for (Iterator<CaptureDeviceInfo> preIter = preInitializeDevices.iterator(); preIter.hasNext(); ) {
-                        if (postInitializeDevices.remove(preIter.next()))
-                            preIter.remove();
-                    }
+                    preInitializeDevices.removeIf(postInitializeDevices::remove);
                 }
                 /*
                  * Fire a PropertyChangeEvent but only if there is an actual change in the value of
                  * the property.
                  */
                 int preInitializeDeviceCount = (preInitializeDevices == null) ? 0 : preInitializeDevices.size();
-                if ((preInitializeDeviceCount != 0) || (postInitializeDevices.size() != 0)) {
+                if ((preInitializeDeviceCount != 0) || (!postInitializeDevices.isEmpty())) {
                     firePropertyChange(PROP_DEVICES, preInitializeDevices, postInitializeDevices);
                 }
             }
@@ -567,7 +556,7 @@ public abstract class DeviceSystem extends PropertyChangeNotifier {
             List<CaptureDeviceInfo> cdis = CaptureDeviceManager.getDeviceList(format);
             preInitializeDevices = new ArrayList<>(cdis);
 
-            if (cdis.size() > 0) {
+            if (!cdis.isEmpty()) {
                 boolean commit = false;
 
                 for (CaptureDeviceInfo cdi : filterDeviceListByLocatorProtocol(cdis, getLocatorProtocol())) {

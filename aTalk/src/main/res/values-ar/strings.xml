@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="accept_call_video">الرد على المكالمة بفيديو</string>
-    <string name="account_delete_on_server_unregistered">فشل حذف الحساب على الخادم، المستخدم غير مسجل!</string>
     <string name="account_delete_on_server">حذف الحساب على الخادم</string>
+    <string name="account_delete_on_server_unregistered">فشل حذف الحساب على الخادم، المستخدم غير مسجل!</string>
     <string name="account_delete_on_server_failed">فشل حذف الحساب على الخادم:\n%1$s</string>
     <string name="account_delete_on_server_successful">تم حذف الحساب على الخادم بنجاح:\n%1$s</string>
-    <string name="account_show_password">إظهار كلمة المرور</string>
     <string name="account_server_override">تجاوز إعدادات الخادم</string>
     <string name="account_ibr_on_server">تسجيل حساب جديد على الخادم</string>
     <string name="account_server_ip">IP خادم الاتصال</string>
@@ -20,27 +19,22 @@
     <string name="captcha_ibr_retry">انقر على \'موافق\' لإعادة المحاولة أو \'إلغاء\' للإنهاء</string>
 
     <string name="captcha_challenge">تحدي الكابتشا</string>
-    <string name="captcha_protected">غرفة الدردشة محمية بتحدي الكابتشا</string>
     <string name="captcha_text_empty">لا يمكن أن يكون إدخال نص الكابتشا فارغًا</string>
     <string name="captcha_verification_valid">التحقق من الكابتشا صالح</string>
     <string name="captcha_verification_failed">فشل التحقق من الكابتشا</string>
     <string name="captcha_wait_timeout">انتهت مهلة تحدي الكابتشا لغرفة الدردشة %1$s؛\nيرجى إعادة الانضمام إلى غرفة الدردشة والمحاولة مرة أخرى.</string>
 
     <string name="choose_network">اختر شبكة</string>
-    <string name="encrypt_tooltip">تشفير الدردشة</string>
     <string name="encrypt_choices">خيارات التشفير</string>
     <string name="encrypt_unencrypted">غير مشفر</string>
-    <string name="network">الشبكة</string>
     <string name="notification_setting">إعدادات الإشعارات…</string>
     <string name="open_file_no_application">لم يتم العثور على تطبيق لفتح الملف</string>
     <string name="password">كلمة المرور</string>
     <string name="password_change_on_server_failed">فشل تغيير كلمة المرور على الخادم:\n%1$s</string>
     <string name="password_change_on_server_successful">تم تغيير كلمة المرور على الخادم بنجاح!</string>
     <string name="password_">كلمة المرور:</string>
-    <string name="send_process_signal">إرسال إشارة العملية</string>
     <string name="call_info">معلومات المكالمة</string>
     <string name="call_info_zrtp">معلومات ZRTP للمكالمة</string>
-    <string name="osgi_framework_stop">إيقاف إطار عمل OSGi</string>
     <string name="save_password">حفظ كلمة المرور</string>
     <string name="system_settings">الإعدادات…</string>
     <string name="username_hint">username@example.com</string>
@@ -61,7 +55,6 @@
     <string name="attach_video">فيديو</string>
     <string name="attach_record_video">تسجيل فيديو</string>
     <string name="attach_file">مشاركة ملف</string>
-    <string name="copy">نسخ</string>
     <string name="delete">حذف</string>
     <string name="edit">تعديل</string>
     <string name="forward">إعادة توجيه…</string>
@@ -76,7 +69,6 @@
     <string name="retract_remote">تم حذف هذه الرسالة</string>
     <string name="select_all">تحديد الكل</string>
     <string name="subject">الموضوع</string>
-    <string name="settings">الإعدادات</string>
 
     <!-- Block Command -->
     <string name="contact_block_text">هل ترغب في حظر \'%1$s\' من إرسال الرسائل إليك؟</string>
@@ -99,7 +91,6 @@
     <string name="add">إضافة</string>
     <string name="add_contact">إضافة جهة اتصال</string>
     <string name="add_contact_to_list">إضافة %1$s إلى قائمة جهات الاتصال الخاصة بك</string>
-    <string name="add_contact_to">إضافة جهة اتصال إلى</string>
     <string name="add_contact_failed">فشل في إضافة جهة الاتصال بمعرف: %1$s</string>
     <string name="add_contact_error">خطأ في إضافة جهة الاتصال</string>
     <string name="add_contact_error_exist">جهة الاتصال %1$s موجودة بالفعل في قائمة جهات الاتصال الخاصة بك.</string>
@@ -111,20 +102,17 @@
     <string name="add_group_error_network">فشل في إضافة المجموعة باسم: %1$s. حدثت المشكلة بسبب فشل الشبكة. يرجى التحقق من اتصال الشبكة وإعادة المحاولة.</string>
     <string name="add_group_failed">فشل في إضافة المجموعة باسم: %1$s.</string>
     <string name="add_group_error_empty_name">يجب ألا يكون اسم المجموعة فارغًا.</string>
-    <string name="add_group_create">إنشاء مجموعة</string>
     <string name="add_group_name">أدخل اسم المجموعة</string>
     <string name="answer">الرد…</string>
     <string name="apply">تطبيق</string>
     <string name="apply_changes">تطبيق تغييرات الحساب (~60 ثانية) …</string>
     <string name="at">في</string>
     <string name="authentication_failed">فشل المصادقة لـ %1$s. كلمة المرور التي أدخلتها غير صالحة.</string>
-    <string name="authentication_requested">تم طلب المصادقة</string>
     <string name="authentication_requested_by_server">طلب خادم %1$s مصادقتك.</string>
     <string name="authentication_title">مصادقة %1$s</string>
     <string name="authorize">تفويض</string>
     <string name="authorization_accepted">قبلت جهة الاتصال طلب التفويض الخاص بك.</string>
     <string name="authorization_rejected">رفضت جهة الاتصال طلب التفويض الخاص بك.</string>
-    <string name="authorization_requested">تم طلب التفويض</string>
     <string name="authorization_request_info">تطلب جهة الاتصال %1$s تفويضك.</string>
     <string name="authorization_request">طلب التفويض</string>
     <string name="avatar_size_hint">الأيقونة الموصى بها: 64*64 (96*96 بكسل مربع كحد أقصى)</string>
@@ -155,11 +143,7 @@
     <string name="call_no_audio_device">لم يتم تهيئة جهاز صوتي.</string>
     <string name="call_no_audio_codec">لم يتم تمكين أي ترميز صوتي.</string>
     <string name="call_no_device_codec_H">الجهاز أو الترميز لم يتم تهيئته بشكل صحيح في \'الإعدادات…\'. %1$s</string>
-    <string name="call_no_device_codec_Q">هل ترغب في متابعة المكالمة؟</string>
     <string name="call_no_matching_format">لم يتم العثور على تنسيقات وسائط مطابقة مقابل العرض %1$s لاستقبال المكالمة. يرجى التحقق من إعداد الجهاز والترميز في \'الإعدادات…\'.</string>
-    <string name="call_outgoing">مكالمة صادرة</string>
-    <string name="call_outgoing_with">جارٍ إجراء مكالمة مع %1$s…</string>
-    <string name="call_via_">الاتصال عبر: %1$s</string>
     <string name="call_video">مكالمة فيديو</string>
     <string name="call_with">الاتصال مع:</string>
 
@@ -177,52 +161,29 @@
 
     <!-- ExoPlayer -->
     <string name="playback_error">لا يمكن العثور على أي محتوى وسائط للتشغيل</string>
-    <string name="playback_buffering">جارٍ التخزين المؤقت…</string>
     <string name="playback_completed">انتهى تشغيل الوسائط</string>
     <string name="playback_rate">معدل التشغيل: %1$s</string>
 
     <!-- Conference Chat -->
-    <string name="auto_join">الانضمام تلقائيًا</string>
-    <string name="change_nickname">تغيير الاسم المستعار</string>
-    <string name="change_nickname_">تغيير الاسم المستعار…</string>
-    <string name="change_nickname_error_conflict">الاسم المستعار موجود بالفعل</string>
     <string name="change_nickname_error">خطأ في تغيير الاسم المستعار لـ %1$s: %2$s</string>
-    <string name="change_nickname_label">في الحقل أدناه، يمكنك إدخال اسمك المستعار الجديد.</string>
     <string name="change_nickname_null">لا يمكن أن يكون محتوى حقل الاسم المستعار فارغًا</string>
     <string name="chatroom_change_info">تغيير معلومات غرفة الدردشة</string>
-    <string name="chatroom_change_subject">في الحقل أدناه، يمكنك إدخال الموضوع الجديد لهذه الغرفة.</string>
-    <string name="change_video_remote_quality">تغيير جودة الفيديو البعيد</string>
-    <string name="chatroom_conference_item">مؤتمر %1$s</string>
-    <string name="chatroom_conference">المؤتمرات</string>
     <string name="chatroom">غرفة الدردشة</string>
     <string name="chatroom_already_joined">لقد انضممت بالفعل إلى غرفة الدردشة %1$s.</string>
     <string name="chatroom_configuration">تكوين غرفة الدردشة</string>
-    <string name="chatroom_configuration_failed">فشل في الحصول على نموذج تكوين غرفة الدردشة %1$s.</string>
-    <string name="chatroom_configuration_forbidden">تعذر الحصول على نموذج تكوين غرفة الدردشة %1$s. يمكن فقط لمالكي غرفة الدردشة رؤية وتغيير نموذج التكوين.</string>
-    <string name="chatroom_configuration_members_edit_description">تحتوي القائمة على اليمين على المستخدمين الذين لديهم دور العضو في غرفة الدردشة هذه. عندما تكون غرفة الدردشة \'للأعضاء فقط\'، سيكون هؤلاء المستخدمون هم المسموح لهم بالانضمام.</string>
-    <string name="chatroom_configuration_members_edit_title">تعديل قائمة الأعضاء</string>
-    <string name="chatroom_configuration_submit_failed">حدث خطأ أثناء محاولة إرسال نموذج التكوين لغرفة الدردشة %1$s.</string>
-    <string name="chatroom_remove_tooltip">إزالة الغرفة المحددة من قائمة الغرف المحفوظة</string>
-    <string name="chatroom_save_tooltip">حفظ غرفة الدردشة للاستخدام المستقبلي</string>
     <string name="chatroom_send_message_forbidden">إرسال الرسائل ممنوع (تم سحب الصوت)</string>
     <string name="chatroom_user_joined">انضم إلى %1$s</string>
     <string name="chatroom_user_kicked">تم طرد من %1$s</string>
     <string name="chatroom_user_left">غادر %1$s</string>
     <string name="chatroom_user_quit">خرج من %1$s</string>
-    <string name="chatroom_name">اسم غرفة الدردشة</string>
-    <string name="chatroom_name_info">في الحقل أدناه، أدخل اسم غرفة الدردشة التي ترغب في إنشائها.</string>
     <string name="chatroom_not_exist">لم يتم العثور على الغرفة %1$s في خادم %2$s. يرجى التحقق مما إذا كان الاسم الذي كتبته صحيحًا.</string>
     <string name="chatroom_not_connected">يجب أن تكون متصلاً بالإنترنت للانضمام إلى غرفة الدردشة %1$s.</string>
     <string name="chatroom_leave_not_connected">يجب أن تكون متصلاً بالإنترنت لمغادرة غرفة الدردشة.</string>
     <string name="chatroom_not_joined">يجب أن تكون قد انضممت إلى غرفة الدردشة لإجراء المزيد من العمليات معها.</string>
-    <string name="chatroom_options">خيارات غرفة الدردشة</string>
     <string name="chatroom_required_password">طلبت غرفة الدردشة %1$s كلمة مرور.</string>
     <string name="chatroom_status_disable">تعطيل حالة الغرفة</string>
     <string name="chatroom_status_enable">تمكين حالة الغرفة</string>
     <string name="chatroom_subject_changed">تم تغيير موضوع الغرفة: \'%1$s\' =&gt; \'%2$s\'</string>
-    <string name="chatroom_nickname_changed">أصبح %1$s يُعرف الآن بـ %2$s</string>
-    <string name="clear_custom_messages">مسح الرسائل المخصصة</string>
-    <string name="close">إغلاق</string>
     <string name="close_all_active_chats">إغلاق جميع الدردشات النشطة</string>
     <string name="close_current_chat">إغلاق جلسة الدردشة الحالية</string>
     <string name="connected">متصل</string>
@@ -242,25 +203,19 @@
     <string name="contact_rename">اسم جهة الاتصال الجديد:</string>
     <string name="contact_rename_tooltip">أدخل اسم جهة الاتصال الجديد</string>
     <string name="contact_rename_title">تغيير اسم جهة الاتصال</string>
-    <string name="contacts">جهات الاتصال</string>
     <string name="contact_offline_hide">إخفاء جهات الاتصال غير المتصلة</string>
     <string name="contact_offline_show">إظهار جهات الاتصال غير المتصلة</string>
-    <string name="copy_message_text">نسخ نص الرسالة</string>
 
     <string name="create">إنشاء</string>
     <string name="create_call_failed">فشل في إنشاء المكالمة.</string>
-    <string name="create_conference_call">إنشاء مكالمة جماعية…</string>
-    <string name="create_conference_chat">إنشاء دردشة جماعية…</string>
     <string name="create_group">إنشاء مجموعة…</string>
     <string name="create_group_name_invalid">اسم مجموعة غير صالح: %1$s</string>
     <string name="create_group_name">في الحقل أدناه، أدخل اسم المجموعة التي ترغب في إنشائها.</string>
-    <string name="create_group_first_wizard">قائمة جهات الاتصال الخاصة بك لا تحتوي على أي مجموعات. يرجى إنشاء مجموعة أولاً (ملف/إنشاء مجموعة).</string>
 
     <!-- About Dialog -->
     <string name="aboutDialog_help"><a href="https://cmeng-git.github.io/atalk">المساعدة عبر الإنترنت</a></string>
     <string name="About">حول</string>
     <string name="version_">الإصدار %1$s</string>
-    <string name="help">المساعدة</string>
     <string name="check_new_version">التحقق من التحديث</string>
     <string name="show_history_log">سجلات التاريخ</string>
     <string name="online_help">المساعدة عبر الإنترنت</string>
@@ -268,17 +223,12 @@
     <!-- HTTP Authorization Request Dialog -->
     <string name="http_authorization_request">طلب تفويض HTTP</string>
     <string name="http_authorization_request_instruction">تفويض HTTP (%1$s) لـ %2$s\nرمز التحقق: %3$s\nهل تقبل هذا الطلب للحساب:\n%4$s؟\n\nتحقق من تطابق المعرف المعطى مع الموقع إذا كان متاحًا</string>
-    <string name="app_authors_fmt">المؤلفون: %1$s</string>
     <string name="app_libraries">يستخدم aTalk المكتبات الطرفية التالية: %1$s</string>
-    <string name="app_revision_fmt">معلومات المراجعة: %1$s</string>
-    <string name="app_xep">يدعم aTalk XEPs التالية: %1$s</string>
     <string name="atalk_doap">يعمل برنامج aTalk بسلاسة مع جميع خوادم XMPP تقريبًا المتوفرة على الشبكة، ولا يحده سوى ميزات الخوادم المدعومة. راجع &lt;a href="https://xmpp.org/doap/atalk.doap">atalk.doap&lt;\a> للاطلاع على قائمة معايير XEP المدعومة، وهي معايير خاصة بعملاء XMPP.</string>
     <string name="powered_by">مدعوم من atalk.org</string>
 
     <!-- PTT Chat -->
-    <string name="chat_audio_buddy_offline">الدردشة الصوتية مع مستلم غير متصل غير مسموح بها.</string>
     <string name="chat_audio_cancel">&lt; اسحب لليسار\nللإلغاء</string>
-    <string name="chat_audio_start_record">بدء التسجيل</string>
 
     <!-- GPS Location -->
     <string name="latitude">خط العرض:</string>
@@ -296,12 +246,7 @@
     <string name="follow_me_stop">إيقاف اتبعني (%1$dm) @%2$dS</string>
 
     <!-- Google Map -->
-    <string name="google_map">خريطة جوجل</string>
-    <string name="legal_info">معلومات قانونية</string>
-    <string name="play_service_not_installed">خدمات جوجل بلاي غير مثبتة على هذا الجهاز.</string>
-    <string name="split_street_view_panorama_and_map_description">يوضح كيفية إظهار بانوراما عرض الشارع والخريطة.</string>
     <string name="split_street_view_panorama_and_map_label">بانوراما عرض الشارع والخريطة</string>
-    <string name="map">الخريطة</string>
 
     <!-- Location Permissions -->
     <string name="permission_location_rationale">الوصول إلى خدمة الموقع مطلوب لتوضيح ميزة \'موقعي\'، التي تظهر موقعك الحالي على الخريطة.</string>
@@ -321,7 +266,6 @@
     <string name="refresh_store_roster">XEP-0237: قائمة الاتصال</string>
     <string name="refresh_store_omemo">XEP-0384: تشفير OMEMO</string>
 
-    <string name="unregistered_message">فشل تسجيل الدخول للاتصال بالحساب:\nاسم المستخدم: %1$s\nاسم الخادم: %2$s\nالحساب غير متصل.</string>
     <string name="video_format_not_supported">فشل في تعيين معاينة كاميرا الجهاز إلى: %1$s؛ استثناء: %2$s.</string>
     <string name="disconnected">غير متصل</string>
     <string name="disconnecting_">جارٍ قطع الاتصال بـ %1$s</string>
@@ -357,33 +301,21 @@
 
     <string name="purge">حذف</string>
     <string name="estimated_time_">الوقت المقدر: %1$s</string>
-    <string name="file">ملف</string>
     <string name="file_delivery_error">فشل في إرسال الملف المحدد. %1$s</string>
     <string name="file_does_not_exist">تعذر العثور على الملف المحدد. إما أنه تم حذفه أو نقله</string>
-    <string name="file_open_failed">فشل في فتح الملف. قد يكون تم حذفه أو نقله</string>
     <string name="file_open_no_application">لم نتمكن من العثور على التطبيق المرتبط بهذا النوع من الملفات</string>
     <string name="file_open_no_permission">ليس لديك أذونات كافية لفتح هذا الملف. يرجى التحقق من أذونات القراءة وإعادة المحاولة</string>
-    <string name="file_open_not_supported">عملية فتح الملف غير مدعومة على منصة جهازك الحالية</string>
     <string name="file_send_client_error">خطأ في العميل البعيد عند إرسال الملف: %1$s</string>
     <string name="file_send_failed">فشل في إرسال الملف: %1$s</string>
-    <string name="file_send_not_allow">لا يمكن إرسال ملف أثناء مكالمة جماعية!</string>
     <string name="file_attachment">إرسال مرفق</string>
     <string name="file_size_too_big">حجم الملف يتجاوز الحد الأقصى المسموح لهذا البروتوكول: %1$s</string>
     <string name="file_transfer_active">تمت مقاطعة نقل الملف الجاري. فقدان تتبع الحالة @ %1$s!</string>
     <string name="file_transfer_not_secure">بروتوكول نقل الملفات SI (XEP-0096) لا يدعم إرسال الملفات المشفرة!</string>
     <string name="file_transfer_not_supported">عميل جهة الاتصال أو (%1$s) الخادم لا يدعم نقل الملفات أو البروتوكولات المطلوبة</string>
 
-    <string name="finish">إنهاء</string>
-    <string name="folder_not_exist">تعذر العثور على المجلد الذي يحتوي على هذا الملف. إما أنه تم حذفه أو نقله</string>
-    <string name="folder_open_failed">فشل في فتح المجلد</string>
-    <string name="folder_open_no_permission">ليس لديك أذونات كافية لفتح هذا المجلد. يرجى التحقق من أذونات القراءة وإعادة المحاولة</string>
-    <string name="folder_open_no_application">لم نتمكن من العثور على تطبيق لفتح هذا المجلد</string>
     <string name="group_chat">دردشة جماعية</string>
-    <string name="hide">إخفاء</string>
     <string name="history">التاريخ</string>
     <string name="history_contact">التاريخ - %1$s</string>
-    <string name="history_off_for_contact">إيقاف التاريخ لهذه جهة الاتصال</string>
-    <string name="history_off_all">إيقاف التاريخ لجميع الدردشات وجهات الاتصال</string>
     <string name="history_erase_for_contact">محو تاريخ هذه جهة الاتصال</string>
     <string name="history_erase_all">محو تاريخ الدردشة لجميع جهات الاتصال</string>
     <string name="history_purge_for_contact_warning">هل أنت متأكد من أنك تريد حذف جميع الرسائل المحددة لـ %1$s؟</string>
@@ -391,7 +323,6 @@
     <string name="history_purge_count">عدد سجلات التاريخ المتأثرة: %1$s</string>
     <string name="history_purge_error">خطأ في إزالة الرسائل المخزنة محليًا لـ %1$s.</string>
     <string name="history_purge_media">حذف الوسائط من هاتفي</string>
-    <string name="history_offline_warning">أغلق وافتح جلسة الدردشة هذه لعرض رسائل MAM والرسائل غير المتصلة عندما تكون متصلاً</string>
 
     <string name="chatroom_alternate_venue">مكان بديل:</string>
     <string name="chatroom_alternate_address">يمكنك متابعة المحادثة في غرفة الدردشة التالية: %1$s</string>
@@ -403,7 +334,6 @@
     <string name="chatroom_occupant">أعضاء غرفة الدردشة</string>
     <string name="chatroom_history_erase_per">محو تاريخ غرفة الدردشة هذه</string>
     <string name="chatroom_history_erase_all">محو تاريخ جميع غرف الدردشة</string>
-    <string name="chatroom_history_off_per">إيقاف التاريخ لغرفة الدردشة هذه</string>
     <string name="chatroom_info">معلومات غرفة الدردشة</string>
     <string name="chatroom_info_name">الاسم</string>
     <string name="chatroom_info_subject">الموضوع</string>
@@ -420,10 +350,8 @@
     <string name="chatroom_info_language">اللغة</string>
     <string name="chatroom_info_ldap_group">مجموعة LDAP</string>
 
-    <string name="chatroom_create">إنشاء غرفة دردشة…</string>
     <string name="chatroom_create_error">فشل في إنشاء غرفة الدردشة لـ:\n%1$s</string>
     <string name="chatroom_create_join">إنشاء/الانضمام إلى غرفة دردشة</string>
-    <string name="chatroom_create_wizard">معالج إنشاء غرفة الدردشة</string>
 
     <string name="chatroom_destroy">تدمير غرفة الدردشة هذه</string>
     <string name="chatroom_destroy_exception">حدث خطأ أثناء تدمير غرفة الدردشة:\n%1$s</string>
@@ -439,10 +367,7 @@
     <string name="chatroom_join_failed_reason">فشل في الانضمام إلى غرفة الدردشة %1$s:\n%2$s</string>
     <string name="chatroom_join_password">غرفة الدردشة تطلب كلمة مرور.</string>
     <string name="chatroom_join_failed_registration">غرفة الدردشة تتطلب التسجيل.</string>
-    <string name="chatroom_join_title">الانضمام إلى غرفة الدردشة</string>
     <string name="chatroom_join_name">يرجى إدخال اسم غرفة الدردشة التي ترغب في الانضمام إليها.</string>
-    <string name="chatroom_join_subject_null">يرجى إدخال موضوع لغرفة الدردشة</string>
-    <string name="chatroom_join_wizard">معالج الانضمام إلى غرفة الدردشة</string>
 
     <string name="cr_member_start_conversation">بدء المحادثة</string>
     <string name="cr_member_grant_owner_privilege">منح امتيازات المالك</string>
@@ -454,10 +379,7 @@
     <string name="invitation_received_message">دعاك %1$s للانضمام إلى غرفة الدردشة %2$s. يمكنك قبول الدعوة أو رفضها أو تجاهلها.</string>
     <string name="invitation_rejected">رفض %1$s دعوتك للانضمام إلى غرفة الدردشة. السبب: %2$s.</string>
     <string name="invite">دعوة</string>
-    <string name="invite_contact_message">حدد أسماء جهات الاتصال التي ترغب في إضافتها إلى هذه المحادثة ثم انقر على دعوة.</string>
-    <string name="invite_contact_to_call">دعوة جهات الاتصال للمكالمة</string>
     <string name="invite_contact_to_chat">دعوة جهات الاتصال للدردشة</string>
-    <string name="invite_contact_to_videoBridge">دعوة جهات الاتصال (جسر الفيديو)</string>
     <string name="invite_group_chat">دعوة للدردشة الجماعية</string>
     <string name="invite_reason">سبب الدعوة:</string>
     <string name="invite_reject_reason">السبب (عند الرفض):</string>
@@ -466,33 +388,13 @@
     <string name="info">معلومات</string>
 
     <string name="address">العنوان</string>
-    <string name="city">المدينة</string>
-    <string name="country">الدولة</string>
-    <string name="email">البريد الإلكتروني</string>
-    <string name="emails">البريد الإلكتروني</string>
-    <string name="fax">الفاكس</string>
     <string name="home">المنزل</string>
-    <string name="home_page">الصفحة الرئيسية</string>
-    <string name="invalid_address">عنوان غير صالح: %1$s</string>
+        <string name="invalid_address">عنوان غير صالح: %1$s</string>
     <string name="join">الانضمام</string>
-    <string name="join_as">الانضمام باسم</string>
-    <string name="join_existing_video_conference">الانضمام إلى مؤتمر فيديو موجود</string>
-    <string name="join_video">الانضمام إلى الفيديو</string>
-    <string name="job_title">المسمى الوظيفي</string>
 
     <string name="join_automatically">الانضمام تلقائيًا</string>
-    <string name="do_not_join_automatically">عدم الانضمام تلقائيًا</string>
-    <string name="kick">طرد</string>
-    <string name="kick_failed">فشل الطرد</string>
-    <string name="kick_failed_general_error">فشل في طرد %1$s. حدث خطأ عام في الخادم.</string>
-    <string name="kick_failed_not_allowed">فشل في طرد %1$s. لا يمكن طرد مالك ومدير الغرفة.</string>
-    <string name="kick_failed_not_enough_permission">فشل في طرد %1$s. ليس لديك امتيازات كافية للقيام بذلك.</string>
-    <string name="last">الأخير</string>
-    <string name="last_message_correction">تصحيح الرسالة الأخيرة</string>
     <string name="lmc_not_supported">لا يدعم المستلم خاصية تصحيح الرسالة الأخيرة</string>
-    <string name="last_name">الاسم الأخير</string>
     <string name="last_seen">اليوم:%1$s</string>
-    <string name="leave">مغادرة</string>
     <string name="leave_chat_room">مغادرة غرفة الدردشة</string>
     <string name="locally_on_hold">في الانتظار محليًا</string>
     <string name="login_credential">بيانات تسجيل دخول المستخدم</string>
@@ -501,17 +403,10 @@
     <string name="mobile">الهاتف المحمول</string>
     <string name="move">نقل</string>
     <string name="move_contact">نقل جهة الاتصال</string>
-    <string name="move_contact_error">لا يمكن نقل جهة الاتصال</string>
-    <string name="move_contact_message">حدد جهة الاتصال أو المجموعة التي ترغب في نقل جهة الاتصال المحددة إليها.</string>
-    <string name="move_contact_failed">جهة الاتصال التي اخترتها هي نفسها\nجهة الاتصال المصدر. يرجى اختيار جهة اتصال أخرى!</string>
-    <string name="move_contact_prompt">هل أنت متأكد من أنك تريد نقل %1$s إلى %2$s؟</string>
     <string name="move_contact_to_group">نقل إلى المجموعة</string>
     <string name="nickname">الاسم المستعار</string>
-    <string name="chatroom_open_automatically">فتح هذه الغرفة تلقائيًا عند</string>
-    <string name="personal">شخصي</string>
 
     <string name="message_delivery_error">فشل في تسليم الرسالة.</string>
-    <string name="message_delivery_failed">تعذر تسليم الرسالة أعلاه</string>
     <string name="message_delivery_internal_error">حدث خطأ داخلي. هذا على الأرجح خطأ برمجي. يرجى الإبلاغ عنه عبر سجل التصحيح.</string>
     <string name="message_delivery_not_supported">البروتوكول الذي تستخدمه لا يدعم الرسائل غير المتصلة. يمكنك محاولة الوصول إلى %1$s عبر بروتوكول آخر أو الانتظار حتى يصبح متصلاً.</string>
     <string name="message_delivery_unknown_error">حدث خطأ غير معروف أثناء تسليم رسالتك.</string>
@@ -520,32 +415,21 @@
     <string name="message_received">كتب %1$s</string>
     <string name="message_delivery_not_registered">يجب تسجيل الدخول أولاً لإرسال رسالة.</string>
 
-    <string name="multiple_login">لا يُسمح بتسجيل دخول متعدد في نفس الوقت. تم قطع الاتصال بالحساب التالي: اسم المستخدم: %1$s، اسم الخادم: %2$s.</string>
     <string name="mutually_on_hole">في الانتظار بشكل متبادل</string>
     <string name="name">الاسم</string>
     <string name="add_new_account">إضافة حساب جديد</string>
     <string name="network_assert_error">يجب تسجيل الدخول إلى مزود Jabber قبل أن تتمكن من التواصل.</string>
     <string name="no">لا</string>
-    <string name="no_online_telephony_account">يلزم وجود حساب هاتفي متصل واحد على الأقل لإجراء مكالمة. يرجى تسجيل الدخول إلى أحد حساباتك الهاتفية وإعادة المحاولة.</string>
     <string name="not_authorized">غير مخول</string>
     <string name="not_authorized_hint">ليس لديك إذن للوصول إلى الخادم. تحقق من إعدادات الحساب، كلمة المرور، أو قم بتمكين تسجيل IB وحاول مرة أخرى:\n %s</string>
-    <string name="off">إيقاف</string>
     <string name="offline">غير متصل</string>
     <string name="ok">موافق</string>
-    <string name="on">تشغيل</string>
     <string name="online">متصل</string>
-    <string name="open">فتح</string>
     <string name="open_file_vai_image">انقر لفتح الملف.</string>
-    <string name="folder">مجلد</string>
-    <string name="other">أخرى</string>
-    <string name="organization">المنظمة</string>
     <string name="play">تشغيل</string>
-    <string name="postal_code">الرمز البريدي</string>
     <string name="rename">إعادة تسمية</string>
     <string name="registration_required">خطأ في تسجيل الحساب على الخادم\n: %s</string>
     <string name="save">حفظ</string>
-    <string name="show_stack_trace">إظهار تتبع المكدس</string>
-    <string name="street">الشارع</string>
     <string name="submit">إرسال</string>
     <string name="user_login">يرجى تسجيل الدخول</string>
     <string name="work">العمل</string>
@@ -568,7 +452,6 @@
     <string name="remove_account_prompt">هل أنت متأكد من أنك تريد إزالة الحساب:\n%1$s؟</string>
     <string name="remove_contact">إزالة جهة الاتصال</string>
     <string name="remove_contact_prompt">مالك جهة الاتصال: %1$s.\n\nهل أنت متأكد من أنك تريد إزالة جهة الاتصال: \'%2$s\' من قائمة جهات الاتصال الخاصة بك؟</string>
-    <string name="remove_contact_not_connected">يجب أن تكون متصلاً لإزالة هذه جهة الاتصال. يرجى تسجيل الدخول وإعادة المحاولة.</string>
     <string name="remove_group">إزالة المجموعة</string>
     <string name="remove_group_prompt">هل أنت متأكد من أنك تريد إزالة المجموعة: \'%1$s\' وجميع جهات الاتصال المرتبطة بها من قائمة جهات الاتصال الخاصة بك؟</string>
     <string name="remotely_on_hold">في الانتظار عن بُعد</string>
@@ -579,8 +462,6 @@
     <string name="request_authorization">طلب التفويض</string>
     <string name="request_authorization_prompt">مالك جهة الاتصال: %1$s\n\nتحتاج إلى تفويض من \'%2$s\' لإضافته/إضافتها إلى قائمة جهات الاتصال الخاصة بك. يرجى إدخال طلبك مرة أخرى.</string>
     <string name="retry">إعادة المحاولة</string>
-    <string name="search">بحث</string>
-    <string name="search_contact">البحث عن جهة اتصال</string>&gt;
     <string name="security">الأمان</string>
     <string name="select_account_owner">تحديد مالك الحساب</string>
     <string name="assign_group">المجموعة المخصصة لجهة الاتصال:</string>
@@ -593,13 +474,8 @@
     <string name="send_log_title">تقرير أخطاء aTalk عبر البريد الإلكتروني</string>
     <string name="send_log_info">المعلومات أدناه يمكن أن تساعد المطور في إصلاح المشكلة:\n\n 1. ما هو آخر شيء قمت به قبل حدوث المشكلة؟\n\n\n 2. ما هي المشكلة التي رأيتها، قم بإدراج لقطة شاشة للعرض إذا كانت متاحة؟\n\n\n 3. هل يمكنك تكرار المشكلة أو كيف يمكن تكرارها؟</string>
 
-    <string name="send_message">إرسال رسالة</string>
     <string name="send_message_failed">فشل في إرسال الرسالة: %1$s</string>
     <string name="send_message_not_supported">الكيان الذي اخترته لا يدعم المراسلة الفورية: %1$s</string>
-    <string name="send_message_as_sms">إرسال كرسالة نصية</string>
-    <string name="send_message_private">إرسال رسالة خاصة</string>
-    <string name="send_via">إرسال عبر</string>
-    <string name="sent">تم الإرسال</string>
     <string name="server_chatroom">غرف الدردشة في الخادم</string>
     <string name="shutting_down">جارٍ الإغلاق…</string>
     <string name="status">الحالة</string>
@@ -618,11 +494,8 @@
 
     <!-- Sign in -->
     <string name="account_create_failed">فشل في إنشاء حساب جديد بسبب خطأ: %1$s</string>
-    <string name="create_account">إنشاء حساب</string>
     <string name="general_error">خطأ عام</string>
     <string name="network_failure">فشل الشبكة</string>
-    <string name="select_avatar">تحديد صورة رمزية جديدة</string>
-    <string name="set_status">تغيير الحالة</string>
     <string name="sign_in">تسجيل الدخول</string>
     <string name="sign_out">تسجيل الخروج</string>
     <string name="server_info_not_complete">يرجى إكمال جزء الخادم من حسابك.</string>
@@ -693,30 +566,30 @@
     <string name="callinfo_ice_remote_reflexive_address">IP/منفذ بعيد انعكاسي:</string>
     <string name="callinfo_ice_remote_relayed_address">IP/منفذ بعيد مرحل:</string>
     <string name="callinfo_ice_state">حالة معالجة ICE:</string>
-    <string name="callinfo_ice_state_completed">مكتمل</string>
-    <string name="callinfo_ice_state_failed">فشل</string>
-    <string name="callinfo_ice_state_running">فحوصات الاتصال</string>
-    <string name="callinfo_ice_state_waiting">جمع المرشحين</string>
+    <string name="callinfo_ice_state_Completed">مكتمل</string>
+    <string name="callinfo_ice_state_Failed">فشل</string>
+    <string name="callinfo_ice_state_Running">فحوصات الاتصال</string>
+    <string name="callinfo_ice_state_Waiting">جمع المرشحين</string>
     <string name="callinfo_ice_state_jitter_buffer_delay">مخزن التقطع:</string>
     <string name="callinfo_total_harvesting_time">إجمالي وقت الحصاد:</string>
 
     <!-- Security certificates -->
     <string name="trust_always">الثقة دائمًا بهذه الشهادة</string>
     <string name="cert_dialog_title">التحقق من الشهادة</string>
-    <string name="cert_dialog_description"><html>لا يمكن لـ %1$s التحقق من هوية الخادم عند الاتصال بـ<br/><b>%2$s</b><br/><br/>الشهادة غير موثوقة (شهادة موقعة ذاتيًا)، مما يعني أن هوية الخادم لا يمكن التحقق منها تلقائيًا.<br/><br/>هل تريد المتابعة مع الاتصال لهذه الحالة فقط؟<br/>لمزيد من الخيارات والمعلومات، انقر على عرض الشهادة.</html></string>
-    <string name="cert_dialog_description_no_host"><html>لا يمكن لـ %1$s التحقق من هوية شهادة الخادم.<br/><br/>الشهادة غير موثوقة (شهادة موقعة ذاتيًا)، مما يعني أن هوية الخادم لا يمكن التحقق منها تلقائيًا.<br/><br/>هل تريد المتابعة مع الاتصال لهذه الحالة فقط؟<br/>لمزيد من الخيارات والمعلومات، انقر على عرض الشهادة.</html></string>
-    <string name="cert_dialog_client_description"><html>لا يمكن لـ %1$s التحقق من هوية العميل المتصل.<br/><br/>الشهادة غير موثوقة (شهادة موقعة ذاتيًا)، مما يعني أن هوية العميل لا يمكن التحقق منها تلقائيًا.<br/><br/>هل تريد المتابعة مع الاتصال لهذه الحالة فقط؟<br/>لمزيد من الخيارات والمعلومات، انقر على عرض الشهادة.</html></string>
-    <string name="cert_dialog_peer_description"><html>لا يمكن لـ %1$s التحقق من هوية النظير %2$s.<br/><br/>الشهادة غير موثوقة (شهادة موقعة ذاتيًا)، مما يعني أن هوية النظير لا يمكن التحقق منها تلقائيًا.<br/><br/>هل تريد المتابعة مع الاتصال لهذه الحالة فقط؟<br/>لمزيد من الخيارات والمعلومات، انقر على عرض الشهادة.</html></string>
+    <string name="cert_dialog_description"><html>لا يمكن لـ %1$s التحقق من هوية الخادم عند الاتصال بـ<br /><b>%2$s</b><br /><br />الشهادة غير موثوقة (شهادة موقعة ذاتيًا)، مما يعني أن هوية الخادم لا يمكن التحقق منها تلقائيًا.<br /><br />هل تريد المتابعة مع الاتصال لهذه الحالة فقط؟<br />لمزيد من الخيارات والمعلومات، انقر على عرض الشهادة.</html></string>
+    <string name="cert_dialog_description_no_host"><html>لا يمكن لـ %1$s التحقق من هوية شهادة الخادم.<br /><br />الشهادة غير موثوقة (شهادة موقعة ذاتيًا)، مما يعني أن هوية الخادم لا يمكن التحقق منها تلقائيًا.<br /><br />هل تريد المتابعة مع الاتصال لهذه الحالة فقط؟<br />لمزيد من الخيارات والمعلومات، انقر على عرض الشهادة.</html></string>
+    <string name="cert_dialog_client_description"><html>لا يمكن لـ %1$s التحقق من هوية العميل المتصل.<br /><br />الشهادة غير موثوقة (شهادة موقعة ذاتيًا)، مما يعني أن هوية العميل لا يمكن التحقق منها تلقائيًا.<br /><br />هل تريد المتابعة مع الاتصال لهذه الحالة فقط؟<br />لمزيد من الخيارات والمعلومات، انقر على عرض الشهادة.</html></string>
+    <string name="cert_dialog_peer_description"><html>لا يمكن لـ %1$s التحقق من هوية النظير %2$s.<br /><br />الشهادة غير موثوقة (شهادة موقعة ذاتيًا)، مما يعني أن هوية النظير لا يمكن التحقق منها تلقائيًا.<br /><br />هل تريد المتابعة مع الاتصال لهذه الحالة فقط؟<br />لمزيد من الخيارات والمعلومات، انقر على عرض الشهادة.</html></string>
     <string name="proceed">متابعة</string>
     <string name="cert_info_issued_to"><b>صدرت لـ</b></string>
     <string name="cert_info_chain">سلسلة الشهادات:</string>
-    <string name="cert_info_cn">الاسم الشائع:</string>
-    <string name="cert_info_O">المنظمة:</string>
     <string name="cert_info_C">اسم الدولة:</string>
-    <string name="cert_info_ST">اسم الولاية أو المقاطعة:</string>
+    <string name="cert_info_CN">الاسم الشائع:</string>
     <string name="cert_info_L">اسم الموقع:</string>
-    <string name="cert_info_issued_by"><b>صدرت من</b></string>
+    <string name="cert_info_O">المنظمة:</string>
     <string name="cert_info_OU">الوحدة التنظيمية:</string>
+    <string name="cert_info_ST">اسم الولاية أو المقاطعة:</string>
+    <string name="cert_info_issued_by"><b>صدرت من</b></string>
     <string name="cert_info_validity"><b>الصلاحية</b></string>
     <string name="cert_info_issued_on">صدرت في:</string>
     <string name="cert_info_expires_on">تنتهي في:</string>
@@ -728,18 +601,14 @@
     <string name="cert_info_pubkey_info"><b>معلومات المفتاح العام</b></string>
     <string name="cert_info_algo">الخوارزمية:</string>
     <string name="cert_info_pubkey">المفتاح العام:</string>
-    <string name="cert_info_key_bytes">%1$s بايت: %2$s</string>
     <string name="cert_info_key_bits">%1$s بت</string>
     <string name="cert_info_exponent">الأس:</string>
     <string name="cert_info_key_size">حجم المفتاح:</string>
     <string name="cert_info_signature">التوقيع:</string>
-    <string name="service_gui_CONTINUE">متابعة</string>
     <string name="certificate_show">إظهار الشهادة</string>
-    <string name="certificate_hide">إخفاء الشهادة</string>
     <string name="unsaved_changes">لديك تغييرات غير محفوظة. احفظ أو ألغِ واخرج.</string>
     <string name="unsaved_changes_title">تغييرات غير محفوظة</string>
     <string name="please_wait">يرجى الانتظار…</string>
-    <string name="server_info_fetching">جارٍ جلب الميزات/المعلومات المعلن عنها من الخادم…</string>
 
     <!-- Security info -->
     <string name="security_audio_not_secure">الصوت غير آمن</string>
@@ -773,8 +642,7 @@
     <string name="update_up_to_date">الإصدار المثبت حاليًا: (%1$s-%2$s) محدث. الإصدار المتوفر عبر الإنترنت: (%3$s-%4$s).</string>
     <string name="update_new_version_none">لا يوجد إصدار جديد</string>
     <string name="update_install_update">تثبيت التحديثات</string>
-    <string name="update_download_failed">فشل تنزيل التحديث الجديد!</string>
-    <string name="update_check_update">التحقق من التحديثات</string>
+    <string name="update_download_failed">فشل تنزيل التحديث الجديد (%s)!</string>
     <string name="update_version_invalid">التطبيق المُنزّل لا يتطابق؛ الفعلي: %1$s (%2$s)</string>
     <string name="update_new_version_available">يتوفر إصدار برمجي جديد (%1$s).</string>
 
@@ -783,33 +651,25 @@
     <string name="accountinfo_about_me_hint">أدخل وصفًا مختصرًا عن نفسك في هذا المربع</string>
     <string name="accountinfo_age">العمر:</string>
     <string name="accountinfo_birth_date">تاريخ الميلاد:</string>
-    <string name="accountinfo_change">تغيير</string>
     <string name="accountinfo_city">المدينة:</string>
     <string name="accountinfo_country">الدولة:</string>
     <string name="accountinfo_discard_change">المستخدم غير متصل - تم تجاهل جميع تغييرات معلومات الحساب.</string>
     <string name="accountinfo_display_name">اسم العرض:</string>
     <string name="accountinfo_email">البريد الإلكتروني:</string>
-    <string name="accountinfo_extended">موسع</string>
     <string name="accountinfo_first_name">الاسم الأول:</string>
     <string name="accountinfo_gender">الجنس:</string>
-    <string name="accountinfo_global_icon">استخدام أيقونة عالمية</string>
     <string name="accountinfo_job_title">المسمى الوظيفي:</string>
     <string name="accountinfo_last_name">اسم العائلة:</string>
-    <string name="accountinfo_local_icon">استخدام هذه الأيقونة:</string>
     <string name="accountinfo_middle_name">الاسم الأوسط:</string>
     <string name="accountinfo_mobile_phone">الهاتف المحمول:</string>
     <string name="accountinfo_nickname">اللقب:</string>
     <string name="accountinfo_not_registered_message">الحساب غير متصل - يجب أن يكون متصلًا لتغيير معلومات الحساب.</string>
-    <string name="accountinfo_not_supported">معلومات الحساب غير متاحة.</string>
-    <string name="accountinfo_only_message">الرسائل فقط</string>
     <string name="accountinfo_organisation">اسم المنظمة:</string>
     <string name="accountinfo_phone">الهاتف:</string>
     <string name="accountinfo_postcode">الرمز البريدي:</string>
     <string name="accountinfo_region">المنطقة:</string>
-    <string name="accountinfo_select_account">يرجى اختيار حساب:</string>
     <string name="accountinfo_street">عنوان الشارع:</string>
     <string name="accountinfo_title">معلومات الحساب</string>
-    <string name="accountinfo_user_picture">صور المستخدم</string>
     <string name="accountinfo_work_email">البريد الإلكتروني للعمل:</string>
     <string name="accountinfo_work_phone">هاتف العمل:</string>
 
@@ -844,34 +704,23 @@
     <string name="contactinfo_user_pictures">صور المستخدم</string>
     <string name="contactinfo_status_message">رسالة الحالة</string>
 
-    <!-- Notification strings (do not change; getI18NString(NotificationSettings.NOTICE_PREFIX + eventType))-->
+    <!-- Notification strings -->
     <string name="notificationconfig_event_BusyCall">مكالمة مشغولة</string>
-    <string name="notificationconfig_event_BusyCall_description">وصف مكالمة مشغولة</string>
     <string name="notificationconfig_event_CallSaved">تم حفظ المكالمة</string>
     <string name="notificationconfig_event_CallSecurityError">خطأ أمان المكالمة</string>
-    <string name="notificationconfig_event_CallSecurityError_description">وصف خطأ أمان المكالمة</string>
     <string name="notificationconfig_event_CallSecurityOn">أمان المكالمة مفعل</string>
-    <string name="notificationconfig_event_CallSecurityOn_description">وصف تفعيل أمان المكالمة</string>
     <string name="notificationconfig_event_Dialing">جارٍ الاتصال</string>
-    <string name="notificationconfig_event_Dialing_description">وصف الاتصال</string>
     <string name="notificationconfig_event_HangUp">إنهاء المكالمة</string>
-    <string name="notificationconfig_event_HangUp_description">وصف إنهاء المكالمة</string>
     <string name="notificationconfig_event_IncomingCall">مكالمة واردة</string>
-    <string name="notificationconfig_event_IncomingCall_description">وصف المكالمة الواردة.</string>
     <string name="notificationconfig_event_IncomingFile">ملف وارد</string>
     <string name="notificationconfig_event_IncomingInvitation">دعوة واردة</string>
     <string name="notificationconfig_event_IncomingMessage">رسالة واردة</string>
-    <string name="notificationconfig_event_IncomingMessage_description">وصف الرسالة الواردة</string>
     <string name="notificationconfig_event_LogFilesArchived">تم أرشفة ملفات السجل</string>
     <string name="notificationconfig_event_MissedCall">مكالمة فائتة</string>
     <string name="notificationconfig_event_NetworkNotifications">إشعارات الشبكة</string>
-    <string name="notificationconfig_event_NetworkNotifications_description">وصف إشعارات الشبكة</string>
     <string name="notificationconfig_event_ProactiveNotification">إشعارات الكتابة</string>
-    <string name="notificationconfig_event_ProactiveNotification_description">وصف إشعارات حالة الدردشة النشطة</string>
     <string name="notificationconfig_event_OutgoingCall">مكالمة صادرة</string>
-    <string name="notificationconfig_event_OutgoingCall_description">وصف المكالمة الصادرة</string>
     <string name="notificationconfig_event_SecurityMessage">رسالة أمان</string>
-    <string name="notificationconfig_event_SecurityMessage_description">وصف رسالة الأمان</string>
     <string name="notificationconfig_notification_sound">الصوت على جهاز الإشعارات</string>
     <string name="notificationconfig_playback_sound">الصوت على جهاز التشغيل</string>
     <string name="notificationconfig_popup_notification">إشعار منبثق</string>
@@ -886,16 +735,13 @@
     <string name="media_configform_audio_device_config_changed">تم تغيير تكوين جهاز الصوت</string>
     <string name="media_configform_audio_device_config_management_click">انقر هنا لإدارة الأجهزة</string>
     <string name="media_configform_preview">معاينة</string>
-    <string name="media_security_checksum_mismatch"><html>عدم تطابق مجموع التحقق لحزمة ZRTP الداخلية.<br/>إذا رأيت هذه الرسالة كثيرًا، فقد يعني ذلك هجومًا لرفض الخدمة!</html></string>
-    <string name="media_security_data_send_failed"><html>فشل إرسال بيانات التشفير. اتصال بيانات الإنترنت أو النظير معطل.<br/><b>مكالمتك غير آمنة</b><br/>رمز الخطأ: %1$s</html></string>
-    <string name="imedia_security_retry_rate_exceeded"><html>عدد المحاولات أثناء التفاوض على الأمان مرتفع جدًا. قد يعني ذلك أن الطرف الآخر يعاني من مشاكل في الاتصال بالإنترنت.<br/><b>مكالمتك غير آمنة</b><br/>رمز الخطأ: %1$s</html></string>
-    <string name="media_security_internal_protocol_error"><html>حدث خطأ بروتوكول داخلي.<br/><b>مكالمتك غير آمنة</b><br/>رمز الخطأ: %1$s</html></string>
-    <string name="media_security_off">دعم تشفير المكالمة مغلق</string>
-    <string name="media_security_on">دعم تشفير المكالمة مفعل</string>
-    <string name="media_security_severe_generic_message"><html>تم اكتشاف مشكلة أمنية خطيرة.<br/><b>مكالمتك غير آمنة</b><br/>رمز الخطأ: %1$s</html></string>
-    <string name="media_security_warning_no_rs_match"><html>لا يوجد سر مشترك محتفظ به متاح.<br/><b>يُوصى بالتحقق من SAS</b></html></string>
-    <string name="media_security_warning_no_expected_rs_match"><html>السر المشترك المتوقع مفقود.<br/><b>التحقق من SAS مطلوب</b><br/>إذا لم تتطابق رموز SAS، قم بإنهاء المكالمة وحاول مرة أخرى</html></string>
-    <string name="media_security_zrtp_generic_message"><html>تم اكتشاف مشكلة ZRTP خط她. <br/><b>مكالمتك غير آمنة</b><br/>رمز الخطأ: %1$s</html></string>
+    <string name="media_security_checksum_mismatch"><html>عدم تطابق مجموع التحقق لحزمة ZRTP الداخلية.<br />إذا رأيت هذه الرسالة كثيرًا، فقد يعني ذلك هجومًا لرفض الخدمة!</html></string>
+    <string name="media_security_data_send_failed"><html>فشل إرسال بيانات التشفير. اتصال بيانات الإنترنت أو النظير معطل.<br /><b>مكالمتك غير آمنة</b><br />رمز الخطأ: %1$s</html></string>
+    <string name="imedia_security_retry_rate_exceeded"><html>عدد المحاولات أثناء التفاوض على الأمان مرتفع جدًا. قد يعني ذلك أن الطرف الآخر يعاني من مشاكل في الاتصال بالإنترنت.<br /><b>مكالمتك غير آمنة</b><br />رمز الخطأ: %1$s</html></string>
+    <string name="media_security_internal_protocol_error"><html>حدث خطأ بروتوكول داخلي.<br /><b>مكالمتك غير آمنة</b><br />رمز الخطأ: %1$s</html></string>
+    <string name="media_security_warning_no_rs_match"><html>لا يوجد سر مشترك محتفظ به متاح.<br /><b>يُوصى بالتحقق من SAS</b></html></string>
+    <string name="media_security_warning_no_expected_rs_match"><html>السر المشترك المتوقع مفقود.<br /><b>التحقق من SAS مطلوب</b><br />إذا لم تتطابق رموز SAS، قم بإنهاء المكالمة وحاول مرة أخرى</html></string>
+    <string name="media_security_zrtp_generic_message"><html>تم اكتشاف مشكلة ZRTP خط她. <br /><b>مكالمتك غير آمنة</b><br />رمز الخطأ: %1$s</html></string>
     <string name="media_security_zrtp_handshake_timeout">المكالمة غير آمنة؛ انتهت مهلة مصافحة RTP: %s</string>
 
     <!-- DTLS-SRTP Securing -->
@@ -918,7 +764,6 @@
     <string name="omemo_send_error">فشل إرسال الرسالة. يرجى المحاولة مرة أخرى بعد تصحيح جميع الأخطاء: %1$s</string>
     <string name="omemo_menu_unauthenticated">OMEMO غير موثق</string>
     <string name="omemo_menu_untrusted">OMEMO غير موثوق</string>
-    <string name="omemo_rebuild_session">إعادة بناء جلسة جديدة للمفقود: %1$s</string>
     <string name="omemo_purge_inactive_device_error">فشل إزالة جهاز omemo غير نشط لـ: %1$s.</string>
 
     <!-- Account proxy settings -->
@@ -933,12 +778,7 @@
     <string name="bosh_proxy_port">منفذ Proxy:</string>
 
     <!-- Provisioning Plugin-->
-    <string name="provisioning_bonjour">Bonjour</string>
-    <string name="provisioning_clipboard_failed">فشل نسخ UUID إلى الحافظة</string>
-    <string name="provisioning_copy_to_clipboard">نسخ UUID إلى الحافظة</string>
     <string name="provisioning_credentials">آخر بيانات اعتماد التزويد المخزنة</string>
-    <string name="provisioning_enable">تفعيل التزويد</string>
-    <string name="provisioning_exit_on_failed">الخروج من التطبيق إذا فشل التزويد</string>
     <string name="provisioning_forget_password">نسيان كلمة المرور</string>
     <string name="provisioning_manual">تحديد عنوان URI للتزويد يدويًا</string>
     <string name="provisioning_method">طريقة التزويد</string>
@@ -947,32 +787,9 @@
     <string name="provisioning">التزويد</string>
     <string name="provisioning_summary">تكوين إعدادات التزويد</string>
     <string name="provisioning_remove_credentials_message">هل أنت متأكد من أنك تريد إزالة كلمة مرور التزويد؟</string>
-    <string name="provisioning_restart_alert">لاحظ أن التغييرات ستُطبق فقط في المرة القادمة التي تبدأ فيها aTalk!</string>
 
     <!-- DNS config -->
     <string name="settings_dnssec_dane">أمان SSL/DNSSEC/DANE</string>
-    <string name="settings_dns">DNS</string>
-    <string name="settings_dns_summary">تكوين إعدادات DNS</string>
-    <string name="dnsconfig_dnssec">أمان DNS (DNSSEC)</string>
-    <string name="dnsconfig_dnssec_domain_name">النطاق</string>
-    <string name="dnsconfig_dnssec_enable_failed">فشل تغيير الحالة</string>
-    <string name="dnsconfig_dnssec_enable_failed_message">فشل تغيير حالة تفعيل DNSSEC.</string>
-    <string name="dnsconfig_dnssec_mode">السلوك</string>
-    <string name="dnsconfig_dnssec_restart_alert"><html>لاحظ أن تفعيل أو تعطيل DNSSEC يعطل المحلل الموازي وسيُطبق فقط في المرة القادمة التي تبدأ فيها aTalk.</html></string>
-    <string name="dnsconfig_dnssec_title">المحلل الاحتياطي</string>
-    <string name="dnsconfig_dnssec_check_absolute">معاملة جميع أسماء النطاقات على أنها مطلقة</string>
-    <string name="dnsconfig_dnssec_check_enable">تفعيل محلل DNSSEC</string>
-    <string name="dnsconfig_dnssec_label_default">السلوك الافتراضي</string>
-    <string name="dnsconfig_dnssec_label_name_servers">خوادم أسماء مخصصة</string>
-    <string name="dnsconfig_dnssec_label_name_servers_hint"><html>يمكن تحديد خوادم متعددة بفاصلة، على سبيل المثال، 149.20.64.20، 149.20.64.21 (محلل DNSSEC المفتوح لـ OARC)</html></string>
-
-    <string name="dns_insecure_answer_title">فشل DNSSEC</string>
-    <string name="dns_insecure_answer_message_insecure">إجابة DNS لـ %1$s غير آمنة.</string>
-    <string name="dns_insecure_answer_message_reason">إجابة DNS لـ %1$s غير آمنة.\nالسبب: %2$s</string>
-    <string name="dns_dnssec_advanced_options">إظهار الخيارات المتقدمة</string>
-    <string name="dns_dnssec_advanced_reason_invalid"><html>منطقة DNSSEC الموقعة %1$s أعادت بيانات غير صالحة.<br/>%2$s</html></string>
-    <string name="dns_dnssec_advanced_reason_unsigned">استعلام %1$s لـ %2$s غير موقع.</string>
-    <string name="dns_dnssec_warning">&lt;html&gt;&lt;div width=600&gt;حاول %1$s الاتصال بالخادم على &lt;b&gt;%2$s&lt;&lt;/b&gt;، وهو نطاق يحمل حماية قوية تُسمى DNSSEC. المعلومات التي حصل عليها %1$s من خادم DNS لا تتوافق مع المعلومات التي يوفرها DNSSEC حول هذا النطاق.&lt;br/&gt;&lt;br/&gt;&lt;b&gt; لا ينبغي أن يحدث هذا ما لم يتم ارتكاب أخطاء خطيرة للغاية في %2$s. لذلك، فهو دليل قوي جدًا على أن هناك شيئًا خطيرًا للغاية في موثوقية اتصالك بالشبكة.&lt;/b&gt;&lt;br/&gt;&lt;br/&gt; إذا كنت على اتصال إنترنت تابع لشخص آخر (مثل نقطة واي فاي ساخنة) أو إذا كانت هناك ظروف خاصة تجعلك لا تثق في مزود الإنترنت العادي الخاص بك، ننصحك بشدة بالتوقف عن استخدامه فورًا والبحث عن نقطة وصول إنترنت بديلة. عندما تكون متصلاً بشكل آمن بشبكة أخرى، يجب أن تُحل المشكلة تلقائيًا. إذا لم يكن الأمر كذلك، تواصل مع مزود الخدمة الخاص بك لإبلاغهم بالمشكلة. &lt;/div&gt;&lt;/html&gt;</string>
 
     <!-- SSL Certificates -->
     <string name="settings_ssl_certificate">شهادة SSL</string>
@@ -986,21 +803,20 @@
     <string name="tls_cert_summary">الشهادة المستخدمة في مصادقة المستخدم مع الخادم</string>
 
     <!-- Reset ZID -->
+    <string name="zid_reset_summary">إعادة تعيين مُعرِّف ZRTP طويل الأمد</string>
     <string name="zid_reset_title">إعادة تعيين ZID</string>
     <string name="zid_reset_done">تم إعادة تعيين ZID</string>
 
     <!-- Settings -->
+    <string name="commit_progress_message">جارٍ حفظ تغييرات الحساب، يرجى الانتظار...</string>
     <string name="commit_progress_title">جارٍ التثبيت…</string>
     <string name="settings_not_set">(غير محدد)</string>
 
     <!-- Encoding settings -->
-    <string name="enc_audio_title">ترميز الصوت</string>
     <string name="enc_override_global">تجاوز العالمي</string>
-    <string name="enc_video_title">ترميز الفيديو</string>
 
     <!-- Security protocols dialog -->
     <string name="none">لا شيء</string>
-    <string name="sec_encryption">التشفير</string>
     <string name="sec_protocols_title">بروتوكولات الأمان</string>
     <string name="sec_protocols_message">يرجى اختيار ترتيب البروتوكولات المطلوب</string>
     <string name="discard">تجاهل</string>
@@ -1040,7 +856,6 @@
     <string name="video_enc_global_override_summary">تجاوز تنسيقات الفيديو العالمية المحددة لهذا الحساب</string>
 
     <!-- Jabber preferences -->
-    <string name="jbr_auto_sign_in">الاتصال عند بدء التشغيل</string>
     <string name="jbr_auto_stun_discovery">اكتشاف خوادم STUN/TURN تلقائيًا</string>
     <string name="jbr_connection_summary">تعيين تفاصيل الاتصال…</string>
     <string name="jbr_connection">إعدادات الاتصال</string>
@@ -1057,7 +872,6 @@
     <string name="jbr_jingle_list_summary">عقد Jingle إضافية محددة من المستخدم للاستخدام</string>
     <string name="jbr_jingle_nodes">عقد Jingle</string>
     <string name="jbr_jingle_use">استخدام عقد Jingle</string>
-    <string name="jbr_keep_alive">البقاء نشطًا</string>
     <string name="jbr_keep_alive_enable">تفعيل خيار البقاء نشطًا</string>
     <string name="jbr_keep_alive_summary">تفعيل إذا كنت تواجه انقطاعات متكررة في شبكة الهاتف المحمول</string>
     <string name="jbr_tls_ver_min">الحد الأدنى لإصدار TLS</string>
@@ -1087,7 +901,6 @@
     <string name="jbr_telephony_summary">تكوين خيارات الهاتف…</string>
     <string name="jbr_use_default_stun">استخدام خادم STUN Jitsi (الاحتياطي)</string>
     <string name="jbr_use_ice">استخدام ICE</string>
-    <string name="jbr_use_google_ice">استخدام Jingle/ICE من Google (تجريبي)</string>
     <string name="jbr_use_upnp">استخدام UPnP</string>
     <string name="jbr_user_id">معرف المستخدم</string>
     <string name="jbr_user_name_password">اسم المستخدم وكلمة المرور</string>
@@ -1099,8 +912,7 @@
     <string name="recipient_error_non_ascii">الأحرف الخاصة غير مدعومة حاليًا!</string>
     <string name="domain_not_in_roster">نطاق الهاتف المحدد \'%1$s\' ليس عضوًا في قائمة الاتصال</string>
     <string name="not_in_call_group">%1$s لا ينتمي إلى مجموعة المكالمات المحددة</string>
-    <string name="jingle_not_supported">%1$s\nلا يدعم بروتوكول Jingle</string>
-    <string name="recipient_error_parse_failed">خطأ في تحليل العنوان!</string>
+    <string name="disco_info_failed">لم يتم العثور على الخادم البعيد، أو أن %1$s لا يدعم بروتوكول Jingle</string>
     <string name="unknown_recipient"><![CDATA[<مستلم غير معروف>]]></string>
 
     <!-- General settings -->
@@ -1115,7 +927,6 @@
     <string name="settings_messaging">الرسائل</string>
 
     <!-- Group messages in one window -->
-    <string name="settings_multichat_window">نافذة الدردشة المتعددة</string>
 
     <!-- Log chat history -->
     <string name="settings_history_log_off">سجل الدردشة معطل</string>
@@ -1149,7 +960,6 @@
 
     <!-- Bring chat window to front(not sure if this makes sense on Android, so omitted) -->
     <!-- Use task bar/dock alerts on incoming calls and chats -->
-    <string name="settings_chat_notifications">إظهار إشعارات شريط الحالة</string>
 
     <!-- Leave chat rooms when closing window(omitted on Android for now) -->
 
@@ -1160,7 +970,6 @@
     <string name="settings_notifications">الإشعارات</string>
 
     <!-- Popup notifications type -->
-    <string name="settings_auto_update_check_enable">تفعيل التحقق التلقائي من تحديثات البرمجيات</string>
     <string name="settings_popup_handler">نوع الإشعارات المنبثقة</string>
 
     <string name="pref_heads_up_notifications">إشعارات Heads-up</string>
@@ -1168,7 +977,6 @@
 
     <!-- Status bar notifications handler -->
     <string name="popup_auto">تلقائي</string>
-    <string name="popup_status_bar">إشعارات شريط الحالة</string>
 
     <!-- Events -->
     <string name="settings_event_summary">تكوين الإشعارات الفردية</string>
@@ -1210,7 +1018,6 @@
     <string name="loading_wait">جارٍ التحميل، يرجى الانتظار…</string>
 
     <!-- Call settings -->
-    <string name="call">مكالمة</string>
     <string name="media_call">مكالمة وسائط</string>
 
     <!-- Audio settings -->
@@ -1233,10 +1040,6 @@
 
     <!-- Video settings -->
     <string name="video">الفيديو</string>
-
-    <!-- Video system -->
-    <string name="settings_system_android_camera">كاميرا Android</string>
-    <string name="settings_system_media_recorder">MediaRecorder</string>
 
     <!-- Camera used -->
     <string name="settings_camera">الكاميرا</string>
@@ -1279,6 +1082,7 @@
     <string name="omemo2_optout_reason">إلغاء الاشتراك في دردشة OMEMO.\n عذرًا، لأسباب تتعلق بالامتثال، أحتاج إلى سجل دائم لمحادثتنا على الخادم.</string>
     <string name="omemo2_subscription_failed">فشل الاشتراك في حزم OMEMO ونشر الأجهزة للعقد!</string>
     <string name="omemo2_summary">دعم مساحة اسم عنصر OMEMO XEP-0384: urn:xmpp:omemo:2</string>
+
     <!-- OMEMO device screen -->
     <string name="omemo_blind_trust_before_verification">الثقة العمياء قبل التحقق</string>
     <string name="omemo_blind_trust_before_verification_summary">الثقة التلقائية في جميع الأجهزة الجديدة لجهات الاتصال التي لم يتم التحقق منها مسبقًا؛ طلب تأكيد يدوي عند إضافة جهات اتصال موثقة أجهزة جديدة.</string>
@@ -1321,6 +1125,7 @@
     <string name="crypto_msg_omemo_session_unverified">إرسال رسائل OMEMO إلى بعض الأصدقاء المجهولين ذوي البصمات غير الموثقة!</string>
     <string name="crypto_msg_omemo_session_unverified_untrusted">الدردشة الجماعية مع بعض الأصدقاء غير الموثوقين أو ذوي البصمات غير الموثقة!</string>
     <string name="crypto_msg_omemo_session_verified">*** تمت مصادقة جميع الأصدقاء! ***</string>
+
     <string name="crypto_fingerprint_status">تم التحقق: %1$s</string>
     <string name="crypto_no_key_present">لا يوجد مفتاح موجود</string>
     <string name="crypto_fingerprint_copy">تم نسخ البصمة إلى الحافظة!</string>
@@ -1366,7 +1171,7 @@
     <string name="silk_fec_sat">عتبة نشاط الكلام (0–1)</string>
     <string name="silk_fec_advertise">الإعلان عن دعم FEC في SDP</string>
 
-    <!-- Android Battery Usage Optimization -->
+    <!-- Android Battery Usage Optimization and Full Screen Alert -->
     <string name="battery_optimization">تحسين استهلاك البطارية</string>
     <string name="battery_optimization_summary">عند تفعيل ميزة تحسين استهلاك البطارية على الجهاز، قد يؤدي ذلك إلى تأخر الإشعارات أو فقدان الرسائل. \nيُوصى بإيقاف تشغيل هذا التحسين لتطبيق aTalk.</string>
 

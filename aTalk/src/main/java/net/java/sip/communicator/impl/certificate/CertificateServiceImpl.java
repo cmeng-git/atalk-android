@@ -70,12 +70,13 @@ import net.java.sip.communicator.service.certificate.VerifyCertificateDialogServ
 import net.java.sip.communicator.service.credentialsstorage.CredentialsStorageService;
 import net.java.sip.communicator.service.gui.AuthenticationWindowService;
 
-import org.apache.http.conn.ssl.SSLSocketFactory;
 import org.atalk.android.R;
 import org.atalk.android.aTalkApp;
 import org.atalk.service.configuration.ConfigurationService;
 import org.atalk.service.httputil.OkHttpUtils;
 import org.atalk.util.OSUtils;
+
+import org.apache.http.conn.ssl.SSLSocketFactory;
 import org.bouncycastle.asn1.DERIA5String;
 import org.bouncycastle.asn1.x509.AccessDescription;
 import org.bouncycastle.asn1.x509.AuthorityInformationAccess;
@@ -99,17 +100,16 @@ public class CertificateServiceImpl implements CertificateService, PropertyChang
     // ------------------------------------------------------------------------
     // static data
     // ------------------------------------------------------------------------
-    private final List<KeyStoreType> supportedTypes = new LinkedList<KeyStoreType>() {
+    private final List<KeyStoreType> supportedTypes = new LinkedList<>() {
         /**
          * Serial version UID.
          */
         private static final long serialVersionUID = 0L;
+
         {
-            if (!OSUtils.IS_WINDOWS64) {
-                add(new KeyStoreType("PKCS11", new String[]{".dll", ".so"}, false));
-            }
-            add(new KeyStoreType("PKCS12", new String[]{".p12", ".pfx"}, true));
-            add(new KeyStoreType(KeyStore.getDefaultType(), new String[]{".ks", ".jks"}, true));
+            add(new KeyStoreType("PKCS11", new String[] {".dll", ".so"}, false));
+            add(new KeyStoreType("PKCS12", new String[] {".p12", ".pfx"}, true));
+            add(new KeyStoreType(KeyStore.getDefaultType(), new String[] {".ks", ".jks"}, true));
         }
     };
 
@@ -154,6 +154,7 @@ public class CertificateServiceImpl implements CertificateService, PropertyChang
     // ------------------------------------------------------------------------
     // Map access helpers
     // ------------------------------------------------------------------------
+
     /**
      * Helper method to avoid accessing null-lists in the session allowed certificate map
      *
@@ -185,6 +186,7 @@ public class CertificateServiceImpl implements CertificateService, PropertyChang
     // ------------------------------------------------------------------------
     // TrustStore configuration
     // ------------------------------------------------------------------------
+
     /**
      * Initializes a new <code>CertificateServiceImpl</code> instance.
      */
@@ -311,6 +313,7 @@ public class CertificateServiceImpl implements CertificateService, PropertyChang
     // ------------------------------------------------------------------------
     // Certificate trust handling
     // ------------------------------------------------------------------------
+
     /**
      * (non-Javadoc)
      *
@@ -321,20 +324,20 @@ public class CertificateServiceImpl implements CertificateService, PropertyChang
         String propName = PNAME_CERT_TRUST_PREFIX + CERT_TRUST_PARAM_SUBFIX + trustFor;
         String thumbprint = getThumbprint(cert, THUMBPRINT_HASH_ALGORITHM);
         switch (trustMode) {
-            case DO_NOT_TRUST:
-                throw new IllegalArgumentException("Cannot add a certificate to trust when no trust is requested.");
-            case TRUST_ALWAYS:
-                String current = config.getString(propName);
-                if (current.contains(thumbprint))
-                    break;
+        case DO_NOT_TRUST:
+            throw new IllegalArgumentException("Cannot add a certificate to trust when no trust is requested.");
+        case TRUST_ALWAYS:
+            String current = config.getString(propName);
+            if (current.contains(thumbprint))
+                break;
 
-                String newValue = thumbprint;
-                newValue += "," + current;
-                config.setProperty(propName, newValue);
-                break;
-            case TRUST_THIS_SESSION_ONLY:
-                getSessionCertEntry(propName).add(thumbprint);
-                break;
+            String newValue = thumbprint;
+            newValue += "," + current;
+            config.setProperty(propName, newValue);
+            break;
+        case TRUST_THIS_SESSION_ONLY:
+            getSessionCertEntry(propName).add(thumbprint);
+            break;
         }
     }
 
@@ -387,8 +390,9 @@ public class CertificateServiceImpl implements CertificateService, PropertyChang
             }
             kmFactory.init(ks, keyStorePassword == null ? null : keyStorePassword.toCharArray());
             return getSSLContext(kmFactory.getKeyManagers(), trustManager);
-        } catch (Exception e) {
-            throw new GeneralSecurityException("Cannot init SSLContext", e);
+        }
+        catch (Exception e) {
+            throw new GeneralSecurityException("Cannot init SSLContext: " + e.getMessage(), e);
         }
     }
 
@@ -403,7 +407,8 @@ public class CertificateServiceImpl implements CertificateService, PropertyChang
                 Constructor<?> c = pkcs11c.getConstructor(InputStream.class);
                 Provider p = (Provider) c.newInstance(new ByteArrayInputStream(config.getBytes()));
                 Security.insertProviderAt(p, 0);
-            } catch (Exception e) {
+            }
+            catch (Exception e) {
                 Timber.e("Access PKCS11 provider on an unsupported platform or the load failed: %s", e.getMessage());
             }
         }
@@ -484,7 +489,8 @@ public class CertificateServiceImpl implements CertificateService, PropertyChang
             kmf.init(clientKeyStore, clientKeyStorePass);
             KeyManager[] kms = kmf.getKeyManagers();
             return getSSLContext(kms, trustManager);
-        } catch (Exception e) {
+        }
+        catch (Exception e) {
             throw new GeneralSecurityException("Cannot init SSLContext: " + e.getMessage(), e);
         }
     }
@@ -505,9 +511,10 @@ public class CertificateServiceImpl implements CertificateService, PropertyChang
         try {
             final SecureRandom secureRandom = new java.security.SecureRandom();
             SSLContext sslContext = SSLContext.getInstance("TLS");
-            sslContext.init(keyManagers, new TrustManager[]{trustManager}, secureRandom);
+            sslContext.init(keyManagers, new TrustManager[] {trustManager}, secureRandom);
             return sslContext;
-        } catch (Exception e) {
+        }
+        catch (Exception e) {
             throw new GeneralSecurityException("Cannot init SSLContext", e);
         }
     }
@@ -564,7 +571,8 @@ public class CertificateServiceImpl implements CertificateService, PropertyChang
             try {
                 ks = KeyStore.getInstance(tsType);
                 ks.load(null, null);
-            } catch (Exception e) {
+            }
+            catch (Exception e) {
                 Timber.e(e, "Could not rename Windows-ROOT aliases");
             }
         }
@@ -633,17 +641,12 @@ public class CertificateServiceImpl implements CertificateService, PropertyChang
 
         private void checkCertTrusted(X509Certificate[] chain, String authType, Boolean serverCheck)
                 throws CertificateException {
-            // check and default configurations for property if missing default is null - false
-            String defaultAlwaysTrustMode = CertificateVerificationActivator.getResources()
-                    .getSettingsString(PNAME_ALWAYS_TRUST);
-            if (config.getBoolean(PNAME_ALWAYS_TRUST, Boolean.parseBoolean(defaultAlwaysTrustMode)))
-                return;
-
             try {
                 // check the certificate itself (issuer, validity)
                 try {
                     chain = tryBuildChain(chain);
-                } catch (Exception e) {
+                }
+                catch (Exception e) {
                     // don't care and take the chain as is
                     Timber.e("Build chain exception: %s", e.getMessage());
                 }
@@ -668,7 +671,8 @@ public class CertificateServiceImpl implements CertificateService, PropertyChang
                     clientVerifier.verify(identitiesToTest, chain[0]);
                 }
                 // ok, globally valid cert
-            } catch (CertificateException e) {
+            }
+            catch (CertificateException e) {
                 String thumbprint = getThumbprint(chain[0], THUMBPRINT_HASH_ALGORITHM);
                 String message;
                 List<String> propNames = new LinkedList<>();
@@ -718,23 +722,23 @@ public class CertificateServiceImpl implements CertificateService, PropertyChang
 
                 if (!storedCerts.contains(thumbprint)) {
                     switch (verify(chain, message)) {
-                        case DO_NOT_TRUST:
-                            throw new CertificateException("Peer provided certificate with Subject <"
-                                    + chain[0].getSubjectDN() + "> is not trusted", e);
-                        case TRUST_ALWAYS:
-                            for (String propName : propNames) {
-                                String current = config.getString(propName);
-                                String newValue = thumbprint;
-                                if (current != null)
-                                    newValue += "," + current;
-                                // Timber.w(new Exception("Add Certificate To Trust: " + propName + ": " + newValue));
-                                config.setProperty(propName, newValue);
-                            }
-                            break;
-                        case TRUST_THIS_SESSION_ONLY:
-                            for (String propName : propNames)
-                                getSessionCertEntry(propName).add(thumbprint);
-                            break;
+                    case DO_NOT_TRUST:
+                        throw new CertificateException("Peer provided certificate with Subject <"
+                                + chain[0].getSubjectDN() + "> is not trusted", e);
+                    case TRUST_ALWAYS:
+                        for (String propName : propNames) {
+                            String current = config.getString(propName);
+                            String newValue = thumbprint;
+                            if (current != null)
+                                newValue += "," + current;
+                            // Timber.w(new Exception("Add Certificate To Trust: " + propName + ": " + newValue));
+                            config.setProperty(propName, newValue);
+                        }
+                        break;
+                    case TRUST_THIS_SESSION_ONLY:
+                        for (String propName : propNames)
+                            getSessionCertEntry(propName).add(thumbprint);
+                        break;
                     }
                 }
                 // ok, we've seen this certificate before
@@ -807,7 +811,8 @@ public class CertificateServiceImpl implements CertificateService, PropertyChang
                                 InputStream is = respBody.byteStream();
                                 cert = (X509Certificate) certFactory.generateCertificate(is);
                             }
-                        } catch (Exception e) {
+                        }
+                        catch (Exception e) {
                             Timber.e("No response body found: %s", uri);
                         }
                         // cache for 10mins
@@ -842,7 +847,8 @@ public class CertificateServiceImpl implements CertificateService, PropertyChang
                     SSLSocketFactory.BROWSER_COMPATIBLE_HOSTNAME_VERIFIER.verify(identity, certificate);
                     oneMatched = true;
                     break;
-                } catch (SSLException e) {
+                }
+                catch (SSLException e) {
                     Timber.e("Timber SSLException: %s", e.getMessage());
                 }
             }
@@ -924,7 +930,8 @@ public class CertificateServiceImpl implements CertificateService, PropertyChang
         MessageDigest digest;
         try {
             digest = MessageDigest.getInstance(algorithm);
-        } catch (NoSuchAlgorithmException e) {
+        }
+        catch (NoSuchAlgorithmException e) {
             throw new CertificateException(e);
         }
         byte[] encodedCert = cert.getEncoded();
@@ -963,7 +970,8 @@ public class CertificateServiceImpl implements CertificateService, PropertyChang
         Collection<List<?>> altNames;
         try {
             altNames = cert.getSubjectAlternativeNames();
-        } catch (CertificateParsingException e) {
+        }
+        catch (CertificateParsingException e) {
             return Collections.emptyList();
         }
 

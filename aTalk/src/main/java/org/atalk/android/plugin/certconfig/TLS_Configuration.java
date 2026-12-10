@@ -16,7 +16,6 @@
  */
 package org.atalk.android.plugin.certconfig;
 
-import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -91,6 +90,9 @@ public class TLS_Configuration extends BaseFragment
         certSpinner = content.findViewById(R.id.cboCert);
         initCertSpinner();
 
+        Button cancel = content.findViewById(R.id.cmd_cancel);
+        cancel.setOnClickListener(this);
+
         Button mAdd = content.findViewById(R.id.cmd_add);
         mAdd.setOnClickListener(this);
 
@@ -128,7 +130,10 @@ public class TLS_Configuration extends BaseFragment
         ft.addToBackStack(null);
 
         int id = v.getId();
-        if (id == R.id.cmd_add) {
+        if (id == R.id.cmd_cancel) {
+            getParentFragmentManager().popBackStack();
+        }
+        else if (id == R.id.cmd_add) {
             dialog = CertConfigEntryDialog.getInstance(CertificateConfigEntry.CERT_NONE, this);
             dialog.show(ft, "CertConfigEntry");
         }

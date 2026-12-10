@@ -33,7 +33,7 @@ public class OSGiServiceBundleContextHolder extends Binder implements BundleActi
                     try {
                         bundleActivator.start(bundleContext);
                     } catch (Throwable t) {
-                        Timber.e(t, "Error starting bundle: %s", bundleActivator);
+                        Timber.e(t, "Error starting bundle(OSGI add): %s", bundleActivator);
 
                         if (t instanceof ThreadDeath)
                             throw (ThreadDeath) t;
@@ -66,7 +66,7 @@ public class OSGiServiceBundleContextHolder extends Binder implements BundleActi
                 try {
                     bundleActivator.start(bundleContext);
                 } catch (Throwable t) {
-                    Timber.e(t, "Error starting bundle: %s", bundleActivator);
+                    Timber.e(t, "Error starting bundle(OSGI start): %s", bundleActivator);
 
                     if (t instanceof ThreadDeath)
                         throw (ThreadDeath) t;

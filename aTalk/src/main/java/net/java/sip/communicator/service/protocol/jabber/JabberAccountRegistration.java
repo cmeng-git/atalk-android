@@ -210,14 +210,12 @@ public class JabberAccountRegistration extends JabberAccountID implements Serial
      * new STUN/JN, Security and Encoding settings into the given <code>accountProperties</code> map.
      *
      * @param passWord the password for this account.
-     * @param protocolIconPath the path to protocol icon if used, or <code>null</code> otherwise.
-     * @param accountIconPath the path to account icon if used, or <code>null</code> otherwise.
      * @param accountProperties the map used for storing account properties.
      *
      * @throws OperationFailedException if properties are invalid.
      */
-    public void storeProperties(ProtocolProviderFactory factory, String passWord, String protocolIconPath,
-            String accountIconPath, Boolean isModification, Map<String, String> accountProperties)
+    public void storeProperties(ProtocolProviderFactory factory, String passWord,
+            Boolean isModification, Map<String, String> accountProperties)
             throws OperationFailedException {
         // Remove all the old account properties value before populating with modified or new default settings
         mAccountProperties.clear();
@@ -277,7 +275,7 @@ public class JabberAccountRegistration extends JabberAccountID implements Serial
         if (encodingsRegistration != null)
             encodingsRegistration.storeProperties(mAccountProperties);
 
-        super.storeProperties(protocolIconPath, accountIconPath, accountProperties);
+        super.storeProperties(accountProperties);
     }
 
     /**

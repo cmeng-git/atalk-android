@@ -28,6 +28,7 @@ import net.java.sip.communicator.impl.protocol.jabber.ProtocolProviderServiceJab
 import net.java.sip.communicator.service.protocol.AccountID;
 import net.java.sip.communicator.service.protocol.AccountManager;
 import net.java.sip.communicator.service.protocol.OperationFailedException;
+import net.java.sip.communicator.service.protocol.ProtocolProviderFactory;
 import net.java.sip.communicator.service.protocol.ProtocolProviderService;
 import net.java.sip.communicator.util.ConfigurationUtils;
 import net.java.sip.communicator.util.ServiceUtils;
@@ -169,6 +170,14 @@ public class AccountsListActivity extends BaseActivity {
         // Puts the adapter into accounts ListView
         ListView lv = findViewById(R.id.accountListView);
         lv.setAdapter(listAdapter);
+    }
+
+    // Remove unused property ACCOUNT_ICON_PATH from DB.
+    public static void removeAccountIconPath() {
+        Collection<AccountID> accountIds = AccountUtils.getStoredAccounts();
+        for (AccountID accountID : accountIds) {
+            accountID.putAccountProperty(ProtocolProviderFactory.ACCOUNT_ICON_PATH, null);
+        }
     }
 
     /**
@@ -364,7 +373,7 @@ public class AccountsListActivity extends BaseActivity {
          * Creates new instance of {@link AccountEnableThread}
          *
          * @param account the {@link AccountID} that will be enabled or disabled
-         * @param enable flag indicates if this is enable or disable operation
+         * @param enable flag indicates if this is enabled or disabled operation
          */
         AccountEnableThread(AccountID account, boolean enable) {
             this.account = account;

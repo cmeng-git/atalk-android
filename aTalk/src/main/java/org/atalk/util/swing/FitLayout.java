@@ -33,6 +33,7 @@ import javax.swing.JPanel;
  * preserving the aspect ratio is important.
  *
  * @author Lyubomir Marinov
+ * @author Eng Chong Meng
  */
 public class FitLayout implements LayoutManager {
     /**

@@ -15,6 +15,8 @@
  */
 package net.java.sip.communicator.service.muc;
 
+import android.graphics.drawable.Drawable;
+
 import net.java.sip.communicator.service.protocol.ChatRoom;
 import net.java.sip.communicator.service.protocol.ProtocolProviderService;
 
@@ -35,9 +37,7 @@ public interface ChatRoomProviderWrapper
      */
     String getName();
 
-    byte[] getIcon();
-
-    byte[] getImage();
+    Drawable getIcon();
 
     /**
      * Returns the system room wrapper corresponding to this server.

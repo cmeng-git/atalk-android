@@ -14,7 +14,7 @@ import javax.net.ssl.SSLSocketFactory;
 import javax.net.ssl.X509TrustManager;
 
 import org.apache.http.conn.ssl.StrictHostnameVerifier;
-import org.apache.http.util.TextUtils;
+import android.text.TextUtils;
 import org.atalk.android.BuildConfig;
 import org.json.JSONObject;
 

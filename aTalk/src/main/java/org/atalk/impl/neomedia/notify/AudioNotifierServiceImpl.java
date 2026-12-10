@@ -9,6 +9,7 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.Callable;
 
 import javax.media.CaptureDeviceInfo;
@@ -25,6 +26,7 @@ import org.atalk.service.audionotifier.SCAudioClip;
  *
  * @author Yana Stamcheva
  * @author Lyubomir Marinov
+ * @author Eng Chong Meng
  */
 public class AudioNotifierServiceImpl implements AudioNotifierService, PropertyChangeListener {
     /**
@@ -45,8 +47,7 @@ public class AudioNotifierServiceImpl implements AudioNotifierService, PropertyC
     private final DeviceConfiguration deviceConfiguration;
 
     /**
-     * The indicator which determined whether <code>SCAudioClip</code>s are to be played by this
-     * instance.
+     * The indicator which determined whether <code>SCAudioClip</code>s are to be played by this instance.
      */
     private boolean mute;
 
@@ -79,7 +80,7 @@ public class AudioNotifierServiceImpl implements AudioNotifierService, PropertyC
     }
 
     /**
-     * Creates an SCAudioClip from the given URI and adds it to the list of available audio-s.
+     * Creates an SCAudioClip from the given URI and adds it to the list of available audios.
      * Uses notification device if any.
      *
      * @param uri the path where the audio file could be found
@@ -91,7 +92,7 @@ public class AudioNotifierServiceImpl implements AudioNotifierService, PropertyC
     }
 
     /**
-     * Creates an SCAudioClip from the given URI and adds it to the list of available audio-s.
+     * Creates an SCAudioClip from the given URI and adds it to the list of available audios.
      *
      * @param uri the path where the audio file could be found
      * @param playback use or not the playback device.
@@ -115,7 +116,7 @@ public class AudioNotifierServiceImpl implements AudioNotifierService, PropertyC
                     if (audioSystem == null) {
                         audio = new JavaSoundClipImpl(uri, this);
                     }
-                    else if (NoneAudioSystem.LOCATOR_PROTOCOL.equalsIgnoreCase(audioSystem.getLocatorProtocol())) {
+                    else if (NoneAudioSystem.PROTOCOL_NONE.equalsIgnoreCase(audioSystem.getLocatorProtocol())) {
                         audio = null;
                     }
                     else {
@@ -274,7 +275,6 @@ public class AudioNotifierServiceImpl implements AudioNotifierService, PropertyC
      * @param mute when <code>true</code> disables the sound; otherwise, enables the sound.
      */
     public void setMute(boolean mute) {
-        // TODO Auto-generated method stub
         this.mute = mute;
     }
 
@@ -297,8 +297,8 @@ public class AudioNotifierServiceImpl implements AudioNotifierService, PropertyC
         /**
          * Initializes a new <code>AudioKey</code> instance.
          *
-         * @param uri
-         * @param playback
+         * @param uri String url
+         * @param playback state
          */
         private AudioKey(String uri, boolean playback) {
             this.uri = uri;
@@ -316,8 +316,7 @@ public class AudioNotifierServiceImpl implements AudioNotifierService, PropertyC
                 return false;
 
             AudioKey that = (AudioKey) o;
-            return (playback == that.playback)
-                    && ((uri == null) ? (that.uri == null) : uri.equals(that.uri));
+            return (playback == that.playback) && (Objects.equals(uri, that.uri));
         }
 
         /**

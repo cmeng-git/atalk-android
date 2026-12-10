@@ -88,7 +88,7 @@ public class SmackServiceNode implements ConnectionListener {
                 Thread.sleep(200);
             }
             catch (NoResponseException | NotConnectedException | InterruptedException e1) {
-                // Do Nothing as account may exists
+                // Do Nothing as account may exist
             }
         }
         connection.login(user, password);

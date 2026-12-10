@@ -12,7 +12,7 @@ import net.java.sip.communicator.service.calendar.CalendarService;
 
 import org.atalk.impl.timberlog.TimberLog;
 import org.atalk.service.configuration.ConfigurationService;
-import org.atalk.service.resources.ResourceManagementService;
+
 import org.osgi.framework.BundleActivator;
 import org.osgi.framework.BundleContext;
 import org.osgi.framework.InvalidSyntaxException;
@@ -56,11 +56,6 @@ public class ProtocolProviderActivator implements BundleActivator {
     private static ConfigurationService configurationService;
 
     /**
-     * The resource service through which we obtain localized strings.
-     */
-    private static ResourceManagementService resourceService;
-
-    /**
      * The calendar service instance.
      */
     private static CalendarService calendarService;
@@ -85,21 +80,6 @@ public class ProtocolProviderActivator implements BundleActivator {
             configurationService = (ConfigurationService) bundleContext.getService(svrReference);
         }
         return configurationService;
-    }
-
-    /**
-     * Gets the {@code ResourceManagementService} to be used by the classes in the bundle
-     * represented by {@code ProtocolProviderActivator}.
-     *
-     * @return the {@code ResourceManagementService} to be used by the classes in the bundle
-     * represented by {@code ProtocolProviderActivator}
-     */
-    public static ResourceManagementService getResourceService() {
-        if (resourceService == null) {
-            resourceService = (ResourceManagementService) bundleContext.getService(
-                    bundleContext.getServiceReference(ResourceManagementService.class.getName()));
-        }
-        return resourceService;
     }
 
     /**
@@ -138,7 +118,8 @@ public class ProtocolProviderActivator implements BundleActivator {
             if ((serRefs != null) && (serRefs.length != 0)) {
                 protocolProviderFactory = (ProtocolProviderFactory) bundleContext.getService(serRefs[0]);
             }
-        } catch (InvalidSyntaxException ex) {
+        }
+        catch (InvalidSyntaxException ex) {
             Timber.i("ProtocolProviderActivator : %s", ex.getMessage());
         }
         return protocolProviderFactory;
@@ -186,7 +167,6 @@ public class ProtocolProviderActivator implements BundleActivator {
             ProtocolProviderActivator.bundleContext = null;
 
         configurationService = null;
-        resourceService = null;
     }
 
     /**
@@ -199,7 +179,8 @@ public class ProtocolProviderActivator implements BundleActivator {
         try {
             // get all registered provider factories
             serRefs = bundleContext.getServiceReferences(ProtocolProviderService.class.getName(), null);
-        } catch (InvalidSyntaxException e) {
+        }
+        catch (InvalidSyntaxException e) {
             Timber.e("ProtocolProviderActivator: %s", e.getMessage());
         }
 

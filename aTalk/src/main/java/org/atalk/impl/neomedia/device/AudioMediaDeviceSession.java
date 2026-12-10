@@ -5,12 +5,6 @@
  */
 package org.atalk.impl.neomedia.device;
 
-import org.atalk.impl.neomedia.audiolevel.AudioLevelEffect;
-import org.atalk.impl.neomedia.audiolevel.AudioLevelEffect2;
-import org.atalk.impl.neomedia.jmfext.media.renderer.audio.AbstractAudioRenderer;
-import org.atalk.service.neomedia.VolumeControl;
-import org.atalk.service.neomedia.event.SimpleAudioLevelListener;
-
 import javax.media.Codec;
 import javax.media.ConfigureCompleteEvent;
 import javax.media.ControllerEvent;
@@ -20,6 +14,12 @@ import javax.media.Renderer;
 import javax.media.UnsupportedPlugInException;
 import javax.media.control.TrackControl;
 import javax.media.format.AudioFormat;
+
+import org.atalk.impl.neomedia.audiolevel.AudioLevelEffect;
+import org.atalk.impl.neomedia.audiolevel.AudioLevelEffect2;
+import org.atalk.impl.neomedia.jmfext.media.renderer.audio.AbstractAudioRenderer;
+import org.atalk.service.neomedia.VolumeControl;
+import org.atalk.service.neomedia.event.SimpleAudioLevelListener;
 
 import timber.log.Timber;
 
@@ -32,8 +32,7 @@ import timber.log.Timber;
  * @author Boris Grozev
  * @author Eng Chong Meng
  */
-public class AudioMediaDeviceSession extends MediaDeviceSession
-{
+public class AudioMediaDeviceSession extends MediaDeviceSession {
     /**
      * The <code>Effect</code> that we will register with our <code>DataSource</code> in order to measure
      * the audio levels of the local user.
@@ -64,8 +63,7 @@ public class AudioMediaDeviceSession extends MediaDeviceSession
      * @param device the <code>MediaDevice</code> the use of which by a <code>MediaStream</code> is to be
      * represented by the new instance
      */
-    protected AudioMediaDeviceSession(AbstractMediaDevice device)
-    {
+    protected AudioMediaDeviceSession(AbstractMediaDevice device) {
         super(device);
     }
 
@@ -75,8 +73,7 @@ public class AudioMediaDeviceSession extends MediaDeviceSession
      * @param deviceSession the <code>MediaDeviceSession</code> to copy the playback part of into this instance
      */
     @Override
-    public void copyPlayback(MediaDeviceSession deviceSession)
-    {
+    public void copyPlayback(MediaDeviceSession deviceSession) {
         AudioMediaDeviceSession amds = (AudioMediaDeviceSession) deviceSession;
         setStreamAudioLevelListener(amds.streamAudioLevelEffect.getAudioLevelListener());
         setLocalUserAudioLevelListener(amds.localUserAudioLevelEffect.getAudioLevelListener());
@@ -89,8 +86,7 @@ public class AudioMediaDeviceSession extends MediaDeviceSession
      * returned <code>Renderer</code> for the purposes of having call/telephony conference-specific volume (levels).
      */
     @Override
-    protected Renderer createRenderer(Player player, TrackControl trackControl)
-    {
+    protected Renderer createRenderer(Player player, TrackControl trackControl) {
         Renderer renderer = super.createRenderer(player, trackControl);
         if (renderer != null)
             setVolumeControl(renderer, outputVolumeControl);
@@ -101,11 +97,11 @@ public class AudioMediaDeviceSession extends MediaDeviceSession
      * Returns the last audio level that was measured by this device session for the specified <code>ssrc</code>.
      *
      * @param ssrc the SSRC ID whose last measured audio level we'd like to retrieve.
+     *
      * @return the audio level that was last measured for the specified <code>ssrc</code> or <code>-1</code>
      * if no level has been cached for that ID.
      */
-    public int getLastMeasuredAudioLevel(long ssrc)
-    {
+    public int getLastMeasuredAudioLevel(long ssrc) {
         return -1;
     }
 
@@ -114,8 +110,7 @@ public class AudioMediaDeviceSession extends MediaDeviceSession
      *
      * @return the audio level that was last measured for the local user.
      */
-    public int getLastMeasuredLocalUserAudioLevel()
-    {
+    public int getLastMeasuredLocalUserAudioLevel() {
         return -1;
     }
 
@@ -125,11 +120,11 @@ public class AudioMediaDeviceSession extends MediaDeviceSession
      * <code>Configured</code> state, so we use the occasion to add our audio level effect.
      *
      * @param player the <code>Player</code> which is the source of a <code>ConfigureCompleteEvent</code>
+     *
      * @see MediaDeviceSession#playerConfigureComplete(Processor)
      */
     @Override
-    protected void playerConfigureComplete(Processor player)
-    {
+    protected void playerConfigureComplete(Processor player) {
         super.playerConfigureComplete(player);
         TrackControl[] tcs = player.getTrackControls();
         if (tcs != null) {
@@ -138,7 +133,8 @@ public class AudioMediaDeviceSession extends MediaDeviceSession
                     // Assume there is only one audio track.
                     try {
                         registerStreamAudioLevelJMFEffect(tc);
-                    } catch (UnsupportedPlugInException upie) {
+                    }
+                    catch (UnsupportedPlugInException upie) {
                         Timber.e(upie, "Failed to register stream audio level Effect");
                     }
                     break;
@@ -156,8 +152,7 @@ public class AudioMediaDeviceSession extends MediaDeviceSession
      * the event and the very type of the event
      */
     @Override
-    protected void processorControllerUpdate(ControllerEvent event)
-    {
+    protected void processorControllerUpdate(ControllerEvent event) {
         super.processorControllerUpdate(event);
 
         // when using translator we do not want any audio level effect
@@ -178,8 +173,7 @@ public class AudioMediaDeviceSession extends MediaDeviceSession
      *
      * @param processor the processor on which track control we need to register a level effect with.
      */
-    protected void registerLocalUserAudioLevelEffect(Processor processor)
-    {
+    protected void registerLocalUserAudioLevelEffect(Processor processor) {
         // we register the effect regardless of whether or not we have any listeners at this point because we won't get
         // a second chance. however the effect would do next to nothing unless we register a first listener with it.
         //
@@ -193,12 +187,13 @@ public class AudioMediaDeviceSession extends MediaDeviceSession
                 for (TrackControl tc : tcs) {
                     if (tc.getFormat() instanceof AudioFormat) {
                         // we assume a single track
-                        tc.setCodecChain(new Codec[]{localUserAudioLevelEffect});
+                        tc.setCodecChain(new Codec[] {localUserAudioLevelEffect});
                         break;
                     }
                 }
             }
-        } catch (UnsupportedPlugInException ex) {
+        }
+        catch (UnsupportedPlugInException ex) {
             Timber.e(ex, "Effects are not supported by the datasource.");
         }
     }
@@ -209,17 +204,17 @@ public class AudioMediaDeviceSession extends MediaDeviceSession
      *
      * @param trackControl the <code>TrackControl</code> where we need to register a level effect that would measure
      * the audio levels of the <code>ReceiveStream</code> associated with this class.
+     *
      * @throws UnsupportedPlugInException if we fail to add our sound level effect to the track control of
      * <code>mediaStream</code>'s processor.
      */
     private void registerStreamAudioLevelJMFEffect(TrackControl trackControl)
-            throws UnsupportedPlugInException
-    {
+            throws UnsupportedPlugInException {
         // we register the effect regardless of whether or not we have any
         // listeners at this point because we won't get a second chance.
         // however the effect would do next to nothing unless we register a
         // first listener with it. Assume there is only one audio track
-        trackControl.setCodecChain(new Codec[]{streamAudioLevelEffect});
+        trackControl.setCodecChain(new Codec[] {streamAudioLevelEffect});
     }
 
     /**
@@ -231,8 +226,7 @@ public class AudioMediaDeviceSession extends MediaDeviceSession
      *
      * @param listener the <code>SimpleAudioLevelListener</code> to add
      */
-    public void setLocalUserAudioLevelListener(SimpleAudioLevelListener listener)
-    {
+    public void setLocalUserAudioLevelListener(SimpleAudioLevelListener listener) {
         if (useTranslator) {
             return;
         }
@@ -247,8 +241,7 @@ public class AudioMediaDeviceSession extends MediaDeviceSession
      * @param outputVolumeControl the <code>VolumeControl</code> which is to be control the volume (level) of the audio (to
      * be) played back by this instance
      */
-    public void setOutputVolumeControl(VolumeControl outputVolumeControl)
-    {
+    public void setOutputVolumeControl(VolumeControl outputVolumeControl) {
         this.outputVolumeControl = outputVolumeControl;
     }
 
@@ -263,8 +256,7 @@ public class AudioMediaDeviceSession extends MediaDeviceSession
      * @param listener the <code>SimpleAudioLevelListener</code> that we want notified for audio level changes in
      * the remote participant's media.
      */
-    public void setStreamAudioLevelListener(SimpleAudioLevelListener listener)
-    {
+    public void setStreamAudioLevelListener(SimpleAudioLevelListener listener) {
         if (useTranslator) {
             return;
         }
@@ -279,8 +271,7 @@ public class AudioMediaDeviceSession extends MediaDeviceSession
      * @param renderer the <code>Renderer</code> on which the specified <code>volumeControl</code> is to be set
      * @param volumeControl the <code>VolumeControl</code> to be set on the specified <code>renderer</code>
      */
-    public static void setVolumeControl(Renderer renderer, VolumeControl volumeControl)
-    {
+    public static void setVolumeControl(Renderer renderer, VolumeControl volumeControl) {
         if (renderer instanceof AbstractAudioRenderer) {
             AbstractAudioRenderer<?> abstractAudioRenderer = (AbstractAudioRenderer<?>) renderer;
             abstractAudioRenderer.setVolumeControl(volumeControl);
@@ -295,8 +286,7 @@ public class AudioMediaDeviceSession extends MediaDeviceSession
      * {@inheritDoc}
      */
     @Override
-    protected Processor createProcessor()
-    {
+    protected Processor createProcessor() {
         Processor processor = super.createProcessor();
 
         // when using translator we do not want any audio level effect
@@ -308,8 +298,9 @@ public class AudioMediaDeviceSession extends MediaDeviceSession
             if (outputAudioLevelEffect != null) {
                 for (TrackControl track : processor.getTrackControls()) {
                     try {
-                        track.setCodecChain(new Codec[]{outputAudioLevelEffect});
-                    } catch (UnsupportedPlugInException upie) {
+                        track.setCodecChain(new Codec[] {outputAudioLevelEffect});
+                    }
+                    catch (UnsupportedPlugInException upie) {
                         Timber.w(upie, "Failed to insert the audio level Effect. Output levels will not be included.");
                     }
                 }
@@ -331,8 +322,7 @@ public class AudioMediaDeviceSession extends MediaDeviceSession
      *
      * @param enabled whether to enable or disable output audio levels.
      */
-    public void enableOutputSSRCAudioLevels(boolean enabled, byte extensionID)
-    {
+    public void enableOutputSSRCAudioLevels(boolean enabled, byte extensionID) {
         if (enabled && outputAudioLevelEffect == null) {
             outputAudioLevelEffect = new AudioLevelEffect2();
         }

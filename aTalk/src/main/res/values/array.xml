@@ -1,34 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <string-array name="pref_sip_preferred_transport">
-        <item>UDP</item>
-        <item>TCP</item>
-        <item>TLS</item>
-    </string-array>
-    <string-array name="pref_sip_keep_alive_method">
-        <item>NONE</item>
-        <item>OPTIONS</item>
-        <item>REGISTER</item>
-        <item>CRLF</item>
-    </string-array>
-    <string-array name="pref_sip_clist_type">
-        <item>Local</item>
-        <item>XCAP</item>
-        <item>XiVO</item>
-    </string-array>
-    <string-array name="pref_sip_dtmf_method">
-        <item>Auto: RTP or Inband (no SIP INFO)</item>
-        <item>RTP ( RFC2833 / RFC 4733 )</item>
-        <item>SIP INFO</item>
-        <item>Inband</item>
-    </string-array>
-    <string-array name="pref_sip_dtmf_method_values">
-        <item>AUTO_DTMF</item>
-        <item>RTP_DTMF</item>
-        <item>SIP_INFO_DTMF</item>
-        <item>INBAND_DTMF</item>
-    </string-array>
     <string-array name="pref_dtls_srtp_cert_sa">
         <item>SHA256withECDSA</item>
         <item>SHA384withECDSA</item>
@@ -117,20 +89,6 @@
         <item>needsDnssecAndDane</item>
     </string-array>
 
-    <string-array name="pref_dnssec_default_behaviour">
-        <item>Ignore</item>
-        <item>Required</item>
-        <item>Required for signed zones</item>
-        <item>Ask on bogus reply</item>
-        <item>Ask on unsigned or bogus reply</item>
-    </string-array>
-    <string-array name="pref_dnssec_default_behaviour_values">
-        <item>IgnoreDnssec</item>
-        <item>SecureOnly</item>
-        <item>SecureOrUnsigned</item>
-        <item>WarnIfBogus</item>
-        <item>WarnIfBogusOrUnsigned</item>
-    </string-array>
     <string-array name="pref_provisioning_method">
         <item>None</item>
         <item>DHCP</item>
@@ -142,11 +100,6 @@
         <item>DHCP</item>
         <item>Bonjour</item>
         <item>Manual</item>
-    </string-array>
-    <string-array name="vibrate_values">
-        <item>OFF</item>
-        <item>SYSTEM</item>
-        <item>ALWAYS</item>
     </string-array>
     <string-array name="networks_array">
         <item>XMPP</item>
@@ -346,54 +299,6 @@
         <item>te</item>
         <item>kn</item>
         <item>th</item>
-        <item>ko</item>
-        <item>zh_CN</item>
-        <item>zh_TW</item>
-        <item>ja</item>
-    </string-array>
-
-    <string-array name="supported_languages_full" translatable="false">
-        <item></item>
-        <item>in</item>
-        <item>br</item>
-        <item>ca</item>
-        <item>cs</item>
-        <item>cy</item>
-        <item>da</item>
-        <item>de</item>
-        <item>et</item>
-        <item>en</item>
-        <item>es</item>
-        <item>eo</item>
-        <item>eu</item>
-        <item>fr</item>
-        <item>gd</item>
-        <item>gl</item>
-        <item>hr</item>
-        <item>is</item>
-        <item>it</item>
-        <item>lv</item>
-        <item>lt</item>
-        <item>hu</item>
-        <item>nl</item>
-        <item>nb</item>
-        <item>pl</item>
-        <item>pt_PT</item>
-        <item>pt_BR</item>
-        <item>ru</item>
-        <item>ro</item>
-        <item>sq</item>
-        <item>sk</item>
-        <item>sl</item>
-        <item>fi</item>
-        <item>sv</item>
-        <item>tr</item>
-        <item>el</item>
-        <item>bg</item>
-        <item>sr</item>
-        <item>uk</item>
-        <item>iw</item>
-        <item>fa</item>
         <item>ko</item>
         <item>zh_CN</item>
         <item>zh_TW</item>

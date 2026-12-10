@@ -347,6 +347,9 @@ public class SettingsFragment extends BasePreferenceFragment
      */
     protected void initTheme() {
         final ListPreference pTheme = findPreference(P_KEY_THEME);
+        if (pTheme == null)
+            return;
+
         String nTheme = ThemeHelper.isAppTheme(Theme.LIGHT) ? "light" : "dark";
         pTheme.setValue(nTheme);
         pTheme.setSummary(pTheme.getEntry());
@@ -372,10 +375,6 @@ public class SettingsFragment extends BasePreferenceFragment
             }
             return true;
         });
-    }
-
-    private void initTranslationServer() {
-
     }
 
     /**
@@ -446,7 +445,7 @@ public class SettingsFragment extends BasePreferenceFragment
      */
     private void initNotificationPreferences() {
         BundleContext bc = AppGUIActivator.bundleContext;
-        ServiceReference[] handlerRefs = ServiceUtils.getServiceReferences(bc, PopupMessageHandler.class);
+        ServiceReference<PopupMessageHandler>[] handlerRefs = ServiceUtils.getServiceReferences(bc, PopupMessageHandler.class);
 
         String[] names = new String[handlerRefs.length + 1]; // +1 Auto
         String[] values = new String[handlerRefs.length + 1];
@@ -585,7 +584,7 @@ public class SettingsFragment extends BasePreferenceFragment
      */
     private PopupMessageHandler getHandlerForClassName(String clazz) {
         BundleContext bc = AppGUIActivator.bundleContext;
-        ServiceReference[] handlerRefs = ServiceUtils.getServiceReferences(bc, PopupMessageHandler.class);
+        ServiceReference<PopupMessageHandler>[] handlerRefs = ServiceUtils.getServiceReferences(bc, PopupMessageHandler.class);
 
         for (ServiceReference<PopupMessageHandler> sRef : handlerRefs) {
             PopupMessageHandler handler = bc.getService(sRef);
@@ -696,7 +695,9 @@ public class SettingsFragment extends BasePreferenceFragment
         // Camera
         case P_KEY_VIDEO_CAMERA:
             String cameraName = shPreferences.getString(P_KEY_VIDEO_CAMERA, null);
-            AndroidCamera.setSelectedCamera(new MediaLocator(cameraName));
+            if (cameraName != null) {
+                AndroidCamera.setSelectedCamera(new MediaLocator(cameraName));
+            }
             break;
         // Video resolution
         case P_KEY_VIDEO_RES:

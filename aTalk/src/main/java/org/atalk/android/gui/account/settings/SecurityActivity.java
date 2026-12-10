@@ -9,7 +9,6 @@ import android.app.Activity;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.view.KeyEvent;
 import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
@@ -30,7 +29,6 @@ import java.util.Map;
 import java.util.Set;
 
 import net.java.sip.communicator.service.protocol.SecurityAccountRegistration;
-import net.java.sip.communicator.util.UtilActivator;
 
 import org.atalk.android.BaseActivity;
 import org.atalk.android.R;
@@ -62,7 +60,7 @@ public class SecurityActivity extends BaseActivity implements SecurityProtocolsD
     /**
      * Default value for cipher suites string property
      */
-    private static final String defaultCiphers = UtilActivator.getResources().getSettingsString(SDesControl.SDES_CIPHER_SUITES);
+    private static final String defaultCiphers = SDesControl.SDES_CIPHER_SUITES;
 
     private static final String PREF_KEY_SEC_ENABLED = "pref_key_enable_encryption";
 
@@ -348,28 +346,28 @@ public class SecurityActivity extends BaseActivity implements SecurityProtocolsD
         public void onSharedPreferenceChanged(SharedPreferences shPreferences, String key) {
             hasChanges = true;
             switch (key) {
-                case PREF_KEY_SEC_ENABLED:
-                    securityReg.setCallEncryption(shPreferences.getBoolean(PREF_KEY_SEC_ENABLED, true));
-                    break;
-                case PREF_KEY_SEC_DTLS_CERT_SA: {
-                    ListPreference lp = findPreference(key);
-                    String certSA = lp.getValue();
-                    lp.setSummary(certSA);
-                    securityReg.setDtlsCertSa(certSA);
-                    break;
-                }
-                case PREF_KEY_SEC_SAVP_OPTION: {
-                    ListPreference lp = findPreference(key);
-                    int idx = lp.findIndexOfValue(lp.getValue());
-                    securityReg.setSavpOption(idx);
-                    break;
-                }
-                case PREF_KEY_SEC_CIPHER_SUITES:
-                    MultiSelectListPreference ml = findPreference(key);
-                    String summary = getCipherSuitesSummary(ml);
-                    ml.setSummary(summary);
-                    securityReg.setSDesCipherSuites(summary);
-                    break;
+            case PREF_KEY_SEC_ENABLED:
+                securityReg.setCallEncryption(shPreferences.getBoolean(PREF_KEY_SEC_ENABLED, true));
+                break;
+            case PREF_KEY_SEC_DTLS_CERT_SA: {
+                ListPreference lp = findPreference(key);
+                String certSA = lp.getValue();
+                lp.setSummary(certSA);
+                securityReg.setDtlsCertSa(certSA);
+                break;
+            }
+            case PREF_KEY_SEC_SAVP_OPTION: {
+                ListPreference lp = findPreference(key);
+                int idx = lp.findIndexOfValue(lp.getValue());
+                securityReg.setSavpOption(idx);
+                break;
+            }
+            case PREF_KEY_SEC_CIPHER_SUITES:
+                MultiSelectListPreference ml = findPreference(key);
+                String summary = getCipherSuitesSummary(ml);
+                ml.setSummary(summary);
+                securityReg.setSDesCipherSuites(summary);
+                break;
             }
         }
     }

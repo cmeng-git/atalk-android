@@ -5,6 +5,8 @@
  */
 package org.atalk.android.gui.settings.notification;
 
+import android.annotation.SuppressLint;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -24,12 +26,10 @@ import net.java.sip.communicator.service.notification.NotificationService;
 import net.java.sip.communicator.service.notification.event.NotificationActionTypeEvent;
 import net.java.sip.communicator.service.notification.event.NotificationEventTypeEvent;
 import net.java.sip.communicator.util.ServiceUtils;
-import net.java.sip.communicator.util.UtilActivator;
 
 import org.atalk.android.BaseActivity;
 import org.atalk.android.R;
 import org.atalk.android.gui.AppGUIActivator;
-import org.atalk.service.resources.ResourceManagementService;
 
 /**
  * The <code>Activity</code> lists all notification events. When user selects one of them the details screen is opened.
@@ -38,8 +38,6 @@ import org.atalk.service.resources.ResourceManagementService;
  * @author Eng Chong Meng
  */
 public class NotificationSettings extends BaseActivity {
-    public static final String NOTICE_PREFIX = "notificationconfig.event.";
-
     /**
      * Notifications adapter.
      */
@@ -86,6 +84,60 @@ public class NotificationSettings extends BaseActivity {
     }
 
     /**
+     * Get the corresponding title string for the specified event.
+     *
+     * @param ctx Context
+     * @param event Notification event
+     *
+     * @return the event title string
+     */
+    public static String getNotificationString(Context ctx, String event) {
+        int resId = 0;
+        switch (event) {
+        case "BusyCall":
+            resId = R.string.notificationconfig_event_BusyCall;
+            break;
+        case "CallSecurityError":
+            resId = R.string.notificationconfig_event_CallSecurityError;
+            break;
+        case "CallSecurityOn":
+            resId = R.string.notificationconfig_event_CallSecurityOn;
+            break;
+        case "Dialing":
+            resId = R.string.notificationconfig_event_Dialing;
+            break;
+        case "HangUp":
+            resId = R.string.notificationconfig_event_HangUp;
+            break;
+        case "IncomingCall":
+            resId = R.string.notificationconfig_event_IncomingCall;
+            break;
+        case "IncomingFile":
+            resId = R.string.notificationconfig_event_IncomingFile;
+            break;
+        case "IncomingInvitation":
+            resId = R.string.notificationconfig_event_IncomingInvitation;
+            break;
+        case "IncomingMessage":
+            resId = R.string.notificationconfig_event_IncomingMessage;
+            break;
+        case "MissedCall":
+            resId = R.string.notificationconfig_event_MissedCall;
+            break;
+        case "OutgoingCall":
+            resId = R.string.notificationconfig_event_OutgoingCall;
+            break;
+        case "ProactiveNotification":
+            resId = R.string.notificationconfig_event_ProactiveNotification;
+            break;
+        case "SecurityMessage":
+            resId = R.string.notificationconfig_event_SecurityMessage;
+            break;
+        }
+        return ctx.getString(resId);
+    }
+
+    /**
      * Adapter lists all notification events.
      */
     class NotificationsAdapter extends BaseAdapter implements NotificationChangeListener {
@@ -104,10 +156,9 @@ public class NotificationSettings extends BaseActivity {
          * Values are sorted in ascending order by eventNames for user easy reference.
          */
         NotificationsAdapter() {
-            ResourceManagementService rms = UtilActivator.getResources();
             Map<String, String> unSortedMap = new HashMap<>();
             for (String event : notificationService.getRegisteredEvents()) {
-                unSortedMap.put(rms.getI18NString(NOTICE_PREFIX + event), event);
+                unSortedMap.put(getNotificationString(NotificationSettings.this, event), event);
             }
 
             // sort and save copies in sortedEvents and events
@@ -145,6 +196,7 @@ public class NotificationSettings extends BaseActivity {
         /**
          * {@inheritDoc}
          */
+        @SuppressLint("ViewHolder")
         @Override
         public View getView(final int position, View rowView, ViewGroup parent) {
             //if (rowView == null) cmeng would not update properly the status on enter/return

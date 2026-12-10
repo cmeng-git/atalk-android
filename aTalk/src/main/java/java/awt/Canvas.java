@@ -1,15 +1,12 @@
 package java.awt;
 
-import javax.swing.Accessible;
-
-public class Canvas extends Component implements Accessible {
+public class Canvas extends Component {
     private static final String base = "canvas";
     private static int nameCounter = 0;
     private static final long serialVersionUID = -2284879212465893870L;
 
     public Canvas() {
     }
-
 
     String constructComponentName() {
         synchronized (Canvas.class) {
@@ -40,6 +37,5 @@ public class Canvas extends Component implements Accessible {
 
     public void removeNotify() {
         // TODO Auto-generated method stub
-
     }
 }

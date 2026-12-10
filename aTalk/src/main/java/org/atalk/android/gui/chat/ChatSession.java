@@ -16,6 +16,8 @@
  */
 package org.atalk.android.gui.chat;
 
+import android.graphics.drawable.Drawable;
+
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Date;
@@ -24,11 +26,7 @@ import java.util.LinkedList;
 import java.util.List;
 
 import net.java.sip.communicator.service.msghistory.MessageHistoryService;
-import net.java.sip.communicator.service.protocol.AccountID;
 import net.java.sip.communicator.service.protocol.OperationSet;
-
-import org.jivesoftware.smackx.muc.MultiUserChat;
-import org.json.JSONObject;
 
 /**
  * @author Yana Stamcheva
@@ -176,9 +174,9 @@ public abstract class ChatSession {
     /**
      * Returns the <code>ChatPanel</code> that provides the connection between this chat session and its UI.
      *
-     * @return The <code>ChatSessionRenderer</code>.
+     * @return The <code>ChatPanel</code>.
      */
-    public abstract ChatPanel getChatSessionRenderer();
+    public abstract ChatPanel getChatPanel();
 
     /**
      * Sets the transport that will be used for all operations within this chat session.
@@ -270,7 +268,7 @@ public abstract class ChatSession {
      *
      * @return the status icon of this chat session.
      */
-    public abstract byte[] getChatStatusIcon();
+    public abstract Drawable getChatStatusIcon();
 
     /**
      * Returns the avatar icon of this chat session.

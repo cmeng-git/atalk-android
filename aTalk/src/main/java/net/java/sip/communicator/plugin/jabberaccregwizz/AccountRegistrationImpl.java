@@ -22,15 +22,17 @@ import net.java.sip.communicator.service.protocol.ProtocolProviderService;
 import net.java.sip.communicator.service.protocol.jabber.JabberAccountRegistration;
 
 import org.atalk.impl.timberlog.TimberLog;
-import org.jxmpp.util.XmppStringUtils;
+
 import org.osgi.framework.ServiceReference;
+
+import org.jxmpp.util.XmppStringUtils;
 
 import timber.log.Timber;
 
 /**
  * The <code>AccountRegistrationImpl</code> is an implementation of the <code>AccountRegistrationWizard</code> for the
  * Jabber protocol. It should allow the user to create and configure a new Jabber account.
- *
+ * <p>
  * The method signin() is also called from JabberPreferenceFragment#doCommitChanges, with isModification set to true
  * to update the accountProperties DB with the preference changes by user
  *
@@ -109,11 +111,7 @@ public class AccountRegistrationImpl extends AccountRegistrationWizard {
         accountProperties.put(ProtocolProviderFactory.IS_PREFERRED_PROTOCOL, Boolean.toString(isPreferredProtocol()));
         accountProperties.put(ProtocolProviderFactory.PROTOCOL, getProtocol());
 
-        String protocolIconPath = getProtocolIconPath();
-        String accountIconPath = getAccountIconPath();
-
-        registration.storeProperties(providerFactory, password, protocolIconPath, accountIconPath,
-                isModification(), accountProperties);
+        registration.storeProperties(providerFactory, password, isModification(), accountProperties);
 
         // Process account modification and return with the existing protocolProvider
         if (isModification()) {
@@ -157,37 +155,12 @@ public class AccountRegistrationImpl extends AccountRegistrationWizard {
     }
 
     /**
-     * Indicates if this wizard is for the preferred protocol. Currently on support XMPP, so always true
+     * Indicates if this wizard is for the preferred protocol. Currently only support JABBER, so always true.
      *
      * @return <code>true</code> if this wizard corresponds to the preferred protocol, otherwise returns <code>false</code>
      */
     public boolean isPreferredProtocol() {
-        // Check for preferred account through the PREFERRED_ACCOUNT_WIZARD property.
-        //        String prefWName = JabberAccountRegistrationActivator.getResources().
-        //            getSettingsString("gui.PREFERRED_ACCOUNT_WIZARD");
-        //
-        //        if(!TextUtils.isEmpty(prefWName) > 0 && prefWName.equals(this.getClass().getName()))
-        //            return true;
-
         return true;
-    }
-
-    /**
-     * Returns the protocol icon path.
-     *
-     * @return the protocol icon path
-     */
-    public String getProtocolIconPath() {
-        return null;
-    }
-
-    /**
-     * Returns the account icon path.
-     *
-     * @return the account icon path
-     */
-    public String getAccountIconPath() {
-        return null;
     }
 
     @Override

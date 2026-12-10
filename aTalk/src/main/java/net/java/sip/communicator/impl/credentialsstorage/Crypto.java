@@ -21,25 +21,29 @@ import net.java.sip.communicator.service.credentialsstorage.CryptoException;
  * Allows to encrypt and decrypt text using a symmetric algorithm.
  *
  * @author Dmitri Melnikov
+ * @author Eng Chong Meng
  */
-public interface Crypto
-{
+public interface Crypto {
     /**
      * Decrypts the cipher text and returns the result.
      *
      * @param ciphertext base64 encoded encrypted data
+     *
      * @return decrypted data
+     *
      * @throws CryptoException when the ciphertext cannot be decrypted with the
-     *             key or on decryption error.
+     * key or on decryption error.
      */
-    public String decrypt(String ciphertext) throws CryptoException;
+    String decrypt(String ciphertext) throws CryptoException;
 
     /**
      * Encrypts the plain text and returns the result.
      *
      * @param plaintext data to be encrypted
+     *
      * @return base64 encoded encrypted data
+     *
      * @throws CryptoException on encryption error
      */
-    public String encrypt(String plaintext) throws CryptoException;
+    String encrypt(String plaintext) throws CryptoException;
 }

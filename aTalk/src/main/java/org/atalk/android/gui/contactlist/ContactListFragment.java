@@ -545,10 +545,7 @@ public class ContactListFragment extends BaseFragment
                 startContactInfoActivity(mClickedContact);
                 return true;
             }
-            else if (itemId == R.id.contact_ctx_menu_exit) {
-                return true;
-            }
-            return false;
+            else return itemId == R.id.contact_ctx_menu_exit;
         }
     }
 

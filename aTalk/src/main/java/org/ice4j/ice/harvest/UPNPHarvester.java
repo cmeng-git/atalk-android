@@ -19,7 +19,14 @@ package org.ice4j.ice.harvest;
 
 import androidx.annotation.NonNull;
 
+import java.net.InetAddress;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.List;
+
 import org.atalk.util.logging.Logger;
+
 import org.bitlet.weupnp.GatewayDevice;
 import org.bitlet.weupnp.GatewayDiscover;
 import org.bitlet.weupnp.PortMappingEntry;
@@ -34,11 +41,7 @@ import org.ice4j.socket.IceSocketWrapper;
 import org.ice4j.socket.IceUdpSocketWrapper;
 import org.ice4j.socket.MultiplexingDatagramSocket;
 
-import java.net.InetAddress;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashSet;
-import java.util.List;
+import timber.log.Timber;
 
 /**
  * Implements a <code>CandidateHarvester</code> which gathers <code>Candidate</code>s
@@ -47,8 +50,7 @@ import java.util.List;
  * @author Sebastien Vincent
  * @author Eng Chong Meng
  */
-public class UPNPHarvester extends AbstractCandidateHarvester
-{
+public class UPNPHarvester extends AbstractCandidateHarvester {
     /**
      * The logger.
      */
@@ -64,6 +66,7 @@ public class UPNPHarvester extends AbstractCandidateHarvester
      * ST search field for WANIPConnection an WANPPPConnection
      */
     private static final String[] ST_IP_PPP = {
+            "urn:schemas-upnp-org:device:InternetGatewayDevice:1",
             "urn:schemas-upnp-org:service:WANIPConnection:1",
             "urn:schemas-upnp-org:service:WANPPPConnection:1"
     };
@@ -89,14 +92,14 @@ public class UPNPHarvester extends AbstractCandidateHarvester
      * all its host candidates so that it would resolve them.
      *
      * @param component the {@link Component} that we'd like to gather candidate UPnP <code>Candidate</code>s for
+     *
      * @return the <code>LocalCandidate</code>s gathered by this <code>CandidateHarvester</code>
      */
-    public synchronized Collection<LocalCandidate> harvest(Component component)
-    {
+    public synchronized Collection<LocalCandidate> harvest(Component component) {
         Collection<LocalCandidate> candidates = new HashSet<>();
         int retries = 0;
 
-        logger.info("Begin UPnP harvesting! started: " + threadStarted + "; device: " + device);
+        logger.info("UPnP harvester started!");
         try {
             if (device == null) {
                 // do it only once
@@ -113,13 +116,14 @@ public class UPNPHarvester extends AbstractCandidateHarvester
                         if (wanIP_PPPThread.getDevice() != null) {
                             device = wanIP_PPPThread.getDevice();
                         }
-                    } catch (Throwable e) {
+                    }
+                    catch (Throwable e) {
                         logger.warn("UPnP discovery failed: " + e.getMessage());
                     }
                 }
 
                 if (device == null) {
-                    logger.warn("UPnP harvesting found zero device");
+                    logger.warn("UPnP harvester found zero device");
                     return candidates;
                 }
             }
@@ -127,33 +131,27 @@ public class UPNPHarvester extends AbstractCandidateHarvester
             InetAddress localAddress = device.getLocalAddress();
             String externalIPAddress = device.getExternalIPAddress();
             PortMappingEntry portMapping = new PortMappingEntry();
+            Timber.d("UPnP harvester found device: %s (%s): %s", localAddress, externalIPAddress, device.getDeviceType());
 
-            IceSocketWrapper socket = new IceUdpSocketWrapper(
-                    new MultiplexingDatagramSocket(0, localAddress));
+            IceSocketWrapper socket = new IceUdpSocketWrapper(new MultiplexingDatagramSocket(0, localAddress));
             int port = socket.getLocalPort();
             int externalPort = socket.getLocalPort();
 
             while (retries < MAX_RETRIES) {
                 if (!device.getSpecificPortMappingEntry(port, "UDP", portMapping)) {
-                    if (device.addPortMapping(
-                            externalPort,
-                            port,
-                            localAddress.getHostAddress(),
-                            "UDP",
-                            "ice4j.org: " + port)) {
-                        List<LocalCandidate> cands = createUPNPCandidate(socket,
-                                externalIPAddress, externalPort, component, device);
-
-                        logger.info("Add UPnP port mapping: " +
-                                externalIPAddress + " " + externalPort);
+                    boolean success = device.addPortMapping(externalPort, port, localAddress.getHostAddress(),
+                            "UDP","ice4j.org: " + port);
+                    if (success) {
+                        List<LocalCandidate> cands
+                                = createUPNPCandidate(socket, externalIPAddress, externalPort, component, device);
+                        logger.info("Add UPnP port mapping: " + externalIPAddress + " " + externalPort);
 
                         /* we have to add the UPNPCandidate and the base.
                          * if we don't add the base, we won't be able to add the peer
                          * reflexive candidate if someone contacts us on the UPNPCandidate
                          */
                         for (LocalCandidate cand : cands) {
-                            //try to add the candidate to the component and then
-                            //only add it to the harvest not redundant
+                            // try to add the candidate to the component and then only add it to the harvest not redundant
                             if (component.addLocalCandidate(cand)) {
                                 candidates.add(cand);
                             }
@@ -169,10 +167,11 @@ public class UPNPHarvester extends AbstractCandidateHarvester
                 }
                 retries++;
             }
-        } catch (Throwable e) {
+        }
+        catch (Throwable e) {
             logger.info("Exception while gathering UPnP candidates: " + e);
         }
-        // logger.info("Harvested UPnP candidates: " + candidates);
+        logger.info("UPnP harvested candidates: " + candidates);
         return candidates;
     }
 
@@ -184,11 +183,11 @@ public class UPNPHarvester extends AbstractCandidateHarvester
      * @param port local port
      * @param component parent component
      * @param device the UPnP gateway device
+     *
      * @return a new <code>UPNPCandidate</code> instance which represents the specified <code>TransportAddress</code>
      */
     private List<LocalCandidate> createUPNPCandidate(IceSocketWrapper socket,
-            String externalIP, int port, Component component, GatewayDevice device)
-    {
+            String externalIP, int port, Component component, GatewayDevice device) {
         List<LocalCandidate> ret = new ArrayList<>();
         TransportAddress addr = new TransportAddress(externalIP, port, Transport.UDP);
 
@@ -211,8 +210,7 @@ public class UPNPHarvester extends AbstractCandidateHarvester
     /**
      * UPnP discover thread.
      */
-    private class UPNPThread extends Thread
-    {
+    private class UPNPThread extends Thread {
         /**
          * Gateway device.
          */
@@ -228,8 +226,7 @@ public class UPNPHarvester extends AbstractCandidateHarvester
          *
          * @param st ST search field
          */
-        public UPNPThread(String[] st)
-        {
+        public UPNPThread(String[] st) {
             this.st = st;
         }
 
@@ -238,33 +235,33 @@ public class UPNPHarvester extends AbstractCandidateHarvester
          *
          * @return gateway device
          */
-        public GatewayDevice getDevice()
-        {
+        public GatewayDevice getDevice() {
             return device;
         }
 
         /**
          * Thread Entry point.
          */
-        public void run()
-        {
+        public void run() {
             try {
-                GatewayDiscover gd = new GatewayDiscover(st);
-                gd.discover();
-                if (gd.getValidGateway() != null) {
-                    device = gd.getValidGateway();
+                GatewayDiscover gDiscover = new GatewayDiscover();
+                gDiscover.discover();
+                GatewayDevice activeGateway = gDiscover.getValidGateway();
+                if (activeGateway != null) {
+                    device = activeGateway;
                 }
-            } catch (Throwable e) {
+            }
+            catch (Throwable e) {
                 logger.info("Failed to harvest UPnP: " + e);
 
                 /*
-                 * The Javadoc on ThreadDeath says: If ThreadDeath is caught by
-                 * a method, it is important that it be rethrown so that the
-                 * thread actually dies.
+                 * The Javadoc on ThreadDeath says: If ThreadDeath is caught by a method,
+                 * it is important that it be rethrown so that the thread actually dies.
                  */
                 if (e instanceof ThreadDeath)
                     throw (ThreadDeath) e;
-            } finally {
+            }
+            finally {
                 synchronized (rootSync) {
                     rootSync.notify();
                 }
@@ -279,8 +276,7 @@ public class UPNPHarvester extends AbstractCandidateHarvester
      */
     @NonNull
     @Override
-    public String toString()
-    {
+    public String toString() {
         return getClass().getSimpleName();
     }
 }

@@ -16,6 +16,7 @@
  */
 package org.atalk.android.gui.chatroomslist;
 
+import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -42,7 +43,19 @@ public class ChatRoomInfoChangeDialog extends BaseFragment {
     private static final String EXTRA_NICK = "nick";
     private static final String EXTRA_Subject = "subject";
 
-    private ChatRoomWrapper mChatRoomWrapper;
+    protected ChatRoomWrapper mChatRoomWrapper;
+
+    public ChatRoomInfoChangeDialog() {
+    }
+
+    public ChatRoomInfoChangeDialog(Context context) {
+        mContext = context;
+    }
+
+    // Required by DialogActivity.onCreate().
+    public static ChatRoomInfoChangeDialog newInstance() {
+        return new ChatRoomInfoChangeDialog();
+    }
 
     /**
      * {@inheritDoc}
@@ -73,18 +86,16 @@ public class ChatRoomInfoChangeDialog extends BaseFragment {
     public void show(ChatRoomWrapper chatRoomWrapper) {
         mChatRoomWrapper = chatRoomWrapper;
         ChatRoom chatRoom = chatRoomWrapper.getChatRoom();
-
-        Bundle fragmentBundle = new Bundle();
-        fragmentBundle.putString(EXTRA_CHATROOM, mChatRoomWrapper.getChatRoomName());
-
         String nick = (chatRoom.getUserNickname() == null) ? null : chatRoom.getUserNickname().toString();
-        fragmentBundle.putString(EXTRA_NICK, nick);
 
-        fragmentBundle.putString(EXTRA_Subject, chatRoom.getSubject());
+        Bundle bundle = new Bundle();
+        bundle.putString(EXTRA_CHATROOM, mChatRoomWrapper.getChatRoomName());
+        bundle.putString(EXTRA_NICK, nick);
+        bundle.putString(EXTRA_Subject, chatRoom.getSubject());
 
         DialogActivity.showCustomDialog(mContext,
                 mContext.getString(R.string.chatroom_change_info),
-                ChatRoomInfoChangeDialog.class.getName(), fragmentBundle,
+                ChatRoomInfoChangeDialog.class.getName(), bundle,
                 mContext.getString(R.string.apply),
                 new ChatRoomInfoChangeDialog.DialogListenerImpl(), null);
     }

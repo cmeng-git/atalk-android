@@ -1,25 +1,16 @@
 package java.awt;
 
-
 public abstract class GraphicsEnvironment {
 
-	public static GraphicsEnvironment getLocalGraphicsEnvironment()
-	{
-		// TODO Auto-generated method stub
-		return null;
-	}
+    public static GraphicsEnvironment getLocalGraphicsEnvironment() {
+        return null;
+    }
 
-	public boolean isHeadlessInstance()
-	{
-		// TODO Auto-generated method stub
-		return false;
-	}
+    public boolean isHeadlessInstance() {
+        return false;
+    }
 
-	public GraphicsDevice[] getScreenDevices()
-	{
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-
+    public GraphicsDevice[] getScreenDevices() {
+        return null;
+    }
 }

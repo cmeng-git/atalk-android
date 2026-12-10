@@ -9,17 +9,12 @@ import android.content.Context;
 import android.graphics.drawable.Drawable;
 
 import java.beans.PropertyChangeEvent;
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
 
 import net.java.sip.communicator.service.protocol.AccountID;
 import net.java.sip.communicator.service.protocol.OperationSet;
 import net.java.sip.communicator.service.protocol.OperationSetAvatar;
 import net.java.sip.communicator.service.protocol.OperationSetPresence;
 import net.java.sip.communicator.service.protocol.PresenceStatus;
-import net.java.sip.communicator.service.protocol.ProtocolIcon;
-import net.java.sip.communicator.service.protocol.ProtocolProviderFactory;
 import net.java.sip.communicator.service.protocol.ProtocolProviderService;
 import net.java.sip.communicator.service.protocol.RegistrationState;
 import net.java.sip.communicator.service.protocol.event.AvatarEvent;
@@ -29,7 +24,6 @@ import net.java.sip.communicator.service.protocol.event.ProviderPresenceStatusLi
 import net.java.sip.communicator.service.protocol.event.RegistrationStateChangeEvent;
 import net.java.sip.communicator.service.protocol.event.RegistrationStateChangeListener;
 import net.java.sip.communicator.service.protocol.globalstatus.GlobalStatusEnum;
-import net.java.sip.communicator.util.UtilActivator;
 import net.java.sip.communicator.util.account.AccountUtils;
 
 import org.atalk.android.gui.util.AccountUtil;
@@ -38,14 +32,15 @@ import org.atalk.android.gui.util.event.EventListenerList;
 import org.atalk.android.util.AppImageUtil;
 import org.atalk.impl.timberlog.TimberLog;
 import org.atalk.service.osgi.OSGiActivity;
-import org.atalk.service.resources.ResourceManagementService;
-import org.jxmpp.jid.Jid;
-import org.jxmpp.jid.impl.JidCreate;
-import org.jxmpp.stringprep.XmppStringprepException;
+
 import org.osgi.framework.Bundle;
 import org.osgi.framework.BundleContext;
 import org.osgi.framework.ServiceEvent;
 import org.osgi.framework.ServiceListener;
+
+import org.jxmpp.jid.Jid;
+import org.jxmpp.jid.impl.JidCreate;
+import org.jxmpp.stringprep.XmppStringprepException;
 
 import timber.log.Timber;
 
@@ -70,7 +65,7 @@ public class Account implements ProviderPresenceStatusListener, RegistrationStat
     /**
      * The {@link ProtocolProviderService} if is currently available
      */
-    private ProtocolProviderService protocolProvider;
+    private ProtocolProviderService mPPS;
 
     /**
      * The encapsulated {@link AccountID}
@@ -85,7 +80,7 @@ public class Account implements ProviderPresenceStatusListener, RegistrationStat
     /**
      * The {@link Context} of parent {@link android.app.Activity}
      */
-    private final Context activityContext;
+    private final Context mContext;
 
     /**
      * List of {@link EventListener}s that listen for {@link AccountEvent}s.
@@ -106,76 +101,18 @@ public class Account implements ProviderPresenceStatusListener, RegistrationStat
      * Creates new instance of {@link Account}
      *
      * @param accountID the {@link AccountID} that will be encapsulated by this class
-     * @param context the {@link BundleContext} of parent {@link OSGiActivity}
-     * @param activityContext the {@link Context} of parent {@link android.app.Activity}
+     * @param bContext the {@link BundleContext} of parent {@link OSGiActivity}
+     * @param context the {@link Context} of parent {@link android.app.Activity}
      */
-    public Account(AccountID accountID, BundleContext context, Context activityContext) {
+    public Account(AccountID accountID, BundleContext bContext, Context context) {
         mAccountID = accountID;
         setProtocolProvider(AccountUtils.getRegisteredProviderForAccount(accountID));
 
-        this.bundleContext = context;
-        this.bundleContext.addServiceListener(this);
+        bundleContext = bContext;
+        bundleContext.addServiceListener(this);
 
-        this.activityContext = activityContext;
-        this.protocolIcon = initProtocolIcon();
-    }
-
-    /**
-     * Tries to retrieve the protocol's icon
-     *
-     * @return protocol's icon
-     */
-    private Drawable initProtocolIcon() {
-        byte[] blob = null;
-
-        if (protocolProvider != null)
-            blob = protocolProvider.getProtocolIcon().getIcon(ProtocolIcon.ICON_SIZE_32x32);
-
-        if (blob != null)
-            return AppImageUtil.drawableFromBytes(blob);
-
-        String iconPath = mAccountID.getAccountPropertyString(
-                ProtocolProviderFactory.ACCOUNT_ICON_PATH);
-
-        if (iconPath != null) {
-            blob = loadIcon(iconPath);
-            if (blob != null)
-                return AppImageUtil.drawableFromBytes(blob);
-        }
-
-        return null;
-    }
-
-    /**
-     * Loads an image from a given image path.
-     *
-     * @param imagePath The identifier of the image.
-     *
-     * @return The image for the given identifier.
-     */
-    public static byte[] loadIcon(String imagePath) {
-        ResourceManagementService resources = UtilActivator.getResources();
-        byte[] icon = null;
-
-        if (resources != null) {
-            InputStream is = resources.getImageInputStreamForPath(imagePath);
-
-            if (is == null)
-                return null;
-
-            try {
-                ByteArrayOutputStream bout = new ByteArrayOutputStream();
-                byte[] buffer = new byte[1024];
-                int read;
-                while (-1 != (read = is.read(buffer))) {
-                    bout.write(buffer, 0, read);
-                }
-                icon = bout.toByteArray();
-            } catch (IOException ioex) {
-                Timber.e(ioex, "Failed to load protocol icon: %s", imagePath);
-            }
-        }
-        return icon;
+        mContext = context;
+        protocolIcon = mPPS != null ? mPPS.getProtocolIcon() : null;
     }
 
     /**
@@ -184,7 +121,7 @@ public class Account implements ProviderPresenceStatusListener, RegistrationStat
      * @return the {@link ProtocolProviderService} if currently registered for encapsulated
      */
     public ProtocolProviderService getProtocolProvider() {
-        return protocolProvider;
+        return mPPS;
     }
 
     /**
@@ -194,10 +131,7 @@ public class Account implements ProviderPresenceStatusListener, RegistrationStat
      * <code>null</code> otherwise
      */
     OperationSetPresence getPresenceOpSet() {
-        if (protocolProvider == null)
-            return null;
-
-        return protocolProvider.getOperationSet(OperationSetPresence.class);
+        return mPPS != null ? mPPS.getOperationSet(OperationSetPresence.class) : null;
     }
 
     /**
@@ -209,10 +143,7 @@ public class Account implements ProviderPresenceStatusListener, RegistrationStat
      * <code>null</code> otherwise
      */
     OperationSetAvatar getAvatarOpSet() {
-        if (protocolProvider == null)
-            return null;
-
-        return protocolProvider.getOperationSet(OperationSetAvatar.class);
+        return mPPS != null ? mPPS.getOperationSet(OperationSetAvatar.class) : null;
     }
 
     /**
@@ -249,64 +180,56 @@ public class Account implements ProviderPresenceStatusListener, RegistrationStat
     }
 
     /**
-     * Sets the currently active {@link ProtocolProviderService} for encapsulated
-     * {@link #mAccountID}.
+     * Sets the currently active {@link ProtocolProviderService} for encapsulated {@link #mAccountID}.
      *
-     * @param protocolProvider if not <code>null</code> all listeners are registered otherwise listeners are unregistered
-     * from current
-     * {@link #protocolProvider}
+     * @param pps if not <code>null</code> all listeners are registered otherwise listeners are unregistered
+     * from current {@link #mPPS}
      */
-    private void setProtocolProvider(ProtocolProviderService protocolProvider) {
-        if (this.protocolProvider != null && protocolProvider != null) {
-            if (this.protocolProvider == protocolProvider) {
-                // It's the same
+    private void setProtocolProvider(ProtocolProviderService pps) {
+        if (mPPS != null && pps != null) {
+            if (mPPS == pps) {
                 return;
             }
 
             Timber.w("This account have already registered provider - will update");
-            // Unregister old
+            // Unregister old and Register new
             setProtocolProvider(null);
-            // Register new
-            setProtocolProvider(protocolProvider);
+            setProtocolProvider(pps);
         }
 
-        if (protocolProvider != null) {
-            protocolProvider.addRegistrationStateChangeListener(this);
+        if (pps != null) {
+            pps.addRegistrationStateChangeListener(this);
 
-            OperationSetPresence presenceOpSet = protocolProvider.getOperationSet(
-                    OperationSetPresence.class);
+            OperationSetPresence presenceOpSet = pps.getOperationSet(OperationSetPresence.class);
             if (presenceOpSet == null) {
-                Timber.w("%s does not support presence operations", protocolProvider.getProtocolDisplayName());
+                Timber.w("%s does not support presence operations", pps.getProtocolDisplayName());
             }
             else {
                 presenceOpSet.addProviderPresenceStatusListener(this);
             }
 
-            OperationSetAvatar avatarOpSet = protocolProvider.getOperationSet(
-                    OperationSetAvatar.class);
+            OperationSetAvatar avatarOpSet = pps.getOperationSet(OperationSetAvatar.class);
             if (avatarOpSet != null) {
                 avatarOpSet.addAvatarListener(this);
             }
 
-            Timber.d("Registered listeners for %s", protocolProvider);
+            Timber.d("Registered listeners for %s", pps);
         }
-        else if (this.protocolProvider != null) {
+        else if (mPPS != null) {
             // Unregister listeners
-            this.protocolProvider.removeRegistrationStateChangeListener(this);
+            mPPS.removeRegistrationStateChangeListener(this);
 
-            OperationSetPresence presenceOpSet = this.protocolProvider.getOperationSet(
-                    OperationSetPresence.class);
+            OperationSetPresence presenceOpSet = mPPS.getOperationSet(OperationSetPresence.class);
             if (presenceOpSet != null) {
                 presenceOpSet.removeProviderPresenceStatusListener(this);
             }
 
-            OperationSetAvatar avatarOpSet = this.protocolProvider.getOperationSet(
-                    OperationSetAvatar.class);
+            OperationSetAvatar avatarOpSet = mPPS.getOperationSet(OperationSetAvatar.class);
             if (avatarOpSet != null) {
                 avatarOpSet.removeAvatarListener(this);
             }
         }
-        this.protocolProvider = protocolProvider;
+        mPPS = pps;
     }
 
     /**
@@ -400,15 +323,12 @@ public class Account implements ProviderPresenceStatusListener, RegistrationStat
      */
     public Drawable getStatusIcon() {
         OperationSetPresence presence = getPresenceOpSet();
-
         if (presence != null) {
-            byte[] statusBlob = presence.getPresenceStatus().getStatusIcon();
-
-            if (statusBlob != null)
-                return AppImageUtil.drawableFromBytes(statusBlob);
+            Drawable statusIcon = presence.getPresenceStatus().getStatusIcon();
+            if (statusIcon != null)
+                return statusIcon;
         }
-
-        return AccountUtil.getDefaultPresenceIcon(activityContext, mAccountID.getProtocolName());
+        return AccountUtil.getDefaultPresenceIcon(mContext, mAccountID.getProtocolName());
     }
 
     /**
@@ -442,21 +362,21 @@ public class Account implements ProviderPresenceStatusListener, RegistrationStat
         Jid jid = null;
         try {
             jid = JidCreate.from(mAccountID.getUserID());
-        } catch (XmppStringprepException | IllegalArgumentException e) {
-            e.printStackTrace();
+        }
+        catch (XmppStringprepException | IllegalArgumentException e) {
+            Timber.w("get Jid: %s", e.getMessage());
         }
         return jid;
     }
 
     /**
-     * Sets the avatar icon. If <code>newAvatar</code> is specified as <code>null</code> the default one
-     * is set
+     * Sets the avatar icon. If <code>newAvatar</code> is specified as <code>null</code> the default one is set
      *
      * @param newAvatar an array of bytes with raw avatar image data
      */
     private void updateAvatar(byte[] newAvatar) {
         if (newAvatar == null) {
-            avatarIcon = AccountUtil.getDefaultAvatarIcon(activityContext);
+            avatarIcon = AccountUtil.getDefaultAvatarIcon(mContext);
         }
         else {
             avatarIcon = AppImageUtil.drawableFromBytes(newAvatar);
@@ -477,7 +397,8 @@ public class Account implements ProviderPresenceStatusListener, RegistrationStat
                 if (avatarOpSet != null) {
                     avatarBlob = avatarOpSet.getAvatar();
                 }
-            } catch (IllegalStateException exc) {
+            }
+            catch (IllegalStateException exc) {
                 Timber.e("Error retrieving avatar: %s", exc.getMessage());
             }
             updateAvatar(avatarBlob);

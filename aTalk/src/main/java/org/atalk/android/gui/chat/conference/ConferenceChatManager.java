@@ -365,6 +365,7 @@ public class ConferenceChatManager implements ChatRoomMessageListener, ChatRoomI
      *
      * @param evt the <code>LocalUserAdHocChatRoomPresenceChangeEvent</code> that notified us of a presence change
      */
+    @Override
     public void localUserAdHocPresenceChanged(LocalUserAdHocChatRoomPresenceChangeEvent evt) {
         AdHocChatRoom sourceAdHocChatRoom = evt.getAdHocChatRoom();
         AdHocChatRoomWrapper adHocChatRoomWrapper

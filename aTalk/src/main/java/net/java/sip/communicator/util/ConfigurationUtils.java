@@ -14,26 +14,16 @@ import android.content.ContentValues;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 
-import java.awt.Color;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
-import java.io.IOException;
-import java.util.Arrays;
 import java.util.Collection;
-import java.util.List;
-import java.util.Map;
 
-import javax.net.ssl.SSLSocket;
-import javax.net.ssl.SSLSocketFactory;
-
-import net.java.sip.communicator.impl.configuration.SQLiteConfigurationStore;
 import net.java.sip.communicator.impl.msghistory.MessageHistoryActivator;
 import net.java.sip.communicator.impl.protocol.jabber.OperationSetContactCapabilitiesJabberImpl;
 import net.java.sip.communicator.service.msghistory.MessageHistoryService;
 import net.java.sip.communicator.service.protocol.AccountID;
 import net.java.sip.communicator.service.protocol.ChatRoom;
 import net.java.sip.communicator.service.protocol.Contact;
-import net.java.sip.communicator.service.protocol.ProtocolProviderFactory;
 import net.java.sip.communicator.service.protocol.ProtocolProviderService;
 import net.java.sip.communicator.util.account.AccountUtils;
 
@@ -46,15 +36,13 @@ import org.atalk.android.gui.settings.TimePreference;
 import org.atalk.android.gui.util.ThemeHelper;
 import org.atalk.android.gui.util.ThemeHelper.Theme;
 import org.atalk.android.gui.webview.WebViewFragment;
+import org.atalk.impl.configuration.SQLiteConfigurationStore;
 import org.atalk.persistance.DatabaseBackend;
 import org.atalk.service.configuration.ConfigurationService;
-import org.atalk.service.neomedia.codec.EncodingConfiguration;
-import org.atalk.util.MediaType;
 
 import org.apache.commons.lang3.StringUtils;
 import org.json.JSONException;
 import org.json.JSONObject;
-import org.osgi.framework.ServiceReference;
 
 import org.jivesoftware.smack.XMPPConnection;
 import org.jivesoftware.smack.roster.Roster;
@@ -79,26 +67,6 @@ import timber.log.Timber;
  */
 public class ConfigurationUtils {
     /**
-     * The send message command defined by the Enter key.
-     */
-    public static final String ENTER_COMMAND = "Enter";
-
-    /**
-     * The send message command defined by the Ctrl-Enter key.
-     */
-    public static final String CTRL_ENTER_COMMAND = "Ctrl-Enter";
-
-    /**
-     * Indicates whether the message automatic pop-up is enabled.
-     */
-    private static boolean autoPopupNewMessage = false;
-
-    /**
-     * The send message command. ENTER or Ctrl-ENTER
-     */
-    private static String sendMessageCommand;
-
-    /**
      * The Web View access page
      */
     private static String mWebPage;
@@ -110,29 +78,14 @@ public class ConfigurationUtils {
     private static String mTranslateServerApikey = null;
 
     /**
-     * Indicates if the call panel is shown.
-     */
-    private static boolean isCallPanelShown = true;
-
-    /**
      * Indicates if the offline contacts are shown.
      */
     private static boolean isShowOffline = true;
 
     /**
-     * Indicates if the application main window is visible by default.
-     */
-    private static boolean isApplicationVisible = true;
-
-    /**
-     * Indicates if the quit warning should be shown.
-     */
-    private static boolean isQuitWarningShown = true;
-
-    /**
      * Indicates if aTalk will auto start on device reboot.
      */
-    private static boolean isAutoStartOnBoot = true;
+    private static boolean isAutoStartOnBoot = false;
 
     /**
      * Indicates if TTS is enabled.
@@ -160,34 +113,14 @@ public class ConfigurationUtils {
     private static boolean isPresenceSubscribeAuto = true;
 
     /**
-     * Indicates if confirmation should be requested before really moving a contact.
-     */
-    private static boolean isMoveContactConfirmationRequested = true;
-
-    /**
-     * Indicates if tabs in chat window are enabled.
-     */
-    private static boolean isMultiChatWindowEnabled;
-
-    /**
      * Indicates whether we will leave chat room on window closing.
      */
     private static boolean isLeaveChatRoomOnWindowCloseEnabled;
 
     /**
-     * Indicates if private messaging is enabled for chat rooms.
-     */
-    private static boolean isPrivateMessagingInChatRoomDisabled;
-
-    /**
      * Indicates if the history should be shown in the chat window.
      */
     private static boolean isHistoryShown;
-
-    /**
-     * Indicates if the recent messages should be shown.
-     */
-    private static boolean isRecentMessagesShown = true;
 
     /**
      * Initial default wait time for incoming message alert to end before start TTS
@@ -205,96 +138,17 @@ public class ConfigurationUtils {
     private static int acceptFileSize;
 
     /**
-     * The size of the chat write area.
-     */
-    private static int chatWriteAreaSize;
-
-    /**
-     * The transparency of the window.
-     */
-    private static int windowTransparency;
-
-    /**
-     * Indicates if transparency is enabled.
-     */
-    private static boolean isTransparentWindowEnabled;
-
-    /**
-     * Indicates if the window is decorated.
-     */
-    private static boolean isWindowDecorated;
-
-    /**
-     * Indicates if the chat tool bar is visible.
-     */
-    private static boolean isChatToolbarVisible;
-
-    /**
-     * Indicates if the chat style bar is visible.
-     */
-    private static boolean isChatStyleBarVisible;
-
-    /**
-     * Indicates if the chat simple theme is activated.
-     */
-    private static boolean isChatSimpleThemeEnabled;
-
-    /**
      * Indicates if the add contact functionality is disabled.
      */
     private static boolean isAddContactDisabled;
-
-    /**
-     * Indicates if the merge contact functionality is disabled.
-     */
-    private static boolean isMergeContactDisabled;
-
-    /**
-     * Indicates if the go to chatRoom functionality is disabled.
-     */
-    private static boolean isGoToChatRoomDisabled;
 
     /**
      * Indicates if the create group functionality is disabled.
      */
     private static boolean isCreateGroupDisabled;
 
-    /**
-     * Indicates if the create group functionality is enabled.
-     */
-    private static boolean isFlattenGroupEnabled;
-
-    /**
-     * Indicates if the remove contact functionality is disabled.
-     */
-    private static boolean isRemoveContactDisabled;
-
-    /**
-     * Indicates if the move contact functionality is disabled.
-     */
-    private static boolean isContactMoveDisabled;
-
-    /**
-     * Indicates if the rename contact functionality is disabled.
-     */
-    private static boolean isContactRenameDisabled;
-
-    /**
-     * Indicates if the remove group functionality is disabled.
-     */
-    private static boolean isGroupRemoveDisabled;
-
-    /**
-     * Indicates if the rename group functionality is disabled.
-     */
-    private static boolean isGroupRenameDisabled;
     private static boolean isExpertSettingDisabled;
     private static boolean isProvisioningDisabled;
-
-    /**
-     * Indicates if the pre set status messages are enabled.
-     */
-    private static boolean isPresetStatusMessagesEnabled;
 
     private static boolean isQuiteHoursEnable = true;
     private static Long quiteHoursStart = 0L;
@@ -303,59 +157,9 @@ public class ConfigurationUtils {
     private static boolean isHeadsUpEnable = true;
 
     /**
-     * The last directory used in file transfer.
-     */
-    private static String sendFileLastDir;
-
-    /**
      * The configuration service.
      */
     public static ConfigurationService mConfigService;
-
-    /**
-     * The parent of the last contact.
-     */
-    private static String lastContactParent = null;
-
-    /**
-     * The last conference call provider.
-     */
-    private static ProtocolProviderService lastCallConferenceProvider = null;
-
-    /**
-     * Indicates if the "Advanced" configurations for an account should be disabled for the user.
-     */
-    private static boolean isAdvancedAccountConfigDisabled;
-
-    /**
-     * The default font family used in chat windows.
-     */
-    private static String defaultFontFamily;
-
-    /**
-     * The default font size used in chat windows.
-     */
-    private static String defaultFontSize;
-
-    /**
-     * Indicates if the font is bold in chat windows.
-     */
-    private static boolean isDefaultFontBold = false;
-
-    /**
-     * Indicates if the font is italic in chat windows.
-     */
-    private static boolean isDefaultFontItalic = false;
-
-    /**
-     * Indicates if the font is underline in chat windows.
-     */
-    private static boolean isDefaultFontUnderline = false;
-
-    /**
-     * The default font color used in chat windows.
-     */
-    private static int defaultFontColor = -1;
 
     /**
      * whether to show the status changed message in chat history area.
@@ -369,90 +173,20 @@ public class ConfigurationUtils {
     private static boolean routeVideoAndDesktopUsingPhoneNumber = false;
 
     /**
-     * Indicates that when we have a single account we can hide the select account option when possible.
-     */
-    private static boolean hideAccountSelectionWhenPossible = false;
-
-    /**
-     * Hide accounts from accounts status list.
-     */
-    private static boolean hideAccountStatusSelectors = false;
-
-    /**
      * Hide extended away status.
      */
     private static boolean hideExtendedAwayStatus = false;
 
     /**
-     * Whether to disable creation of auto answer submenu.
-     */
-    private static boolean autoAnswerDisableSubmenu = false;
-
-    /**
-     * Whether the chat room user configuration functionality is disabled.
-     */
-    private static boolean isChatRoomConfigDisabled = false;
-
-    /**
-     * Indicates if the single window interface is enabled.
-     */
-    private static boolean isSingleWindowInterfaceEnabled = false;
-
-    /**
-     * Whether addresses will be shown in call history tooltips.
-     */
-    private static boolean isHideAddressInCallHistoryTooltipEnabled = false;
-
-    /**
-     * The name of the property, whether to show addresses in call history tooltip.
-     */
-    private static final String HIDE_ADDR_IN_CALL_HISTORY_TOOLTIP_PROPERTY
-            = "gui.contactlist.HIDE_ADDRESS_IN_CALL_HISTORY_TOOLTIP_ENABLED";
-
-    /**
-     * Whether domain will be shown in receive call dialog.
-     */
-    private static boolean isHideDomainInReceivedCallDialogEnabled = false;
-
-    /**
-     * The name of the property, whether to show addresses in call history tooltip.
-     */
-    private static final String HIDE_DOMAIN_IN_RECEIVE_CALL_DIALOG_PROPERTY
-            = "gui.call.HIDE_DOMAIN_IN_RECEIVE_CALL_DIALOG_ENABLED";
-
-    /**
-     * The name of the simple theme property.
-     */
-    private static final String CHAT_SIMPLE_THEME_ENABLED_PROP = "gui.CHAT_SIMPLE_THEME_ENABLED";
-
-    /**
-     * The name of the chat room configuration property.
-     */
-    private static final String CHAT_ROOM_CONFIG_DISABLED_PROP = "gui.CHAT_ROOM_CONFIG_DISABLED";
-
-    /**
-     * The name of the single interface property.
-     */
-    private static final String SINGLE_WINDOW_INTERFACE_ENABLED = "gui.SINGLE_WINDOW_INTERFACE_ENABLED";
-
-    /**
      * The names of the configuration properties.
      */
     private static final String pAcceptFileSize = "gui.AUTO_ACCEPT_FILE_SIZE";
-    private static final String pAutoAnswerDisableSubmenu = "gui.AUTO_ANSWER_DISABLE_SUBMENU";
-    private static final String pAutoPopupNewMessage = "gui.AUTO_POPUP_NEW_MESSAGE";
     public static final String pAutoStart = "gui.AUTO_START_ON_REBOOT";
     private static final String pChatHistorySize = "gui.MESSAGE_HISTORY_SIZE";
-    private static final String pChatWriteAreaSize = "gui.CHAT_WRITE_AREA_SIZE";
-    private static final String pHideAccountMenu = "gui.HIDE_SELECTION_ON_SINGLE_ACCOUNT";
-    private static final String pHideAccountStatusSelectors = "gui.HIDE_ACCOUNT_STATUS_SELECTORS";
     private static final String pHideExtendedAwayStatus = "protocol.globalstatus.HIDE_EXTENDED_AWAY_STATUS";
-    private static final String pIsWindowDecorated = "gui.IS_WINDOW_DECORATED";
     private static final String pLeaveChatRoomOnWindowClose = "gui.LEAVE_CHATROOM_ON_WINDOW_CLOSE";
-    private static final String pMsgCommand = "gui.SEND_MESSAGE_COMMAND";
     private static final String pMessageDeliveryReceipt = "gui.SEND_MESSAGE_DELIVERY_RECEIPT";
     private static final String pMessageHistoryShown = "gui.IS_MESSAGE_HISTORY_SHOWN";
-    private static final String pMultiChatWindowEnabled = "gui.IS_MULTI_CHAT_WINDOW_ENABLED";
     private static final String pPresenceSubscribeAuto = "gui.PRESENCE_SUBSCRIBE_MODE_AUTO";
     public static final String pQuiteHoursEnable = P_KEY_QUIET_HOURS_ENABLE;
     public static final String pQuiteHoursStart = P_KEY_QUIET_HOURS_START;
@@ -460,36 +194,13 @@ public class ConfigurationUtils {
     private static final String pRouteVideoAndDesktopUsingPhoneNumber = "gui.ROUTE_VIDEO_AND_DESKTOP_TO_PNONENUMBER";
     private static final String pSendThumbnail = "gui.sendThumbnail";
     private static final String pShowStatusChangedInChat = "gui.SHOW_STATUS_CHANGED_IN_CHAT";
-    private static final String pTransparentWindowEnabled = "gui.IS_TRANSPARENT_WINDOW_ENABLED";
     public static final String pTTSEnable = "gui.TTS_ENABLE";
     public static final String pTTSDelay = "gui.TTS_DELAY";
     private static final String pTypingNotification = "gui.SEND_TYPING_NOTIFICATIONS_ENABLED";
     public static final String pWebPage = "gui.WEB_PAGE_ACCESS";
     public static final String pTranslateUrl = "gui.TRANSLATE_URL";
     public static final String pTranslateApikey = "gui.TRANSLATE_APIKEY";
-    private static final String pWindowTransparency = "gui.WINDOW_TRANSPARENCY";
     private static final String pHeadsUpEnable = P_KEY_HEADS_UP_ENABLE;
-
-    /**
-     * The name of the single interface property.
-     */
-    public static final String ALERTER_ENABLED_PROP = "chatalerter.ENABLED";
-
-    /**
-     * The name of the property which indicates whether the user should be
-     * warned that master password is not set.
-     */
-    private static final String MASTER_PASS_WARNING_PROP = "gui.main.SHOW_MASTER_PASSWORD_WARNING";
-
-    /**
-     * Indicates whether the user should be warned that master password is not set.
-     */
-    private static boolean showMasterPasswordWarning;
-
-    /**
-     * Indicates if window (task bar or dock icon) alerter is enabled.
-     */
-    private static boolean alerterEnabled;
 
     private static SQLiteDatabase mDB;
     private static final ContentValues contentValues = new ContentValues();
@@ -526,25 +237,6 @@ public class ConfigurationUtils {
         mTranslateServer = mConfigService.getString(pTranslateUrl);
         mTranslateServerApikey = mConfigService.getString(pTranslateApikey);
 
-        // Load the "auPopupNewMessage" property.
-        String autoPopup = mConfigService.getString(pAutoPopupNewMessage);
-        if (StringUtils.isEmpty(autoPopup))
-            autoPopup = UtilActivator.getResources().getSettingsString(pAutoPopupNewMessage);
-
-        if (StringUtils.isNotEmpty(autoPopup) && autoPopup.equalsIgnoreCase("yes"))
-            autoPopupNewMessage = true;
-
-        // Load the "sendMessageCommand" property.
-        String messageCommand = mConfigService.getString(pMsgCommand);
-        if (StringUtils.isEmpty(messageCommand))
-            messageCommand = UtilActivator.getResources().getSettingsString(pMsgCommand);
-
-        if (StringUtils.isNotEmpty(messageCommand))
-            sendMessageCommand = messageCommand;
-
-        // Load the showCallPanel property.
-        isCallPanelShown = mConfigService.getBoolean("gui.showCallPanel", isCallPanelShown);
-
         // Load the "isAutoStartOnBoot" property.
         isAutoStartOnBoot = mConfigService.getBoolean(pAutoStart, isAutoStartOnBoot);
 
@@ -555,22 +247,11 @@ public class ConfigurationUtils {
         // Load the "showOffline" property.
         isShowOffline = mConfigService.getBoolean("gui.showOffline", isShowOffline);
 
-        // Load the "showApplication" property.
-        isApplicationVisible = mConfigService.getBoolean("systray.showApplication", isApplicationVisible);
-
-        // Load the "showAppQuitWarning" property.
-        isQuitWarningShown = mConfigService.getBoolean("gui.quitWarningShown", isQuitWarningShown);
-
         // Load the "isSendMessageDeliveryReceipt" property.
         isSendMessageDeliveryReceipt = mConfigService.getBoolean(pMessageDeliveryReceipt, isSendMessageDeliveryReceipt);
 
         // Load the "sendTypingNotifications" property.
-        String isSendTypingNotification = mConfigService.getString(pTypingNotification);
-        if (StringUtils.isEmpty(isSendTypingNotification))
-            isSendTypingNotification = UtilActivator.getResources().getSettingsString(pTypingNotification);
-
-        if (StringUtils.isNotEmpty(isSendTypingNotification))
-            isSendChatStateNotifications = Boolean.parseBoolean(isSendTypingNotification);
+        isSendChatStateNotifications = mConfigService.getBoolean(pTypingNotification, true);
 
         // Load the "sendThumbnail" property.
         String sendThumbNail = mConfigService.getString(pSendThumbnail);
@@ -581,50 +262,11 @@ public class ConfigurationUtils {
         // Load the "isPresenceSubscribeMode" property.
         isPresenceSubscribeAuto = mConfigService.getBoolean(pPresenceSubscribeAuto, isPresenceSubscribeAuto);
 
-        // Load the "isMoveContactConfirmationRequested" property.
-        String isMoveContactConfirmationRequestedString
-                = mConfigService.getString("gui.isMoveContactConfirmationRequested");
-
-        if (StringUtils.isNotEmpty(isMoveContactConfirmationRequestedString)) {
-            isMoveContactConfirmationRequested = Boolean.parseBoolean(isMoveContactConfirmationRequestedString);
-        }
-
-        // Load the "isMultiChatWindowEnabled" property.
-        String isMultiChatWindowEnabledString = mConfigService.getString(pMultiChatWindowEnabled);
-
-        if (StringUtils.isEmpty(isMultiChatWindowEnabledString))
-            isMultiChatWindowEnabledString = UtilActivator.getResources().getSettingsString(pMultiChatWindowEnabled);
-
-        if (StringUtils.isNotEmpty(isMultiChatWindowEnabledString)) {
-            isMultiChatWindowEnabled = Boolean.parseBoolean(isMultiChatWindowEnabledString);
-        }
-
-        isPrivateMessagingInChatRoomDisabled
-                = mConfigService.getBoolean("gui.IS_PRIVATE_CHAT_IN_CHATROOM_DISABLED", false);
-
         // Load the "isLeaveChatroomOnWindowCloseEnabled" property.
-        String isLeaveChatRoomOnWindowCloseEnabledString = mConfigService.getString(pLeaveChatRoomOnWindowClose);
-        if (StringUtils.isEmpty(isLeaveChatRoomOnWindowCloseEnabledString)) {
-            isLeaveChatRoomOnWindowCloseEnabledString
-                    = UtilActivator.getResources().getSettingsString(pLeaveChatRoomOnWindowClose);
-        }
-
-        if (StringUtils.isNotEmpty(isLeaveChatRoomOnWindowCloseEnabledString)) {
-            isLeaveChatRoomOnWindowCloseEnabled = Boolean.parseBoolean(isLeaveChatRoomOnWindowCloseEnabledString);
-        }
+        isLeaveChatRoomOnWindowCloseEnabled = mConfigService.getBoolean(pLeaveChatRoomOnWindowClose, false);
 
         // Load the "isHistoryShown" property.
-        String isHistoryShownString = mConfigService.getString(pMessageHistoryShown);
-        if (StringUtils.isEmpty(isHistoryShownString))
-            isHistoryShownString = UtilActivator.getResources().getSettingsString(pMessageHistoryShown);
-
-        if (StringUtils.isNotEmpty(isHistoryShownString)) {
-            isHistoryShown = Boolean.parseBoolean(isHistoryShownString);
-        }
-
-        // Load the "isRecentMessagesShown" property.
-        // isRecentMessagesShown = !configService.getBoolean(MessageHistoryService
-        // .PNAME_IS_RECENT_MESSAGES_DISABLED, !isRecentMessagesShown);
+        isHistoryShown = mConfigService.getBoolean(pMessageHistoryShown, true);
 
         // Load the "acceptFileSize" property.
         String fileSize = mConfigService.getString(pAcceptFileSize, aTalkApp.getResString(R.string.auto_accept_filesize));
@@ -634,57 +276,6 @@ public class ConfigurationUtils {
         String chatHistorySizeString = mConfigService.getString(pChatHistorySize, "30");
         chatHistorySize = Integer.parseInt(chatHistorySizeString);
 
-        // Load the "CHAT_WRITE_AREA_SIZE" property.
-        String chatWriteAreaSizeString = mConfigService.getString(pChatWriteAreaSize);
-        if (StringUtils.isEmpty(chatWriteAreaSizeString))
-            chatWriteAreaSizeString = UtilActivator.getResources().getSettingsString(pChatWriteAreaSize);
-
-        if (StringUtils.isNotEmpty(chatWriteAreaSizeString)) {
-            chatWriteAreaSize = Integer.parseInt(chatWriteAreaSizeString);
-        }
-
-        // Load the "isTransparentWindowEnabled" property.
-        String isTransparentWindowEnabledString = mConfigService.getString(pTransparentWindowEnabled);
-        if (StringUtils.isEmpty(isTransparentWindowEnabledString))
-            isTransparentWindowEnabledString = UtilActivator.getResources().getSettingsString(pTransparentWindowEnabled);
-
-        if (StringUtils.isNotEmpty(isTransparentWindowEnabledString)) {
-            isTransparentWindowEnabled = Boolean.parseBoolean(isTransparentWindowEnabledString);
-        }
-
-        // Load the "windowTransparency" property.
-        String windowTransparencyString = mConfigService.getString(pWindowTransparency);
-        if (StringUtils.isEmpty(windowTransparencyString))
-            windowTransparencyString = UtilActivator.getResources().getSettingsString(pWindowTransparency);
-
-        if (StringUtils.isNotEmpty(windowTransparencyString)) {
-            windowTransparency = Integer.parseInt(windowTransparencyString);
-        }
-
-        // Load the "isWindowDecorated" property.
-        String isWindowDecoratedString = mConfigService.getString(pIsWindowDecorated);
-
-        if (StringUtils.isEmpty(isWindowDecoratedString))
-            isWindowDecoratedString = UtilActivator.getResources().getSettingsString(pIsWindowDecorated);
-
-        if (StringUtils.isNotEmpty(isWindowDecoratedString)) {
-            isWindowDecorated = Boolean.parseBoolean(isWindowDecoratedString);
-        }
-
-        // Load the "isChatToolbarVisible" property
-        isChatToolbarVisible = mConfigService.getBoolean("gui.chat.ChatWindow.showToolbar", true);
-        // Load the "isChatToolbarVisible" property
-        isChatStyleBarVisible = mConfigService.getBoolean("gui.chat.ChatWindow.showStylebar", true);
-
-        // Load the "isChatSimpleThemeEnabled" property.
-        isChatSimpleThemeEnabled = mConfigService.getBoolean(CHAT_SIMPLE_THEME_ENABLED_PROP, true);
-
-        // Load the "lastContactParent" property.
-        lastContactParent = mConfigService.getString("gui.addcontact.lastContactParent");
-
-        // Load the "sendFileLastDir" property.
-        sendFileLastDir = mConfigService.getString("gui.chat.filetransfer.SEND_FILE_LAST_DIR");
-
         // Load the "ADD_CONTACT_DISABLED" property.
         isExpertSettingDisabled = mConfigService.getBoolean("gui.EXPERT_SETTING_DISABLED", false);
         isProvisioningDisabled = mConfigService.getBoolean("gui.PROVISIONING_DISABLED", false);
@@ -692,141 +283,13 @@ public class ConfigurationUtils {
         // Load the "ADD_CONTACT_DISABLED" property.
         isAddContactDisabled = mConfigService.getBoolean("gui.contactlist.CONTACT_ADD_DISABLED", false);
 
-        // Load the "MERGE_CONTACT_DISABLED" property.
-        isMergeContactDisabled = mConfigService.getBoolean("gui.contactlist.CONTACT_MERGE_DISABLED", false);
-
         // Load the "CREATE_GROUP_DISABLED" property.
         isCreateGroupDisabled = mConfigService.getBoolean("gui.contactlist.CREATE_GROUP_DISABLED", false);
 
-        // Load the "FLATTEN_GROUP_ENABLED" property.
-        isFlattenGroupEnabled = mConfigService.getBoolean("gui.contactlist.FLATTEN_GROUP_ENABLED", false);
-
-        // Load the "GO_TO_CHATROOM_DISABLED" property.
-        isGoToChatRoomDisabled = mConfigService.getBoolean("gui.chatroomslist.GO_TO_CHATROOM_DISABLED", false);
-
-        // Load the "REMOVE_CONTACT_DISABLED" property.
-        isRemoveContactDisabled = mConfigService.getBoolean("gui.contactlist.CONTACT_REMOVE_DISABLED", false);
-
-        // Load the "CONTACT_MOVE_DISABLED" property.
-        isContactMoveDisabled = mConfigService.getBoolean("gui.contactlist.CONTACT_MOVE_DISABLED", false);
-
-        // Load the "CONTACT_RENAME_DISABLED" property.
-        isContactRenameDisabled = mConfigService.getBoolean("gui.contactlist.CONTACT_RENAME_DISABLED", false);
-
-        // Load the "GROUP_REMOVE_DISABLED" property.
-        isGroupRemoveDisabled = mConfigService.getBoolean("gui.contactlist.GROUP_REMOVE_DISABLED", false);
-
-        // Load the "GROUP_RENAME_DISABLED" property.
-        isGroupRenameDisabled = mConfigService.getBoolean("gui.contactlist.GROUP_RENAME_DISABLED", false);
-
-        // Load the "PRESET_STATUS_MESSAGES" property.
-        isPresetStatusMessagesEnabled = mConfigService.getBoolean("gui.presence.PRESET_STATUS_MESSAGES", true);
-
-        // Load the gui.main.account.ADVANCED_CONFIG_DISABLED" property.
-        String advancedConfigDisabledDefaultProp
-                = UtilActivator.getResources().getSettingsString("gui.account.ADVANCED_CONFIG_DISABLED");
-
-        // Load the advanced account configuration disabled.
-        boolean isAdvancedConfigDisabled = false;
-        if (StringUtils.isNotEmpty(advancedConfigDisabledDefaultProp))
-            isAdvancedConfigDisabled = Boolean.parseBoolean(advancedConfigDisabledDefaultProp);
-        isAdvancedAccountConfigDisabled
-                = mConfigService.getBoolean("gui.account.ADVANCED_CONFIG_DISABLED", isAdvancedConfigDisabled);
-
-        // Single interface enabled property.
-        String singleInterfaceEnabledProp = UtilActivator.getResources().getSettingsString(SINGLE_WINDOW_INTERFACE_ENABLED);
-
-        boolean isEnabled;
-        if (StringUtils.isNotEmpty(singleInterfaceEnabledProp))
-            isEnabled = Boolean.parseBoolean(singleInterfaceEnabledProp);
-        else
-            isEnabled = Boolean.parseBoolean(UtilActivator.getResources().getSettingsString("gui.SINGLE_WINDOW_INTERFACE"));
-
-        // Load the advanced account configuration disabled.
-        isSingleWindowInterfaceEnabled = mConfigService.getBoolean(SINGLE_WINDOW_INTERFACE_ENABLED, isEnabled);
-
-        if (isFontSupportEnabled()) {
-            // Load default font family string.
-            defaultFontFamily = mConfigService.getString("gui.chat.DEFAULT_FONT_FAMILY");
-
-            // Load default font size.
-            defaultFontSize = mConfigService.getString("gui.chat.DEFAULT_FONT_SIZE");
-
-            // Load isBold chat property.
-            isDefaultFontBold = mConfigService.getBoolean("gui.chat.DEFAULT_FONT_BOLD", isDefaultFontBold);
-
-            // Load isItalic chat property.
-            isDefaultFontItalic = mConfigService.getBoolean("gui.chat.DEFAULT_FONT_ITALIC", isDefaultFontItalic);
-
-            // Load isUnderline chat property.
-            isDefaultFontUnderline = mConfigService.getBoolean("gui.chat.DEFAULT_FONT_UNDERLINE", isDefaultFontUnderline);
-
-            // Load default font color property.
-            int colorSetting = mConfigService.getInt("gui.chat.DEFAULT_FONT_COLOR", -1);
-
-            if (colorSetting != -1)
-                defaultFontColor = colorSetting;
-        }
-
-        String showStatusChangedInChatDefault = UtilActivator.getResources().getSettingsString(pShowStatusChangedInChat);
-
-        // if there is a default value use it
-        if (StringUtils.isNotEmpty(showStatusChangedInChatDefault))
-            showStatusChangedInChat = Boolean.parseBoolean(showStatusChangedInChatDefault);
-
         showStatusChangedInChat = mConfigService.getBoolean(pShowStatusChangedInChat, showStatusChangedInChat);
-
-        String routeVideoAndDesktopUsingPhoneNumberDefault
-                = UtilActivator.getResources().getSettingsString(pRouteVideoAndDesktopUsingPhoneNumber);
-
-        if (StringUtils.isNotEmpty(routeVideoAndDesktopUsingPhoneNumberDefault))
-            routeVideoAndDesktopUsingPhoneNumber = Boolean.parseBoolean(routeVideoAndDesktopUsingPhoneNumberDefault);
-
         routeVideoAndDesktopUsingPhoneNumber
                 = mConfigService.getBoolean(pRouteVideoAndDesktopUsingPhoneNumber, routeVideoAndDesktopUsingPhoneNumber);
-
-        String hideAccountMenuDefaultValue = UtilActivator.getResources().getSettingsString(pHideAccountMenu);
-
-        if (StringUtils.isNotEmpty(hideAccountMenuDefaultValue))
-            hideAccountSelectionWhenPossible = Boolean.parseBoolean(hideAccountMenuDefaultValue);
-
-        hideAccountSelectionWhenPossible = mConfigService.getBoolean(pHideAccountMenu, hideAccountSelectionWhenPossible);
-
-        String hideAccountsStatusDefaultValue
-                = UtilActivator.getResources().getSettingsString(pHideAccountStatusSelectors);
-
-        if (StringUtils.isNotEmpty(hideAccountsStatusDefaultValue))
-            hideAccountStatusSelectors = Boolean.parseBoolean(hideAccountsStatusDefaultValue);
-
-        hideAccountStatusSelectors = mConfigService.getBoolean(pHideAccountStatusSelectors,
-                hideAccountStatusSelectors);
-
-        String autoAnswerDisableSubmenuDefaultValue
-                = UtilActivator.getResources().getSettingsString(pAutoAnswerDisableSubmenu);
-
-        if (StringUtils.isNotEmpty(autoAnswerDisableSubmenuDefaultValue))
-            autoAnswerDisableSubmenu = Boolean.parseBoolean(autoAnswerDisableSubmenuDefaultValue);
-
-        autoAnswerDisableSubmenu = mConfigService.getBoolean(pAutoAnswerDisableSubmenu, autoAnswerDisableSubmenu);
-
-        isChatRoomConfigDisabled = mConfigService.getBoolean(CHAT_ROOM_CONFIG_DISABLED_PROP, isChatRoomConfigDisabled);
-
-        alerterEnabled = mConfigService.getBoolean(ALERTER_ENABLED_PROP, true);
-
-        isHideAddressInCallHistoryTooltipEnabled = mConfigService.getBoolean(HIDE_ADDR_IN_CALL_HISTORY_TOOLTIP_PROPERTY,
-                isHideAddressInCallHistoryTooltipEnabled);
-
-        isHideDomainInReceivedCallDialogEnabled = mConfigService.getBoolean(HIDE_DOMAIN_IN_RECEIVE_CALL_DIALOG_PROPERTY,
-                isHideDomainInReceivedCallDialogEnabled);
-
-        String hideExtendedAwayStatusDefaultValue = UtilActivator.getResources().getSettingsString(pHideExtendedAwayStatus);
-
-        if (StringUtils.isNotEmpty(hideExtendedAwayStatusDefaultValue))
-            hideExtendedAwayStatus = Boolean.parseBoolean(hideExtendedAwayStatusDefaultValue);
-
-        hideExtendedAwayStatus = mConfigService.getBoolean(pHideExtendedAwayStatus, hideExtendedAwayStatus);
-
-        showMasterPasswordWarning = mConfigService.getBoolean(MASTER_PASS_WARNING_PROP, true);
+        hideExtendedAwayStatus = mConfigService.getBoolean(pHideExtendedAwayStatus, false);
 
         // Quite Time settings
         isQuiteHoursEnable = mConfigService.getBoolean(pQuiteHoursEnable, true);
@@ -837,57 +300,6 @@ public class ConfigurationUtils {
     }
 
     /**
-     * Checks whether font support is disabled, checking in default settings for the default value.
-     *
-     * @return is font support disabled.
-     */
-    public static boolean isFontSupportEnabled() {
-        String fontDisabledProp = "gui.FONT_SUPPORT_ENABLED";
-        boolean defaultValue = false;
-
-        String defaultSettingStr = UtilActivator.getResources().getSettingsString(fontDisabledProp);
-
-        if (StringUtils.isNotEmpty(defaultSettingStr))
-            defaultValue = Boolean.parseBoolean(defaultSettingStr);
-
-        return mConfigService.getBoolean(fontDisabledProp, defaultValue);
-    }
-
-    /**
-     * Return TRUE if "autoPopupNewMessage" property is true, otherwise - return FALSE. Indicates
-     * to the user interface whether new messages should be opened and bring to front.
-     *
-     * @return TRUE if "autoPopupNewMessage" property is true, otherwise - return FALSE.
-     */
-    public static boolean isAutoPopupNewMessage() {
-        return autoPopupNewMessage;
-    }
-
-    /**
-     * Updates the "autoPopupNewMessage" property.
-     *
-     * @param autoPopup indicates to the user interface whether new messages should be opened and bring to front.
-     **/
-    public static void setAutoPopupNewMessage(boolean autoPopup) {
-        autoPopupNewMessage = autoPopup;
-
-        if (autoPopupNewMessage)
-            mConfigService.setProperty(pAutoPopupNewMessage, "yes");
-        else
-            mConfigService.setProperty(pAutoPopupNewMessage, "no");
-    }
-
-    /**
-     * Return TRUE if "showCallPanel" property is true, otherwise - return FALSE. Indicates to the
-     * user interface whether the panel containing the call and hangup buttons should be shown.
-     *
-     * @return TRUE if "showCallPanel" property is true, otherwise - return FALSE.
-     */
-    public static boolean isCallPanelShown() {
-        return isCallPanelShown;
-    }
-
-    /**
      * Return TRUE if "showOffline" property is true, otherwise - return FALSE. Indicates to the
      * user interface whether offline user should be shown in the contact list or not.
      *
@@ -895,27 +307,6 @@ public class ConfigurationUtils {
      */
     public static boolean isShowOffline() {
         return isShowOffline;
-    }
-
-    /**
-     * Return TRUE if "showApplication" property is true, otherwise - return FALSE. Indicates to
-     * the user interface whether the main application window should shown or hidden on startup.
-     *
-     * @return TRUE if "showApplication" property is true, otherwise - return FALSE.
-     */
-    public static boolean isApplicationVisible() {
-        return isApplicationVisible;
-    }
-
-    /**
-     * Return TRUE if "quitWarningShown" property is true, otherwise - return FALSE. Indicates to the user
-     * interface whether the quit warning dialog should be shown when user clicks on the X button.
-     *
-     * @return TRUE if "quitWarningShown" property is true, otherwise - return FALSE. Indicates to
-     * the user interface whether the quit warning dialog should be shown when user clicks on the X button.
-     */
-    public static boolean isQuitWarningShown() {
-        return isQuitWarningShown;
     }
 
     /**
@@ -1097,50 +488,6 @@ public class ConfigurationUtils {
     }
 
     /**
-     * Returns TRUE if the "isMoveContactConfirmationRequested" property is true, otherwise -
-     * returns FALSE. Indicates to the user interface whether the confirmation window during the
-     * move contact process is enabled or not.
-     *
-     * @return TRUE if the "isMoveContactConfirmationRequested" property is true, otherwise - returns FALSE
-     */
-    public static boolean isMoveContactConfirmationRequested() {
-        return isMoveContactConfirmationRequested;
-    }
-
-    /**
-     * Returns {@code true} if the "isMultiChatWindowEnabled" property is true, otherwise -
-     * returns {@code false}. Indicates to the user interface whether the chat window could
-     * contain multiple chats or just one chat.
-     *
-     * @return {@code true} if the "isMultiChatWindowEnabled" property is true, otherwise - returns {@code false}.
-     */
-    public static boolean isMultiChatWindowEnabled() {
-        return isMultiChatWindowEnabled;
-    }
-
-    /**
-     * Returns {@code true} if the "isPrivateMessagingInChatRoomDisabled" property is true,
-     * otherwise - returns {@code false}. Indicates to the user interface whether the
-     * private messaging is disabled in chat rooms.
-     *
-     * @return {@code true} if the "isPrivateMessagingInChatRoomDisabled" property is true,
-     * otherwise - returns {@code false}.
-     */
-    public static boolean isPrivateMessagingInChatRoomDisabled() {
-        return isPrivateMessagingInChatRoomDisabled;
-    }
-
-    /**
-     * Updates the "isMultiChatWindowEnabled" property through the <code>ConfigurationService</code>.
-     *
-     * @param isEnabled indicates if the chat window could contain multiple chats or only one chat.
-     */
-    public static void setMultiChatWindowEnabled(boolean isEnabled) {
-        isMultiChatWindowEnabled = isEnabled;
-        mConfigService.setProperty(pMultiChatWindowEnabled, Boolean.toString(isMultiChatWindowEnabled));
-    }
-
-    /**
      * Returns {@code true} if the "isLeaveChatRoomOnWindowCloseEnabled" property is true,
      * otherwise - returns {@code false}. Indicates to the user interface whether when
      * closing the chat window we would leave the chat room.
@@ -1173,17 +520,6 @@ public class ConfigurationUtils {
     }
 
     /**
-     * Returns {@code true} if the "isRecentMessagesShown" property is true, otherwise -
-     * returns {@code false}. Indicates to the user whether the recent messages are shown.
-     *
-     * @return {@code true} if the "isRecentMessagesShown" property is true, otherwise {@code false}
-     * .
-     */
-    public static boolean isRecentMessagesShown() {
-        return isRecentMessagesShown;
-    }
-
-    /**
      * Updates the "isHistoryShown" property through the <code>ConfigurationService</code>.
      *
      * @param isShown indicates if the message history is shown
@@ -1191,54 +527,6 @@ public class ConfigurationUtils {
     public static void setHistoryShown(boolean isShown) {
         isHistoryShown = isShown;
         mConfigService.setProperty(pMessageHistoryShown, Boolean.toString(isHistoryShown));
-    }
-
-    /**
-     * Updates the "isRecentMessagesShown" property through the <code>ConfigurationService</code>.
-     *
-     * @param isShown indicates if the recent messages is shown
-     */
-    public static void setRecentMessagesShown(boolean isShown) {
-        isRecentMessagesShown = isShown;
-        // configService.setProperty(MessageHistoryService.PNAME_IS_RECENT_MESSAGES_DISABLED,
-        // Boolean.toString(!isRecentMessagesShown));
-    }
-
-    /**
-     * Returns {@code true} if the "isWindowDecorated" property is true, otherwise - returns {@code false}..
-     *
-     * @return {@code true} if the "isWindowDecorated" property is true, otherwise - returns {@code false}.
-     */
-    public static boolean isWindowDecorated() {
-        return isWindowDecorated;
-    }
-
-    /**
-     * Returns {@code true}if the "isChatToolbarVisible" property is true, otherwise - returns {@code false}..
-     *
-     * @return {@code true} if the "isChatToolbarVisible" property is true, otherwise - returns {@code false}.
-     */
-    public static boolean isChatToolbarVisible() {
-        return isChatToolbarVisible;
-    }
-
-    /**
-     * Returns {@code true} if the "isChatStyleBarVisible" property is true, otherwise - returns {@code false}..
-     *
-     * @return {@code true}if the "isChatStyleBarVisible" property is true, otherwise - returns {@code false}
-     * .
-     */
-    public static boolean isChatStyleBarVisible() {
-        return isChatStyleBarVisible;
-    }
-
-    /**
-     * Returns {@code true} if the "isChatSimpleTheme" property is true, otherwise - returns {@code false}..
-     *
-     * @return {@code true} if the "isChatSimpleTheme" property is true, otherwise - returns {@code false}.
-     */
-    public static boolean isChatSimpleThemeEnabled() {
-        return isChatSimpleThemeEnabled;
     }
 
     /**
@@ -1251,15 +539,6 @@ public class ConfigurationUtils {
     }
 
     /**
-     * Returns {@code true} if the "MERGE_CONTACT_DISABLED" property is true, otherwise - returns {@code false}.
-     *
-     * @return {@code true} if the "MERGE_CONTACT_DISABLED" property is true, otherwise - returns {@code false}.
-     */
-    public static boolean isMergeContactDisabled() {
-        return isMergeContactDisabled;
-    }
-
-    /**
      * Returns {@code true} if the "CREATE_GROUP_DISABLED" property is true, otherwise - returns {@code false} ..
      *
      * @return {@code true} if the "CREATE_GROUP_DISABLED" property is true, otherwise - returns {@code false}
@@ -1269,240 +548,12 @@ public class ConfigurationUtils {
         return isCreateGroupDisabled;
     }
 
-    /**
-     * Returns {@code true} if the "FLATTEN_GROUP_ENABLED" property is true, otherwise - returns {@code false} ..
-     *
-     * @return {@code true} if the "FLATTEN_GROUP_ENABLED" property is true, otherwise - returns {@code false}
-     * .
-     */
-    public static boolean isFlattenGroupEnabled() {
-        return isFlattenGroupEnabled;
-    }
-
-    /**
-     * Returns {@code true} if the "GO_TO_CHATROOM_DISABLED" property is true, otherwise - returns {@code false}..
-     *
-     * @return {@code true} if the "GO_TO_CHATROOM_DISABLED" property is true, otherwise - returns {@code false}.
-     */
-    public static boolean isGoToChatroomDisabled() {
-        return isGoToChatRoomDisabled;
-    }
-
-    /**
-     * Returns {@code true} if the "REMOVE_CONTACT_DISABLED" property is true, otherwise - returns {@code false}.
-     *
-     * @return {@code true} if the "REMOVE_CONTACT_DISABLED" property is true, otherwise - returns {@code false}.
-     */
-    public static boolean isRemoveContactDisabled() {
-        return isRemoveContactDisabled;
-    }
-
-    /**
-     * Returns {@code true} if the "CONTACT_MOVE_DISABLED" property is true, otherwise - returns {@code false}.
-     *
-     * @return {@code true} if the "CONTACT_MOVE_DISABLED" property is true, otherwise - returns {@code false}.
-     */
-    public static boolean isContactMoveDisabled() {
-        return isContactMoveDisabled;
-    }
-
-    /**
-     * Returns {@code true} if the "CONTACT_RENAME_DISABLED" property is true, otherwise - returns {@code false}.
-     *
-     * @return {@code true} if the "CONTACT_RENAME_DISABLED" property is true, otherwise - returns {@code false}.
-     */
-    public static boolean isContactRenameDisabled() {
-        return isContactRenameDisabled;
-    }
-
-    /**
-     * Returns {@code true} if the "GROUP_REMOVE_DISABLED" property is true, otherwise - returns {@code false}.
-     *
-     * @return {@code true} if the "GROUP_REMOVE_DISABLED" property is true, otherwise - returns {@code false}.
-     */
-    public static boolean isGroupRemoveDisabled() {
-        return isGroupRemoveDisabled;
-    }
-
-    /**
-     * returns {@code true} if the "GROUP_RENAME_DISABLED" property is true, otherwise - returns {@code false}.
-     *
-     * @return {@code true} if the "GROUP_RENAME_DISABLED" property is true, otherwise - returns {@code false}.
-     */
-    public static boolean isGroupRenameDisabled() {
-        return isGroupRenameDisabled;
-    }
-
-    /**
-     * returns {@code true} if the "PRESET_STATUS_MESSAGES" property is true, otherwise - returns {@code false}.
-     *
-     * @return {@code true} if the "PRESET_STATUS_MESSAGES" property is true, otherwise - returns {@code false}.
-     */
-    public static boolean isPresetStatusMessagesEnabled() {
-        return isPresetStatusMessagesEnabled;
-    }
-
-    /**
-     * returns {@code true} if the "ADVANCED_CONFIG_DISABLED" property is true, otherwise - returns {@code false}..
-     *
-     * @return {@code true} if the "ADVANCED_CONFIG_DISABLED" property is true, otherwise - returns {@code false}.
-     */
-    public static boolean isAdvancedAccountConfigDisabled() {
-        return isAdvancedAccountConfigDisabled;
-    }
-
     public static boolean isExpertSettingDisabled() {
         return isExpertSettingDisabled;
     }
 
     public static boolean isProvisioningDisabled() {
         return isProvisioningDisabled;
-    }
-
-    /**
-     * Indicates if the chat room user configuration functionality is disabled.
-     *
-     * @return <code>true</code> if the chat room configuration is disabled, <code>false</code> - otherwise
-     */
-    public static boolean isChatRoomConfigDisabled() {
-        return isChatRoomConfigDisabled;
-    }
-
-    /**
-     * returns the default chat font family.
-     *
-     * @return the default chat font family
-     */
-    public static String getChatDefaultFontFamily() {
-        return defaultFontFamily;
-    }
-
-    /**
-     * Returns the default chat font size.
-     *
-     * @return the default chat font size
-     */
-    public static int getChatDefaultFontSize() {
-        if (StringUtils.isNotEmpty(defaultFontSize))
-            return Integer.parseInt(defaultFontSize);
-        return -1;
-    }
-
-    /**
-     * Returns the default chat font color.
-     *
-     * @return the default chat font color
-     */
-    public static Color getChatDefaultFontColor() {
-        return defaultFontColor == -1 ? null : new Color(defaultFontColor);
-    }
-
-    /**
-     * Returns the default chat font bold.
-     *
-     * @return the default chat font bold
-     */
-    public static boolean isChatFontBold() {
-        return isDefaultFontBold;
-    }
-
-    /**
-     * Returns the default chat font italic.
-     *
-     * @return the default chat font italic
-     */
-    public static boolean isChatFontItalic() {
-        return isDefaultFontItalic;
-    }
-
-    /**
-     * Returns the default chat font underline.
-     *
-     * @return the default chat font underline
-     */
-    public static boolean isChatFontUnderline() {
-        return isDefaultFontUnderline;
-    }
-
-    /**
-     * Sets the advanced account config disabled property.
-     *
-     * @param disabled the new value to set
-     */
-    public static void setAdvancedAccountConfigDisabled(boolean disabled) {
-        isAdvancedAccountConfigDisabled = disabled;
-        mConfigService.setProperty("gui.account.ADVANCED_CONFIG_DISABLED",
-                Boolean.toString(isAdvancedAccountConfigDisabled));
-    }
-
-    /**
-     * Return the "sendMessageCommand" property that was saved previously through the
-     * <code>ConfigurationService</code>. Indicates to the user interface whether the default send
-     * message command is Enter or  CTRL-Enter.
-     *
-     * @return "Enter" or "CTRL-Enter" message commands.
-     */
-    public static String getSendMessageCommand() {
-        return sendMessageCommand;
-    }
-
-    /**
-     * Updates the "sendMessageCommand" property through the <code>ConfigurationService</code>.
-     *
-     * @param newMessageCommand the command used to send a message ( it could be ENTER_COMMAND or CTRL_ENTER_COMMAND)
-     */
-    public static void setSendMessageCommand(String newMessageCommand) {
-        sendMessageCommand = newMessageCommand;
-        mConfigService.setProperty(pMsgCommand, newMessageCommand);
-    }
-
-    /**
-     * Return the "lastContactParent" property that was saved previously through the
-     * <code>ConfigurationService</code>. Indicates the last selected group on adding new contact
-     *
-     * @return group name of the last selected group when adding contact.
-     */
-    public static String getLastContactParent() {
-        return lastContactParent;
-    }
-
-    /**
-     * Returns the call conference provider used for the last conference call.
-     *
-     * @return the call conference provider used for the last conference call
-     */
-    public static ProtocolProviderService getLastCallConferenceProvider() {
-        if (lastCallConferenceProvider != null)
-            return lastCallConferenceProvider;
-
-        // Obtain the "lastCallConferenceAccount" property from the configuration service
-        return findProviderFromAccountId(mConfigService.getString("gui.call.lastCallConferenceProvider"));
-    }
-
-    /**
-     * Returns the protocol provider associated with the given <code>accountId</code>.
-     *
-     * @param savedAccountId the identifier of the account
-     *
-     * @return the protocol provider associated with the given <code>accountId</code>
-     */
-    private static ProtocolProviderService findProviderFromAccountId(String savedAccountId) {
-        ProtocolProviderService protocolProvider = null;
-
-        for (ProtocolProviderFactory providerFactory : UtilActivator.getProtocolProviderFactories().values()) {
-            for (AccountID accountId : providerFactory.getRegisteredAccounts()) {
-                // We're interested only in the savedAccountId
-                if (!accountId.getAccountUid().equals(savedAccountId))
-                    continue;
-
-                ServiceReference<ProtocolProviderService> serRef = providerFactory.getProviderForAccount(accountId);
-
-                protocolProvider = UtilActivator.bundleContext.getService(serRef);
-                if (protocolProvider != null)
-                    break;
-            }
-        }
-        return protocolProvider;
     }
 
     /**
@@ -1576,77 +627,11 @@ public class ConfigurationUtils {
         mConfigService.setProperty(pChatHistorySize, Integer.toString(chatHistorySize));
     }
 
-    /**
-     * Returns the preferred height of the chat write area.
-     *
-     * @return the preferred height of the chat write area.
-     */
-    public static int getChatWriteAreaSize() {
-        return chatWriteAreaSize;
-    }
-
-    /**
-     * Returns {@code true} if transparent windows are enabled, {@code false} otherwise.
-     *
-     * @return {@code true} if transparent windows are enabled, {@code false} otherwise.
-     */
-    public static boolean isTransparentWindowEnabled() {
-        return isTransparentWindowEnabled;
-    }
-
-    /**
-     * Returns the transparency value for all transparent windows.
-     *
-     * @return the transparency value for all transparent windows.
-     */
-    public static int getWindowTransparency() {
-        return windowTransparency;
-    }
-
-    /**
-     * Returns the last opened directory of the send file file chooser.
-     *
-     * @return the last opened directory of the send file file chooser
-     */
-    public static String getSendFileLastDir() {
-        return sendFileLastDir;
-    }
-
-    /**
-     * Returns {@code true} if window alerter is enabled (tack bar or dock icon).
-     *
-     * @return {@code true} if window alerter is enables, {@code false} otherwise.
-     */
-    public static boolean isAlerterEnabled() {
-        return alerterEnabled;
-    }
-
-    /**
-     * Updates the "chatalerter.ENABLED" property.
-     *
-     * @param isEnabled indicates whether to enable or disable alerter.
-     */
-    public static void setAlerterEnabled(boolean isEnabled) {
-        alerterEnabled = isEnabled;
-        mConfigService.setProperty(ALERTER_ENABLED_PROP, Boolean.toString(isEnabled));
-    }
-
-    public static void setQuiteHour(String property, Object value) {
-        if (value instanceof Boolean) {
-            setQuiteHoursEnable(Boolean.parseBoolean(value.toString()));
-        }
-        else if (pQuiteHoursStart.equals(property)) {
-            setQuiteHoursStart((Long) value);
-        }
-        else {
-            setQuiteHoursEnd((Long) value);
-        }
-    }
 
     /**
      * Returns {@code true} if Quite Hours is enabled
      *
-     * @return {@code true} if Quite Hours is enables, {@code false} otherwise.
+     * @return {@code true} if Quite Hours is enabled, {@code false} otherwise.
      */
     public static boolean isQuiteHoursEnable() {
         return isQuiteHoursEnable;
@@ -1740,104 +725,12 @@ public class ConfigurationUtils {
     }
 
     /**
-     * Whether allow user to select account when only a single account is available.
-     *
-     * @return whether allow user to select account when only a single account is available.
-     */
-    public static boolean isHideAccountSelectionWhenPossibleEnabled() {
-        return hideAccountSelectionWhenPossible;
-    }
-
-    /**
-     * Whether to hide account statuses from global menu.
-     *
-     * @return whether to hide account statuses.
-     */
-    public static boolean isHideAccountStatusSelectorsEnabled() {
-        return hideAccountStatusSelectors;
-    }
-
-    /**
      * Whether to hide extended away status from global menu.
      *
      * @return whether to hide extended away status.
      */
     public static boolean isHideExtendedAwayStatus() {
         return hideExtendedAwayStatus;
-    }
-
-    /**
-     * Whether creation of separate submenu for auto answer is disabled.
-     *
-     * @return whether creation of separate submenu for auto answer is disabled.
-     */
-    public static boolean isAutoAnswerDisableSubmenu() {
-        return autoAnswerDisableSubmenu;
-    }
-
-    /**
-     * Indicates if the single interface is enabled.
-     *
-     * @return <code>true</code> if the single window interface is enabled, <code>false</code> - otherwise
-     */
-    public static boolean isSingleWindowInterfaceEnabled() {
-        return isSingleWindowInterfaceEnabled;
-    }
-
-    /**
-     * Whether addresses will be shown in call history tooltips.
-     *
-     * @return whether addresses will be shown in call history tooltips.
-     */
-    public static boolean isHideAddressInCallHistoryTooltipEnabled() {
-        return isHideAddressInCallHistoryTooltipEnabled;
-    }
-
-    /**
-     * Whether domain will be shown in receive call dialog.
-     *
-     * @return whether domain will be shown in receive call dialog.
-     */
-    public static boolean isHideDomainInReceivedCallDialogEnabled() {
-        return isHideDomainInReceivedCallDialogEnabled;
-    }
-
-    /**
-     * Whether to show or not the master password warning.
-     *
-     * @return {@code true} to show it, and {@code false} otherwise.
-     */
-    public static boolean showMasterPasswordWarning() {
-        return showMasterPasswordWarning;
-    }
-
-    /**
-     * Updates the value of whether to show master password warning.
-     *
-     * @param value the new value to set.
-     */
-    public static void setShowMasterPasswordWarning(boolean value) {
-        showMasterPasswordWarning = value;
-        mConfigService.setProperty(MASTER_PASS_WARNING_PROP, value);
-    }
-
-    /**
-     * Updates the "singleWindowInterface" property through the <code>ConfigurationService</code>.
-     *
-     * @param isEnabled {@code true} to indicate that the single window interface is enabled, <code>false</code> - otherwise
-     */
-    public static void setSingleWindowInterfaceEnabled(boolean isEnabled) {
-        isSingleWindowInterfaceEnabled = isEnabled;
-        mConfigService.setProperty(SINGLE_WINDOW_INTERFACE_ENABLED, isEnabled);
-    }
-
-    /**
-     * Sets the transparency value for all transparent windows.
-     *
-     * @param transparency the transparency value for all transparent windows.
-     */
-    public static void setWindowTransparency(int transparency) {
-        windowTransparency = transparency;
     }
 
     /**
@@ -1851,199 +744,12 @@ public class ConfigurationUtils {
     }
 
     /**
-     * Updates the "showCallPanel" property through the <code>ConfigurationService</code>.
-     *
-     * @param isCallPanelShown {@code true} to indicate that the call panel should be shown, {@code false} otherwise.
-     */
-    public static void setShowCallPanel(boolean isCallPanelShown) {
-        ConfigurationUtils.isCallPanelShown = isCallPanelShown;
-        mConfigService.setProperty("gui.showCallPanel", Boolean.toString(isCallPanelShown));
-    }
-
-    /**
-     * Updates the "showApplication" property through the <code>ConfigurationService</code>.
-     *
-     * @param isVisible {@code true} to indicate that the application should be shown, {@code false} otherwise.
-     */
-    public static void setApplicationVisible(boolean isVisible) {
-        // If we're already in the desired visible state, don't change anything.
-        if (isApplicationVisible == isVisible)
-            return;
-
-        isApplicationVisible = isVisible;
-        mConfigService.setProperty("systray.showApplication", Boolean.toString(isVisible));
-    }
-
-    /**
-     * Updates the "showAppQuitWarning" property through the <code>ConfigurationService</code>.
-     *
-     * @param isWarningShown indicates if the message warning the user that the application would not be closed if
-     * she clicks the X button would be shown again.
-     */
-    public static void setQuitWarningShown(boolean isWarningShown) {
-        isQuitWarningShown = isWarningShown;
-        mConfigService.setProperty("gui.quitWarningShown", Boolean.toString(isQuitWarningShown));
-    }
-
-    /**
      * Saves the popup handler choice made by the user.
      *
      * @param handler the handler which will be used
      */
     public static void setPopupHandlerConfig(String handler) {
         mConfigService.setProperty("systray.POPUP_HANDLER", handler);
-    }
-
-    /**
-     * Updates the "lastContactParent" property through the <code>ConfigurationService</code>.
-     *
-     * @param groupName the group name of the selected group when adding last contact
-     */
-    public static void setLastContactParent(String groupName) {
-        lastContactParent = groupName;
-        mConfigService.setProperty("gui.addcontact.lastContactParent", groupName);
-    }
-
-    /**
-     * Updates the "isMoveContactQuestionEnabled" property through the <code>ConfigurationService</code>.
-     *
-     * @param isRequested indicates if a confirmation would be requested from user during the move contact process.
-     */
-    public static void setMoveContactConfirmationRequested(boolean isRequested) {
-        isMoveContactConfirmationRequested = isRequested;
-        mConfigService.setProperty("gui.isMoveContactConfirmationRequested",
-                Boolean.toString(isMoveContactConfirmationRequested));
-    }
-
-    /**
-     * Updates the "isTransparentWindowEnabled" property through the <code>ConfigurationService</code>.
-     *
-     * @param isTransparent indicates if the transparency is enabled in the application.
-     */
-    public static void setTransparentWindowEnabled(boolean isTransparent) {
-        isTransparentWindowEnabled = isTransparent;
-        mConfigService.setProperty(pTransparentWindowEnabled, Boolean.toString(isTransparentWindowEnabled));
-    }
-
-    /**
-     * Updates the "isChatToolbarVisible" property through the <code>ConfigurationService</code>.
-     *
-     * @param isVisible indicates if the chat toolbar is visible.
-     */
-    public static void setChatToolbarVisible(boolean isVisible) {
-        isChatToolbarVisible = isVisible;
-        mConfigService.setProperty("gui.chat.ChatWindow.showToolbar", Boolean.toString(isChatToolbarVisible));
-    }
-
-    /**
-     * Updates the "isChatSimpleThemeEnabled" property through the <code>ConfigurationService</code>.
-     *
-     * @param isEnabled indicates if the chat simple theme is enabled
-     */
-    public static void setChatSimpleThemeEnabled(boolean isEnabled) {
-        isChatSimpleThemeEnabled = isEnabled;
-        mConfigService.setProperty(CHAT_SIMPLE_THEME_ENABLED_PROP, Boolean.toString(isChatSimpleThemeEnabled));
-    }
-
-    /**
-     * Updates the "isChatStyleBarVisible" property through the <code>ConfigurationService</code>.
-     *
-     * @param isVisible indicates if the chat styleBar is visible.
-     */
-    public static void setChatStyleBarVisible(boolean isVisible) {
-        isChatStyleBarVisible = isVisible;
-        mConfigService.setProperty("gui.chat.ChatWindow.showStylebar", Boolean.toString(isChatStyleBarVisible));
-    }
-
-    /**
-     * Updates the pChatWriteAreaSize property through the <code>ConfigurationService</code>.
-     *
-     * @param size the new size to set
-     */
-    public static void setChatWriteAreaSize(int size) {
-        chatWriteAreaSize = size;
-        mConfigService.setProperty(pChatWriteAreaSize, Integer.toString(chatWriteAreaSize));
-    }
-
-    /**
-     * Updates the "SEND_FILE_LAST_DIR" property through the <code>ConfigurationService</code>.
-     *
-     * @param lastDir last download directory
-     */
-    public static void setSendFileLastDir(String lastDir) {
-        sendFileLastDir = lastDir;
-        mConfigService.setProperty("gui.chat.filetransfer.SEND_FILE_LAST_DIR", lastDir);
-    }
-
-    /**
-     * Sets the call conference provider used for the last conference call.
-     *
-     * @param protocolProvider the call conference provider used for the last conference call
-     */
-    public static void setLastCallConferenceProvider(ProtocolProviderService protocolProvider) {
-        lastCallConferenceProvider = protocolProvider;
-        mConfigService.setProperty("gui.call.lastCallConferenceProvider",
-                protocolProvider.getAccountID().getAccountUid());
-    }
-
-    /**
-     * Sets the default font family.
-     *
-     * @param fontFamily the default font family name
-     */
-    public static void setChatDefaultFontFamily(String fontFamily) {
-        defaultFontFamily = fontFamily;
-        mConfigService.setProperty("gui.chat.DEFAULT_FONT_FAMILY", fontFamily);
-    }
-
-    /**
-     * Sets the default font size.
-     *
-     * @param fontSize the default font size
-     */
-    public static void setChatDefaultFontSize(int fontSize) {
-        defaultFontSize = String.valueOf(fontSize);
-        mConfigService.setProperty("gui.chat.DEFAULT_FONT_SIZE", fontSize);
-    }
-
-    /**
-     * Sets the default isBold property.
-     *
-     * @param isBold indicates if the default chat font is bold
-     */
-    public static void setChatFontIsBold(boolean isBold) {
-        isDefaultFontBold = isBold;
-        mConfigService.setProperty("gui.chat.DEFAULT_FONT_BOLD", isBold);
-    }
-
-    /**
-     * Sets the default isItalic property.
-     *
-     * @param isItalic indicates if the default chat font is italic
-     */
-    public static void setChatFontIsItalic(boolean isItalic) {
-        isDefaultFontItalic = isItalic;
-        mConfigService.setProperty("gui.chat.DEFAULT_FONT_ITALIC", isItalic);
-    }
-
-    /**
-     * Sets the default isUnderline property.
-     *
-     * @param isUnderline indicates if the default chat font is underline
-     */
-    public static void setChatFontIsUnderline(boolean isUnderline) {
-        isDefaultFontUnderline = isUnderline;
-        mConfigService.setProperty("gui.chat.DEFAULT_FONT_UNDERLINE", isUnderline);
-    }
-
-    /**
-     * Sets the default font color.
-     *
-     * @param fontColor the default font color
-     */
-    public static void setChatDefaultFontColor(Color fontColor) {
-        defaultFontColor = fontColor.getRGB();
-        mConfigService.setProperty("gui.chat.DEFAULT_FONT_COLOR", defaultFontColor);
     }
 
     /**
@@ -2210,18 +916,6 @@ public class ConfigurationUtils {
     }
 
     /**
-     * Returns the last chat room status, saved through the <code>ConfigurationService</code>.
-     *
-     * @param protocolProvider the protocol provider, to which the chat room belongs
-     * @param chatRoomId the identifier of the chat room
-     *
-     * @return the last chat room status, saved through the <code>ConfigurationService</code>.
-     */
-    public static String getChatRoomStatus(ProtocolProviderService protocolProvider, String chatRoomId) {
-        return getChatRoomProperty(protocolProvider, chatRoomId, ChatRoom.CHATROOM_LAST_STATUS);
-    }
-
-    /**
      * Updates the value of a chat room property through the <code>ConfigurationService</code>.
      *
      * @param protocolProvider the protocol provider to which the chat room belongs
@@ -2333,69 +1027,6 @@ public class ConfigurationUtils {
     }
 
     /**
-     * Stores the last group <code>status</code> for the given <code>groupID</code>.
-     *
-     * @param groupID the identifier of the group (prefixed with group)
-     * @param isCollapsed indicates if the group is collapsed or expanded
-     */
-    public static void setContactListGroupCollapsed(String groupID, boolean isCollapsed) {
-        String prefix = "gui.contactlist.groups";
-        List<String> groups = mConfigService.getPropertyNamesByPrefix(prefix, true);
-
-        boolean isExistingGroup = false;
-        for (String groupRootPropName : groups) {
-            String storedID = mConfigService.getString(groupRootPropName);
-
-            if (storedID.equals(groupID)) {
-                mConfigService.setProperty(groupRootPropName + ".isClosed", Boolean.toString(isCollapsed));
-                isExistingGroup = true;
-                break;
-            }
-        }
-        if (!isExistingGroup) {
-            String groupNodeName = "group" + System.currentTimeMillis();
-            String groupPackage = prefix + "." + groupNodeName;
-
-            mConfigService.setProperty(groupPackage, groupID);
-            mConfigService.setProperty(groupPackage + ".isClosed", Boolean.toString(isCollapsed));
-        }
-    }
-
-    /**
-     * Returns <code>true</code> if the group given by <code>groupID</code> is collapsed or <code>false</code> otherwise.
-     *
-     * @param groupID the identifier of the group
-     *
-     * @return <code>true</code> if the group given by <code>groupID</code> is collapsed or <code>false</code> otherwise
-     */
-    public static boolean isContactListGroupCollapsed(String groupID) {
-        String prefix = "gui.contactlist.groups";
-
-        List<String> groups = mConfigService.getPropertyNamesByPrefix(prefix, true);
-        for (String groupRootPropName : groups) {
-            String storedID = mConfigService.getString(groupRootPropName);
-
-            if (storedID.equals(groupID)) {
-                String status = (String) mConfigService.getProperty(groupRootPropName + ".isClosed");
-                return Boolean.parseBoolean(status);
-            }
-        }
-        return false;
-    }
-
-    /**
-     * Indicates if the account configuration is disabled.
-     *
-     * @return <code>true</code> if the account manual configuration and creation is disabled, otherwise return <code>false</code>
-     */
-    public static boolean isShowAccountConfig() {
-        final String SHOW_ACCOUNT_CONFIG_PROP = "gui.configforms.SHOW_ACCOUNT_CONFIG";
-        boolean defaultValue = !Boolean.parseBoolean(UtilActivator.getResources()
-                .getSettingsString("gui.account.ACCOUNT_CONFIG_DISABLED"));
-        return mConfigService.getBoolean(SHOW_ACCOUNT_CONFIG_PROP, defaultValue);
-    }
-
-    /**
      * Listens for changes of the properties.
      */
     private static class ConfigurationChangeListener implements PropertyChangeListener {
@@ -2406,29 +1037,11 @@ public class ConfigurationUtils {
 
             String newValue = (String) evt.getNewValue();
 
-            if (evt.getPropertyName().equals("gui.addcontact.lastContactParent")) {
-                lastContactParent = newValue;
-            }
-            else if (evt.getPropertyName().equals(pAutoPopupNewMessage)) {
-                autoPopupNewMessage = "yes".equalsIgnoreCase(newValue);
-            }
-            else if (evt.getPropertyName().equals(pMsgCommand)) {
-                sendMessageCommand = newValue;
-            }
-            else if (evt.getPropertyName().equals("gui.showCallPanel")) {
-                isCallPanelShown = Boolean.parseBoolean(newValue);
-            }
-            else if (evt.getPropertyName().equals(pAutoStart)) {
+            if (evt.getPropertyName().equals(pAutoStart)) {
                 isAutoStartOnBoot = Boolean.parseBoolean(newValue);
             }
             else if (evt.getPropertyName().equals("gui.showOffline")) {
                 isShowOffline = Boolean.parseBoolean(newValue);
-            }
-            else if (evt.getPropertyName().equals("systray.showApplication")) {
-                isApplicationVisible = Boolean.parseBoolean(newValue);
-            }
-            else if (evt.getPropertyName().equals("gui.quitWarningShown")) {
-                isQuitWarningShown = Boolean.parseBoolean(newValue);
             }
             else if (evt.getPropertyName().equals(pMessageDeliveryReceipt)) {
                 isSendMessageDeliveryReceipt = Boolean.parseBoolean(newValue);
@@ -2439,16 +1052,6 @@ public class ConfigurationUtils {
             else if (evt.getPropertyName().equals(pPresenceSubscribeAuto)) {
                 isPresenceSubscribeAuto = Boolean.parseBoolean(newValue);
             }
-            else if (evt.getPropertyName().equals("gui.isMoveContactConfirmationRequested")) {
-                isMoveContactConfirmationRequested = Boolean.parseBoolean(newValue);
-            }
-            else if (evt.getPropertyName().equals(pMultiChatWindowEnabled)) {
-                isMultiChatWindowEnabled = Boolean.parseBoolean(newValue);
-            }
-            else if (evt.getPropertyName()
-                    .equals("gui.IS_PRIVATE_CHAT_IN_CHATROOM_DISABLED")) {
-                isPrivateMessagingInChatRoomDisabled = Boolean.parseBoolean(newValue);
-            }
             else if (evt.getPropertyName().equals(pLeaveChatRoomOnWindowClose)) {
                 isLeaveChatRoomOnWindowCloseEnabled = Boolean.parseBoolean(newValue);
             }
@@ -2458,151 +1061,10 @@ public class ConfigurationUtils {
             else if (evt.getPropertyName().equals(pChatHistorySize)) {
                 chatHistorySize = Integer.parseInt(newValue);
             }
-            else if (evt.getPropertyName().equals(pChatWriteAreaSize)) {
-                chatWriteAreaSize = Integer.parseInt(newValue);
-            }
-            else if (evt.getPropertyName().equals(pTransparentWindowEnabled)) {
-                isTransparentWindowEnabled = Boolean.parseBoolean(newValue);
-            }
-            else if (evt.getPropertyName().equals(pWindowTransparency)) {
-                windowTransparency = Integer.parseInt(newValue);
-            }
-            else if (evt.getPropertyName().equals("gui.chat.ChatWindow.showStylebar")) {
-                isChatStyleBarVisible = Boolean.parseBoolean(newValue);
-            }
-            else if (evt.getPropertyName().equals("gui.chat.ChatWindow.showToolbar")) {
-                isChatToolbarVisible = Boolean.parseBoolean(newValue);
-            }
-            else if (evt.getPropertyName().equals("gui.call.lastCallConferenceProvider")) {
-                lastCallConferenceProvider = findProviderFromAccountId(newValue);
-            }
             else if (evt.getPropertyName().equals(pShowStatusChangedInChat)) {
                 showStatusChangedInChat = Boolean.parseBoolean(newValue);
             }
         }
-    }
-
-    /**
-     * Returns the package name under which we would store information for the given factory.
-     *
-     * @param factory the <code>ProtocolProviderFactory</code>, which package name we're looking for
-     *
-     * @return the package name under which we would store information for the given factory
-     */
-    public static String getFactoryImplPackageName(ProtocolProviderFactory factory) {
-        String className = factory.getClass().getName();
-        return className.substring(0, className.lastIndexOf('.'));
-    }
-
-    /**
-     * Returns the configured client port.
-     *
-     * @return the client port
-     */
-    public static int getClientPort() {
-        return mConfigService.getInt(ProtocolProviderFactory.PREFERRED_CLEAR_PORT_PROPERTY_NAME, 5060);
-    }
-
-    /**
-     * Sets the client port.
-     *
-     * @param port the port to set
-     */
-    public static void setClientPort(int port) {
-        mConfigService.setProperty(ProtocolProviderFactory.PREFERRED_CLEAR_PORT_PROPERTY_NAME, port);
-    }
-
-    /**
-     * Returns the client secure port.
-     *
-     * @return the client secure port
-     */
-    public static int getClientSecurePort() {
-        return mConfigService.getInt(ProtocolProviderFactory.PREFERRED_SECURE_PORT_PROPERTY_NAME, 5061);
-    }
-
-    /**
-     * Sets the client secure port.
-     *
-     * @param port the port to set
-     */
-    public static void setClientSecurePort(int port) {
-        mConfigService.setProperty(ProtocolProviderFactory.PREFERRED_SECURE_PORT_PROPERTY_NAME, port);
-    }
-
-    /**
-     * Returns the list of enabled SSL protocols.
-     *
-     * @return the list of enabled SSL protocols
-     */
-    public static String[] getEnabledSslProtocols() {
-        String enabledSslProtocols = mConfigService.getString("gov.nist.javax.sip.TLS_CLIENT_PROTOCOLS");
-        if (StringUtils.isBlank(enabledSslProtocols)) {
-            SSLSocket temp;
-            try {
-                temp = (SSLSocket) SSLSocketFactory.getDefault().createSocket();
-                return temp.getEnabledProtocols();
-            }
-            catch (IOException e) {
-                Timber.e(e);
-                return getAvailableSslProtocols();
-            }
-        }
-        return enabledSslProtocols.split("(,)|(,\\s)");
-    }
-
-    /**
-     * Returns the list of available SSL protocols.
-     *
-     * @return the list of available SSL protocols
-     */
-    public static String[] getAvailableSslProtocols() {
-        SSLSocket temp;
-        try {
-            temp = (SSLSocket) SSLSocketFactory.getDefault().createSocket();
-            return temp.getSupportedProtocols();
-        }
-        catch (IOException e) {
-            Timber.e(e);
-            return new String[] {};
-        }
-    }
-
-    /**
-     * Sets the enables SSL protocols list.
-     *
-     * @param enabledProtocols the list of enabled SSL protocols to set
-     */
-    public static void setEnabledSslProtocols(String[] enabledProtocols) {
-        if (enabledProtocols == null || enabledProtocols.length == 0)
-            mConfigService.removeProperty("gov.nist.javax.sip.TLS_CLIENT_PROTOCOLS");
-        else {
-            String protocols = Arrays.toString(enabledProtocols);
-            mConfigService.setProperty("gov.nist.javax.sip.TLS_CLIENT_PROTOCOLS",
-                    protocols.substring(1, protocols.length() - 1));
-        }
-    }
-
-    /**
-     * Returns <code>true</code> if the account associated with <code>protocolProvider</code> has at least
-     * one video format enabled in it's configuration, <code>false</code> otherwise.
-     *
-     * @return <code>true</code> if the account associated with <code>protocolProvider</code> has at least
-     * one video format enabled in it's configuration, <code>false</code> otherwise.
-     */
-    public static boolean hasEnabledVideoFormat(ProtocolProviderService protocolProvider) {
-        Map<String, String> accountProperties = protocolProvider.getAccountID().getAccountProperties();
-
-        EncodingConfiguration encodingConfiguration;
-        String overrideEncodings = accountProperties.get(ProtocolProviderFactory.OVERRIDE_ENCODINGS);
-        if (Boolean.parseBoolean(overrideEncodings)) {
-            encodingConfiguration = UtilActivator.getMediaService().createEmptyEncodingConfiguration();
-            encodingConfiguration.loadProperties(accountProperties, ProtocolProviderFactory.ENCODING_PROP_PREFIX);
-        }
-        else {
-            encodingConfiguration = UtilActivator.getMediaService().getCurrentEncodingConfiguration();
-        }
-        return encodingConfiguration.hasEnabledFormat(MediaType.VIDEO);
     }
 
     /**

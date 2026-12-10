@@ -5,7 +5,6 @@
  */
 package net.java.sip.communicator.impl.notification;
 
-import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -19,11 +18,9 @@ import net.java.sip.communicator.service.notification.NotificationData;
 import net.java.sip.communicator.service.notification.SoundNotificationAction;
 import net.java.sip.communicator.service.notification.SoundNotificationHandler;
 
-import org.atalk.service.audionotifier.AbstractSCAudioClip;
 import org.atalk.service.audionotifier.AudioNotifierService;
 import org.atalk.service.audionotifier.SCAudioClip;
 import org.atalk.service.configuration.ConfigurationService;
-import org.atalk.util.OSUtils;
 
 import org.apache.commons.lang3.StringUtils;
 
@@ -36,18 +33,18 @@ import timber.log.Timber;
  * @author Eng Chong Meng
  */
 public class SoundNotificationHandlerImpl implements SoundNotificationHandler {
+    private final Map<SCAudioClip, NotificationData> playedClips = new WeakHashMap<>();
+
+    /**
+     * Property to disable sound notification during an ongoing call.
+     */
+    private static final String PROP_DISABLE_NOTIFICATION_DURING_CALL = "notification.disableNotificationDuringCall";
+
     /**
      * The indicator which determines whether this <code>SoundNotificationHandler</code> is currently muted
      * i.e. the sounds are off.
      */
     private boolean mute;
-
-    private final Map<SCAudioClip, NotificationData> playedClips = new WeakHashMap<>();
-
-    /**
-     * Property to disable sound notification during an on-going call.
-     */
-    private static final String PROP_DISABLE_NOTIFICATION_DURING_CALL = "notification.disableNotificationDuringCall";
 
     /**
      * {@inheritDoc}
@@ -78,8 +75,7 @@ public class SoundNotificationHandlerImpl implements SoundNotificationHandler {
         if ((audioNotifService == null) || StringUtils.isBlank(action.getDescriptor()))
             return;
 
-        // this is hack, seen on some os (particularly seen on macosx with external devices).
-        // when playing notification in the call, can break the call and
+        // On Some system; When playing notification during a call, can break the call and
         // no further communicating can be done after the notification.
         // So we skip playing notification if we have a call running
         ConfigurationService cfg = NotificationActivator.getConfigurationService();
@@ -100,8 +96,6 @@ public class SoundNotificationHandlerImpl implements SoundNotificationHandler {
             break;
 
         case PC_SPEAKER:
-            if (!OSUtils.IS_ANDROID)
-                audio = new PCSpeakerClip();
             break;
         }
 
@@ -230,60 +224,6 @@ public class SoundNotificationHandlerImpl implements SoundNotificationHandler {
             }
         }
         return false;
-    }
-
-    /**
-     * Beeps the PC speaker.
-     */
-    private static class PCSpeakerClip extends AbstractSCAudioClip {
-        /**
-         * The beep method.
-         */
-        private Method beepMethod = null;
-
-        /**
-         * The toolkit.
-         */
-        private Object toolkit = null;
-
-        /**
-         * Initializes a new <code>PCSpeakerClip</code> instance.
-         */
-        public PCSpeakerClip() {
-            super(null, NotificationActivator.getAudioNotifier());
-
-            // load the method java.awt.Toolkit.getDefaultToolkit().beep();
-            // use reflection to be sure it will not throw exception in Android
-            try {
-                Method defaultToolkit = Class.forName("java.awt.Toolkit").getMethod("getDefaultToolkit");
-                toolkit = defaultToolkit.invoke(null);
-                beepMethod = toolkit.getClass().getMethod("beep");
-            }
-            catch (Throwable t) {
-                Timber.e(t, "Cannot load awt.Toolkit");
-            }
-        }
-
-        /**
-         * Beeps the PC speaker.
-         *
-         * @return <code>true</code> if the playback was successful; otherwise, <code>false</code>
-         */
-        @Override
-        protected boolean runOnceInPlayThread() {
-            try {
-                if (beepMethod != null)
-                    beepMethod.invoke(toolkit);
-
-                return true;
-            }
-            catch (Throwable t) {
-                if (t instanceof ThreadDeath)
-                    throw (ThreadDeath) t;
-                else
-                    return false;
-            }
-        }
     }
 
     /**

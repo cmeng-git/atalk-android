@@ -43,7 +43,7 @@ public class JingleNodesCandidateDatagramSocket extends DatagramSocket
         if (percentLost > 0.05) {
             long currentTime = System.currentTimeMillis();
             if (currentTime - lastLogTime >= 5000) {
-                Timber.i("RTP lost > 5%: %s", percentLost);
+                Timber.i("RTP lost > 5%%: %s", percentLost);
                 return currentTime;
             }
         }

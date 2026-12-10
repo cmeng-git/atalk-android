@@ -24,7 +24,6 @@ import net.java.sip.communicator.service.protocol.event.ProviderPresenceStatusCh
 import net.java.sip.communicator.service.protocol.event.ProviderPresenceStatusListener;
 import net.java.sip.communicator.service.protocol.globalstatus.GlobalStatusEnum;
 import net.java.sip.communicator.service.protocol.globalstatus.GlobalStatusService;
-import net.java.sip.communicator.util.StatusUtil;
 import net.java.sip.communicator.util.account.AccountStatusUtils;
 import net.java.sip.communicator.util.account.LoginManager;
 import net.java.sip.communicator.util.account.LoginRenderer;
@@ -329,7 +328,7 @@ public class AppLoginRenderer implements LoginRenderer {
      *
      * @return the local user avatar drawable.
      */
-    public Drawable getLocalAvatarDrawable(ProtocolProviderService provider) {
+    public byte[] getLocalAvatarDrawable(ProtocolProviderService provider) {
         GlobalDisplayDetailsService displayDetailsService
                 = AppGUIActivator.getGlobalDisplayDetailsService();
 
@@ -337,9 +336,8 @@ public class AppLoginRenderer implements LoginRenderer {
         // Re-create drawable only if avatar has changed
         if (avatarImage != localAvatarRaw) {
             localAvatarRaw = avatarImage;
-            localAvatar = AppImageUtil.roundedDrawableFromBytes(avatarImage);
         }
-        return localAvatar;
+        return avatarImage;
     }
 
     /**
@@ -348,12 +346,6 @@ public class AppLoginRenderer implements LoginRenderer {
      * @return the local user status drawable
      */
     synchronized public Drawable getLocalStatusDrawable() {
-        byte[] statusImage = StatusUtil.getContactStatusIcon(getGlobalStatus());
-        if (statusImage != localStatusRaw) {
-            localStatusRaw = statusImage;
-            localStatusDrawable = (localStatusRaw != null)
-                    ? AppImageUtil.drawableFromBytes(statusImage) : null;
-        }
-        return localStatusDrawable;
+        return getGlobalStatus().getStatusIcon();
     }
 }

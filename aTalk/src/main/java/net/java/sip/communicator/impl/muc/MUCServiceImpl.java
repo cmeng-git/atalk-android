@@ -576,8 +576,7 @@ public class MUCServiceImpl extends MUCService {
                     // AuthenticationWindow.getAuthenticationWindowIcon(chatRoomWrapper.getParentProvider().getProtocolProvider()),
                     AuthenticationWindow authWindow = authWindowsService.create(chatRoomWrapper.getNickName(),
                             null, null, false, chatRoomWrapper.isPersistent(), null,
-                            aTalkApp.getResString(R.string.authentication_title,
-                                    chatRoomWrapper.getParentProvider().getName()),
+                            aTalkApp.getResString(R.string.authentication_title, chatRoomWrapper.getParentProvider().getName()),
                             aTalkApp.getResString(R.string.chatroom_required_password, chatRoomId), "", null,
                             isFirstAttempt ? null
                                     : aTalkApp.getResString(R.string.authentication_failed, chatRoomId), null);

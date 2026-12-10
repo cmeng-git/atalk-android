@@ -27,6 +27,7 @@ import org.atalk.android.aTalkApp;
  *
  * @author Yana Stamcheva
  * @author Lubomir Marinov
+ * @author Eng Chong Meng
  */
 public class MetaContactChatContact extends ChatContact<MetaContact> {
     /**
@@ -44,7 +45,7 @@ public class MetaContactChatContact extends ChatContact<MetaContact> {
      */
     @Override
     public byte[] getAvatarBytes() {
-        return descriptor.getAvatar();
+        return mDescriptor.getAvatar();
     }
 
     /**
@@ -54,7 +55,7 @@ public class MetaContactChatContact extends ChatContact<MetaContact> {
      */
     @Override
     public String getName() {
-        String name = descriptor.getDisplayName();
+        String name = mDescriptor.getDisplayName();
 
         if (StringUtils.isEmpty(name))
             name = aTalkApp.getResString(R.string.unknown_user);
@@ -68,6 +69,6 @@ public class MetaContactChatContact extends ChatContact<MetaContact> {
      */
     @Override
     public String getUID() {
-        return descriptor.getMetaUID();
+        return mDescriptor.getMetaUID();
     }
 }

@@ -79,7 +79,7 @@ public class JingleMessageCallActivity extends BaseActivity implements JingleMes
         ImageButton callButton = findViewById(R.id.callButton);
         ImageButton hangUpButton = findViewById(R.id.hangupButton);
         peerAvatar = findViewById(R.id.calleeAvatar);
-        // Still found race condition at time where the activity is not ended.
+        // Still found race condition at time when the activity is not ended.
         JingleMessageSessionImpl.setJmEndListener(this);
         Timber.d("Registered JmEndListener");
 

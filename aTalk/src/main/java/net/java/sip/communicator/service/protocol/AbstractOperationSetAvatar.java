@@ -90,17 +90,16 @@ public abstract class AbstractOperationSetAvatar<T extends ProtocolProviderServi
         ImageDetail oldDetail = null;
         ImageDetail newDetail = new ImageDetail("avatar", avatar);
 
-        Iterator<GenericDetail> imageDetails
-                = this.accountInfoOpSet.getDetails(ServerStoredDetails.ImageDetail.class);
+        Iterator<GenericDetail> imageDetails = accountInfoOpSet.getDetails(ServerStoredDetails.ImageDetail.class);
         if (imageDetails.hasNext()) {
             oldDetail = (ImageDetail) imageDetails.next();
         }
 
         try {
             if (oldDetail == null)
-                this.accountInfoOpSet.addDetail(newDetail);
+                accountInfoOpSet.addDetail(newDetail);
             else
-                this.accountInfoOpSet.replaceDetail(oldDetail, newDetail);
+                accountInfoOpSet.replaceDetail(oldDetail, newDetail);
             accountInfoOpSet.save();
         } catch (OperationFailedException e) {
             Timber.w(e, "Unable to set new avatar");
@@ -109,15 +108,15 @@ public abstract class AbstractOperationSetAvatar<T extends ProtocolProviderServi
     }
 
     public void addAvatarListener(AvatarListener listener) {
-        synchronized (this.avatarListeners) {
-            if (!this.avatarListeners.contains(listener))
-                this.avatarListeners.add(listener);
+        synchronized (avatarListeners) {
+            if (!avatarListeners.contains(listener))
+                avatarListeners.add(listener);
         }
     }
 
     public void removeAvatarListener(AvatarListener listener) {
-        synchronized (this.avatarListeners) {
-            this.avatarListeners.remove(listener);
+        synchronized (avatarListeners) {
+            avatarListeners.remove(listener);
         }
     }
 
@@ -128,8 +127,8 @@ public abstract class AbstractOperationSetAvatar<T extends ProtocolProviderServi
      */
     public void fireAvatarChanged(byte[] newAvatar) {
         Collection<AvatarListener> listeners;
-        synchronized (this.avatarListeners) {
-            listeners = new ArrayList<>(this.avatarListeners);
+        synchronized (avatarListeners) {
+            listeners = new ArrayList<>(avatarListeners);
         }
 
         if (!listeners.isEmpty()) {

@@ -5,16 +5,6 @@
     android:orientation="vertical"
     android:padding="5dp" >
 
-    <TextView
-        android:id="@+id/description"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_vertical"
-        android:padding="10dp"
-        android:text="[Some detailed event description text explaining when it&apos;s being fired]"
-        android:textAppearance="@style/MediumFont"
-        android:visibility="gone" />
-
     <CheckBox
         android:id="@+id/popup"
         android:layout_width="match_parent"

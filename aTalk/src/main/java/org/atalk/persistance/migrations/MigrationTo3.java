@@ -3,17 +3,16 @@ package org.atalk.persistance.migrations;
 import android.content.Context;
 import android.database.sqlite.SQLiteDatabase;
 
-import net.java.sip.communicator.impl.configuration.SQLiteConfigurationStore;
-
-import org.atalk.crypto.omemo.SQLiteOmemoStore;
-import org.atalk.android.aTalkApp;
-import org.atalk.persistance.FileBackend;
-import org.jivesoftware.smackx.avatar.vcardavatar.VCardAvatarManager;
-
 import java.io.File;
 
-public class MigrationTo3
-{
+import org.atalk.android.aTalkApp;
+import org.atalk.crypto.omemo.SQLiteOmemoStore;
+import org.atalk.impl.configuration.SQLiteConfigurationStore;
+import org.atalk.persistance.FileBackend;
+
+import org.jivesoftware.smackx.avatar.vcardavatar.VCardAvatarManager;
+
+public class MigrationTo3 {
     public static void updateSQLDatabase(SQLiteDatabase db) {
         updateOmemoIdentitiesTable(db);
         clearUnUsedTableEntries(db);
@@ -35,7 +34,7 @@ public class MigrationTo3
 
     private static void deleteOldDatabase() {
         // Proceed to delete if "SQLiteConfigurationStore.db" exist
-        String PROPERTIES_DB = "net.java.sip.communicator.impl.configuration.SQLiteConfigurationStore.db";
+        String PROPERTIES_DB = "org.atalk.impl.configuration.SQLiteConfigurationStore.db";
         Context ctx = aTalkApp.getInstance();
         String DBPath = ctx.getDatabasePath(PROPERTIES_DB).getPath();
         File dbFile = new File(DBPath);

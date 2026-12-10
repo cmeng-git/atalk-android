@@ -16,16 +16,19 @@ import javax.media.ResourceUnavailableException;
 import javax.media.format.AudioFormat;
 
 import org.atalk.impl.neomedia.codec.audio.speex.SpeexResampler;
+import org.atalk.impl.neomedia.device.AudioStreamUtils;
 import org.atalk.impl.neomedia.device.AudioSystem;
 import org.atalk.service.audionotifier.AbstractSCAudioClip;
 import org.atalk.service.audionotifier.AudioNotifierService;
+import org.atalk.service.audionotifier.SCAudioClip;
 
 import timber.log.Timber;
 
 /**
- * Implementation of SCAudioClip using PortAudio.
+ * An implementation of {@link SCAudioClip} which is provided for class extension
+ * <code>AudioSystemClipImpl</code> and focus on the task of playing actual audio once.
  *
- * @author Damyian Minkov
+ * @author Damian Minkov
  * @author Lyubomir Marinov
  * @author Eng Chong Meng
  */
@@ -41,7 +44,7 @@ public class AudioSystemClipImpl extends AbstractSCAudioClip {
      */
     private static final long MIN_AUDIO_STREAM_DURATION = 200;
 
-    private final AudioSystem audioSystem;
+    private final AudioSystem mAudioSystem;
 
     private Buffer buffer;
 
@@ -56,14 +59,11 @@ public class AudioSystemClipImpl extends AbstractSCAudioClip {
      *
      * @param url the URL pointing to the audio file
      * @param audioNotifier the audio notify service
-     * @param playback to use playback or notification device
      *
-     * @throws IOException cannot audio clip with supplied URL.
      */
-    public AudioSystemClipImpl(String url, AudioNotifierService audioNotifier, AudioSystem audioSystem, boolean playback)
-            throws IOException {
+    public AudioSystemClipImpl(String url, AudioNotifierService audioNotifier, AudioSystem audioSystem, boolean playback) {
         super(url, audioNotifier);
-        this.audioSystem = audioSystem;
+        mAudioSystem = audioSystem;
         this.playback = playback;
     }
 
@@ -75,7 +75,7 @@ public class AudioSystemClipImpl extends AbstractSCAudioClip {
         buffer = new Buffer();
         bufferData = new byte[DEFAULT_BUFFER_DATA_LENGTH];
         buffer.setData(bufferData);
-        renderer = audioSystem.createRenderer(playback);
+        renderer = mAudioSystem.createRenderer(playback);
     }
 
     /**
@@ -109,13 +109,7 @@ public class AudioSystemClipImpl extends AbstractSCAudioClip {
             return false;
         }
 
-        InputStream audioStream = null;
-        try {
-            audioStream = audioSystem.getAudioInputStream(uri);
-        }
-        catch (IOException ioex) {
-            Timber.e(ioex, "Failed to get audio stream %s", uri);
-        }
+        InputStream audioStream = AudioStreamUtils.getAudioInputStream(mUri);
         if (audioStream == null)
             return false;
 
@@ -125,7 +119,7 @@ public class AudioSystemClipImpl extends AbstractSCAudioClip {
         int audioStreamLength = 0;
         long rendererProcessStartTime = 0;
         try {
-            Format rendererFormat = audioStreamFormat = audioSystem.getFormat(audioStream);
+            Format rendererFormat = audioStreamFormat = mAudioSystem.getFormat(audioStream);
             if (rendererFormat == null)
                 return false;
 
@@ -160,11 +154,9 @@ public class AudioSystemClipImpl extends AbstractSCAudioClip {
             else {
                 resamplerBuffer = new Buffer();
                 int bufferDataLength = DEFAULT_BUFFER_DATA_LENGTH;
-                if (resamplerFormat instanceof AudioFormat) {
-                    AudioFormat af = (AudioFormat) resamplerFormat;
-                    int frameSize = af.getSampleSizeInBits() / 8 * af.getChannels();
-                    bufferDataLength = bufferDataLength / frameSize * frameSize;
-                }
+                AudioFormat af = (AudioFormat) resamplerFormat;
+                int frameSize = af.getSampleSizeInBits() / 8 * af.getChannels();
+                bufferDataLength = bufferDataLength / frameSize * frameSize;
                 bufferData = new byte[bufferDataLength];
                 resamplerBuffer.setData(bufferData);
                 resamplerBuffer.setFormat(resamplerFormat);
@@ -196,7 +188,7 @@ public class AudioSystemClipImpl extends AbstractSCAudioClip {
                     do {
                         rendererProcess = renderer.process(rendererBuffer);
                         if (rendererProcess == Renderer.BUFFER_PROCESSED_FAILED) {
-                            Timber.e("Failed to render audio stream %s", uri);
+                            Timber.e("Failed to render audio stream %s", mUri);
                             success = false;
                             break;
                         }
@@ -206,7 +198,7 @@ public class AudioSystemClipImpl extends AbstractSCAudioClip {
                 }
             }
             catch (IOException ioex) {
-                Timber.e(ioex, "Failed to read from audio stream %s", uri);
+                Timber.e(ioex, "Failed to read from audio stream %s", mUri);
                 success = false;
             }
             catch (ResourceUnavailableException ruex) {
@@ -215,10 +207,8 @@ public class AudioSystemClipImpl extends AbstractSCAudioClip {
             }
         }
         catch (ResourceUnavailableException ruex) {
-            if (resampler != null) {
-                Timber.e("ruex, Failed to open %s", resampler.getClass().getName());
-                success = false;
-            }
+            Timber.e("ruex, Failed to open %s", resampler.getClass().getName());
+            success = false;
         }
         finally {
             try {
@@ -226,7 +216,7 @@ public class AudioSystemClipImpl extends AbstractSCAudioClip {
             }
             catch (IOException ioex) {
                 /*
-                 * The audio stream failed to close but it doesn't mean the URL will fail to open
+                 * The audio stream failed to close, but it doesn't mean the URL will fail to open
                  * again so ignore the exception.
                  */
             }

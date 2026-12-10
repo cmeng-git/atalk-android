@@ -7,12 +7,14 @@ package net.java.sip.communicator.impl.configuration;
 
 import org.atalk.service.configuration.ConfigurationService;
 import org.atalk.service.libjitsi.LibJitsi;
+
 import org.osgi.framework.BundleActivator;
 import org.osgi.framework.BundleContext;
 
 /**
  * @author Emil Ivov
  * @author Lyubomir Marinov
+ * @author Eng Chong Meng
  */
 public class ConfigurationActivator implements BundleActivator {
     /**
@@ -32,8 +34,6 @@ public class ConfigurationActivator implements BundleActivator {
         ConfigurationActivator.bundleContext = bundleContext;
         ConfigurationService configurationService = LibJitsi.getConfigurationService();
 
-        configurationService.setProperty("protocol.sip.DESKTOP_STREAMING_DISABLED", "true");
-        configurationService.setProperty("protocol.jabber.DESKTOP_STREAMING_DISABLED", "true");
         configurationService.setProperty("protocol.jabber.DISABLE_CUSTOM_DIGEST_MD5", "true");
         bundleContext.registerService(ConfigurationService.class.getName(), configurationService, null);
     }

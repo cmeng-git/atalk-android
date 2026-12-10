@@ -12,16 +12,15 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 
+import java.util.Iterator;
+import java.util.List;
+
 import net.java.sip.communicator.service.protocol.PresenceStatus;
 
 import org.atalk.android.R;
 import org.atalk.android.util.AppImageUtil;
 
-import java.util.Iterator;
-import java.util.List;
-
-public class StatusListAdapter extends ArrayAdapter<PresenceStatus>
-{
+public class StatusListAdapter extends ArrayAdapter<PresenceStatus> {
     private final LayoutInflater inflater;
 
     private ImageView statusIconView;
@@ -31,15 +30,13 @@ public class StatusListAdapter extends ArrayAdapter<PresenceStatus>
      *
      * @param objects {@link Iterator} for a set of {@link PresenceStatus}
      */
-    public StatusListAdapter(@NonNull Context context, int resId, @NonNull List<PresenceStatus> objects)
-    {
+    public StatusListAdapter(@NonNull Context context, int resId, @NonNull List<PresenceStatus> objects) {
         super(context, resId, objects);
         inflater = LayoutInflater.from(context);
     }
 
     @Override
-    public View getView(int position, View convertView, ViewGroup parent)
-    {
+    public View getView(int position, View convertView, ViewGroup parent) {
         final View statusItemView;
 
         // Retrieve views
@@ -59,19 +56,16 @@ public class StatusListAdapter extends ArrayAdapter<PresenceStatus>
         statusNameView.setText(statusName);
 
         // Set status icon
-        Bitmap presenceIcon = AppImageUtil.bitmapFromBytes(presenceStatus.getStatusIcon());
-        statusIconView.setImageBitmap(presenceIcon);
+        statusIconView.setImageDrawable(presenceStatus.getStatusIcon());
         return statusItemView;
     }
 
     @Override
-    public View getDropDownView(int position, View convertView, ViewGroup parent)
-    {
+    public View getDropDownView(int position, View convertView, ViewGroup parent) {
         return getView(position, convertView, parent);
     }
 
-    public Drawable getStatusIcon()
-    {
+    public Drawable getStatusIcon() {
         return statusIconView.getDrawable();
     }
 }

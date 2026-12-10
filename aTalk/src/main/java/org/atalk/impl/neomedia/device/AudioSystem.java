@@ -5,11 +5,8 @@
  */
 package org.atalk.impl.neomedia.device;
 
-import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.Constructor;
-import java.net.MalformedURLException;
-import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -18,12 +15,10 @@ import javax.media.MediaLocator;
 import javax.media.Renderer;
 import javax.sound.sampled.AudioFormat;
 import javax.sound.sampled.AudioInputStream;
-import javax.sound.sampled.UnsupportedAudioFileException;
 
 import org.atalk.impl.neomedia.jmfext.media.renderer.audio.AbstractAudioRenderer;
 import org.atalk.service.configuration.ConfigurationService;
 import org.atalk.service.libjitsi.LibJitsi;
-import org.atalk.service.resources.ResourceManagementService;
 import org.atalk.util.MediaType;
 
 import timber.log.Timber;
@@ -52,7 +47,7 @@ public abstract class AudioSystem extends DeviceSystem {
      * The constant/flag (to be) returned by {@link #getFeatures()} in order to indicate that the
      * respective <code>AudioSystem</code> supports toggling its automatic gain control (AGC)
      * functionality between on and off. The UI will look for the presence of the flag in order to
-     * determine whether a check box is to be shown to the user to enable toggling the automatic
+     * determine whether a checkbox is to be shown to the user to enable toggling the automatic
      * gain control (AGC) functionality.
      */
     public static final int FEATURE_AGC = 1 << 4;
@@ -118,31 +113,25 @@ public abstract class AudioSystem extends DeviceSystem {
         AudioSystem[] audioSystems = getAudioSystems();
         AudioSystem audioSystemWithLocatorProtocol = null;
 
-        if (audioSystems != null) {
-            for (AudioSystem audioSystem : audioSystems) {
-                if (audioSystem.getLocatorProtocol().equalsIgnoreCase(locatorProtocol)) {
-                    audioSystemWithLocatorProtocol = audioSystem;
-                    break;
-                }
+        for (AudioSystem audioSystem : audioSystems) {
+            if (audioSystem.getLocatorProtocol().equalsIgnoreCase(locatorProtocol)) {
+                audioSystemWithLocatorProtocol = audioSystem;
+                break;
             }
         }
+
         return audioSystemWithLocatorProtocol;
     }
 
     public static AudioSystem[] getAudioSystems() {
         DeviceSystem[] deviceSystems = getDeviceSystems(MediaType.AUDIO);
-        List<AudioSystem> audioSystems;
 
-        if (deviceSystems == null)
-            audioSystems = null;
-        else {
-            audioSystems = new ArrayList<>(deviceSystems.length);
-            for (DeviceSystem deviceSystem : deviceSystems)
-                if (deviceSystem instanceof AudioSystem)
-                    audioSystems.add((AudioSystem) deviceSystem);
+        List<AudioSystem> audioSystems = new ArrayList<>(deviceSystems.length);
+        for (DeviceSystem deviceSystem : deviceSystems) {
+            if (deviceSystem instanceof AudioSystem)
+                audioSystems.add((AudioSystem) deviceSystem);
         }
-        return (audioSystems == null)
-                ? null : audioSystems.toArray(new AudioSystem[0]);
+        return audioSystems.toArray(new AudioSystem[0]);
     }
 
     /**
@@ -287,41 +276,11 @@ public abstract class AudioSystem extends DeviceSystem {
                     renderer = null;
                 }
 
-                if (superCreateRenderer && (renderer == null))
+                if (superCreateRenderer)
                     renderer = super.createRenderer();
             }
         }
         return renderer;
-    }
-
-    /**
-     * Obtains an audio input stream from the URL provided.
-     *
-     * @param uri a valid uri to a sound resource.
-     *
-     * @return the input stream to audio data.
-     *
-     * @throws IOException if an I/O exception occurs
-     */
-    public InputStream getAudioInputStream(String uri)
-            throws IOException {
-        ResourceManagementService resources = LibJitsi.getResourceManagementService();
-        URL url = (resources == null) ? null : resources.getSoundURLForPath(uri);
-
-        AudioInputStream audioStream = null;
-        try {
-            // Not found by the class loader? Perhaps it is a local file.
-            if (url == null)
-                url = new URL(uri);
-            audioStream = javax.sound.sampled.AudioSystem.getAudioInputStream(url);
-        }
-        catch (MalformedURLException murle) {
-            // Do nothing, the value of audioStream will remain equal to null.
-        }
-        catch (UnsupportedAudioFileException uafe) {
-            Timber.e(uafe, "Unsupported format of audio stream %s", url);
-        }
-        return audioStream;
     }
 
     /**

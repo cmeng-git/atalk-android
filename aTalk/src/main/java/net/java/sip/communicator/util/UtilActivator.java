@@ -13,14 +13,12 @@ import net.java.sip.communicator.service.gui.AlertUIService;
 import net.java.sip.communicator.service.gui.UIService;
 import net.java.sip.communicator.service.protocol.AccountManager;
 import net.java.sip.communicator.service.protocol.ProtocolProviderFactory;
-import net.java.sip.communicator.service.resources.ResourceManagementServiceUtils;
 
 import org.atalk.impl.timberlog.TimberLog;
 import org.atalk.service.configuration.ConfigurationService;
 import org.atalk.service.fileaccess.FileAccessService;
 import org.atalk.service.neomedia.MediaService;
-import org.atalk.service.resources.ResourceManagementService;
-import org.atalk.util.OSUtils;
+
 import org.osgi.framework.BundleActivator;
 import org.osgi.framework.BundleContext;
 import org.osgi.framework.InvalidSyntaxException;
@@ -38,7 +36,6 @@ import timber.log.Timber;
  */
 public class UtilActivator implements BundleActivator, Thread.UncaughtExceptionHandler {
     private static ConfigurationService configurationService;
-    private static ResourceManagementService resourceService;
     private static UIService uiService;
     private static FileAccessService fileAccessService;
     private static MediaService mediaService;
@@ -58,8 +55,7 @@ public class UtilActivator implements BundleActivator, Thread.UncaughtExceptionH
     public void start(BundleContext context)
             throws Exception {
         bundleContext = context;
-        if (OSUtils.IS_ANDROID)
-            loadLoggingConfig();
+        loadLoggingConfig();
 
         Timber.log(TimberLog.FINER, "Setting default uncaught exception handler.");
         Thread.setDefaultUncaughtExceptionHandler(this);
@@ -72,7 +68,9 @@ public class UtilActivator implements BundleActivator, Thread.UncaughtExceptionH
     private void loadLoggingConfig() {
         try {
             Class.forName("net.java.sip.communicator.util.JavaUtilLoggingConfig").getDeclaredConstructor().newInstance();
-        } catch (Throwable t) {
+        }
+        catch (Throwable t) {
+            Timber.w("load Logging Config: %s", t.getMessage());
         }
     }
 
@@ -114,18 +112,6 @@ public class UtilActivator implements BundleActivator, Thread.UncaughtExceptionH
             configurationService = ServiceUtils.getService(bundleContext, ConfigurationService.class);
         }
         return configurationService;
-    }
-
-    /**
-     * Returns the service giving access to all application resources.
-     *
-     * @return the service giving access to all application resources.
-     */
-    public static ResourceManagementService getResources() {
-        if (resourceService == null) {
-            resourceService = ResourceManagementServiceUtils.getService(bundleContext);
-        }
-        return resourceService;
     }
 
     /**
@@ -178,7 +164,8 @@ public class UtilActivator implements BundleActivator, Thread.UncaughtExceptionH
         try {
             if (bundleContext != null)
                 serRefs = bundleContext.getServiceReferences(ProtocolProviderFactory.class, null);
-        } catch (InvalidSyntaxException ex) {
+        }
+        catch (InvalidSyntaxException ex) {
             Timber.e("LoginManager : %s", ex.getMessage());
         }
 

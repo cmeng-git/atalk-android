@@ -1,24 +1,13 @@
 package java.awt;
 
-import java.awt.image.ImageObserver;
+import android.graphics.Canvas;
 
-public abstract class Image
-{
-  public abstract int getWidth(ImageObserver paramImageObserver);
-  
-  public abstract int getHeight(ImageObserver paramImageObserver);
+public class Image {
+    public int getWidth(Canvas canvas) {
+        return 0;
+    }
 
-public int getWidth(Canvas canvas)
-{
-	// TODO Auto-generated method stub
-	return 0;
-}
-
-public int getHeight(Canvas canvas)
-{
-	// TODO Auto-generated method stub
-	return 0;
-}
-
-
+    public int getHeight(Canvas canvas) {
+        return 0;
+    }
 }

@@ -68,7 +68,7 @@ public class DeviceConfiguration extends PropertyChangeNotifier implements Prope
     /**
      * The list of class names of custom <code>Renderer</code> implementations to be registered with JMF.
      */
-    private static final String[] CUSTOM_RENDERERS = new String[]{
+    private static final String[] CUSTOM_RENDERERS = new String[] {
             ".audio.AudioTrackRenderer",
             ".audio.OpenSLESRenderer",
             ".video.SurfaceRenderer",
@@ -167,7 +167,7 @@ public class DeviceConfiguration extends PropertyChangeNotifier implements Prope
     /**
      * The currently supported resolutions we will show as option for user selection.
      */
-    public static final Dimension[] SUPPORTED_RESOLUTIONS = new Dimension[]{
+    public static final Dimension[] SUPPORTED_RESOLUTIONS = new Dimension[] {
             // new Dimension(160, 120), // 4:3 QQVGA
             // new Dimension(176, 144), // QCIF
             new Dimension(320, 240),    // 4:3 QVGA
@@ -201,26 +201,7 @@ public class DeviceConfiguration extends PropertyChangeNotifier implements Prope
          */
         PlugInManager.removePlugIn("com.sun.media.renderer.audio.JavaSoundRenderer", PlugInManager.RENDERER);
 
-        if (OSUtils.IS_WINDOWS) {
-            if (OSUtils.IS_WINDOWS32) {
-                /*
-                 * DDRenderer will cause 32-bit Windows Vista/7 to switch its theme from Aero to
-                 * Vista Basic so try to pick up a different Renderer.
-                 */
-                if (renderers.contains("com.sun.media.renderer.video.GDIRenderer")) {
-                    PlugInManager.removePlugIn("com.sun.media.renderer.video.DDRenderer", PlugInManager.RENDERER);
-                }
-            }
-            else if (OSUtils.IS_WINDOWS64) {
-                /*
-                 * Remove the native Renderers for 64-bit Windows because native JMF libs are not
-                 * available for 64-bit machines.
-                 */
-                PlugInManager.removePlugIn("com.sun.media.renderer.video.GDIRenderer", PlugInManager.RENDERER);
-                PlugInManager.removePlugIn("com.sun.media.renderer.video.DDRenderer", PlugInManager.RENDERER);
-            }
-        }
-        else if (!OSUtils.IS_LINUX32) {
+        if (!OSUtils.IS_WINDOWS && !OSUtils.IS_LINUX32) {
             if (renderers.contains("com.sun.media.renderer.video.LightWeightRenderer")
                     || renderers.contains("com.sun.media.renderer.video.AWTRenderer")) {
                 // Remove XLibRenderer because it is native and JMF is supported on 32-bit machines only.
@@ -232,7 +213,7 @@ public class DeviceConfiguration extends PropertyChangeNotifier implements Prope
     /**
      * The currently selected audio system.
      */
-    private AudioSystem audioSystem;
+    private AudioSystem mAudioSystem;
 
     /**
      * The frame rate.
@@ -278,7 +259,8 @@ public class DeviceConfiguration extends PropertyChangeNotifier implements Prope
         try {
             DeviceSystem.initializeDeviceSystems();
             extractConfiguredCaptureDevices();
-        } catch (Exception ex) {
+        }
+        catch (Exception ex) {
             Timber.e(ex, "Failed to initialize media.");
         }
 
@@ -449,11 +431,11 @@ public class DeviceConfiguration extends PropertyChangeNotifier implements Prope
         ConfigurationService cfg = LibJitsi.getConfigurationService();
         String videoDevName = (cfg == null) ? null : cfg.getString(PROP_VIDEO_DEVICE);
 
-        if (NoneAudioSystem.LOCATOR_PROTOCOL.equalsIgnoreCase(videoDevName)) {
+        if (NoneAudioSystem.PROTOCOL_NONE.equalsIgnoreCase(videoDevName)) {
             videoCaptureDevice = null;
         }
         else {
-            Format[] formats = new Format[]{
+            Format[] formats = new Format[] {
                     new AVFrameFormat(),
                     new VideoFormat(Constants.ANDROID_SURFACE),
                     new VideoFormat(VideoFormat.RGB),
@@ -488,7 +470,7 @@ public class DeviceConfiguration extends PropertyChangeNotifier implements Prope
     }
 
     public AudioSystem getAudioSystem() {
-        return audioSystem;
+        return mAudioSystem;
     }
 
     /**
@@ -500,7 +482,7 @@ public class DeviceConfiguration extends PropertyChangeNotifier implements Prope
      * through this <code>DeviceConfiguration</code>
      */
     public List<CaptureDeviceInfo2> getAvailableAudioCaptureDevices() {
-        return audioSystem.getDevices(AudioSystem.DataFlow.CAPTURE);
+        return mAudioSystem.getDevices(AudioSystem.DataFlow.CAPTURE);
     }
 
     /**
@@ -511,13 +493,13 @@ public class DeviceConfiguration extends PropertyChangeNotifier implements Prope
      */
     public AudioSystem[] getAvailableAudioSystems() {
         AudioSystem[] audioSystems = AudioSystem.getAudioSystems();
-        if ((audioSystems == null) || (audioSystems.length == 0))
+        if (audioSystems.length == 0)
             return audioSystems;
         else {
             List<AudioSystem> audioSystemsWithDevices = new ArrayList<>();
 
             for (AudioSystem audioSystem : audioSystems) {
-                if (!NoneAudioSystem.LOCATOR_PROTOCOL.equalsIgnoreCase(audioSystem.getLocatorProtocol())) {
+                if (!NoneAudioSystem.PROTOCOL_NONE.equalsIgnoreCase(audioSystem.getLocatorProtocol())) {
                     List<CaptureDeviceInfo2> captureDevices = audioSystem.getDevices(AudioSystem.DataFlow.CAPTURE);
 
                     if ((captureDevices == null) || (captureDevices.size() <= 0)) {
@@ -559,7 +541,7 @@ public class DeviceConfiguration extends PropertyChangeNotifier implements Prope
      * through this <code>DeviceConfiguration</code>
      */
     public List<CaptureDeviceInfo> getAvailableVideoCaptureDevices(MediaUseCase useCase) {
-        Format[] formats = new Format[]{
+        Format[] formats = new Format[] {
                 new AVFrameFormat(),
                 new VideoFormat(Constants.ANDROID_SURFACE),
                 new VideoFormat(VideoFormat.RGB),
@@ -654,17 +636,17 @@ public class DeviceConfiguration extends PropertyChangeNotifier implements Prope
         CaptureDeviceInfo dev = null;
 
         switch (useCase) {
-            case ANY:
-            case CALL:
-                dev = videoCaptureDevice;
-                break;
-            case DESKTOP:
-                List<CaptureDeviceInfo> devs = getAvailableVideoCaptureDevices(MediaUseCase.DESKTOP);
-                if (devs.size() > 0)
-                    dev = devs.get(0);
-                break;
-            default:
-                break;
+        case ANY:
+        case CALL:
+            dev = videoCaptureDevice;
+            break;
+        case DESKTOP:
+            List<CaptureDeviceInfo> devs = getAvailableVideoCaptureDevices(MediaUseCase.DESKTOP);
+            if (devs.size() > 0)
+                dev = devs.get(0);
+            break;
+        default:
+            break;
         }
         return dev;
     }
@@ -789,10 +771,8 @@ public class DeviceConfiguration extends PropertyChangeNotifier implements Prope
         boolean commit = false;
 
         for (String customRenderer : CUSTOM_RENDERERS) {
-            if (customRenderer == null)
-                continue;
             if (customRenderer.startsWith(".")) {
-                customRenderer = "org.atalk.impl.neomedia" + ".jmfext.media.renderer" + customRenderer;
+                customRenderer = "org.atalk.impl.neomedia.jmfext.media.renderer" + customRenderer;
             }
 
             /*
@@ -809,7 +789,8 @@ public class DeviceConfiguration extends PropertyChangeNotifier implements Prope
                     PlugInManager.addPlugIn(customRenderer, customRendererInstance.getSupportedInputFormats(),
                             null, PlugInManager.RENDERER);
                     commit = true;
-                } catch (Throwable t) {
+                }
+                catch (Throwable t) {
                     Timber.e(t, "Failed to register custom Renderer %s with JMF.", customRenderer);
                 }
             }
@@ -846,45 +827,46 @@ public class DeviceConfiguration extends PropertyChangeNotifier implements Prope
         if (commit && !MediaServiceImpl.isJmfRegistryDisableLoad()) {
             try {
                 PlugInManager.commit();
-            } catch (IOException ioex) {
+            }
+            catch (IOException ioex) {
                 Timber.w("Failed to commit changes to the JMF plug-in list.");
             }
         }
     }
 
     public void setAudioSystem(AudioSystem audioSystem, boolean save) {
-        if (this.audioSystem != audioSystem) {
+        if (mAudioSystem != audioSystem) {
             if (setAudioSystemIsDisabled && save) {
                 throw new IllegalStateException(MediaServiceImpl.DISABLE_SET_AUDIO_SYSTEM_PNAME);
             }
 
             // Removes the registration to change listener only if this audio system does not support reinitialize.
-            if ((this.audioSystem != null)
-                    && (this.audioSystem.getFeatures() & DeviceSystem.FEATURE_REINITIALIZE) == 0) {
-                this.audioSystem.removePropertyChangeListener(this);
+            if ((mAudioSystem != null)
+                    && (mAudioSystem.getFeatures() & DeviceSystem.FEATURE_REINITIALIZE) == 0) {
+                mAudioSystem.removePropertyChangeListener(this);
             }
 
-            AudioSystem oldValue = this.audioSystem;
-            this.audioSystem = audioSystem;
+            AudioSystem oldValue = mAudioSystem;
+            mAudioSystem = audioSystem;
 
             // Registers the new selected audio system. Even if every
             // FEATURE_REINITIALIZE audio system is registered already, the
             // check for duplicate entries will be done by the
             // addPropertyChangeListener method.
-            if (this.audioSystem != null)
-                this.audioSystem.addPropertyChangeListener(this);
+            if (mAudioSystem != null)
+                mAudioSystem.addPropertyChangeListener(this);
 
             if (save) {
                 ConfigurationService cfg = LibJitsi.getConfigurationService();
 
                 if (cfg != null) {
-                    if (this.audioSystem == null)
+                    if (mAudioSystem == null)
                         cfg.removeProperty(PROP_AUDIO_SYSTEM);
                     else
-                        cfg.setProperty(PROP_AUDIO_SYSTEM, this.audioSystem.getLocatorProtocol());
+                        cfg.setProperty(PROP_AUDIO_SYSTEM, mAudioSystem.getLocatorProtocol());
                 }
             }
-            firePropertyChange(PROP_AUDIO_SYSTEM, oldValue, this.audioSystem);
+            firePropertyChange(PROP_AUDIO_SYSTEM, oldValue, mAudioSystem);
         }
     }
 
@@ -938,7 +920,7 @@ public class DeviceConfiguration extends PropertyChangeNotifier implements Prope
                 ConfigurationService cfg = LibJitsi.getConfigurationService();
                 if (cfg != null) {
                     cfg.setProperty(PROP_VIDEO_DEVICE, (videoCaptureDevice == null)
-                            ? NoneAudioSystem.LOCATOR_PROTOCOL : videoCaptureDevice.getName());
+                            ? NoneAudioSystem.PROTOCOL_NONE : videoCaptureDevice.getName());
                 }
             }
 

@@ -51,7 +51,7 @@ import org.atalk.impl.neomedia.format.MediaFormatImpl;
 import org.atalk.impl.neomedia.format.ParameterizedVideoFormat;
 import org.atalk.impl.neomedia.protocol.InbandDTMFDataSource;
 import org.atalk.impl.neomedia.protocol.MuteDataSource;
-import org.atalk.impl.neomedia.protocol.RewritablePullBufferDataSource;
+import org.atalk.impl.neomedia.protocol.PushBufferDataSourceAdapter;
 import org.atalk.impl.neomedia.protocol.RewritablePushBufferDataSource;
 import org.atalk.impl.neomedia.protocol.TranscodingDataSource;
 import org.atalk.impl.timberlog.TimberLog;
@@ -387,7 +387,8 @@ public class MediaDeviceSession extends PropertyChangeNotifier {
                     captureDevice = new RewritablePushBufferDataSource((PushBufferDataSource) captureDevice);
                 }
                 else if (captureDevice instanceof PullBufferDataSource) {
-                    captureDevice = new RewritablePullBufferDataSource((PullBufferDataSource) captureDevice);
+                    captureDevice = new PushBufferDataSourceAdapter((PullBufferDataSource) captureDevice);
+                    captureDevice = new RewritablePushBufferDataSource((PushBufferDataSource) captureDevice);
                 }
                 muteDataSource = AbstractControls.queryInterface(captureDevice, MuteDataSource.class);
             }

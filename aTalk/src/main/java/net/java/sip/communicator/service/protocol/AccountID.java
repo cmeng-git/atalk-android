@@ -99,7 +99,7 @@ public class AccountID {
     protected JSONObject mKeys = new JSONObject();
 
     /**
-     * The default properties common key prefix used in lib/atalk-defaults.properties which are independent of protocol.
+     * The default properties common key prefix used in atalk-defaults.properties which are independent of protocol.
      */
     protected static final String DEFAULT_PREFIX = "protocol.";
 
@@ -876,46 +876,6 @@ public class AccountID {
     }
 
     /**
-     * Returns the protocol icon path stored under
-     * {@link ProtocolProviderFactory#PROTOCOL_ICON_PATH} key.
-     *
-     * @return the protocol icon path.
-     */
-    public String getProtocolIconPath() {
-        return getAccountPropertyString(ProtocolProviderFactory.PROTOCOL_ICON_PATH);
-    }
-
-    /**
-     * Sets the protocol icon path that will be held under
-     * {@link ProtocolProviderFactory#PROTOCOL_ICON_PATH} key.
-     *
-     * @param iconPath a path to the protocol icon to set.
-     */
-    public void setProtocolIconPath(String iconPath) {
-        putAccountProperty(ProtocolProviderFactory.PROTOCOL_ICON_PATH, iconPath);
-    }
-
-    /**
-     * Returns the protocol icon path stored under
-     * {@link ProtocolProviderFactory#ACCOUNT_ICON_PATH} key.
-     *
-     * @return the protocol icon path.
-     */
-    public String getAccountIconPath() {
-        return getAccountPropertyString(ProtocolProviderFactory.ACCOUNT_ICON_PATH);
-    }
-
-    /**
-     * Sets the account icon path that will be held under
-     * {@link ProtocolProviderFactory#ACCOUNT_ICON_PATH} key.
-     *
-     * @param iconPath a path to the account icon to set.
-     */
-    public void setAccountIconPath(String iconPath) {
-        putAccountProperty(ProtocolProviderFactory.ACCOUNT_ICON_PATH, iconPath);
-    }
-
-    /**
      * Returns the DTMF method.
      *
      * @return the DTMF method.
@@ -1354,20 +1314,11 @@ public class AccountID {
     }
 
     /**
-     * Stores configuration properties held by this object into given <code>accountProperties</code>
-     * map.
+     * Stores configuration properties held by this object into given <code>accountProperties</code> map.
      *
-     * @param protocolIconPath the path to the protocol icon is used
-     * @param accountIconPath the path to the account icon if used
      * @param accountProperties output properties map
      */
-    public void storeProperties(String protocolIconPath, String accountIconPath, Map<String, String> accountProperties) {
-        if (protocolIconPath != null)
-            setProtocolIconPath(protocolIconPath);
-
-        if (accountIconPath != null)
-            setAccountIconPath(accountIconPath);
-
+    public void storeProperties(Map<String, String> accountProperties) {
         // cmeng - mergeProperties mAccountProperties into accountProperties and later save accountProperties to database
         mergeProperties(mAccountProperties, accountProperties);
 

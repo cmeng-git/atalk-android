@@ -32,7 +32,7 @@ import net.java.sip.communicator.service.protocol.ProtocolProviderService;
 import net.java.sip.communicator.util.ServiceUtils;
 
 import org.atalk.service.configuration.ConfigurationService;
-import org.atalk.service.resources.ResourceManagementService;
+
 import org.osgi.framework.Bundle;
 import org.osgi.framework.BundleActivator;
 import org.osgi.framework.BundleContext;
@@ -74,11 +74,6 @@ public class MUCActivator implements BundleActivator {
      * The chat room contact source.
      */
     private static final ChatRoomContactSourceService chatRoomContactSource = new ChatRoomContactSourceService();
-
-    /**
-     * The resource service.
-     */
-    private static ResourceManagementService resources = null;
 
     /**
      * The MUC service.
@@ -165,20 +160,6 @@ public class MUCActivator implements BundleActivator {
     }
 
     /**
-     * Returns a reference to the ResourceManagementService implementation currently registered in
-     * the bundle context or null if no such implementation was found.
-     *
-     * @return a reference to a ResourceManagementService implementation currently registered in
-     * the bundle context or null if no such implementation was found.
-     */
-    public static ResourceManagementService getResources() {
-        if (resources == null) {
-            resources = ServiceUtils.getService(bundleContext, ResourceManagementService.class);
-        }
-        return resources;
-    }
-
-    /**
      * Returns the <code>ConfigurationService</code> obtained from the bundle context.
      *
      * @return the <code>ConfigurationService</code> obtained from the bundle context
@@ -243,7 +224,8 @@ public class MUCActivator implements BundleActivator {
         ServiceReference[] serRefs = null;
         try {
             serRefs = bundleContext.getServiceReferences(ProtocolProviderFactory.class.getName(), null);
-        } catch (InvalidSyntaxException e) {
+        }
+        catch (InvalidSyntaxException e) {
             Timber.e("Exception: %s", e.getMessage());
         }
 
@@ -284,12 +266,12 @@ public class MUCActivator implements BundleActivator {
             }
 
             switch (event.getType()) {
-                case ServiceEvent.REGISTERED:
-                    handleProviderAdded((ProtocolProviderService) service);
-                    break;
-                case ServiceEvent.UNREGISTERING:
-                    handleProviderRemoved((ProtocolProviderService) service);
-                    break;
+            case ServiceEvent.REGISTERED:
+                handleProviderAdded((ProtocolProviderService) service);
+                break;
+            case ServiceEvent.UNREGISTERING:
+                handleProviderRemoved((ProtocolProviderService) service);
+                break;
             }
         }
     }

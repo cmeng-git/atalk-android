@@ -12,7 +12,7 @@ import net.java.sip.communicator.service.msghistory.MessageHistoryService;
 import net.java.sip.communicator.util.ServiceUtils;
 
 import org.atalk.service.configuration.ConfigurationService;
-import org.atalk.service.resources.ResourceManagementService;
+
 import org.osgi.framework.BundleActivator;
 import org.osgi.framework.BundleContext;
 import org.osgi.framework.ServiceReference;
@@ -34,10 +34,6 @@ public class MessageHistoryActivator implements BundleActivator {
      * The <code>MessageHistoryService</code> reference.
      */
     private static MessageHistoryServiceImpl msgHistoryService = null;
-    /**
-     * The <code>ResourceManagementService</code> reference.
-     */
-    private static ResourceManagementService resourcesService;
     /**
      * The <code>MetaContactListService</code> reference.
      */
@@ -66,18 +62,6 @@ public class MessageHistoryActivator implements BundleActivator {
      */
     public static MessageHistoryServiceImpl getMessageHistoryService() {
         return msgHistoryService;
-    }
-
-    /**
-     * Returns the <code>ResourceManagementService</code>, through which we will access all resources.
-     *
-     * @return the <code>ResourceManagementService</code>, through which we will access all resources.
-     */
-    public static ResourceManagementService getResources() {
-        if (resourcesService == null) {
-            resourcesService = ServiceUtils.getService(bundleContext, ResourceManagementService.class);
-        }
-        return resourcesService;
     }
 
     /**

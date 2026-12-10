@@ -15,7 +15,8 @@
  */
 package org.atalk.util.swing;
 
-import java.awt.Color;
+import android.graphics.Color;
+
 import java.awt.Component;
 import java.awt.event.ContainerEvent;
 import java.awt.event.ContainerListener;
@@ -40,11 +41,12 @@ public class VideoContainer extends TransparentPanel {
      */
     private static final long serialVersionUID = 0L;
 
+    private static Color Color;
     /**
      * The default background color of <code>VideoContainer</code> when it contains
      * <code>Component</code> instances other than {@link #noVideoComponent}.
      */
-    public static final Color DEFAULT_BACKGROUND_COLOR = Color.BLACK;
+    public static final int DEFAULT_BACKGROUND_COLOR = Color.BLACK;
 
     private static final String PREFERRED_SIZE_PROPERTY_NAME = "preferredSize";
 
@@ -59,7 +61,7 @@ public class VideoContainer extends TransparentPanel {
      * The <code>Component</code> to be displayed by this <code>VideoContainer</code>
      * at {@link VideoLayout#CENTER_REMOTE} when no other <code>Component</code> has
      * been added to it to be displayed there. For example, the avatar of the  remote peer
-	 * may be displayed in place of the remote video when the remote video is not available.
+     * may be displayed in place of the remote video when the remote video is not available.
      */
     private final Component noVideoComponent;
 
@@ -90,16 +92,16 @@ public class VideoContainer extends TransparentPanel {
         setLayout(new VideoLayout(conference));
 
         this.noVideoComponent = noVideoComponent;
-
-        if (DEFAULT_BACKGROUND_COLOR != null)
-            setBackground(DEFAULT_BACKGROUND_COLOR);
+        setBackground(DEFAULT_BACKGROUND_COLOR);
 
         addContainerListener(
                 new ContainerListener() {
+                    @Override
                     public void componentAdded(ContainerEvent ev) {
                         VideoContainer.this.onContainerEvent(ev);
                     }
 
+                    @Override
                     public void componentRemoved(ContainerEvent ev) {
                         VideoContainer.this.onContainerEvent(ev);
                     }
@@ -154,7 +156,8 @@ public class VideoContainer extends TransparentPanel {
                 remove(noVideoComponent);
             }
             super.add(comp, constraints, index);
-        } finally {
+        }
+        finally {
             exitAddOrRemove();
         }
     }
@@ -180,7 +183,6 @@ public class VideoContainer extends TransparentPanel {
                             doLayout();
                         else
                             validate();
-                        repaint();
                     }
                     else
                         doLayout();
@@ -201,29 +203,26 @@ public class VideoContainer extends TransparentPanel {
             Component component = ev.getChild();
 
             switch (ev.getID()) {
-                case ContainerEvent.COMPONENT_ADDED:
-                    component.addPropertyChangeListener(PREFERRED_SIZE_PROPERTY_NAME, propertyChangeListener);
-                    break;
-                case ContainerEvent.COMPONENT_REMOVED:
-                    component.removePropertyChangeListener(PREFERRED_SIZE_PROPERTY_NAME, propertyChangeListener);
-                    break;
+            case ContainerEvent.COMPONENT_ADDED:
+                component.addPropertyChangeListener(PREFERRED_SIZE_PROPERTY_NAME, propertyChangeListener);
+                break;
+            case ContainerEvent.COMPONENT_REMOVED:
+                component.removePropertyChangeListener(PREFERRED_SIZE_PROPERTY_NAME, propertyChangeListener);
+                break;
             }
 
             /*
              * If an explicit background color is to be displayed by this Component, make sure
              * that its opaque property i.e. transparency does not interfere with that display.
              */
-            if (DEFAULT_BACKGROUND_COLOR != null) {
-                int componentCount = getComponentCount();
-
-                if ((componentCount == 1)
-                        && (getComponent(0) == VideoContainer.this.noVideoComponent)) {
-                    componentCount = 0;
-                }
-
-                setOpaque(componentCount > 0);
+            int componentCount = getComponentCount();
+            if ((componentCount == 1)
+                    && (getComponent(0) == VideoContainer.this.noVideoComponent)) {
+                componentCount = 0;
             }
-        } finally {
+            setOpaque(componentCount > 0);
+        }
+        finally {
             synchronized (syncRoot) {
                 if (inAddOrRemove != 0)
                     validateAndRepaint = true;
@@ -290,7 +289,8 @@ public class VideoContainer extends TransparentPanel {
                     && !noVideoComponent.equals(comp)) {
                 add(noVideoComponent, VideoLayout.CENTER_REMOTE);
             }
-        } finally {
+        }
+        finally {
             exitAddOrRemove();
         }
     }
@@ -312,7 +312,8 @@ public class VideoContainer extends TransparentPanel {
 
             if (noVideoComponent != null)
                 add(noVideoComponent, VideoLayout.CENTER_REMOTE);
-        } finally {
+        }
+        finally {
             exitAddOrRemove();
         }
     }

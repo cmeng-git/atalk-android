@@ -1,5 +1,44 @@
 Project aTalk-Android Release Notes:
 =========================================================================
+Version:        6.6.0 (606000)
+Release Date:   12/10/2026
+Author:         cmeng
+- Fix "Chatroom info change" crashes on access; context not initialize and missing newInstance() function.
+- Enable R8 App Optimization, enforced by Google Play Store. Current poor optimization implementation causes most aTalk features to fail. Required aTalk source changes and 100% retesting of every aTalk features.
+- Avoid use of getIdentifier(), getI18NString(), and fix incorrect string Id access; shrinkResources option does not take care their usages.
+- Remove aTalk unused res xml files, and definitions in string.xml manually.
+- Remove all ResourceManagement classes, dependent resources, XML and flat files based properties supports;
+  Classes: ColorPack, ImagePack, LanguagePack, ResourcePack, SettingsPack, SkinPack and SoundPack.
+  Resources: colors.properties, defaults.properties, image_path.properties, images.properties, sounds.properties
+- Remove aTalk unused classes and functions implementation:
+  * ProtocolIcon and its related classes/functions, aTalk supports only Jabber protocol with its defined protocolIcon.
+  * SkinJarBuilder.java
+- Optimise aTalk source and remove all unused Java stubs classes.
+- Change AESCrypto#CIPHER_ALGORITHM to "AES/CBC/PKCS7Padding" from unsecured "AES/ECB/PKCS7Padding".
+- Enable PepEventOmemoListener for OmemoDeviceListElement_VOmemo only if user selected omemo2 support.
+  Otherwise, publishing device list mixes both axolotl and omemo:2 elements
+
+*** Observation ***
+- When optimization { enable = true }, android implementation does not take care for aTalk uses of:
+a. OSGI service: all ...activator and ...Imp classes marked as unused.
+   Not handling of class defined in implClass.getDeclaredConstructor()
+b. FMJ implementation and all its codecs setup.
+c. Smack extended classes.
+c. BouncyCastle implementation.
+- Generate res/raw/keep.xml to keep all wav files; use android resource Id to remove the requirements.
+- Android hardware codec may fail on the requested video resolutions, decoder outputs black screen.
+- AVD Pixel RingTone Picker, must click 'SAVE' after selection; else it always return null, and custom ringtone setup by user will failed.
+- RingTone manager cannot be used to play once wav alert playback' it also loop.
+- Found uPnP not working on new home ZTE router: uPnP gateway errorCode 902: address is non-compliant;
+  Fallback to use Relay for media call testing on AVD.
+- Must enable 'Auto discover Jingle Nodes relays' or 'Additional Jingle Nodes' to discover JingleNodes relay for media call.
+- Smack jbosh does not take care of normal html error code. Solution available but not implemented. JarJar jbosh causing class error.
+
+on Shrik Resources:
+a. Remove use of all resource.getIdentity
+b. Remove of all Jisti resource string definitions.
+
+=========================================================================
 Version:        6.5.2 (605020)
 Release Date:   10/09/2026
 Author:         cmeng

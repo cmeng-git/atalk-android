@@ -5,9 +5,7 @@
  */
 package org.atalk.service.neomedia;
 
-import java.awt.Point;
 import java.beans.PropertyChangeListener;
-import java.io.IOException;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -18,7 +16,6 @@ import org.atalk.service.neomedia.device.ScreenDevice;
 import org.atalk.service.neomedia.format.MediaFormat;
 import org.atalk.service.neomedia.format.MediaFormatFactory;
 import org.atalk.service.neomedia.recording.Recorder;
-import org.atalk.service.neomedia.recording.RecorderEventHandler;
 import org.atalk.util.MediaType;
 
 /**
@@ -44,13 +41,13 @@ public interface MediaService {
      * The name of the property which controls whether the libjitsi codecs
      * which depend on ffmpeg (currently mp3, h264 and amrwb) will be enabled.
      */
-    String ENABLE_FFMPEG_CODECS_PNAME = "neomedia.MediaService.ENABLE_FFMPEG_CODECS";
+    boolean ENABLE_FFMPEG_CODECS = true;
 
     /**
      * The name of the property which controls whether the h264 formats
      * will be registered in libjitsi even if the ffmpeg codec is missing.
      */
-    String ENABLE_H264_FORMAT_PNAME = "neomedia.MediaService.ENABLE_H264_FORMAT";
+    boolean ENABLE_H264_FORMAT = true;
 
     /**
      * Adds a <code>PropertyChangeListener</code> to be notified about changes in the values of the
@@ -276,8 +273,7 @@ public interface MediaService {
      * {@link MediaFormat}s with no static payload type. The method is useful for formats such as
      * "telephone-event" for example that is statically assigned the 101 payload type by some legacy
      * systems. Signalling protocol implementations such as SIP and XMPP should make sure that,
-     * whenever this is possible, they assign to formats the dynamic payload type returned in this
-     * {@link Map}.
+     * whenever this is possible, they assign to formats the dynamic payload type returned in this {@link Map}.
      *
      * @return a {@link Map} binding some formats to a preferred dynamic RTP payload type number.
      */
@@ -302,27 +298,6 @@ public interface MediaService {
     VolumeControl getInputVolumeControl();
 
     /**
-     * Get a <code>MediaDevice</code> for a part of desktop streaming/sharing.
-     *
-     * @param width width of the part
-     * @param height height of the part
-     * @param x origin of the x coordinate (relative to the full desktop)
-     * @param y origin of the y coordinate (relative to the full desktop)
-     *
-     * @return <code>MediaDevice</code> representing the part of desktop or null if problem
-     */
-    MediaDevice getMediaDeviceForPartialDesktopStreaming(int width, int height, int x, int y);
-
-    /**
-     * Get origin for desktop streaming device.
-     *
-     * @param mediaDevice media device
-     *
-     * @return origin
-     */
-    Point getOriginForDesktopStreamingDevice(MediaDevice mediaDevice);
-
-    /**
      * Gets the <code>VolumeControl</code> which controls the volume level of audio output/playback.
      *
      * @return the <code>VolumeControl</code> which controls the volume level of audio output/playback
@@ -337,28 +312,6 @@ public interface MediaService {
     Iterator<Recorder.Listener> getRecorderListeners();
 
     /**
-     * Creates a preview component for the specified device(video device) used to show video preview
-     * from it.
-     *
-     * @param device the video device
-     * @param preferredWidth the width we prefer for the component
-     * @param preferredHeight the height we prefer for the component
-     *
-     * @return the preview component.
-     */
-    Object getVideoPreviewComponent(MediaDevice device, int preferredWidth,
-            int preferredHeight);
-
-    /**
-     * If the <code>MediaDevice</code> corresponds to partial desktop streaming device.
-     *
-     * @param mediaDevice <code>MediaDevice</code>
-     *
-     * @return true if <code>MediaDevice</code> is a partial desktop streaming device, false otherwise
-     */
-    boolean isPartialStreaming(MediaDevice mediaDevice);
-
-    /**
      * Removes a <code>PropertyChangeListener</code> to no longer be notified about changes in the
      * values of the properties of this instance.
      *
@@ -368,15 +321,6 @@ public interface MediaService {
     void removePropertyChangeListener(PropertyChangeListener listener);
 
     /**
-     * Removes an existing <code>Recorder.Listener</code> from the list of listeners interested in
-     * notifications from <code>Recorder</code>s.
-     *
-     * @param listener the existing <code>Listener</code> to be removed from the list of listeners interested in
-     * notifications from <code>Recorder</code>s
-     */
-    void removeRecorderListener(Recorder.Listener listener);
-
-    /**
      * Returns the value which will be used for the canonical end-point identifier (CNAME) in RTCP
      * packets sent by this running instance of libjitsi.
      *
@@ -384,17 +328,4 @@ public interface MediaService {
      * packets sent by this running instance of libjitsi.
      */
     String getRtpCname();
-
-    /**
-     * Creates a <code>RecorderEventHandler</code> instance that saves received events in JSON format.
-     *
-     * @param filename the filename into which the created <code>RecorderEventHandler</code> will save received
-     * events.
-     *
-     * @return a <code>RecorderEventHandler</code> instance that saves received events in JSON format.
-     *
-     * @throws IOException if a <code>RecorderEventHandler</code> could not be created for <code>filename</code>.
-     */
-    RecorderEventHandler createRecorderEventHandlerJson(String filename)
-            throws IOException;
 }

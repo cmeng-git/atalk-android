@@ -154,12 +154,12 @@ public class DHCPCoreServer implements Runnable {
 
         try {
             // default built-in minimal properties
-            this.properties = new Properties(DEF_PROPS);
+            properties = new Properties(DEF_PROPS);
 
             // try to load default configuration file
-            InputStream propFileStream = this.getClass().getResourceAsStream("/DHCPd.properties");
+            InputStream propFileStream = getClass().getResourceAsStream("/DHCPd.properties");
             if (propFileStream != null) {
-                this.properties.load(propFileStream);
+                properties.load(propFileStream);
             }
             else {
                 Timber.e("Could not load DHCPd.properties");
@@ -167,39 +167,39 @@ public class DHCPCoreServer implements Runnable {
 
             // now integrate provided properties
             if (this.userProps != null) {
-                this.properties.putAll(this.userProps);
+                properties.putAll(userProps);
             }
 
-            // load socket address, this method may be overriden
-            sockAddress = this.getInetSocketAddress(this.properties);
+            // load socket address, this method may be overridden
+            sockAddress = getInetSocketAddress(properties);
             if (sockAddress == null) {
                 throw new DHCPServerInitException("Cannot find which SockAddress to open");
             }
 
             // open socket for listening and sending
-            this.serverSocket = new DatagramSocket(null);
-            this.serverSocket.setBroadcast(true);        // allow sending broadcast
-            this.serverSocket.bind(sockAddress);
+            serverSocket = new DatagramSocket(null);
+            serverSocket.setBroadcast(true);        // allow sending broadcast
+            serverSocket.bind(sockAddress);
 
             // initialize Thread Pool
-            int numThreads = Integer.parseInt(this.properties.getProperty(SERVER_THREADS));
+            int numThreads = Integer.parseInt(properties.getProperty(SERVER_THREADS));
             int maxThreads = Integer.parseInt(this.properties.getProperty(SERVER_THREADS_MAX));
             int keepaliveThreads = Integer.parseInt(this.properties.getProperty(SERVER_THREADS_KEEPALIVE));
-            this.threadPool = new ThreadPoolExecutor(numThreads, maxThreads,
+            threadPool = new ThreadPoolExecutor(numThreads, maxThreads,
                     keepaliveThreads, TimeUnit.MILLISECONDS,
                     new ArrayBlockingQueue<>(BOUNDED_QUEUE_SIZE),
                     new ServerThreadFactory());
-            this.threadPool.prestartAllCoreThreads();
+            threadPool.prestartAllCoreThreads();
 
-            // now intialize the servlet
-            this.servlet.setServer(this);
-            this.servlet.init(this.properties);
+            // now initialize the servlet
+            servlet.setServer(this);
+            servlet.init(properties);
         }
         catch (DHCPServerInitException e) {
             throw e;        // transparently re-throw
         }
         catch (Exception e) {
-            this.serverSocket = null;
+            serverSocket = null;
             Timber.e(e, "Cannot open socket");
             throw new DHCPServerInitException("Unable to init server", e);
         }
@@ -216,7 +216,7 @@ public class DHCPCoreServer implements Runnable {
             Timber.log(TimberLog.FINER, "Waiting for packet");
 
             // receive datagram
-            this.serverSocket.receive(requestDatagram);
+            serverSocket.receive(requestDatagram);
 
             if (TimberLog.isTraceEnable) {
                 StringBuilder sbuf = new StringBuilder("Received packet from ");
@@ -248,7 +248,7 @@ public class DHCPCoreServer implements Runnable {
 
         try {
             // sending back
-            this.serverSocket.send(responseDatagram);
+            serverSocket.send(responseDatagram);
         }
         catch (IOException e) {
             Timber.log(TimberLog.FINER, e, "IOException");

@@ -26,6 +26,7 @@ import org.atalk.android.BaseActivity;
 import org.jetbrains.annotations.NotNull;
 
 public class BaseDialogFragment extends DialogFragment {
+    protected Context mContext;
     protected FragmentActivity mFragmentActivity;
 
     /**
@@ -34,6 +35,7 @@ public class BaseDialogFragment extends DialogFragment {
     @Override
     public void onAttach(@NotNull Context context) {
         super.onAttach(context);
+        mContext = context;
         mFragmentActivity = getActivity();
     }
 

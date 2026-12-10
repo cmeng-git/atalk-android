@@ -5,6 +5,8 @@
  */
 package net.java.sip.communicator.service.protocol;
 
+import android.graphics.drawable.Drawable;
+
 import net.java.sip.communicator.service.protocol.event.RegistrationStateChangeListener;
 
 import org.jivesoftware.smack.XMPPConnection;
@@ -134,7 +136,7 @@ public interface ProtocolProviderService
      *
      * @return the protocol logo icon
      */
-    ProtocolIcon getProtocolIcon();
+    Drawable getProtocolIcon();
 
     /**
      * Registers the specified listener with this provider so that it would receive notifications

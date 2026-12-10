@@ -8,8 +8,7 @@ import javax.media.Format;
  * Encapsulates format information for video data. The attributes of a <code>VideoFormat</code>
  * include the encoding type, frame size, frame rate, and the data type.
  */
-public class VideoFormat extends Format
-{
+public class VideoFormat extends Format {
     // Standard video encoding strings
     /**
      * Cinepak format.
@@ -109,8 +108,7 @@ public class VideoFormat extends Format
      *
      * @param encoding A <code>String</code> that describes the encoding type for this <code>VideoFormat</code>.
      */
-    public VideoFormat(String encoding)
-    {
+    public VideoFormat(String encoding) {
         super(encoding);
     }
 
@@ -123,8 +121,7 @@ public class VideoFormat extends Format
      * @param dataType The type of data. For example, byte array.
      * @param frameRate The frame rate.
      */
-    public VideoFormat(String encoding, Dimension size, int maxDataLength, Class<?> dataType, float frameRate)
-    {
+    public VideoFormat(String encoding, Dimension size, int maxDataLength, Class<?> dataType, float frameRate) {
         this(encoding);
         if (size != null)
             this.size = new Dimension(size);
@@ -139,8 +136,7 @@ public class VideoFormat extends Format
      * @return A clone of this <code>VideoFormat</code>.
      */
     @Override
-    public Object clone()
-    {
+    public Object clone() {
         super.clone();
         VideoFormat f = new VideoFormat(encoding, size, maxDataLength, dataType, frameRate);
         f.copy(this);
@@ -153,8 +149,7 @@ public class VideoFormat extends Format
      * @param f The <code>Format</code> to copy the attributes from.
      */
     @Override
-    protected void copy(Format f)
-    {
+    protected void copy(Format f) {
         super.copy(f);
         VideoFormat vf = (VideoFormat) f;
         if (vf.size != null)
@@ -170,11 +165,11 @@ public class VideoFormat extends Format
      * the attributes in this <code>VideoFormat</code>.
      *
      * @param format The <code>Format</code> to compare.
+     *
      * @return true if the specified <code>Format</code> is the same as this one.
      */
     @Override
-    public boolean equals(Object format)
-    {
+    public boolean equals(Object format) {
         if (format instanceof VideoFormat) {
             VideoFormat vf = (VideoFormat) format;
 
@@ -198,8 +193,7 @@ public class VideoFormat extends Format
      *
      * @return The frame rate.
      */
-    public float getFrameRate()
-    {
+    public float getFrameRate() {
         return frameRate;
     }
 
@@ -208,8 +202,7 @@ public class VideoFormat extends Format
      *
      * @return The maximum length of a data chunk in this <code>VideoFormat</code>.
      */
-    public int getMaxDataLength()
-    {
+    public int getMaxDataLength() {
         return maxDataLength;
     }
 
@@ -218,8 +211,7 @@ public class VideoFormat extends Format
      *
      * @return A <code>Dimension</code> that specifies the frame size.
      */
-    public Dimension getSize()
-    {
+    public Dimension getSize() {
         return size;
     }
 
@@ -236,13 +228,14 @@ public class VideoFormat extends Format
      * the specified <code>Format</code> does not match this one, the result is undefined.
      *
      * @param format The matching <code>Format</code> to intersect with this <code>VideoFormat</code>.
+     *
      * @return A <code>Format</code> object with its attributes set to those
      * attributes common to both <code>Format</code> objects.
+     *
      * @see #matches
      */
     @Override
-    public Format intersects(Format format)
-    {
+    public Format intersects(Format format) {
         Format fmt;
         if ((fmt = super.intersects(format)) == null)
             return null;
@@ -267,11 +260,11 @@ public class VideoFormat extends Format
      * compared attributes must still match, or <code>matches</code> fails.)
      *
      * @param format The <code>Format</code> to compare with this one.
+     *
      * @return <code>true</code> if the specified <code>Format</code> matches this one, <code>false</code> if it does not.
      */
     @Override
-    public boolean matches(Format format)
-    {
+    public boolean matches(Format format) {
         if (!super.matches(format))
             return false;
         if (!(format instanceof VideoFormat))
@@ -290,8 +283,7 @@ public class VideoFormat extends Format
      * @return A <code>Format</code> that's less restrictive than this format.
      */
     @Override
-    public Format relax()
-    {
+    public Format relax() {
         VideoFormat fmt;
         if ((fmt = (VideoFormat) super.relax()) == null)
             return null;
@@ -310,8 +302,7 @@ public class VideoFormat extends Format
      * @return A <code>String</code> that describes the <code>VideoFormat</code> attributes.
      */
     @Override
-    public String toString()
-    {
+    public String toString() {
         String s = "";
         if (getEncoding() != null)
             s += getEncoding().toUpperCase();

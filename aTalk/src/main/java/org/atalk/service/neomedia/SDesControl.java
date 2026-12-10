@@ -13,13 +13,12 @@ import ch.imvs.sdes4j.srtp.SrtpCryptoAttribute;
  * @author Ingo Bauersachs
  * @author Eng Chong Meng
  */
-public interface SDesControl extends SrtpControl
-{
+public interface SDesControl extends SrtpControl {
     /**
      * Name of the config setting that supplies the default enabled cipher suites. Cipher suites are
      * comma-separated.
      */
-    String SDES_CIPHER_SUITES = "neomedia.SDES_CIPHER_SUITES";
+    String SDES_CIPHER_SUITES = "AES_256_CM_HMAC_SHA1_80,AES_256_CM_HMAC_SHA1_32,AES_CM_128_HMAC_SHA1_80,AES_CM_128_HMAC_SHA1_32";
 
     /**
      * Gets the crypto attribute of the incoming MediaStream.
@@ -54,6 +53,7 @@ public interface SDesControl extends SrtpControl
      * {@link #getInitiatorCryptoAttributes()}) based on the peer's first matching cipher suite.
      *
      * @param peerAttributes The peer's crypto offers.
+     *
      * @return A SrtpCryptoAttribute when a matching cipher suite was found; <code>null</code>, otherwise.
      */
     SrtpCryptoAttribute initiatorSelectAttribute(Iterable<SrtpCryptoAttribute> peerAttributes);
@@ -63,6 +63,7 @@ public interface SDesControl extends SrtpControl
      * the local crypto attribute. Used when the control is running in the role as responder.
      *
      * @param peerAttributes The peer's crypto attribute offering.
+     *
      * @return The local crypto attribute for the answer of the offer or <code>null</code> if no
      * matching cipher suite could be found.
      */

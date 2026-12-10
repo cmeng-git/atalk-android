@@ -35,7 +35,7 @@ public class AndroidContact extends GenericSourceContact {
 
     public AndroidContact(ContactSourceService contactSource, long id, String loopUpKey,
             String displayName, String thumbnail, String photoUri, String photoId, String phone) {
-        super(contactSource, displayName, new ArrayList<ContactDetail>());
+        super(contactSource, displayName, new ArrayList<>());
 
         this.id = id;
         this.lookUpKey = loopUpKey;
@@ -132,10 +132,9 @@ public class AndroidContact extends GenericSourceContact {
             }
             /*
              * if (thumbnailUri != null) { Uri uri = Uri.parse(thumbnailUri); System.out.println
-             * (uri); try { Bitmap
-             * bitmap = MediaStore.Images.Media.getBitmap( ctx.getContentResolver(), uri); System
-             * .err.println("BITMAP: "
-             * + bitmap); } catch (IOException e) { throw new RuntimeException(e); }
+             * (uri); try { Bitmap bitmap = MediaStore.Images.Media.getBitmap( ctx.getContentResolver(), uri);
+             *  System.err.println("BITMAP: " + bitmap);
+             *  } catch (IOException e) { throw new RuntimeException(e); }
              *
              * }
              */

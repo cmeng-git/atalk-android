@@ -88,7 +88,7 @@ public abstract class AbstractContact implements Contact {
      *
      * @return a collection of resources supported by this contact or null if it doesn't support resources
      */
-    public Collection<ContactResource> getResources() {
+    public Collection<ContactResource> getContactResources() {
         return null;
     }
 

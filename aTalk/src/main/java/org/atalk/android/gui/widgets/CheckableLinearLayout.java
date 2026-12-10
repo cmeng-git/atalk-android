@@ -19,9 +19,7 @@ import android.widget.LinearLayout;
  * @author Pawel Domas
  * @author Eng Chong Meng
  */
-public class CheckableLinearLayout extends LinearLayout implements Checkable
-{
-
+public class CheckableLinearLayout extends LinearLayout implements Checkable {
     /**
      * Instance of <code>CheckedTextView</code> to which this layout delegates <code>Checkable</code> interface calls.
      */
@@ -33,8 +31,7 @@ public class CheckableLinearLayout extends LinearLayout implements Checkable
      * @param context the context
      * @param attrs attributes set
      */
-    public CheckableLinearLayout(Context context, AttributeSet attrs)
-    {
+    public CheckableLinearLayout(Context context, AttributeSet attrs) {
         super(context, attrs);
     }
 
@@ -42,8 +39,7 @@ public class CheckableLinearLayout extends LinearLayout implements Checkable
      * Overrides in order to retrieve <code>CheckedTextView</code>.
      */
     @Override
-    protected void onFinishInflate()
-    {
+    protected void onFinishInflate() {
         super.onFinishInflate();
 
         int chCount = getChildCount();
@@ -58,16 +54,14 @@ public class CheckableLinearLayout extends LinearLayout implements Checkable
     /**
      * {@inheritDoc}
      */
-    public boolean isChecked()
-    {
+    public boolean isChecked() {
         return (checkbox != null) && checkbox.isChecked();
     }
 
     /**
      * {@inheritDoc}
      */
-    public void setChecked(boolean checked)
-    {
+    public void setChecked(boolean checked) {
         if (checkbox != null) {
             checkbox.setChecked(checked);
         }
@@ -76,8 +70,7 @@ public class CheckableLinearLayout extends LinearLayout implements Checkable
     /**
      * {@inheritDoc}
      */
-    public void toggle()
-    {
+    public void toggle() {
         if (checkbox != null) {
             checkbox.toggle();
         }

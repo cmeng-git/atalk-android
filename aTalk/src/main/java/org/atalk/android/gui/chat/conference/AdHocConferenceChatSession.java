@@ -15,6 +15,8 @@
  */
 package org.atalk.android.gui.chat.conference;
 
+import android.graphics.drawable.Drawable;
+
 import java.util.Collection;
 import java.util.Date;
 import java.util.Iterator;
@@ -50,7 +52,7 @@ import org.atalk.android.gui.chat.ChatTransport;
 public class AdHocConferenceChatSession extends ChatSession implements AdHocChatRoomParticipantPresenceListener {
     private ChatTransport currentChatTransport;
     private final AdHocChatRoomWrapper chatRoomWrapper;
-    private final ChatPanel sessionRenderer;
+    private final ChatPanel mChatPanel;
 
     private final AdHocChatRoom chatRoom;
 
@@ -59,18 +61,18 @@ public class AdHocConferenceChatSession extends ChatSession implements AdHocChat
      * sessionRenderer to be used for communication with the UI and the ad-hoc chat room
      * corresponding to this conference session.
      *
-     * @param sessionRenderer the renderer to be used for communication with the UI.
+     * @param chatPanel the renderer to be used for communication with the UI.
      * @param chatRoomWrapper the ad-hoc chat room corresponding to this conference session.
      */
-    public AdHocConferenceChatSession(ChatPanel sessionRenderer, AdHocChatRoomWrapper chatRoomWrapper) {
-        this.sessionRenderer = sessionRenderer;
+    public AdHocConferenceChatSession(ChatPanel chatPanel, AdHocChatRoomWrapper chatRoomWrapper) {
+        mChatPanel = chatPanel;
         this.chatRoomWrapper = chatRoomWrapper;
         chatRoom = chatRoomWrapper.getAdHocChatRoom();
         chatRoom.addParticipantPresenceListener(this);
 
-        this.currentChatTransport = new AdHocConferenceChatTransport(this, chatRoom);
+        currentChatTransport = new AdHocConferenceChatTransport(this, chatRoom);
         chatTransports.add(currentChatTransport);
-        this.initChatParticipants();
+        initChatParticipants();
     }
 
     /**
@@ -271,14 +273,14 @@ public class AdHocConferenceChatSession extends ChatSession implements AdHocChat
     }
 
     /**
-     * Returns the <code>ChatSessionRenderer</code> that provides the connection between this chat
+     * Returns the <code>ChatPanel</code> that provides the connection between this chat
      * session and its UI.
      *
-     * @return The <code>ChatSessionRenderer</code>.
+     * @return The <code>ChatPanel</code>.
      */
     @Override
-    public ChatPanel getChatSessionRenderer() {
-        return sessionRenderer;
+    public ChatPanel getChatPanel() {
+        return mChatPanel;
     }
 
     /**
@@ -311,7 +313,7 @@ public class AdHocConferenceChatSession extends ChatSession implements AdHocChat
      * @return the status icon corresponding to this ad-hoc chat room
      */
     @Override
-    public byte[] getChatStatusIcon() {
+    public Drawable getChatStatusIcon() {
         PresenceStatus status = GlobalStatusEnum.OFFLINE;
         if (chatRoom != null)
             status = GlobalStatusEnum.ONLINE;
@@ -374,7 +376,7 @@ public class AdHocConferenceChatSession extends ChatSession implements AdHocChat
             if (!evt.isReasonUserList()) {
                 statusMessage = aTalkApp.getResString(
                         R.string.chatroom_user_joined, sourceChatRoom.getName());
-                sessionRenderer.updateChatContactStatus(chatContact, statusMessage);
+                mChatPanel.updateChatContactStatus(chatContact, statusMessage);
             }
         }
         else if (eventType.equals(AdHocChatRoomParticipantPresenceChangeEvent.CONTACT_LEFT)
@@ -390,7 +392,7 @@ public class AdHocConferenceChatSession extends ChatSession implements AdHocChat
 
             for (ChatContact<?> chatContact : chatParticipants) {
                 if (chatContact.getDescriptor().equals(participant)) {
-                    sessionRenderer.updateChatContactStatus(chatContact, statusMessage);
+                    mChatPanel.updateChatContactStatus(chatContact, statusMessage);
                     break;
                 }
             }

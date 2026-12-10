@@ -6,8 +6,6 @@
  */
 package org.atalk.impl.osgi.framework;
 
-import net.java.sip.communicator.util.Logger;
-
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
@@ -18,12 +16,13 @@ import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
+import net.java.sip.communicator.util.Logger;
+
 /**
  * @author Lyubomir Marinov
  * @author Eng Chong Meng
  */
-public class AsyncExecutor<T extends Runnable>
-{
+public class AsyncExecutor<T extends Runnable> {
     private long keepAliveTime;
 
     private final List<CommandFuture<T>> queue = new LinkedList<>();
@@ -34,34 +33,29 @@ public class AsyncExecutor<T extends Runnable>
 
     private Thread thread;
 
-    public AsyncExecutor()
-    {
+    public AsyncExecutor() {
         this(0, TimeUnit.MILLISECONDS);
     }
 
-    public AsyncExecutor(long keepAliveTime, TimeUnit unit)
-    {
+    public AsyncExecutor(long keepAliveTime, TimeUnit unit) {
         if (keepAliveTime < 0)
             throw new IllegalArgumentException("keepAliveTime");
 
         this.keepAliveTime = unit.toMillis(keepAliveTime);
     }
 
-    private synchronized boolean contains(T command)
-    {
+    private synchronized boolean contains(T command) {
         for (CommandFuture<T> commandFuture : queue)
             if (commandFuture.command == command)
                 return true;
         return false;
     }
 
-    public void execute(T command)
-    {
+    public void execute(T command) {
         submit(command);
     }
 
-    private void runInThread()
-    {
+    private void runInThread() {
         long idleTime = -1;
 
         while (true) {
@@ -87,7 +81,8 @@ public class AsyncExecutor<T extends Runnable>
                     boolean interrupted = false;
                     try {
                         wait(keepAliveTime);
-                    } catch (InterruptedException ie) {
+                    }
+                    catch (InterruptedException ie) {
                         interrupted = true;
                     }
                     if (interrupted)
@@ -105,22 +100,23 @@ public class AsyncExecutor<T extends Runnable>
 
             try {
                 command.run();
-            } catch (Throwable t) {
+            }
+            catch (Throwable t) {
                 exception = t;
 
                 if (t instanceof ThreadDeath)
                     throw (ThreadDeath) t;
                 else
                     uncaughtException(command, t);
-            } finally {
+            }
+            finally {
                 commandFuture.setDone(
                         (exception == null) ? Boolean.TRUE : exception);
             }
         }
     }
 
-    public void setKeepAliveTime(long keepAliveTime, TimeUnit unit)
-    {
+    public void setKeepAliveTime(long keepAliveTime, TimeUnit unit) {
         if (keepAliveTime < 0)
             throw new IllegalArgumentException("keepAliveTime");
 
@@ -130,14 +126,12 @@ public class AsyncExecutor<T extends Runnable>
         }
     }
 
-    public synchronized void shutdown()
-    {
+    public synchronized void shutdown() {
         shutdown = true;
         notifyAll();
     }
 
-    public List<T> shutdownNow()
-    {
+    public List<T> shutdownNow() {
         List<CommandFuture<T>> awaiting;
 
         synchronized (this) {
@@ -150,7 +144,8 @@ public class AsyncExecutor<T extends Runnable>
             while (thread != null) {
                 try {
                     wait(keepAliveTime);
-                } catch (InterruptedException ie) {
+                }
+                catch (InterruptedException ie) {
                     interrupted = true;
                 }
             }
@@ -170,8 +165,7 @@ public class AsyncExecutor<T extends Runnable>
         return awaitingCommands;
     }
 
-    public synchronized Future<?> submit(T command)
-    {
+    public synchronized Future<?> submit(T command) {
         if (command == null)
             throw new NullPointerException("command");
         if (shutdown)
@@ -187,19 +181,17 @@ public class AsyncExecutor<T extends Runnable>
         return future;
     }
 
-    private synchronized void startThreadOrNotifyAll()
-    {
+    private synchronized void startThreadOrNotifyAll() {
         if ((thread == null)
                 && (!shutdown && !shutdownNow)
                 && !queue.isEmpty()) {
-            thread = new Thread(getClass().getName())
-            {
+            thread = new Thread(getClass().getName()) {
                 @Override
-                public void run()
-                {
+                public void run() {
                     try {
                         runInThread();
-                    } finally {
+                    }
+                    finally {
                         synchronized (AsyncExecutor.this) {
                             if (Thread.currentThread().equals(thread)) {
                                 thread = null;
@@ -216,37 +208,33 @@ public class AsyncExecutor<T extends Runnable>
             notifyAll();
     }
 
-    protected void uncaughtException(T command, Throwable exception)
-    {
+    protected void uncaughtException(T command, Throwable exception) {
         Logger.getLogger(AsyncExecutor.class).error("Error executing command " + command, exception);
     }
 
-    private static class CommandFuture<T extends Runnable> implements Future<Object>
-    {
+    private static class CommandFuture<T extends Runnable> implements Future<Object> {
         public final T command;
 
         private Boolean done;
 
         private Throwable exception;
 
-        public CommandFuture(T command)
-        {
+        public CommandFuture(T command) {
             this.command = command;
         }
 
-        public boolean cancel(boolean mayInterruptIfRunning)
-        {
+        public boolean cancel(boolean mayInterruptIfRunning) {
             // TODO Auto-generated method stub
             return false;
         }
 
         public Object get()
                 throws ExecutionException,
-                InterruptedException
-        {
+                InterruptedException {
             try {
                 return get(0, TimeUnit.MILLISECONDS);
-            } catch (TimeoutException te) {
+            }
+            catch (TimeoutException te) {
                 /*
                  * Since the timeout is infinite, a TimeoutException is not expected.
                  */
@@ -255,8 +243,7 @@ public class AsyncExecutor<T extends Runnable>
         }
 
         public synchronized Object get(long timeout, TimeUnit unit)
-                throws ExecutionException, InterruptedException, TimeoutException
-        {
+                throws ExecutionException, InterruptedException, TimeoutException {
             timeout = unit.toMillis(timeout);
             boolean timeoutException = false;
 
@@ -279,18 +266,15 @@ public class AsyncExecutor<T extends Runnable>
             return null;
         }
 
-        public synchronized boolean isCancelled()
-        {
+        public synchronized boolean isCancelled() {
             return ((done != null) && !done);
         }
 
-        public synchronized boolean isDone()
-        {
+        public synchronized boolean isDone() {
             return ((done != null) || (exception != null));
         }
 
-        synchronized void setDone(Object done)
-        {
+        synchronized void setDone(Object done) {
             if (done instanceof Boolean)
                 this.done = (Boolean) done;
             else if (done instanceof Throwable)

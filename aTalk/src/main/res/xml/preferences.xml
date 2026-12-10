@@ -50,21 +50,6 @@
             android:title="@string/settings_theme" />
     </PreferenceCategory>
 
-    <!-- Translation Server Setting -->
-    <PreferenceCategory
-        android:key="pref_cat_translate"
-        android:title="@string/translation">
-
-        <EditTextPreference
-            android:key="translate_server"
-            android:title="@string/translation_server" />
-
-        <EditTextPreference
-            android:key="translate_server_apikey"
-            android:title="@string/translation_server_apikey" />
-           android:hint="@string/translation_server_apikey_hint" />
-    </PreferenceCategory>
-
     <!-- Chat Security Settings -->
     <PreferenceCategory
         android:key="pref.cat.settings.security"
@@ -250,6 +235,21 @@
                     android:value="media_type.AUDIO" />
             </intent>
         </Preference>
+    </PreferenceCategory>
+
+    <!-- Translation Server Setting -->
+    <PreferenceCategory
+        android:key="pref_cat_translate"
+        android:title="@string/translation">
+
+        <EditTextPreference
+            android:key="translate_server"
+            android:title="@string/translation_server" />
+
+        <EditTextPreference
+            android:key="translate_server_apikey"
+            android:title="@string/translation_server_apikey" />
+        android:hint="@string/translation_server_apikey_hint" />
     </PreferenceCategory>
 
     <!-- Advanced Settings -->

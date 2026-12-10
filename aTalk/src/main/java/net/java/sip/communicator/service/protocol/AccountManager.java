@@ -531,10 +531,7 @@ public class AccountManager {
     public String getStoredAccountUUID(ProtocolProviderFactory factory, String accountUID) {
         Map<String, String> accounts;
         accounts = getStoredAccounts(factory);
-        if (accounts.containsKey(accountUID))
-            return accounts.get(accountUID);
-        else
-            return null;
+        return accounts.getOrDefault(accountUID, null);
     }
 
     /**
@@ -605,8 +602,8 @@ public class AccountManager {
      * stored accounts include all registered accounts and all disabled accounts. In other words in
      * this list we could find accounts that aren't loaded.
      * <p>
-     * In order to check if an account is already loaded please use the #isAccountLoaded(AccountID
-     * accountID) method. To load an account use the #loadAccount(AccountID accountID) method.
+     * In order to check if an account is already loaded please use the #isAccountLoaded(AccountID) method.
+     * To load an account use the #loadAccount(AccountID) method.
      *
      * @return an <code>Iterator</code> over a list of all stored <code>AccountID</code>s
      */
@@ -675,15 +672,6 @@ public class AccountManager {
         // If there's no such provider we have nothing to do here.
         if (serRef == null) {
             return;
-        }
-
-        ProtocolProviderService protocolProvider = bundleContext.getService(serRef);
-        // Set the account icon path for unloaded accounts.
-        String iconPathProperty = accountID.getAccountPropertyString(ProtocolProviderFactory.ACCOUNT_ICON_PATH);
-
-        if (iconPathProperty == null) {
-            accountID.putAccountProperty(ProtocolProviderFactory.ACCOUNT_ICON_PATH,
-                    protocolProvider.getProtocolIcon().getIconPath(ProtocolIcon.ICON_SIZE_32x32));
         }
 
         accountID.putAccountProperty(ProtocolProviderFactory.IS_ACCOUNT_DISABLED, String.valueOf(true));

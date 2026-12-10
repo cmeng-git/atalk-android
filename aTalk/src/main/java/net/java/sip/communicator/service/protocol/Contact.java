@@ -228,7 +228,7 @@ public interface Contact {
      *
      * @return a collection of resources supported by this contact or null if it doesn't support resources
      */
-    Collection<ContactResource> getResources();
+    Collection<ContactResource> getContactResources();
 
     /**
      * Adds the given <code>ContactResourceListener</code> to listen for events related to contact resources changes.

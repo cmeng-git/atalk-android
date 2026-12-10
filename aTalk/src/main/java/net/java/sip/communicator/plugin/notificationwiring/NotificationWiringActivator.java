@@ -10,7 +10,7 @@ import net.java.sip.communicator.service.notification.NotificationService;
 import net.java.sip.communicator.util.ServiceUtils;
 
 import org.atalk.service.neomedia.MediaService;
-import org.atalk.service.resources.ResourceManagementService;
+
 import org.osgi.framework.BundleActivator;
 import org.osgi.framework.BundleContext;
 import org.osgi.framework.ServiceReference;
@@ -26,7 +26,6 @@ import timber.log.Timber;
 public class NotificationWiringActivator implements BundleActivator {
     protected static BundleContext bundleContext;
     private static NotificationService notificationService;
-    private static ResourceManagementService resourcesService;
     private static UIService uiService = null;
     private static MediaService mediaService;
 
@@ -52,18 +51,6 @@ public class NotificationWiringActivator implements BundleActivator {
      */
     public static NotificationService getNotificationService() {
         return notificationService;
-    }
-
-    /**
-     * Returns the <code>ResourceManagementService</code>, through which we will access all resources.
-     *
-     * @return the <code>ResourceManagementService</code>, through which we will access all resources.
-     */
-    public static ResourceManagementService getResources() {
-        if (resourcesService == null) {
-            resourcesService = ServiceUtils.getService(bundleContext, ResourceManagementService.class);
-        }
-        return resourcesService;
     }
 
     /**

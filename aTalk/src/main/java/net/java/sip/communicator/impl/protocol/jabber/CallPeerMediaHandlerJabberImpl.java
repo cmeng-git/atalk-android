@@ -1926,9 +1926,8 @@ public class CallPeerMediaHandlerJabberImpl extends CallPeerMediaHandler<CallPee
             SDesControl sdesControl = (SDesControl) srtpControls.getOrCreate(mediaType, SrtpControlType.SDES, null);
             // set the enabled ciphers suites (must remove any unwanted spaces)
             String ciphers = accountID.getAccountPropertyString(ProtocolProviderFactory.SDES_CIPHER_SUITES);
-
             if (ciphers == null) {
-                ciphers = JabberActivator.getResources().getSettingsString(SDesControl.SDES_CIPHER_SUITES);
+                ciphers = SDesControl.SDES_CIPHER_SUITES;
             }
             sdesControl.setEnabledCiphers(Arrays.asList(ciphers.split(",")));
 

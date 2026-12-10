@@ -5,16 +5,6 @@
  */
 package org.atalk.impl.neomedia.jmfext.media.renderer.audio;
 
-import net.sf.fmj.media.util.MediaThread;
-
-import org.atalk.impl.neomedia.MediaServiceImpl;
-import org.atalk.impl.neomedia.NeomediaServiceUtils;
-import org.atalk.impl.neomedia.device.AudioSystem;
-import org.atalk.impl.neomedia.device.NotifyDevices;
-import org.atalk.impl.neomedia.device.PlaybackDevices;
-import org.atalk.impl.neomedia.jmfext.media.renderer.AbstractRenderer;
-import org.atalk.service.neomedia.VolumeControl;
-
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.nio.ByteOrder;
@@ -26,6 +16,16 @@ import javax.media.MediaLocator;
 import javax.media.ResourceUnavailableException;
 import javax.media.format.AudioFormat;
 
+import net.sf.fmj.media.util.MediaThread;
+
+import org.atalk.impl.neomedia.MediaServiceImpl;
+import org.atalk.impl.neomedia.NeomediaServiceUtils;
+import org.atalk.impl.neomedia.device.AudioSystem;
+import org.atalk.impl.neomedia.device.NotifyDevices;
+import org.atalk.impl.neomedia.device.PlaybackDevices;
+import org.atalk.impl.neomedia.jmfext.media.renderer.AbstractRenderer;
+import org.atalk.service.neomedia.VolumeControl;
+
 /**
  * Provides an abstract base implementation of <code>Renderer</code> which processes media in
  * <code>AudioFormat</code> in order to facilitate extenders.
@@ -36,8 +36,7 @@ import javax.media.format.AudioFormat;
  * @author Lyubomir Marinov
  */
 public abstract class AbstractAudioRenderer<T extends AudioSystem>
-        extends AbstractRenderer<AudioFormat>
-{
+        extends AbstractRenderer<AudioFormat> {
     /**
      * The byte order of the running Java virtual machine expressed in the <code>endian</code> term of
      * {@link AudioFormat}.
@@ -78,10 +77,8 @@ public abstract class AbstractAudioRenderer<T extends AudioSystem>
      * The <code>PropertyChangeListener</code> which listens to changes in the values of the properties
      * of {@link #audioSystem}.
      */
-    private final PropertyChangeListener propertyChangeListener = new PropertyChangeListener()
-    {
-        public void propertyChange(PropertyChangeEvent ev)
-        {
+    private final PropertyChangeListener propertyChangeListener = new PropertyChangeListener() {
+        public void propertyChange(PropertyChangeEvent ev) {
             AbstractAudioRenderer.this.propertyChange(ev);
         }
     };
@@ -99,8 +96,7 @@ public abstract class AbstractAudioRenderer<T extends AudioSystem>
      * @param audioSystem the <code>AudioSystem</code> which is to provide the playback devices to be used by the
      * new instance
      */
-    protected AbstractAudioRenderer(T audioSystem)
-    {
+    protected AbstractAudioRenderer(T audioSystem) {
         this(audioSystem, AudioSystem.DataFlow.PLAYBACK);
     }
 
@@ -114,11 +110,11 @@ public abstract class AbstractAudioRenderer<T extends AudioSystem>
      * notification or playback devices provided by the specified <code>audioSystem</code> are to
      * be used by the new instance. Must be either {@link AudioSystem.DataFlow#NOTIFY} or
      * {@link AudioSystem.DataFlow#PLAYBACK}.
+     *
      * @throws IllegalArgumentException if the specified <code>dataFlow</code> is neither
      * <code>AudioSystem.DataFlow.NOTIFY</code> nor <code>AudioSystem.DataFlow.PLAYBACK</code>
      */
-    protected AbstractAudioRenderer(T audioSystem, AudioSystem.DataFlow dataFlow)
-    {
+    protected AbstractAudioRenderer(T audioSystem, AudioSystem.DataFlow dataFlow) {
         if ((dataFlow != AudioSystem.DataFlow.NOTIFY)
                 && (dataFlow != AudioSystem.DataFlow.PLAYBACK))
             throw new IllegalArgumentException("dataFlow");
@@ -151,8 +147,7 @@ public abstract class AbstractAudioRenderer<T extends AudioSystem>
      * registered by the <code>AudioSystem</code> which is to provide the playback devices to be
      * used by the new instance
      */
-    protected AbstractAudioRenderer(String locatorProtocol)
-    {
+    protected AbstractAudioRenderer(String locatorProtocol) {
         this(locatorProtocol, AudioSystem.DataFlow.PLAYBACK);
     }
 
@@ -168,20 +163,19 @@ public abstract class AbstractAudioRenderer<T extends AudioSystem>
      * notification or playback devices provided by the specified <code>audioSystem</code> are to
      * be used by the new instance. Must be either {@link AudioSystem.DataFlow#NOTIFY} or
      * {@link AudioSystem.DataFlow#PLAYBACK}.
+     *
      * @throws IllegalArgumentException if the specified <code>dataFlow</code> is neither
      * <code>AudioSystem.DataFlow.NOTIFY</code> nor <code>AudioSystem.DataFlow.PLAYBACK</code>
      */
     @SuppressWarnings("unchecked")
-    protected AbstractAudioRenderer(String locatorProtocol, AudioSystem.DataFlow dataFlow)
-    {
+    protected AbstractAudioRenderer(String locatorProtocol, AudioSystem.DataFlow dataFlow) {
         this((T) AudioSystem.getAudioSystem(locatorProtocol), dataFlow);
     }
 
     /**
      * {@inheritDoc}
      */
-    public void close()
-    {
+    public void close() {
         if (audioSystem != null)
             audioSystem.removePropertyChangeListener(propertyChangeListener);
     }
@@ -193,10 +187,9 @@ public abstract class AbstractAudioRenderer<T extends AudioSystem>
      * @return an array of <code>Object</code>s which represent the available controls over this instance
      */
     @Override
-    public Object[] getControls()
-    {
+    public Object[] getControls() {
         GainControl gainControl = getGainControl();
-        return (gainControl == null) ? super.getControls() : new Object[]{gainControl};
+        return (gainControl == null) ? super.getControls() : new Object[] {gainControl};
     }
 
     /**
@@ -206,8 +199,7 @@ public abstract class AbstractAudioRenderer<T extends AudioSystem>
      * @return the <code>GainControl</code>, if any, which controls the volume level of the audio (to
      * be) played back by this <code>Renderer</code>
      */
-    protected GainControl getGainControl()
-    {
+    protected GainControl getGainControl() {
         VolumeControl volumeControl = this.volumeControl;
         GainControl gainControl = this.gainControl;
 
@@ -222,8 +214,7 @@ public abstract class AbstractAudioRenderer<T extends AudioSystem>
      *
      * @return the <code>MediaLocator</code> which specifies the playback device to be used by this <code>Renderer</code>
      */
-    public MediaLocator getLocator()
-    {
+    public MediaLocator getLocator() {
         MediaLocator locator = this.locator;
 
         if ((locator == null) && (audioSystem != null)) {
@@ -237,8 +228,7 @@ public abstract class AbstractAudioRenderer<T extends AudioSystem>
     /**
      * {@inheritDoc}
      */
-    public Format[] getSupportedInputFormats()
-    {
+    public Format[] getSupportedInputFormats() {
         /*
          * XXX If the AudioSystem (class) associated with this Renderer (class and its instances)
          * fails to initialize, the following may throw a NullPointerException. Such a throw should
@@ -251,8 +241,7 @@ public abstract class AbstractAudioRenderer<T extends AudioSystem>
      * {@inheritDoc}
      */
     public void open()
-            throws ResourceUnavailableException
-    {
+            throws ResourceUnavailableException {
         /*
          * If this Renderer has not been forced to use a playback device with a specific
          * MediaLocator, it will use the default playback device (of its associated AudioSystem).
@@ -278,8 +267,7 @@ public abstract class AbstractAudioRenderer<T extends AudioSystem>
      * @param ev a <code>PropertyChangeEvent</code> which specifies details about the change such as the
      * name of the property and its old and new values
      */
-    protected void playbackDevicePropertyChange(PropertyChangeEvent ev)
-    {
+    protected void playbackDevicePropertyChange(PropertyChangeEvent ev) {
     }
 
     /**
@@ -289,20 +277,19 @@ public abstract class AbstractAudioRenderer<T extends AudioSystem>
      *
      * @param ev the <code>PropertyChangeEvent</code> to notify this instance about
      */
-    private void propertyChange(PropertyChangeEvent ev)
-    {
+    private void propertyChange(PropertyChangeEvent ev) {
         String propertyName;
 
         switch (dataFlow) {
-            case NOTIFY:
-                propertyName = NotifyDevices.PROP_DEVICE;
-                break;
-            case PLAYBACK:
-                propertyName = PlaybackDevices.PROP_DEVICE;
-                break;
-            default:
-                // The value of the field dataFlow is either NOTIFY or PLAYBACK.
-                return;
+        case NOTIFY:
+            propertyName = NotifyDevices.PROP_DEVICE;
+            break;
+        case PLAYBACK:
+            propertyName = PlaybackDevices.PROP_DEVICE;
+            break;
+        default:
+            // The value of the field dataFlow is either NOTIFY or PLAYBACK.
+            return;
         }
         if (propertyName.equals(ev.getPropertyName()))
             playbackDevicePropertyChange(ev);
@@ -313,8 +300,7 @@ public abstract class AbstractAudioRenderer<T extends AudioSystem>
      *
      * @param locator the <code>MediaLocator</code> which specifies the playback device to be used by this <code>Renderer</code>
      */
-    public void setLocator(MediaLocator locator)
-    {
+    public void setLocator(MediaLocator locator) {
         if (this.locator == null) {
             if (locator == null)
                 return;
@@ -332,8 +318,7 @@ public abstract class AbstractAudioRenderer<T extends AudioSystem>
      * @param volumeControl the <code>VolumeControl</code> which is to control the volume (level) of the audio (to be)
      * played back by this <code>Renderer</code>
      */
-    public void setVolumeControl(VolumeControl volumeControl)
-    {
+    public void setVolumeControl(VolumeControl volumeControl) {
         this.volumeControl = volumeControl;
     }
 
@@ -341,8 +326,7 @@ public abstract class AbstractAudioRenderer<T extends AudioSystem>
      * Changes the priority of the current thread to a value which is considered appropriate for
      * the purposes of audio processing.
      */
-    public static void useAudioThreadPriority()
-    {
+    public static void useAudioThreadPriority() {
         useThreadPriority(MediaThread.getAudioPriority());
     }
 }

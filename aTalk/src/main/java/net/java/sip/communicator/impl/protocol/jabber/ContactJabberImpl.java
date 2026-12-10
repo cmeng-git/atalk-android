@@ -103,7 +103,7 @@ public class ContactJabberImpl extends AbstractContact {
     /**
      * The contact resources list.
      */
-    private Map<FullJid, ContactResourceJabberImpl> resources = null;
+    private Map<FullJid, ContactResourceJabberImpl> contactResources = null;
 
     /**
      * Whether this contact is a mobile one.
@@ -485,10 +485,10 @@ public class ContactJabberImpl extends AbstractContact {
      * @return null, as this contact doesn't support resources
      */
     @Override
-    public Collection<ContactResource> getResources() {
-        if (resources != null) {
-            Timber.d("Contact: %s resources %s", getDisplayName(), resources.size());
-            return new ArrayList<>(resources.values());
+    public Collection<ContactResource> getContactResources() {
+        if (contactResources != null) {
+            Timber.d("Contact: %s resources %s", getDisplayName(), contactResources.size());
+            return new ArrayList<>(contactResources.values());
         }
         return null;
     }
@@ -501,14 +501,14 @@ public class ContactJabberImpl extends AbstractContact {
      * @return the <code>ContactResource</code> corresponding to the given bareJid.
      */
     ContactResource getResourceFromJid(FullJid jid) {
-        return ((resources == null) || (jid == null)) ? null : resources.get(jid);
+        return ((contactResources == null) || (jid == null)) ? null : contactResources.get(jid);
     }
 
     Map<FullJid, ContactResourceJabberImpl> getResourcesMap() {
-        if (resources == null) {
-            resources = new ConcurrentHashMap<>();
+        if (contactResources == null) {
+            contactResources = new ConcurrentHashMap<>();
         }
-        return this.resources;
+        return this.contactResources;
     }
 
     /**
@@ -529,8 +529,8 @@ public class ContactJabberImpl extends AbstractContact {
      */
     protected void setJid(Jid fullJid) {
         contactJid = fullJid;
-        if (resources == null)
-            resources = new ConcurrentHashMap<>();
+        if (contactResources == null)
+            contactResources = new ConcurrentHashMap<>();
     }
 
     /**

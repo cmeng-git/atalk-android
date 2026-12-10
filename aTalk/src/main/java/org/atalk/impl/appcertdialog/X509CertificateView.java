@@ -18,12 +18,9 @@ package org.atalk.impl.appcertdialog;
 
 import android.app.Dialog;
 import android.content.Context;
-import android.content.res.Resources;
 import android.os.Bundle;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
-
-import org.atalk.android.R;
 
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -38,6 +35,8 @@ import java.util.Map;
 
 import javax.security.auth.x500.X500Principal;
 
+import org.atalk.android.R;
+
 import timber.log.Timber;
 
 /**
@@ -45,8 +44,7 @@ import timber.log.Timber;
  *
  * * @author Eng Chong Meng
  */
-public class X509CertificateView extends Dialog
-{
+public class X509CertificateView extends Dialog {
     private static final String BYTE_FORMAT = "%02x:";
     private Certificate certificate;
     private Context mContext;
@@ -54,8 +52,7 @@ public class X509CertificateView extends Dialog
     /**
      * Constructs a X509 certificate form. Mainly use by external to format certificate to html string
      */
-    public X509CertificateView(Context context)
-    {
+    public X509CertificateView(Context context) {
         super(context);
         mContext = context;
     }
@@ -66,8 +63,7 @@ public class X509CertificateView extends Dialog
      *
      * @param certificates <code>X509Certificate</code> object
      */
-    public X509CertificateView(Context context, Certificate[] certificates)
-    {
+    public X509CertificateView(Context context, Certificate[] certificates) {
         super(context);
         mContext = context;
         this.certificate = certificates[0];
@@ -77,8 +73,7 @@ public class X509CertificateView extends Dialog
      * {@inheritDoc}
      */
     @Override
-    protected void onCreate(Bundle savedInstanceState)
-    {
+    protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.x509_certificate_view);
         setTitle(mContext.getString(R.string.cert_info_chain));
@@ -98,10 +93,10 @@ public class X509CertificateView extends Dialog
      * Creates a html String representation of the given object.
      *
      * @param certificate to print
+     *
      * @return the String representation
      */
-    public String toString(Object certificate)
-    {
+    public String toString(Object certificate) {
         final StringBuilder sb = new StringBuilder();
         sb.append("<html><body>\n");
 
@@ -117,45 +112,64 @@ public class X509CertificateView extends Dialog
         return sb.toString();
     }
 
+    private String getCertInfoLabel(String nameType) {
+        String label = nameType;
+
+        int resId = -1;
+        switch (nameType) {
+        case "C":
+            resId = R.string.cert_info_C;
+            break;
+        case "CN":
+            resId = R.string.cert_info_CN;
+            break;
+        case "L":
+            resId = R.string.cert_info_L;
+            break;
+        case "O":
+            resId = R.string.cert_info_O;
+            break;
+        case "OU":
+            resId = R.string.cert_info_OU;
+            break;
+        case "ST":
+            resId = R.string.cert_info_ST;
+            break;
+        }
+
+        if (resId != -1) {
+            label = mContext.getString(resId);
+        }
+        else {
+            Timber.w("Unknown certificate subject label: %s", nameType);
+        }
+        return label;
+    }
+
     /**
      * Appends an HTML representation of the given X509Certificate.
      *
      * @param sb StringBuilder to append to
      * @param certificate to print
      */
-    private void renderX509(StringBuilder sb, X509Certificate certificate)
-    {
+    private void renderX509(StringBuilder sb, X509Certificate certificate) {
         Map<String, String> rdnNames;
         X500Principal issuer = certificate.getIssuerX500Principal();
         X500Principal subject = certificate.getSubjectX500Principal();
 
         sb.append("<table cellspacing='1' cellpadding='1'>\n");
-
-        // subject
+        // subject / Issued To
         addTitle(sb, mContext.getString(R.string.cert_info_issued_to));
         rdnNames = splitRdn(subject.getName());
         if (!rdnNames.isEmpty()) {
             for (Map.Entry<String, String> name : rdnNames.entrySet()) {
-                String nameType = name.getKey();
-                String lblKey = "service_gui_CERT_INFO_" + nameType;
-
-                String lbl;
-                int resID = mContext.getResources().getIdentifier(lblKey, "string", mContext.getPackageName());
-                try {
-                    lbl = mContext.getString(resID);
-                } catch (Resources.NotFoundException e) {
-                    Timber.w("Unknown certificate subject label: %s", nameType);
-                    lbl = nameType;
-                }
-                if (("!" + lblKey + "!").equals(lbl))
-                    lbl = nameType;
-
+                String label = getCertInfoLabel(name.getKey());
                 String value = name.getValue();
-                addField(sb, lbl, value);
+                addField(sb, label, value);
             }
         }
         else {
-            addField(sb, mContext.getString(R.string.cert_info_cn), subject.getName());
+            addField(sb, mContext.getString(R.string.cert_info_CN), subject.getName());
         }
 
         // issuer
@@ -163,26 +177,13 @@ public class X509CertificateView extends Dialog
         rdnNames = splitRdn(issuer.getName());
         if (!rdnNames.isEmpty()) {
             for (Map.Entry<String, String> name : rdnNames.entrySet()) {
-                String nameType = name.getKey();
-                String lblKey = "service_gui_CERT_INFO_" + nameType;
-
-                String lbl;
-                int resID = mContext.getResources().getIdentifier(lblKey, "string", mContext.getPackageName());
-                try {
-                    lbl = mContext.getString(resID);
-                } catch (Resources.NotFoundException e) {
-                    Timber.w("Unknown certificate issuer label: %s", nameType);
-                    lbl = nameType;
-                }
-                if (("!" + lblKey + "!").equals(lbl))
-                    lbl = nameType;
-
+                String label = getCertInfoLabel(name.getKey());
                 String value = name.getValue();
-                addField(sb, lbl, value);
+                addField(sb, label, value);
             }
         }
         else {
-            addField(sb, mContext.getString(R.string.cert_info_cn), issuer.getName());
+            addField(sb, mContext.getString(R.string.cert_info_CN), issuer.getName());
         }
 
         // validity
@@ -197,7 +198,8 @@ public class X509CertificateView extends Dialog
 
             String sha1String = getThumbprint(certificate, "SHA1");
             addField(sb, "SHA1:", sha1String, 48);
-        } catch (CertificateException e) {
+        }
+        catch (CertificateException e) {
             // do nothing as we cannot show this value
         }
 
@@ -241,8 +243,7 @@ public class X509CertificateView extends Dialog
      * @param sb StringBuilder to append to
      * @param title to print
      */
-    private void addTitle(StringBuilder sb, String title)
-    {
+    private void addTitle(StringBuilder sb, String title) {
         sb.append("<tr><td colspan='2'")
                 .append(" style='margin-top: 10pt; white-space: nowrap'><p><b>")
                 .append(title).append("</b></p></td></tr>\n");
@@ -255,8 +256,7 @@ public class X509CertificateView extends Dialog
      * @param field name of the certificate field
      * @param value to print
      */
-    private void addField(StringBuilder sb, String field, String value)
-    {
+    private void addField(StringBuilder sb, String field, String value) {
         addField(sb, field, value, null, 0);
     }
 
@@ -268,8 +268,7 @@ public class X509CertificateView extends Dialog
      * @param value to print
      * @param wrap force-wrap after number of characters
      */
-    private void addField(StringBuilder sb, String field, String value, int wrap)
-    {
+    private void addField(StringBuilder sb, String field, String value, int wrap) {
         addField(sb, field, value, null, wrap);
     }
 
@@ -282,8 +281,7 @@ public class X509CertificateView extends Dialog
      * @param otherValue second line of value to print (wrapped)
      * @param wrap force-wrap after number of characters
      */
-    private void addField(StringBuilder sb, String field, String value, String otherValue, int wrap)
-    {
+    private void addField(StringBuilder sb, String field, String value, String otherValue, int wrap) {
         // use &bull; instead of &#8226; as sdk-29+ webview cannot accept &#xxxx coding.
         sb.append("<tr><td style='margin-right: 25pt;")
                 .append("white-space: nowrap' valign='top'>&bull; ")
@@ -314,10 +312,10 @@ public class X509CertificateView extends Dialog
      * Converts the byte array to hex string.
      *
      * @param raw the data.
+     *
      * @return the hex string.
      */
-    private String getHex(byte[] raw)
-    {
+    private String getHex(byte[] raw) {
         if (raw == null)
             return null;
 
@@ -334,16 +332,18 @@ public class X509CertificateView extends Dialog
      *
      * @param cert The certificate to hash.
      * @param algorithm The hash algorithm to use.
+     *
      * @return The SHA-1 hash of the certificate.
+     *
      * @throws CertificateException if exception
      */
     private static String getThumbprint(X509Certificate cert, String algorithm)
-            throws CertificateException
-    {
+            throws CertificateException {
         MessageDigest digest;
         try {
             digest = MessageDigest.getInstance(algorithm);
-        } catch (NoSuchAlgorithmException e) {
+        }
+        catch (NoSuchAlgorithmException e) {
             throw new CertificateException(e);
         }
 
@@ -359,10 +359,10 @@ public class X509CertificateView extends Dialog
 
     /**
      * @param rdnNames attribute strings with "," as seperator
+     *
      * @return Map of keys and values for each attribute
      */
-    private static Map<String, String> splitRdn(String rdnNames)
-    {
+    private static Map<String, String> splitRdn(String rdnNames) {
         Map<String, String> rdn_pairs = new LinkedHashMap<>();
         String[] pairs = rdnNames.split(",");
 

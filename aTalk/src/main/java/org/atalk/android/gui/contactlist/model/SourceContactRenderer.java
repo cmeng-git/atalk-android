@@ -47,14 +47,12 @@ public class SourceContactRenderer implements UIContactRenderer {
     }
 
     @Override
-    public Drawable getAvatarImage(Object contactImpl) {
-        SourceContact contact = (SourceContact) contactImpl;
-
-        return MetaContactRenderer.getCachedAvatarFromBytes(contact.getImage());
+    public byte[] getAvatarImage(Object contactImpl) {
+        return ((SourceContact) contactImpl).getImage();
     }
 
     @Override
-    public Drawable getStatusImage(Object contactImpl) {
+    public Drawable getStatusIcon(Object contactImpl) {
         return null;
     }
 

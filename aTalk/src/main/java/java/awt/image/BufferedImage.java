@@ -3,8 +3,7 @@ package java.awt.image;
 import java.awt.Image;
 import java.util.Hashtable;
 
-public class BufferedImage extends Image
-{
+public class BufferedImage extends Image {
     /**
      * Image type is not recognized so it must be a customized
      * image.  This type is only used as a return value for the getType()
@@ -203,37 +202,30 @@ public class BufferedImage extends Image
     Hashtable properties;
     boolean isAlphaPremultiplied;
 
-    public BufferedImage(int width, int height, int imageType)
-    {
+    public BufferedImage(int width, int height, int imageType) {
     }
 
-    public WritableRaster getRaster()
-    {
+    public WritableRaster getRaster() {
         return null;
     }
 
-    public int getWidth(ImageObserver observer)
-    {
+    public int getWidth(ImageObserver observer) {
         return 0;
     }
 
-    public int getHeight(ImageObserver observer)
-    {
+    public int getHeight(ImageObserver observer) {
         return 0;
     }
 
-    public int getWidth()
-    {
+    public int getWidth() {
         return 0;
     }
 
-    public int getHeight()
-    {
+    public int getHeight() {
         return 0;
     }
 
-    public int getType()
-    {
+    public int getType() {
         return 0;
     }
 }

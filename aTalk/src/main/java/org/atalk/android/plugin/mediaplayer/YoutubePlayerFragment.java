@@ -1,6 +1,5 @@
 package org.atalk.android.plugin.mediaplayer;
 
-import android.content.Context;
 import android.content.Intent;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
@@ -13,13 +12,13 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
-import androidx.fragment.app.FragmentActivity;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.PlayerConstants;
+import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.PlayerConstants.PlayerState;
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.YouTubePlayer;
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.listeners.AbstractYouTubePlayerListener;
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.listeners.YouTubePlayerFullScreenListener;
@@ -34,19 +33,21 @@ import org.atalk.android.R;
 import org.atalk.android.gui.chat.ChatActivity;
 import org.atalk.service.configuration.ConfigurationService;
 import org.atalk.util.FullScreenHelper;
+
 import org.jetbrains.annotations.NotNull;
 
 import timber.log.Timber;
 
 public class YoutubePlayerFragment extends BaseFragment {
-    // regression to check for valid youtube link
+    // regression to check for valid YouTube link
     public static final String URL_YOUTUBE = "http[s]*://[w.]*youtu[.]*be.*";
 
     private YouTubePlayerView youTubePlayerView;
     private FullScreenHelper fullScreenHelper;
+    private PlayerState mPlayState = PlayerState.UNKNOWN;
 
     private String mediaUrl = null;
-    // Array may contain the youtube url links or just videoId's
+    // Array may contain the YouTube url links or just videoId's
     private static List<String> mediaUrls = new ArrayList<>();
 
     static {
@@ -57,17 +58,17 @@ public class YoutubePlayerFragment extends BaseFragment {
     }
 
     private String mVideoId = null;
-    // Array contains only the youtube videoId's
+    // Array contains only the YouTube videoId's
     private static final List<String> mVideoIds = new ArrayList<>();
 
-    // Youtube playlist ids for testing; set usePlayList to true
+    // YouTube playlist ids for testing; set usePlayList to true
     private final boolean usePlayList = false;
     // Playlist array with different format; for testing only. old playlist may not start with PL
     private static final String[] playLists = {"RDMQTvg5EUgWU", "PLUh4W61bt_K5jmi1qbVACvLAPkudEmLKO"};
 
-    // Standard youtube Vid length is 11.
+    // Standard YouTube Vid length is 11.
     private static final int VID_LENGTH = 11;
-    // Youtube playlist id start with PL...
+    // YouTube playlist id start with PL...
     private static final String PL = "PL";
     private static final String SEPARATOR = ",";
 
@@ -86,7 +87,7 @@ public class YoutubePlayerFragment extends BaseFragment {
     }
 
     /**
-     * Create a new instance of MediaExoPlayerFragment, providing "bundle" as an argument.
+     * Create a new instance of YoutubePlayerFragment, providing "bundle" as an argument.
      */
     public static YoutubePlayerFragment getInstance(Bundle args) {
         YoutubePlayerFragment youtubePlayer = new YoutubePlayerFragment();
@@ -120,7 +121,7 @@ public class YoutubePlayerFragment extends BaseFragment {
     }
 
     private void initYouTubePlayerView() {
-        // hymnchtv crashes when enabled
+        // app crashes when enabled
         // initPlayerMenu();
 
         // The player will automatically release itself when the fragment is destroyed.
@@ -161,7 +162,7 @@ public class YoutubePlayerFragment extends BaseFragment {
                 // Error message will be shown in player view by API
                 Timber.w("Youtube url: %s, playback failed: %s", mediaUrl, error);
 
-                // Try to load as playlist if onError
+                // Try to load as playlist if onEndOrError
                 if (onErrorOnce && error.equals(PlayerConstants.PlayerError.VIDEO_CONTENT_RESTRICTION_OR_UNAVAILABLE)) {
                     onErrorOnce = false;
                     startPlaylist(youTubePlayer, mVideoId);
@@ -182,13 +183,19 @@ public class YoutubePlayerFragment extends BaseFragment {
                 mSpeed = Float.parseFloat(rate);
                 Toast.makeText(mContext, mContext.getString(R.string.playback_rate, rate), Toast.LENGTH_SHORT).show();
             }
+
+            @Override
+            public void onStateChange(@NonNull YouTubePlayer youTubePlayer, @NonNull PlayerState state) {
+                // Timber.w("YouTube state change: %s (%s)", state, mediaUrl);
+                mPlayState = state;
+            }
         });
     }
 
     /**
      * Enable the Previous & Next button and start playlist playback
      *
-     * @param youTubePlayer instance of youtube player
+     * @param youTubePlayer instance of YouTube player
      * @param videoId video PL id or ids for playback
      */
     private void startPlaylist(YouTubePlayer youTubePlayer, String videoId) {
@@ -210,7 +217,7 @@ public class YoutubePlayerFragment extends BaseFragment {
     }
 
     /**
-     * Extract the youtube videoId from the following string formats:
+     * Extract the YouTube videoId from the following string formats:
      * The 'vCKCkc8llaM' is the video ID (11 char), which is the unique identifier for the video.
      * Take note that on youtube.com, the video ID is provided as a query parameter, and on youtu.be, it’s just provided as the path of the URL.
      * a. <a href="https://youtu.be/vCKCkc8llaM">...</a>
@@ -223,7 +230,7 @@ public class YoutubePlayerFragment extends BaseFragment {
      *
      * @param url Any of the above url strings
      *
-     * @return the youtube videoId (or playlist)
+     * @return the YouTube videoId (or playlist)
      */
     private String getVideoId(String url) {
         String mVideoId = url.substring(mediaUrl.lastIndexOf('/') + 1);
@@ -234,7 +241,7 @@ public class YoutubePlayerFragment extends BaseFragment {
         String[] videoIds = mVideoId.split("[&|?]");
         if (videoIds.length > 1) {
             mVideoId = videoIds[0]; // first will be video Id
-            for (String videoId: videoIds) {
+            for (String videoId : videoIds) {
                 // Extra playlist if specified.
                 if (videoId.startsWith("list=")) {
                     mVideoId = videoId.substring(5);
@@ -242,7 +249,7 @@ public class YoutubePlayerFragment extends BaseFragment {
                 }
             }
         }
-        Timber.i("Youtube video Id = %s (%s)", mVideoId, url);
+        Timber.i("YouTube video Id = %s (%s)", mVideoId, url);
         return mVideoId;
     }
 
@@ -281,7 +288,7 @@ public class YoutubePlayerFragment extends BaseFragment {
                     youTubePlayer.setPlaybackRate(rate);
                 });
 
-        // End youtube player and hide UI
+        // End YouTube player and hide UI
         youTubePlayerView.getPlayerUiController().setHideScreenAction(hideScreenActionIcon,
                 view -> {
                     ((ChatActivity) mContext).releasePlayer();
@@ -335,7 +342,7 @@ public class YoutubePlayerFragment extends BaseFragment {
      * @param videoUrl videoUrl not playable by ExoPlayer
      */
     private void playVideoUrlExt(String videoUrl) {
-        // remove the youtube player fragment
+        // remove the YouTube player fragment
         mFragmentActivity.getSupportFragmentManager().beginTransaction().remove(this).commit();
 
         Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(videoUrl));
@@ -344,7 +351,7 @@ public class YoutubePlayerFragment extends BaseFragment {
     }
 
     /**
-     * Manually release the youtube player when user pressing backKey
+     * Manually release the YouTube player when user pressing backKey
      */
     public void release() {
         // Audio media player speed is (0.5 > mSpeed < 1.5)
@@ -360,5 +367,9 @@ public class YoutubePlayerFragment extends BaseFragment {
 
     public boolean isPlayerVisible() {
         return youTubePlayerView.getVisibility() == View.VISIBLE;
+    }
+
+    public boolean isPlayerPlaying() {
+        return mPlayState == PlayerState.PLAYING;
     }
 }

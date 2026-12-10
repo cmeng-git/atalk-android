@@ -11,7 +11,6 @@ import org.atalk.service.audionotifier.AudioNotifierService;
 import org.atalk.service.configuration.ConfigurationService;
 import org.atalk.service.fileaccess.FileAccessService;
 import org.atalk.service.neomedia.MediaService;
-import org.atalk.service.resources.ResourceManagementService;
 
 import org.osgi.framework.BundleContext;
 
@@ -102,20 +101,6 @@ public abstract class LibJitsi {
     }
 
     /**
-     * Gets the <code>ResourceManagementService</code> instance. If no existing
-     * <code>ResourceManagementService</code> instance is known to the library,
-     * tries to initialize a new one. (Such a try to initialize a new instance
-     * is performed just once while the library is initialized.)
-     *
-     * @return the <code>ResourceManagementService</code> instance known to the
-     * library or <code>null</code> if no <code>ResourceManagementService</code>
-     * instance is known to the library.
-     */
-    public static ResourceManagementService getResourceManagementService() {
-        return invokeGetServiceOnImpl(ResourceManagementService.class);
-    }
-
-    /**
      * Invokes {@link #getService(Class)} on {@link #impl}.
      *
      * @param serviceClass the class of the service to be retrieved.
@@ -127,7 +112,7 @@ public abstract class LibJitsi {
     private static <T> T invokeGetServiceOnImpl(Class<T> serviceClass) {
         LibJitsi impl = LibJitsi.impl;
         if (impl == null)
-            throw new IllegalStateException("impl");
+            throw new IllegalStateException("LibJitsi.impl");
         else
             return impl.getService(serviceClass);
     }

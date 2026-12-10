@@ -30,7 +30,6 @@
     <string name="account_delete_on_server_unregistered">Удалить учётную запись на сервере не удалось, пользователь не зарегистрирован!</string>
     <string name="account_delete_on_server_failed">Удалить учётную запись на сервере не удалось:\n%1$s</string>
     <string name="account_delete_on_server_successful">Удаление учётной записи на сервере успешно:\n%1$s</string>
-    <string name="account_show_password">Показать пароль</string>
     <string name="account_server_override">Отменить настройку сервера</string>
     <string name="account_ibr_on_server">Зарегистрировать новую учётную запись на сервере</string>
     <string name="account_server_ip">IP-адрес сервера для подключения</string>
@@ -45,28 +44,23 @@
     <string name="captcha_ibr_retry">Нажмите «ОК», чтобы повторить попытку, или «Отмена», чтобы завершить</string>
 
     <string name="captcha_challenge">Captcha вызов</string>
-    <string name="captcha_protected">Чат-комната защищена проверочной капчей</string>
     <string name="captcha_text_empty">Текст капчи не может быть пустым</string>
     <string name="captcha_verification_valid">Проверка CAPTCHA действительна</string>
     <string name="captcha_verification_failed">Не удалось выполнить проверку CAPTCHA</string>
     <string name="captcha_wait_timeout">%1$s тайм-аут вызова капчи чат-комнаты;\nпожалуйста, присоединитесь к чат-комнате и попробуйте снова.</string>
 
     <string name="choose_network">Выберите сеть</string>
-    <string name="encrypt_tooltip">Шифровать чат</string>
-    <string name="encrypt_choices">Способы шифрования</string>
+        <string name="encrypt_choices">Способы шифрования</string>
     <string name="encrypt_unencrypted">Незашифрованно</string>
-    <string name="network">Сеть</string>
-    <string name="notification_setting">Настройки уведомлений…</string>
+        <string name="notification_setting">Настройки уведомлений…</string>
     <string name="open_file_no_application">Не найдено приложения для открытия файла</string>
     <string name="password">Пароль</string>
     <string name="password_change_on_server_failed">Смена пароля на сервере не удалась:\n%1$s</string>
     <string name="password_change_on_server_successful">Смена пароля на сервере прошла успешно!</string>
     <string name="password_">Пароль:</string>
-    <string name="send_process_signal">Отправить сигнал процесса</string>
-    <string name="call_info">Информация о вызове</string>
+        <string name="call_info">Информация о вызове</string>
     <string name="call_info_zrtp">"Вызов информации ZRTP</string>
-    <string name="osgi_framework_stop">Остановить OSGi Framework</string>
-    <string name="save_password">Сохранить пароль</string>
+        <string name="save_password">Сохранить пароль</string>
     <string name="system_settings">Настройки…</string>
     <string name="username_hint">username@example.com</string>
     <string name="username_">Имя пользователя:</string>
@@ -86,7 +80,6 @@
     <string name="attach_video">Видео</string>
     <string name="attach_record_video">Записать видео</string>
     <string name="attach_file">Поделиться файлом</string>
-    <string name="copy">Копировать</string>
     <string name="delete">Удалить</string>
     <string name="edit">Изменить</string>
     <string name="forward">Далее…</string>
@@ -101,7 +94,6 @@
     <string name="retract_remote">Это сообщение было удалено.</string>
     <string name="select_all">Выбрать все</string>
     <string name="subject">Тема</string>
-    <string name="settings">Настройки</string>
 
     <!-- Block Command -->
     <string name="contact_block_text">Хотите заблокировать «%1$s» от отправки вам сообщений?</string>
@@ -124,8 +116,7 @@
     <string name="add">Добавить</string>
     <string name="add_contact">Добавить контакт</string>
     <string name="add_contact_to_list">Добавить %1$s в список контактов</string>
-    <string name="add_contact_to">Добавить контакт в</string>
-    <string name="add_contact_failed">Не удалось добавить контакт с id: %1$s</string>
+        <string name="add_contact_failed">Не удалось добавить контакт с id: %1$s</string>
     <string name="add_contact_error">Добавить ошибку контакта</string>
     <string name="add_contact_error_exist">Контакт %1$s уже существует в вашем списке контактов.</string>
     <string name="add_contact_error_network">Сервер не ответил на наш запрос, добавив контакт с jid: %1$s.</string>
@@ -136,20 +127,17 @@
     <string name="add_group_error_network">Не удалось добавить группу с именем: %1$s. Проблема возникла из-за сбоя сети. Проверьте сетевое подключение и повторите попытку.</string>
     <string name="add_group_failed">Не удалось добавить группу с именем: %1$s.</string>
     <string name="add_group_error_empty_name">Имя группы не должно быть пустым.</string>
-    <string name="add_group_create">Создать группу</string>
-    <string name="add_group_name">Введите имя группы</string>
+        <string name="add_group_name">Введите имя группы</string>
     <string name="answer">Ответ…</string>
     <string name="apply">Применить</string>
     <string name="apply_changes">Применение изменений учётной записи (~60с) …</string>
     <string name="at">в</string>
     <string name="authentication_failed">Ошибка аутентификации для %1$s. Введённый пароль недействителен.</string>
-    <string name="authentication_requested">Запрошенная аутентификация</string>
-    <string name="authentication_requested_by_server">Сервер %1$s запросил вашу аутентификацию.</string>
+        <string name="authentication_requested_by_server">Сервер %1$s запросил вашу аутентификацию.</string>
     <string name="authentication_title">%1$s аутентификация</string>
     <string name="authorize">Авторизовать</string>
     <string name="authorization_accepted">контакт принял ваш запрос авторизации.</string>
     <string name="authorization_rejected">контакт отклонил ваш запрос авторизации.</string>
-    <string name="authorization_requested">Запрошенная авторизация</string>
     <string name="authorization_request_info">Контакт %1$s запрашивает ваше разрешение.</string>
     <string name="authorization_request">Запрос авторизации</string>
     <string name="avatar_size_hint">Значок рекомендуется: 64 * 64 (96 * 96 пикселей квадратный максимум)</string>
@@ -180,11 +168,7 @@
     <string name="call_no_audio_device">Нет настроенного аудиоустройства.</string>
     <string name="call_no_audio_codec">Отсутствует аудиокодек.</string>
     <string name="call_no_device_codec_H">Устройство или кодек неправильно настроены в \'Настройки…\': %1$s</string>
-    <string name="call_no_device_codec_Q">Вы хотите продолжить вызов?</string>
     <string name="call_no_matching_format">Не найдено подходящих форматов медиа против предложения %1$s для приёма вызова. Проверьте настройки устройства и кодека в «Настройки…».</string>
-    <string name="call_outgoing">Исходящий вызов</string>
-    <string name="call_outgoing_with">Выполнение вызова с помощью %1$s…</string>
-    <string name="call_via_">Вызов через: %1$s</string>
     <string name="call_video">Видеозвонок</string>
     <string name="call_with">Вызов с:</string>
 
@@ -202,52 +186,29 @@
 
     <!-- ExoPlayer -->
     <string name="playback_error">Не удаётся найти медиа для воспроизведения</string>
-    <string name="playback_buffering">Буферизация…</string>
     <string name="playback_completed">Конец воспроизведения мультимедиа</string>
     <string name="playback_rate">Скорость воспроизведения: %1$s</string>
 
     <!-- Conference Chat -->
-    <string name="auto_join">Автоприсоединение</string>
-    <string name="change_nickname">Изменить псевдоним</string>
-    <string name="change_nickname_">Изменить псевдоним…</string>
-    <string name="change_nickname_error_conflict">Ник уже существует</string>
     <string name="change_nickname_error">Ошибка изменения псевдонима для %1$s: %2$s</string>
-    <string name="change_nickname_label">В поле ниже вы можете ввести новый псевдоним.</string>
     <string name="change_nickname_null">Псевдоним Имя поля не может быть пустым</string>
     <string name="chatroom_change_info">Изменить информацию комнаты чата</string>
-    <string name="chatroom_change_subject">В поле ниже вы можете ввести новый предмет для этой комнаты.</string>
-    <string name="change_video_remote_quality">Изменить качество отдалённого видео</string>
-    <string name="chatroom_conference_item">Чат-комната пользователя %1$s</string>
-    <string name="chatroom_conference">Конференции</string>
     <string name="chatroom">Чат</string>
     <string name="chatroom_already_joined">Вы уже вошли в чат-комнату %1$s.</string>
     <string name="chatroom_configuration">Настройка чат-комнаты</string>
-    <string name="chatroom_configuration_failed">Не удалось получить конфигурационную форму чат-комнаты %1$s.</string>
-    <string name="chatroom_configuration_forbidden">Не удалось получить форму конфигурации комнаты чата %1$s. Только владельцы чата могут видеть и изменять конфигурационную форму.</string>
-    <string name="chatroom_configuration_members_edit_description">Список справа содержит пользователей, которые имеют роль участника в этом чате. Когда в чате есть «Только члены», это будут пользователи, которым разрешено присоединиться.</string>
-    <string name="chatroom_configuration_members_edit_title">Редактировать список участников</string>
-    <string name="chatroom_configuration_submit_failed">Произошла ошибка при попытке отправить конфигурационную форму для комнаты чата %1$s.</string>
-    <string name="chatroom_remove_tooltip">Удаляет выбранную комнату из списка сохранённых комнат</string>
-    <string name="chatroom_save_tooltip">Сохраняет чат для будущего использования</string>
     <string name="chatroom_send_message_forbidden">Передача сообщений запрещена (голос отменен)</string>
     <string name="chatroom_user_joined">присоединился к %1$s</string>
     <string name="chatroom_user_kicked">был удалён из %1$s</string>
     <string name="chatroom_user_left">оставил %1$s</string>
     <string name="chatroom_user_quit">вышел %1$s</string>
-    <string name="chatroom_name">Псевдоним в чате</string>
-    <string name="chatroom_name_info">В поле ниже введите имя комнаты для чата, которую вы хотите создать.</string>
     <string name="chatroom_not_exist">Комната %1$s не найдена на сервере %2$s. Проверьте правильность введённого имени.</string>
     <string name="chatroom_not_connected">Вам нужно быть в сети, чтобы присоединиться к чат-комнате %1$s.</string>
     <string name="chatroom_leave_not_connected">Вам нужно быть в сети, чтобы выйти из чат-комнаты.</string>
     <string name="chatroom_not_joined">Вам нужно войти в комнату чата, чтобы выполнить дальнейшие операции с ним.</string>
-    <string name="chatroom_options">Параметры чата</string>
     <string name="chatroom_required_password">Чат чата %1$s запросил пароль.</string>
     <string name="chatroom_status_disable">Отключить статус чат-комнтаты</string>
     <string name="chatroom_status_enable">Включить статус комнаты</string>
     <string name="chatroom_subject_changed">Тема номера изменилась: \'%1$s\' =&gt; \'%2$s\'</string>
-    <string name="chatroom_nickname_changed">%1$s теперь известен как %2$s</string>
-    <string name="clear_custom_messages">Очистить пользовательские сообщения</string>
-    <string name="close">Закрыть</string>
     <string name="close_all_active_chats">Закрыть все активные чаты</string>
     <string name="close_current_chat">Закрыть текущий сеанс чата</string>
     <string name="connected">Подключено</string>
@@ -267,25 +228,19 @@
     <string name="contact_rename">Связаться с новым именем:</string>
     <string name="contact_rename_tooltip">Введите новый контакт Имя</string>
     <string name="contact_rename_title">Изменить имя контакта</string>
-    <string name="contacts">Контакты</string>
     <string name="contact_offline_hide">Скрыть отключённых</string>
     <string name="contact_offline_show">Показать отключённые контакты</string>
-    <string name="copy_message_text">Копировать текст сообщения</string>
 
     <string name="create">Создать</string>
     <string name="create_call_failed">Не удалось создать вызов.</string>
-    <string name="create_conference_call">Сделать звонок…</string>
-    <string name="create_conference_chat">Создать чат-конференцию…</string>
     <string name="create_group">Создать группу…</string>
     <string name="create_group_name_invalid">Неверное название группы: %1$s</string>
     <string name="create_group_name">В поле ниже введите имя группы, которую вы хотите создать.</string>
-    <string name="create_group_first_wizard">Ваш список контактов не содержит групп. Сначала создайте группу (Файл/Создать группу).</string>
 
     <!-- About Dialog -->
     <string name="aboutDialog_help"><a href="https://cmeng-git.github.io/atalk">Справка в интернете</a></string>
     <string name="About">О приложении</string>
     <string name="version_">Версия %1$s</string>
-    <string name="help">Справка</string>
     <string name="check_new_version">Проверить обновление</string>
     <string name="show_history_log">Примечания к выпускам</string>
     <string name="online_help">Справка в интернете</string>
@@ -293,17 +248,12 @@
     <!-- HTTP Authorization Request Dialog -->
     <string name="http_authorization_request">HTTP-запрос авторизации</string>
     <string name="http_authorization_request_instruction">HTTP (%1$s) Авторизация для %2$s\nКод проверки: %3$s\nПринимаете ли вы этот запрос для учётной записи:\n%4$s?\n\nПроверьте, соответствует ли данный идентификатор сайту, если он доступен</string>
-    <string name="app_authors_fmt">Авторы: %1$s</string>
     <string name="app_libraries">aTalk использует следующие сторонние библиотеки: %1$s</string>
-    <string name="app_revision_fmt">Информация о пересмотре: %1$s</string>
-    <string name="app_xep">aTalk поддерживает следующие XEP: %1$s</string>
     <string name="atalk_doap">aTalk бесперебойно работает практически со всеми доступными в сети XMPP-серверами, ограничиваясь лишь поддерживаемыми функциями серверов. См. &lt;a href="https://xmpp.org/doap/atalk.doap">atalk.doap&lt;/a> для списка поддерживаемых XEP-стандартов для XMPP-клиентов.</string>
     <string name="powered_by">Работает на atalk.org</string>
 
     <!-- PTT Chat -->
-    <string name="chat_audio_buddy_offline">Звонок отключённому контакту невозможен.</string>
     <string name="chat_audio_cancel">&lt;сдвинуть влево\nчтобы отменить</string>
-    <string name="chat_audio_start_record">Начать запись</string>
 
     <!-- GPS Location -->
     <string name="latitude">Широта:</string>
@@ -321,12 +271,7 @@
     <string name="follow_me_stop">Прекрати следовать за мной (%1$dm) @%2$dS</string>
 
     <!-- Google Map -->
-    <string name="google_map">GoogleMap</string>
-    <string name="legal_info">Юридическая информация</string>
-    <string name="play_service_not_installed">Службы Google Play не установлены на этом устройстве.</string>
-    <string name="split_street_view_panorama_and_map_description">Демонстрирует, как показать панораму и карту уличного просмотра.</string>
     <string name="split_street_view_panorama_and_map_label">Панорама и карта улицы</string>
-    <string name="map">Карта</string>
 
     <!-- Location Permissions -->
     <string name="permission_location_rationale">Доступ к службе определения местоположения необходим для использования функции «мое местоположение», которая показывает ваше текущее местоположение на карте.</string>
@@ -346,7 +291,6 @@
     <string name="refresh_store_roster">XEP-0237: Реестр</string>
     <string name="refresh_store_omemo">XEP-0384: Шифрование OMEMO</string>
 
-    <string name="unregistered_message">Не удалось подключиться к учётной записи:\nИмя пользователя: %1$s\nНазвание сервера: %2$s\nУчётная запись отключена.</string>
     <string name="video_format_not_supported">Не удалось установить предварительный просмотр камеры устройства на: %1$s; Исключение: %2$s.</string>
     <string name="disconnected">Отключено</string>
     <string name="disconnecting_">Отключение %1$s</string>
@@ -382,33 +326,21 @@
 
     <string name="purge">Стереть</string>
     <string name="estimated_time_">Предполагаемое время: %1$s</string>
-    <string name="file">Файл</string>
     <string name="file_delivery_error">Не удалось отправить выбранный файл. %1$s</string>
     <string name="file_does_not_exist">Указанный файл не найден. Он был удалён или перемещён</string>
-    <string name="file_open_failed">Не удалось открыть файл. Он может быть удалён или перемещён</string>
     <string name="file_open_no_application">Мы не смогли найти приложение, связанное с этим типом файла</string>
     <string name="file_open_no_permission">У вас недостаточно прав для открытия этого файла. Проверьте разрешения на чтение и повторите попытку</string>
-    <string name="file_open_not_supported">Операция открытого файла не поддерживается текущей платформой вашего устройства</string>
     <string name="file_send_client_error">Ошибка отдалённого клиента при отправке файла: %1$s</string>
     <string name="file_send_failed">Не удалось отправить файл: %1$s</string>
-    <string name="file_send_not_allow">Нельзя отправить файл во время звонка!</string>
     <string name="file_attachment">Отправить вложение</string>
     <string name="file_size_too_big">Размер файла превышает максимально допустимый для этого протокола: %1$s</string>
     <string name="file_transfer_active">Прерывание передачи файлов прерывается. Отслеживание состояния @ %1$s потеряно!</string>
     <string name="file_transfer_not_secure">XEP-0096: Протокол передачи файлов напрямую (SI) не поддерживает отправку зашифрованных файлов!</string>
     <string name="file_transfer_not_supported">Контактный клиент (%1$s) или сервер не поддерживает передачу файлов или требуемые протоколы</string>
 
-    <string name="finish">Закончить</string>
-    <string name="folder_not_exist">Не удалось найти папку, содержащую этот файл. Он был удалён или перемещён</string>
-    <string name="folder_open_failed">Не удалось открыть папку</string>
-    <string name="folder_open_no_permission">У вас недостаточно прав для открытия этой папки. Проверьте разрешения на чтение и повторите попытку</string>
-    <string name="folder_open_no_application">Мы не смогли найти приложение для открытия этой папки</string>
     <string name="group_chat">Групповой чат</string>
-    <string name="hide">Скрыть</string>
     <string name="history">История</string>
     <string name="history_contact">История - %1$s</string>
-    <string name="history_off_for_contact">Отключить историю для этого контакта</string>
-    <string name="history_off_all">Отключить историю для всех чатов и контактов</string>
     <string name="history_erase_for_contact">Стереть историю общения</string>
     <string name="history_erase_all">Удалить все истории чатов контактов</string>
     <string name="history_purge_for_contact_warning">Вы уверены, что хотите удалить все выбранные сообщения для %1$s?</string>
@@ -416,7 +348,6 @@
     <string name="history_purge_count">Количество затронутых исторических записей: %1$s</string>
     <string name="history_purge_error">Ошибка удаления локально сохранённых сообщений для %1$s.</string>
     <string name="history_purge_media">Удалить медиа с моего телефона</string>
-    <string name="history_offline_warning">Закройте и откройте этот сеанс чата, чтобы сохранять сообщения MAM когда не в сети а затем и когда в сети</string>
 
     <string name="chatroom_alternate_venue">Альтернативное место:</string>
     <string name="chatroom_alternate_address">Вы можете продолжить разговор в следующем чате: %1$s</string>
@@ -428,7 +359,6 @@
     <string name="chatroom_occupant">Участники чат-комнаты</string>
     <string name="chatroom_history_erase_per">Стереть историю этого разговора</string>
     <string name="chatroom_history_erase_all">Стереть всю историю чатов</string>
-    <string name="chatroom_history_off_per">Отключить историю для этой чат-комнаты</string>
     <string name="chatroom_info">Информация о чат-комнате</string>
     <string name="chatroom_info_name">Название</string>
     <string name="chatroom_info_subject">Тема</string>
@@ -445,10 +375,8 @@
     <string name="chatroom_info_language">Язык</string>
     <string name="chatroom_info_ldap_group">Группа LDAP</string>
 
-    <string name="chatroom_create">Создать чат-комнату…</string>
     <string name="chatroom_create_error">Не удалось создать чат-комнату с:\n%1$s</string>
     <string name="chatroom_create_join">Создать / Вступить в чат</string>
-    <string name="chatroom_create_wizard">Создать мастер чата</string>
 
     <string name="chatroom_destroy">Удалить эту чат-комнату</string>
     <string name="chatroom_destroy_exception">Произошла ошибка при уничтожении комнаты чата:\n%1$s</string>
@@ -464,10 +392,7 @@
     <string name="chatroom_join_password">Комната чата запрашивает пароль.</string>
     <string name="chatroom_join_failed_registration">Требуется регистрация в чате.</string>
     <string name="chatroom_join_failed">Не удалось присоединиться к комнате с псевдонимом: %1$s\n%2$s.</string>
-    <string name="chatroom_join_title">Вступить в чат</string>
     <string name="chatroom_join_name">Введите имя комнаты для чата, к которой вы хотели бы присоединиться.</string>
-    <string name="chatroom_join_subject_null">Пожалуйста, введите название чата, к которому вы хотите присоединиться</string>
-    <string name="chatroom_join_wizard">Вступить в мастер чата</string>
 
     <string name="cr_member_start_conversation">Начать разговор</string>
     <string name="cr_member_grant_owner_privilege">Предоставить права владельца</string>
@@ -479,10 +404,7 @@
     <string name="invitation_received_message">%1$s приглашает вас войти в чат-комнату %2$s. Вы можете принять, отклонить или проигнорировать это приглашение.</string>
     <string name="invitation_rejected">%1$s отклонил ваше приглашение присоединиться к чату. Причина: %2$s.</string>
     <string name="invite">Пригласить</string>
-    <string name="invite_contact_message">Выберите имена контактов, которые вы хотите добавить в этот разговор, и нажмите «Пригласить».</string>
-    <string name="invite_contact_to_call">Приглашать контакты для вызова</string>
     <string name="invite_contact_to_chat">Приглашение контактов в чат</string>
-    <string name="invite_contact_to_videoBridge">Пригласить контакты (видеомост)</string>
     <string name="invite_group_chat">Приглашение в групповой чат</string>
     <string name="invite_reason">Текст приглашения:</string>
     <string name="invite_reject_reason">Причина (при отклонении):</string>
@@ -491,33 +413,13 @@
     <string name="info">Информация</string>
 
     <string name="address">Адрес</string>
-    <string name="city">Город</string>
-    <string name="country">Страна</string>
-    <string name="email">Email</string>
-    <string name="emails">Письма</string>
-    <string name="fax">Факс</string>
     <string name="home">Главная</string>
-    <string name="home_page">Домашняя страница</string>
-    <string name="invalid_address">Недействительный адрес: %1$s</string>
+        <string name="invalid_address">Недействительный адрес: %1$s</string>
     <string name="join">Присоединиться</string>
-    <string name="join_as">Присоединиться как</string>
-    <string name="join_existing_video_conference">Присоединиться к существующей видеоконференции</string>
-    <string name="join_video">Присоединиться с видео</string>
-    <string name="job_title">Название работы</string>
 
     <string name="join_automatically">Автоматически присоединяться</string>
-    <string name="do_not_join_automatically">Не присоединяться автоматически</string>
-    <string name="kick">пинать</string>
-    <string name="kick_failed">Ошибка отказа</string>
-    <string name="kick_failed_general_error">Не удалось нажать %1$s. Произошла общая ошибка сервера.</string>
-    <string name="kick_failed_not_allowed">Не удалось нажать %1$s. Владельца и администратора комнаты нельзя было пинать.</string>
-    <string name="kick_failed_not_enough_permission">Не удалось нажать %1$s. У вас недостаточно прав для этого.</string>
-    <string name="last">Последняя</string>
-    <string name="last_message_correction">Коррекция последнего сообщения</string>
     <string name="lmc_not_supported">Получатель не поддерживает функцию исправления последнего сообщения.</string>
-    <string name="last_name">Фамилия</string>
     <string name="last_seen">сегодня:%1$s</string>
-    <string name="leave">Покинуть</string>
     <string name="leave_chat_room">Покинуть чат-комнату</string>
     <string name="locally_on_hold">Локально в режиме ожидания</string>
     <string name="login_credential">Учётные данные пользователя</string>
@@ -526,17 +428,10 @@
     <string name="mobile">Мобильный</string>
     <string name="move">Переместить</string>
     <string name="move_contact">Переместить контакт</string>
-    <string name="move_contact_error">Контакт не может быть перемещён</string>
-    <string name="move_contact_message">Выберите контакт или группу, в которую вы хотите переместить выбранный контакт.</string>
-    <string name="move_contact_failed">Контакт, который вы выбрали, совпадает с исходным.\nВыберите другой контакт!</string>
-    <string name="move_contact_prompt">Вы действительно хотите переместить %1$s в %2$s?</string>
     <string name="move_contact_to_group">Переместить в группу</string>
     <string name="nickname">Псевдоним</string>
-    <string name="chatroom_open_automatically">Откройте эту комнату автоматически, когда</string>
-    <string name="personal">Личное</string>
 
     <string name="message_delivery_error">Не удалось доставить сообщение.</string>
-    <string name="message_delivery_failed">Сообщение выше не может быть доставлено</string>
     <string name="message_delivery_internal_error">Произошла внутренняя ошибка. Скорее всего, Пожалуйста, сообщите об этом через журнал отладки.</string>
     <string name="message_delivery_not_supported">Используемый протокол не поддерживает сообщения отключённым контактам. Вы можете попытаться связаться с %1$s через другой протокол или подождать, пока он не появится в сети.</string>
     <string name="message_delivery_unknown_error">Неизвестная ошибка произошла при доставке вашего сообщения.</string>
@@ -545,32 +440,21 @@
     <string name="message_received">%1$s написал</string>
     <string name="message_delivery_not_registered">Вы должны сначала войти в систему, чтобы отправить сообщение.</string>
 
-    <string name="multiple_login">Одновременный вход с множества мест не разрешён. Следующая учётная запись: Имя пользователя: %1$s, сервер: %2$s отключена.</string>
     <string name="mutually_on_hole">Взаимное удержание</string>
     <string name="name">Имя</string>
     <string name="add_new_account">Добавить новую учётную запись</string>
     <string name="network_assert_error">Поставщик Jabber должен быть подписан, прежде чем сможет общаться.</string>
     <string name="no">Нет</string>
-    <string name="no_online_telephony_account">Для совершения звонка необходима хотя бы одна учётная запись сетевой-телефонии. Войдите в одну из своих учётных записей и повторите попытку.</string>
     <string name="not_authorized">Не разрешено</string>
     <string name="not_authorized_hint">Вы не авторизованы для доступа к серверу. Проверьте настройки учётной записи, пароль или включите регистрацию IB и повторите попытку:\n%1$s</string>
-    <string name="off">Выкл</string>
     <string name="offline">Не в сети</string>
     <string name="ok">OK</string>
-    <string name="on">Вкл</string>
     <string name="online">В сети</string>
-    <string name="open">Открыть</string>
     <string name="open_file_vai_image">Нажмите, чтобы открыть файл.</string>
-    <string name="folder">Папка</string>
-    <string name="other">Другое</string>
-    <string name="organization">Организация</string>
     <string name="play">Озвучить</string>
-    <string name="postal_code">Почтовый код</string>
     <string name="rename">Переименовать</string>
     <string name="registration_required">Ошибка при регистрации учётной записи на сервере:\n%1$s</string>
     <string name="save">Сохранить</string>
-    <string name="show_stack_trace">Показать подробности ошибки</string>
-    <string name="street">Улица</string>
     <string name="submit">Отправить</string>
     <string name="user_login">Пожалуйста, войдите</string>
     <string name="work">Работа</string>
@@ -593,7 +477,6 @@
     <string name="remove_account_prompt">Вы действительно хотите удалить учётную запись:\n%1$s?</string>
     <string name="remove_contact">Удалить контакт</string>
     <string name="remove_contact_prompt">Связаться с владельцем: %1$s.\n\nВы уверены, что хотите удалить контакт:\'%2$s\' из списка контактов?</string>
-    <string name="remove_contact_not_connected">Чтобы удалить этот контакт, необходимо подключиться. Войдите в систему и повторите попытку.</string>
     <string name="remove_group">Удалить группу</string>
     <string name="remove_group_prompt">Вы действительно хотите удалить группу: \'%1$s\' и все связанные с ней контакты из списка контактов?</string>
     <string name="remotely_on_hold">Отдалённо на удержании</string>
@@ -604,8 +487,6 @@
     <string name="request_authorization">Запрос авторизации</string>
     <string name="request_authorization_prompt">Связаться с владельцем: %1$s\n\nУдалить авторизацию от \'%2$s\', чтобы добавить его/ее в список контактов. Повторите запрос.</string>
     <string name="retry">Повторить</string>
-    <string name="search">Поиск</string>
-    <string name="search_contact">Поиск контакта</string>&gt;
     <string name="security">Безопасность</string>
     <string name="select_account_owner">Выбрать владельца учётной записи</string>
     <string name="assign_group">Группа:</string>
@@ -618,13 +499,8 @@
     <string name="send_log_title">Отчёт об ошибках aTalk по электронной почте</string>
     <string name="send_log_info">Приведённая ниже информация может помочь разработчику решить проблему:\n\n 1. Что было последним, что вы сделали, прежде чем возникла проблема?\n\n\n 2. В чем была проблема, которую вы видите, включая снимок экрана, если он доступен?\n\n\n 3. Можно или как воспроизвести проблему?</string>
 
-    <string name="send_message">Отправить сообщение</string>
     <string name="send_message_failed">Не удалось отправить сообщение: %1$s</string>
     <string name="send_message_not_supported">Объект, который вы выбрали, не поддерживает мгновенный обмен сообщениями чата: %1$s</string>
-    <string name="send_message_as_sms">Отправить как SMS</string>
-    <string name="send_message_private">Отправить личное сообщение</string>
-    <string name="send_via">Отправить через</string>
-    <string name="sent">отправлено</string>
     <string name="server_chatroom">Серверные чаты</string>
     <string name="shutting_down">выключение…</string>
     <string name="status">Статус</string>
@@ -643,11 +519,8 @@
 
     <!-- Sign in -->
     <string name="account_create_failed">Не удалось создать новую учётную запись из-за ошибки: %1$s</string>
-    <string name="create_account">Создать учётную запись</string>
     <string name="general_error">Общая ошибка</string>
     <string name="network_failure">Сбой сети</string>
-    <string name="select_avatar">Выберите новое изображение аватара</string>
-    <string name="set_status">Изменить статус</string>
     <string name="sign_in">Войти</string>
     <string name="sign_out">Выйти</string>
     <string name="server_info_not_complete">Заполните серверную часть своей учётной записи.</string>
@@ -718,10 +591,10 @@
     <string name="callinfo_ice_remote_reflexive_address">Удаленный рефлексивный IP/порт:</string>
     <string name="callinfo_ice_remote_relayed_address">Удаленный ретранслируемый IP/порт:</string>
     <string name="callinfo_ice_state">Состояние обработки ICE:</string>
-    <string name="callinfo_ice_state_completed">Завершено</string>
-    <string name="callinfo_ice_state_failed">Ошибка</string>
-    <string name="callinfo_ice_state_running">Проверки соединений</string>
-    <string name="callinfo_ice_state_waiting">Собирать кандидатов</string>
+    <string name="callinfo_ice_state_Completed">Завершено</string>
+    <string name="callinfo_ice_state_Failed">Ошибка</string>
+    <string name="callinfo_ice_state_Running">Проверки соединений</string>
+    <string name="callinfo_ice_state_Waiting">Собирать кандидатов</string>
     <string name="callinfo_ice_state_jitter_buffer_delay">Буфер дрожания:</string>
     <string name="callinfo_total_harvesting_time">Общее время уборки:</string>
 
@@ -741,13 +614,13 @@
     <string name="proceed">Продолжить</string>
     <string name="cert_info_issued_to"><b>Выдан для</b></string>
     <string name="cert_info_chain">Цепочка сертификатов:</string>
-    <string name="cert_info_cn">Общее имя:</string>
-    <string name="cert_info_O">Организация:</string>
     <string name="cert_info_C">Название страны:</string>
-    <string name="cert_info_ST">Название штата или провинции:</string>
+    <string name="cert_info_CN">Общее имя:</string>
     <string name="cert_info_L">Локальное имя:</string>
-    <string name="cert_info_issued_by"><b>Выдано от</b></string>
+    <string name="cert_info_O">Организация:</string>
     <string name="cert_info_OU">Организационное подразделение:</string>
+    <string name="cert_info_ST">Название штата или провинции:</string>
+    <string name="cert_info_issued_by"><b>Выдано от</b></string>
     <string name="cert_info_validity"><b>Достоверность</b></string>
     <string name="cert_info_issued_on">Выпущено в:</string>
     <string name="cert_info_expires_on">Срок действия:</string>
@@ -759,18 +632,14 @@
     <string name="cert_info_pubkey_info"><b>Информация публичного ключа</b></string>
     <string name="cert_info_algo">Алгоритм:</string>
     <string name="cert_info_pubkey">Публичный ключ:</string>
-    <string name="cert_info_key_bytes">%1$s bytes: %2$s</string>
     <string name="cert_info_key_bits">%1$s битов</string>
     <string name="cert_info_exponent">Экспонента:</string>
     <string name="cert_info_key_size">Размер ключа:</string>
     <string name="cert_info_signature">Подпись:</string>
-    <string name="service_gui_CONTINUE">Продолжить</string>
     <string name="certificate_show">Показать сертификат</string>
-    <string name="certificate_hide">Скрыть сертификат</string>
     <string name="unsaved_changes">У вас есть несохраненные изменения. Сохранить или отменить и выйти.</string>
     <string name="unsaved_changes_title">Несохраненные изменения</string>
     <string name="please_wait">Подождите…</string>
-    <string name="server_info_fetching">Извлечение объявленных функций/информации…</string>
 
     <!-- Security info -->
     <string name="security_audio_not_secure">Аудио не защищено</string>
@@ -804,8 +673,7 @@
     <string name="update_up_to_date">Ваша текущая установленная версия: (%1$s-%2$s) обновлена. Доступная новая версия: (%3$s-%4$s).</string>
     <string name="update_new_version_none">Нет новой версии</string>
     <string name="update_install_update">Установить обновления</string>
-    <string name="update_download_failed">Не удалось загрузить новое обновление!</string>
-    <string name="update_check_update">Проверить наличие обновлений</string>
+    <string name="update_download_failed">Не удалось загрузить новое обновление (%s)!</string>
     <string name="update_version_invalid">Загруженный apk не соответствует; действительный: %1$s (%2$s)</string>
     <string name="update_new_version_available">Доступна новая версия программного обеспечения (%1$s).</string>
 
@@ -814,33 +682,25 @@
     <string name="accountinfo_about_me_hint">Введите краткое описание себя в этом поле</string>
     <string name="accountinfo_age">Возраст:</string>
     <string name="accountinfo_birth_date">Дата рождения:</string>
-    <string name="accountinfo_change">Изменить</string>
     <string name="accountinfo_city">Город:</string>
     <string name="accountinfo_country">Страна:</string>
     <string name="accountinfo_discard_change">Пользователь отключается - Отброшены все изменения учётной записи.</string>
     <string name="accountinfo_display_name">Отображаемое имя:</string>
     <string name="accountinfo_email">Эл. почта:</string>
-    <string name="accountinfo_extended">Расширенные</string>
     <string name="accountinfo_first_name">Имя:</string>
     <string name="accountinfo_gender">Пол:</string>
-    <string name="accountinfo_global_icon">Использовать глобальный значок</string>
     <string name="accountinfo_job_title">Название задания:</string>
     <string name="accountinfo_last_name">Фамилия:</string>
-    <string name="accountinfo_local_icon">Используйте этот значок:</string>
     <string name="accountinfo_middle_name">Среднее имя:</string>
     <string name="accountinfo_mobile_phone">Мобильный телефон:</string>
     <string name="accountinfo_nickname">Псевдоним:</string>
     <string name="accountinfo_not_registered_message">Учётная запись не в сети, подключитесь для изменения её информации.</string>
-    <string name="accountinfo_not_supported">Информация об учётной записи недоступна.</string>
-    <string name="accountinfo_only_message">Только сообщения</string>
     <string name="accountinfo_organisation">Название организации:</string>
     <string name="accountinfo_phone">Телефон:</string>
     <string name="accountinfo_postcode">Почтовый индекс:</string>
     <string name="accountinfo_region">Регион:</string>
-    <string name="accountinfo_select_account">Выберите учётную запись:</string>
     <string name="accountinfo_street">Улица:</string>
     <string name="accountinfo_title">Информация об учётной записи</string>
-    <string name="accountinfo_user_picture">Пользовательские изображения</string>
     <string name="accountinfo_work_email">Рабочая почта:</string>
     <string name="accountinfo_work_phone">Рабочий телефон:</string>
 
@@ -875,34 +735,23 @@
     <string name="contactinfo_user_pictures">Пользовательские изображения</string>
     <string name="contactinfo_status_message">Сообщение о статусе</string>
 
-    <!-- Notification strings (do not change; getI18NString(NotificationSettings.NOTICE_PREFIX + eventType))-->
+    <!-- Notification strings -->
     <string name="notificationconfig_event_BusyCall">Занятый вызов</string>
-    <string name="notificationconfig_event_BusyCall_description">Описание занятого вызова</string>
     <string name="notificationconfig_event_CallSaved">Сохранённый вызов</string>
     <string name="notificationconfig_event_CallSecurityError">Ошибка безопасности вызовов</string>
-    <string name="notificationconfig_event_CallSecurityError_description">Описание ошибки безопасности вызова</string>
     <string name="notificationconfig_event_CallSecurityOn">Безопасность вызовов в</string>
-    <string name="notificationconfig_event_CallSecurityOn_description">Безопасность вызовов при описании</string>
     <string name="notificationconfig_event_Dialing">Набор номера</string>
-    <string name="notificationconfig_event_Dialing_description">Описание набора</string>
     <string name="notificationconfig_event_HangUp">Завершить звонок</string>
-    <string name="notificationconfig_event_HangUp_description">Развернуть описание</string>
     <string name="notificationconfig_event_IncomingCall">Входящий вызов</string>
-    <string name="notificationconfig_event_IncomingCall_description">Описание входящих вызовов.</string>
     <string name="notificationconfig_event_IncomingFile">Входящий файл</string>
     <string name="notificationconfig_event_IncomingInvitation">Входящее приглашение</string>
     <string name="notificationconfig_event_IncomingMessage">Входящее сообщение</string>
-    <string name="notificationconfig_event_IncomingMessage_description">Описание входящих сообщений</string>
     <string name="notificationconfig_event_LogFilesArchived">Файлы журнала Архивированные</string>
     <string name="notificationconfig_event_MissedCall">Пропущенный вызов</string>
     <string name="notificationconfig_event_NetworkNotifications">Сетевые уведомления</string>
-    <string name="notificationconfig_event_NetworkNotifications_description">Описание сетевого уведомления</string>
     <string name="notificationconfig_event_ProactiveNotification">Ввод уведомлений</string>
-    <string name="notificationconfig_event_ProactiveNotification_description">Проактивное описание уведомления о состоянии чата</string>
     <string name="notificationconfig_event_OutgoingCall">Исходящий вызов</string>
-    <string name="notificationconfig_event_OutgoingCall_description">Исходящее описание вызова</string>
     <string name="notificationconfig_event_SecurityMessage">Сообщение безопасности</string>
-    <string name="notificationconfig_event_SecurityMessage_description">Описание сообщения безопасности</string>
     <string name="notificationconfig_notification_sound">Звук на устройстве уведомлений</string>
     <string name="notificationconfig_playback_sound">Звук на устройстве воспроизведения</string>
     <string name="notificationconfig_popup_notification">Всплывающее уведомление</string>
@@ -921,9 +770,6 @@
     <string name="media_security_data_send_failed">&lt;html&gt;Не удалось отправить данные шифрования. Интернет-соединение для передачи данных или одноранговое соединение отключено. &lt;br/&gt;&lt;b&gt;Ваш вызов не является безопасным &lt;/b&gt;&lt;br/&gt;Код ошибки: %1$s &lt;/html&gt;</string>
     <string name="imedia_security_retry_rate_exceeded">&lt;html&gt;Слишком много попыток во время переговоров по безопасности. Это может означать, что у другой стороны проблемы с подключением к Интернету. &lt;br/&gt;&lt;b&gt;Ваш вызов не является безопасным &lt;/b&gt;&lt;br/&gt;Код ошибки: %1$s &lt;/html&gt;</string>
     <string name="media_security_internal_protocol_error"><html>Произошла ошибка внутреннего протокола. <br/><b>Ваш вызов не защищён </b><br/>Код ошибки: %1$s </html></string>
-    <string name="media_security_off">Поддержка шифрования вызовов</string>
-    <string name="media_security_on">Поддержка шифрования вызовов в</string>
-    <string name="media_security_severe_generic_message"><html>Была обнаружена серьёзная проблема безопасности. <br/><b>Ваш вызов не защищён </b><br/>Код ошибки: %1$s</html></string>
     <string name="media_security_warning_no_rs_match"><html>Недоступен сохранённый общий секрет. <br/><b>Рекомендуется проверка SAS </b></html></string>
     <string name="media_security_warning_no_expected_rs_match"><html>Отсутствует ожидаемый сохранённый общий секрет. <br/><b>Требуется проверка SAS </b><br/>Если коды SAS не совпадают, то зависание и повторите попытку </html></string>
     <string name="media_security_zrtp_generic_message"><html>Была обнаружена серьёзная проблема ZRTP. <br/><b>Ваш вызов не является безопасным </b><br/>Код ошибки : %1$s </html></string>
@@ -950,7 +796,6 @@
     <string name="omemo_send_error">Не удалось отправить сообщение. Пожалуйста, попробуйте ещё раз после того, как все ошибки были исправлены: %1$s</string>
     <string name="omemo_menu_unauthenticated">OMEMO НЕ аутентифицировано</string>
     <string name="omemo_menu_untrusted">OMEMO НЕ доверенный</string>
-    <string name="omemo_rebuild_session">Перестроить новую сессию для отсутствующего: %1$s</string>
     <string name="omemo_purge_inactive_device_error">Не удалось удалить неактивное устройство OMEMO для: %1$s.</string>
 
     <!-- Account proxy settings -->
@@ -965,13 +810,7 @@
     <string name="bosh_proxy_port">Порт прокси:</string>
 
     <!-- Provisioning Plugin-->
-    <string name="provisioning_auto">Автоматическое обнаружение URI инициализации</string>
-    <string name="provisioning_bonjour">Локальный Bonjour</string>
-    <string name="provisioning_clipboard_failed">Не удалось скопировать UUID в буфер обмена</string>
-    <string name="provisioning_copy_to_clipboard">Скопировать UUID в буфер обмена</string>
     <string name="provisioning_credentials">Последние сохраненные учётные данные</string>
-    <string name="provisioning_enable">Включить предоставление</string>
-    <string name="provisioning_exit_on_failed">Выход из приложения, если сбой обеспечения</string>
     <string name="provisioning_forget_password">Забыть пароль</string>
     <string name="provisioning_manual">Вручную укажите URI инициализации</string>
     <string name="provisioning_method">Метод предоставления</string>
@@ -980,40 +819,9 @@
     <string name="provisioning">Предоставление</string>
     <string name="provisioning_summary">Настроить параметры настройки</string>
     <string name="provisioning_remove_credentials_message">Вы действительно хотите удалить пароль для обеспечения безопасности?</string>
-    <string name="provisioning_restart_alert">Обратите внимание, что ваши изменения вступят в силу при следующем запуске aTalk!</string>
 
     <!-- DNS config -->
     <string name="settings_dnssec_dane">Безопасность SSL/DNSSEC/DANE</string>
-    <string name="settings_dns">DNS</string>
-    <string name="settings_dns_summary">Настройка параметров DNS</string>
-    <string name="dnsconfig_dnssec">Безопасность DNS (DNSSEC)</string>
-    <string name="dnsconfig_dnssec_domain_name">Домен</string>
-    <string name="dnsconfig_dnssec_enable_failed">Ошибка состояния</string>
-    <string name="dnsconfig_dnssec_enable_failed_message">Сбой состояния включенного DNSSEC.</string>
-    <string name="dnsconfig_dnssec_mode">Поведение</string>
-    <string name="dnsconfig_dnssec_restart_alert">&lt;html&gt;Обратите внимание, что включение или отключение DNSSEC отключает параллельный распознаватель и вступает в силу при следующем запуске aTalk.&lt;/html&gt;</string>
-    <string name="dnsconfig_dnssec_title">Резервное копирование</string>
-    <string name="dnsconfig_dnssec_check_absolute">Рассматривать все доменные имена как абсолютные</string>
-    <string name="dnsconfig_dnssec_check_enable">Включить распознаватель DNSSEC</string>
-    <string name="dnsconfig_dnssec_label_default">Поведение по умолчанию</string>
-    <string name="dnsconfig_dnssec_label_name_servers">Пользовательские серверы имен</string>
-    <string name="dnsconfig_dnssec_label_name_servers_hint">&lt;html&gt;Несколько серверов могут быть разделены запятой, например. 149.20.64.20, 149.20.64.21 (Открытый DSSEC-реестр для проверки подлинности DNSSEC)&lt;/html&gt;</string>
-
-    <string name="dns_insecure_answer_title">Ошибка DNSSEC</string>
-    <string name="dns_insecure_answer_message_insecure">DNS-ответ для %1$s небезопасен.</string>
-    <string name="dns_insecure_answer_message_reason">DNS-ответ для %1$s небезопасен.\nReason: %2$s</string>
-    <string name="dns_dnssec_advanced_options">Показать дополнительные параметры</string>
-    <string name="dns_dnssec_advanced_reason_invalid"><html>DNSSEC подписанная зона %1$s возвращает недопустимые данные. <br/>%2$s </html></string>
-    <string name="dns_dnssec_advanced_reason_unsigned">%1$s запрос для %2$s без знака.</string>
-    <string name="dns_dnssec_warning">&lt;html&gt;&lt;div width="600"&gt;%1$s попытался подключиться к серверу с &lt;b&gt;%2$s&lt;&lt;/b&gt;,
-        который является областью, которая обладает сильной защитой, называемой DNSSEC. Информация, полученная %1$s
-        с DNS-сервера не соответствует информации, предоставляемой DNSSEC об этом домене. &lt;br&gt;&lt;br&gt;&lt;b&gt;
-        Этого не должно произойти, если не были сделаны серьезные ошибки в %2$s. Поэтому это очень сильный признак того, что что-то есть
-        серьезно ошибаются в отношении надежности вашего сетевого соединения. &lt;/b&gt;&lt;br&gt;&lt;br&gt;
-        Если вы находитесь на чужом интернет-соединении (например, в точке доступа WiFi) или если есть особые обстоятельства, которые заставляют вас не доверять
-        ваш обычный интернет-провайдер, мы настоятельно рекомендуем вам немедленно прекратить его использование и искать альтернативную точку доступа в Интернет.
-        Если вы безопасно подключены к другой сети, проблема должна быть решена автоматически. Если это не так, обратитесь к своему
-        поставщика услуг, чтобы сообщить им об этой проблеме. &lt;/DIV&gt;&lt;/HTML&gt;</string>
 
     <!-- SSL Certificates -->
     <string name="settings_ssl_certificate">Сертификат SSL</string>
@@ -1037,13 +845,10 @@
     <string name="settings_not_set">(Не задано)</string>
 
     <!-- Encoding settings -->
-    <string name="enc_audio_title">Кодирование аудио</string>
     <string name="enc_override_global">Переопределить глобальную</string>
-    <string name="enc_video_title">Кодирование видео</string>
 
     <!-- Security protocols dialog -->
     <string name="none">Нету</string>
-    <string name="sec_encryption">Шифрование</string>
     <string name="sec_protocols_title">Протоколы безопасности</string>
     <string name="sec_protocols_message">Выберите нужные протоколы в порядке</string>
     <string name="discard">Отменить</string>
@@ -1083,7 +888,6 @@
     <string name="video_enc_global_override_summary">Переопределить глобальные определённые видеоформаты для этой учётной записи</string>
 
     <!-- Jabber preferences -->
-    <string name="jbr_auto_sign_in">Подключиться при запуске</string>
     <string name="jbr_auto_stun_discovery">Автоматическое открытие серверов STUN/TURN</string>
     <string name="jbr_connection_summary">Установить сведения о подключении…</string>
     <string name="jbr_connection">Параметры подключения</string>
@@ -1100,7 +904,6 @@
     <string name="jbr_jingle_list_summary">Пользовательские дополнительные узлы Jingle для использования</string>
     <string name="jbr_jingle_nodes">Узлы Jingle</string>
     <string name="jbr_jingle_use">Использовать jingle-узлы</string>
-    <string name="jbr_keep_alive">Сохранить вживую</string>
     <string name="jbr_keep_alive_enable">Включить опцию Keep Alive</string>
     <string name="jbr_keep_alive_summary">Включить, если наблюдается частая отключение мобильной сети</string>
     <string name="jbr_tls_ver_min">Минимальная версия TLS</string>
@@ -1130,7 +933,6 @@
     <string name="jbr_telephony_summary">Настроить параметры телефонии…</string>
     <string name="jbr_use_default_stun">Использовать сервер Jitsi STUN (резервный)</string>
     <string name="jbr_use_ice">Использовать ICE</string>
-    <string name="jbr_use_google_ice">Использовать Google Jingle/ICE (экспериментальный)</string>
     <string name="jbr_use_upnp">Использовать UPnP</string>
     <string name="jbr_user_id">ИД пользователя</string>
     <string name="jbr_user_name_password">Имя пользователя и пароль</string>
@@ -1142,8 +944,7 @@
     <string name="recipient_error_non_ascii">Специальные символы в настоящее время не поддерживаются!</string>
     <string name="domain_not_in_roster">Указанный домен телефонии \'%1$s\' не входит в список контактов</string>
     <string name="not_in_call_group">%1$s не относится к определённой группе вызовов</string>
-    <string name="jingle_not_supported">%1$s\nне поддерживает протокол Jingle</string>
-    <string name="recipient_error_parse_failed">Ошибка анализа адреса!</string>
+    <string name="disco_info_failed">Удаленный сервер не найден или %1$s не поддерживает протокол Jingle</string>
     <string name="unknown_recipient"><![CDATA[<Неизвестный получатель>]]></string>
 
     <!-- General settings -->
@@ -1159,9 +960,6 @@
     <string name="settings_messaging">Обмен сообщениями</string>
 
     <!-- Group messages in one window -->
-    <string name="settings_multichat_off">Отдельное окно для ech-беседы</string>
-    <string name="settings_multichat_on">Сообщения группового чата в одном окне</string>
-    <string name="settings_multichat_window">Многострочное окно</string>
 
     <!-- Log chat history -->
     <string name="settings_history_log_off">Отключена история чата</string>
@@ -1195,7 +993,6 @@
 
     <!-- Bring chat window to front(not sure if this makes sense on Android, so omitted) -->
     <!-- Use task bar/dock alerts on incoming calls and chats -->
-    <string name="settings_chat_notifications">Показать сообщения о статусной строке</string>
 
     <!-- Leave chat rooms when closing window(omitted on Android for now) -->
 
@@ -1206,7 +1003,6 @@
     <string name="settings_notifications">Уведомления</string>
 
     <!-- Popup notifications type -->
-    <string name="settings_auto_update_check_enable">Включить проверку обновлений автоматического SW</string>
     <string name="settings_popup_handler">Тип всплывающих уведомлений</string>
 
     <string name="pref_heads_up_notifications">Экранные уведомления</string>
@@ -1214,7 +1010,6 @@
 
     <!-- Status bar notifications handler -->
     <string name="popup_auto">Авто</string>
-    <string name="popup_status_bar">Уведомления строки состояния</string>
 
     <!-- Events -->
     <string name="settings_event_summary">Настройка индивидуальных уведомлений</string>
@@ -1256,7 +1051,6 @@
     <string name="loading_wait">Загрузка, пожалуйста подождите…</string>
 
     <!-- Call settings -->
-    <string name="call">Вызов</string>
     <string name="media_call">Медиа звонок</string>
 
     <!-- Audio settings -->
@@ -1279,10 +1073,6 @@
 
     <!-- Video settings -->
     <string name="video">Видео</string>
-
-    <!-- Video system -->
-    <string name="settings_system_android_camera">AndroidCamera</string>
-    <string name="settings_system_media_recorder">MediaRecorder</string>
 
     <!-- Camera used -->
     <string name="settings_camera">Камера</string>
@@ -1325,6 +1115,7 @@
     <string name="omemo2_optout_reason">Отказ от участия в чате OMEMO. Извините, по соображениям соответствия требованиям мне необходима постоянная запись нашего разговора на стороне сервера.</string>
     <string name="omemo2_subscription_failed">Не удалось подписаться на узлы публикации пакетов и устройств OMEMO!</string>
     <string name="omemo2_summary">Поддержка пространства имен элементов OMEMO в XEP-0384: \'urn:xmpp:omemo:2\'</string>
+
     <!-- OMEMO device screen -->
     <string name="omemo_blind_trust_before_verification">Слепое доверие перед проверкой</string>
     <string name="omemo_blind_trust_before_verification_summary">Автоматическое доверие ко всем новым устройствам контактов, которые ранее не были проверены; запрос на подтверждение вручную, когда подтверждённый контакт добавляет новые устройства.</string>
@@ -1367,6 +1158,7 @@
     <string name="crypto_msg_omemo_session_unverified">Отправка сообщений OMEMO некоторым неизвестным друзьям с непроверенными отпечатками ключей!</string>
     <string name="crypto_msg_omemo_session_unverified_untrusted">Многопользовательский чат с некоторыми контактами, которым вы не доверяете или у которых непроверенные отпечатки ключей!</string>
     <string name="crypto_msg_omemo_session_verified">*** Все контакты прошли проверку подлинности! ***</string>
+
     <string name="crypto_fingerprint_status">Проверено: %1$s</string>
     <string name="crypto_no_key_present">Отсутствует ключ</string>
     <string name="crypto_fingerprint_copy">Отпечаток скопирован в буфер обмена!</string>
@@ -1412,7 +1204,7 @@
     <string name="silk_fec_sat">Порог активности речи (0–1)</string>
     <string name="silk_fec_advertise">Рекламировать поддержку FEC в SDP</string>
 
-    <!-- Android Battery Usage Optimization -->
+    <!-- Android Battery Usage Optimization and Full Screen Alert -->
     <string name="battery_optimization">Оптимизация аккумулятора</string>
     <string name="battery_optimization_summary">Если на устройстве включена оптимизация расхода заряда аккумулятора, это может привести к задержке уведомлений или потере сообщений. \n\nРекомендуется отключить эту оптимизацию для приложения aTalk.</string>
 

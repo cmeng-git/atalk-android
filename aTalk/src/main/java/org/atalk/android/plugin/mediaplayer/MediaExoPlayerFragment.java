@@ -44,7 +44,7 @@ import java.util.List;
 
 import net.java.sip.communicator.util.UtilActivator;
 
-import org.apache.http.util.TextUtils;
+import android.text.TextUtils;
 import org.atalk.android.BaseFragment;
 import org.atalk.android.R;
 import org.atalk.android.aTalkApp;
@@ -234,7 +234,7 @@ public class MediaExoPlayerFragment extends BaseFragment {
 
     /**
      * Build and return the mediaItem or
-     * Proceed to play if it is a youtube link; return null;
+     * Proceed to play if it is a YouTube link; return null;
      *
      * @param mediaUrl for building the mediaItem
      *
@@ -306,6 +306,10 @@ public class MediaExoPlayerFragment extends BaseFragment {
 
     public boolean isPlayerVisible() {
         return mPlayerView.getVisibility() == View.VISIBLE;
+    }
+
+    public boolean isPlayerPlaying() {
+        return mExoPlayer.isPlaying();
     }
 }
 

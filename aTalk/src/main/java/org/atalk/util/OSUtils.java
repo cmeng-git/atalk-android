@@ -20,10 +20,9 @@ package org.atalk.util;
  *
  * @author Sebastien Vincent
  * @author Lubomir Marinov
+ * @author Eng Chong Meng
  */
-public class OSUtils
-{
-
+public class OSUtils {
     /* <code>true</code> if architecture is 32 bit. */
     public static final boolean IS_32_BIT;
 
@@ -42,15 +41,6 @@ public class OSUtils
     /* <code>true</code> if OS is Linux 64-bit. */
     public static final boolean IS_LINUX64;
 
-    /* <code>true</code> if OS is MacOSX. */
-    public static final boolean IS_MAC;
-
-    /* <code>true</code> if OS is MacOSX 32-bit. */
-    public static final boolean IS_MAC32;
-
-    /* <code>true</code> if OS is MacOSX 64-bit. */
-    public static final boolean IS_MAC64;
-
     /* <code>true</code> if OS is Windows. */
     public static final boolean IS_WINDOWS;
 
@@ -60,18 +50,6 @@ public class OSUtils
     /* <code>true</code> if OS is Windows 64-bit. */
     public static final boolean IS_WINDOWS64;
 
-    /* <code>true</code> if OS is Windows 7. */
-    public static final boolean IS_WINDOWS_7;
-
-    /* <code>true</code> if OS is Windows 8. */
-    public static final boolean IS_WINDOWS_8;
-
-    /* <code>true</code> if OS is Windows 10. */
-    public static final boolean IS_WINDOWS_10;
-
-    /* <code>true</code> if OS is FreeBSD. */
-    public static final boolean IS_FREEBSD;
-
     static {
         // OS
         String osName = System.getProperty("os.name");
@@ -79,12 +57,7 @@ public class OSUtils
         if (osName == null) {
             IS_ANDROID = false;
             IS_LINUX = false;
-            IS_MAC = false;
             IS_WINDOWS = false;
-            IS_WINDOWS_7 = false;
-            IS_WINDOWS_8 = false;
-            IS_WINDOWS_10 = false;
-            IS_FREEBSD = false;
         }
         else if (osName.startsWith("Linux")) {
             String javaVmName = System.getProperty("java.vm.name");
@@ -97,52 +70,27 @@ public class OSUtils
                 IS_ANDROID = false;
                 IS_LINUX = true;
             }
-            IS_MAC = false;
             IS_WINDOWS = false;
-            IS_WINDOWS_7 = false;
-            IS_WINDOWS_8 = false;
-            IS_WINDOWS_10 = false;
-            IS_FREEBSD = false;
         }
         else if (osName.startsWith("Mac")) {
             IS_ANDROID = false;
             IS_LINUX = false;
-            IS_MAC = true;
             IS_WINDOWS = false;
-            IS_WINDOWS_7 = false;
-            IS_WINDOWS_8 = false;
-            IS_WINDOWS_10 = false;
-            IS_FREEBSD = false;
         }
         else if (osName.startsWith("Windows")) {
             IS_ANDROID = false;
             IS_LINUX = false;
-            IS_MAC = false;
             IS_WINDOWS = true;
-            IS_WINDOWS_7 = (osName.contains("7"));
-            IS_WINDOWS_8 = (osName.contains("8"));
-            IS_WINDOWS_10 = (osName.contains("10"));
-            IS_FREEBSD = false;
         }
         else if (osName.startsWith("FreeBSD")) {
             IS_ANDROID = false;
             IS_LINUX = false;
-            IS_MAC = false;
             IS_WINDOWS = false;
-            IS_WINDOWS_7 = false;
-            IS_WINDOWS_8 = false;
-            IS_WINDOWS_10 = false;
-            IS_FREEBSD = true;
         }
         else {
             IS_ANDROID = false;
             IS_LINUX = false;
-            IS_MAC = false;
             IS_WINDOWS = false;
-            IS_WINDOWS_7 = false;
-            IS_WINDOWS_8 = false;
-            IS_WINDOWS_10 = false;
-            IS_FREEBSD = false;
         }
 
         // arch i.e. x86, amd64
@@ -168,8 +116,6 @@ public class OSUtils
         // OS && arch
         IS_LINUX32 = IS_LINUX && IS_32_BIT;
         IS_LINUX64 = IS_LINUX && IS_64_BIT;
-        IS_MAC32 = IS_MAC && IS_32_BIT;
-        IS_MAC64 = IS_MAC && IS_64_BIT;
         IS_WINDOWS32 = IS_WINDOWS && IS_32_BIT;
         IS_WINDOWS64 = IS_WINDOWS && IS_64_BIT;
     }
@@ -178,7 +124,6 @@ public class OSUtils
      * Allows the extending of the <code>OSUtils</code> class but disallows
      * initializing non-extended <code>OSUtils</code> instances.
      */
-    protected OSUtils()
-    {
+    protected OSUtils() {
     }
 }

@@ -1,7 +1,7 @@
 package java.awt.event;
 
 public abstract interface ContainerListener {
-    public abstract void componentAdded(ContainerEvent paramContainerEvent);
+    void componentAdded(ContainerEvent paramContainerEvent);
 
-    public abstract void componentRemoved(ContainerEvent paramContainerEvent);
+    void componentRemoved(ContainerEvent paramContainerEvent);
 }

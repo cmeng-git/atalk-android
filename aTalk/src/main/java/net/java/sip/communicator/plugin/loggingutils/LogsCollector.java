@@ -183,28 +183,6 @@ public class LogsCollector
             File[] desktopFiles = new File(homeDir + File.separator + "Desktop").listFiles();
             addCrashFilesToArchive(desktopFiles, JAVA_ERROR_LOG_PREFIX, out);
         }
-
-        if (OSUtils.IS_MAC) {
-            String logDir = "/Library/Logs/";
-
-            // Look in the following directories:
-            // /Library/Logs/CrashReporter (OSX 10.4, 10.5)
-            // ~/Library/Logs/CrashReporter (OSX 10.4, 10.5)
-            // ~/Library/Logs/DiagnosticReports (OSX 10.6, 10.7, 10.8)
-            //
-            // Note that for 10.6, there are aliases in
-            // ~/Library/Logs/CrashReporter for the crash files in
-            // ~/Library/Logs/DiagnosticReports, but the code won't load the
-            // aliases so we shouldn't get duplicates.
-            String[] locations = {logDir + "CrashReporter",
-                    homeDir + logDir + "CrashReporter",
-                    homeDir + logDir + "DiagnosticReports"};
-
-            for (String location : locations) {
-                File[] crashLogs = new File(location).listFiles();
-                addCrashFilesToArchive(crashLogs, null, out);
-            }
-        }
         else {
             // search in /tmp folder
             // Solaris OS and Linux the temporary directory is /tmp

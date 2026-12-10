@@ -5,6 +5,8 @@
  */
 package org.atalk.android.gui.chat;
 
+import android.graphics.drawable.Drawable;
+
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Date;
@@ -61,7 +63,7 @@ public class MetaContactChatSession extends ChatSession
     /**
      * The object used for rendering.
      */
-    private final ChatPanel sessionRenderer;
+    private final ChatPanel mChatPanel;
 
     /**
      * Creates an instance of <code>MetaContactChatSession</code> by specifying the
@@ -75,14 +77,14 @@ public class MetaContactChatSession extends ChatSession
      */
     public MetaContactChatSession(ChatPanel chatPanel, MetaContact metaContact,
             Contact protocolContact, ContactResource contactResource) {
-        this.sessionRenderer = chatPanel;
+        mChatPanel = chatPanel;
         this.metaContact = metaContact;
         persistableAddress = protocolContact.getPersistableAddress();
 
         ChatContact<?> chatContact = new MetaContactChatContact(metaContact);
         chatParticipants.add(chatContact);
 
-        this.initChatTransports(protocolContact, contactResource);
+        initChatTransports(protocolContact, contactResource);
 
         // Obtain the MetaContactListService and add this class to it as a
         // listener of all events concerning the contact list.
@@ -319,7 +321,7 @@ public class MetaContactChatSession extends ChatSession
 
         if (evt.getSourceMetaContact().equals(metaContact)) {
             ChatContact<?> chatContact = findChatContactByMetaContact(evt.getSourceMetaContact());
-            sessionRenderer.setContactName(chatContact, newName);
+            mChatPanel.setContactName(chatContact, newName);
         }
     }
 
@@ -412,14 +414,14 @@ public class MetaContactChatSession extends ChatSession
     }
 
     /**
-     * Returns the <code>ChatSessionRenderer</code> that provides the connection between
+     * Returns the <code>ChatPanel</code> that provides the connection between
      * this chat session and its UI.
      *
-     * @return The <code>ChatSessionRenderer</code>.
+     * @return The <code>ChatPanel</code>.
      */
     @Override
-    public ChatPanel getChatSessionRenderer() {
-        return sessionRenderer;
+    public ChatPanel getChatPanel() {
+        return mChatPanel;
     }
 
     /**
@@ -476,12 +478,12 @@ public class MetaContactChatSession extends ChatSession
      * @return the status icon corresponding to this chat room
      */
     @Override
-    public byte[] getChatStatusIcon() {
-        if (this.metaContact == null) {
+    public Drawable getChatStatusIcon() {
+        if (metaContact == null) {
             return null;
         }
 
-        Contact c = this.metaContact.getDefaultContact();
+        Contact c = metaContact.getDefaultContact();
         if (c == null) {
             return null;
         }
@@ -525,7 +527,7 @@ public class MetaContactChatSession extends ChatSession
      */
     private void addChatTransports(Contact contact, String resourceName, boolean isSelectedContact) {
         MetaContactChatTransport chatTransport = null;
-        Collection<ContactResource> contactResources = contact.getResources();
+        Collection<ContactResource> contactResources = contact.getContactResources();
 
         if (contact.supportResources() && (contactResources != null) && !contactResources.isEmpty()) {
             if (contactResources.size() > 1) {
@@ -535,7 +537,7 @@ public class MetaContactChatSession extends ChatSession
 
             for (ContactResource resource : contactResources) {
                 MetaContactChatTransport resourceTransport = new MetaContactChatTransport(
-                        this, contact, resource, (contact.getResources().size() > 1));
+                        this, contact, resource, (contact.getContactResources().size() > 1));
 
                 addChatTransport(resourceTransport);
                 if (resource.getResourceName().equals(resourceName)
@@ -671,7 +673,7 @@ public class MetaContactChatSession extends ChatSession
             ChatTransport transport = findChatTransportForResource(event.getContactResource());
 
             if (transport != null) {
-                sessionRenderer.updateChatTransportStatus(transport);
+                mChatPanel.updateChatTransportStatus(transport);
             }
         }
     }

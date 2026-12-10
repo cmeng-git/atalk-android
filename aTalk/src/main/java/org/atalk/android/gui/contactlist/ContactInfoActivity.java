@@ -5,8 +5,6 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
 import android.text.Html;
 import android.text.InputFilter;
 import android.widget.Button;
@@ -52,12 +50,12 @@ import net.java.sip.communicator.service.protocol.ServerStoredDetails.WorkEmailA
 import net.java.sip.communicator.service.protocol.ServerStoredDetails.WorkOrganizationNameDetail;
 import net.java.sip.communicator.service.protocol.ServerStoredDetails.WorkPhoneDetail;
 
-import org.apache.commons.lang3.StringUtils;
 import org.atalk.android.BaseActivity;
 import org.atalk.android.R;
 import org.atalk.android.gui.aTalk;
 import org.atalk.android.gui.actionbar.ActionBarUtil;
-import org.atalk.android.util.AppImageUtil;
+
+import org.apache.commons.lang3.StringUtils;
 
 import timber.log.Timber;
 
@@ -68,9 +66,8 @@ import timber.log.Timber;
  * The main panel that allows users to view their account information. Different instances of
  * this class are created for every registered <code>ProtocolProviderService</code>.
  * Currently, supported account details are first/middle/last names, nickname,
- * street/city/region/country address, postal code, birth date, gender, organization name, job
+ * street/city/region/country address, postal code, birthdate, gender, organization name, job
  * title, about me, home/work email, home/work phone.
- * <p>
  * <p>
  * The {@link #mContact} is retrieved from the {@link Intent} by direct access to
  *
@@ -152,8 +149,7 @@ public class ContactInfoActivity extends BaseActivity
             ImageView statusIconView = findViewById(R.id.presenceStatusIcon);
 
             // Set status icon
-            Bitmap presenceIcon = AppImageUtil.bitmapFromBytes(presenceStatus.getStatusIcon());
-            statusIconView.setImageBitmap(presenceIcon);
+            statusIconView.setImageDrawable(presenceStatus.getStatusIcon());
 
             // Set status name
             String statusName = presenceStatus.getStatusName();

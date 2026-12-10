@@ -1,92 +1,110 @@
 # Add project specific ProGuard rules here.
--dontobfuscate
--optimizationpasses 5
--dontusemixedcaseclassnames
--dontskipnonpubliclibraryclasses
--dontpreverify
--allowaccessmodification
--verbose
--optimizations !code/simplification/arithmetic,!field/*,field/propagation/value,!class/merging/*,!code/allocation/variable
+#-dontobfuscate
+#-dontusemixedcaseclassnames
 
 # Preserve the line number information for debugging stack traces.
--keepattributes SourceFile,LineNumberTable
--keepattributes *Annotation*
--renamesourcefileattribute SourceFile
+#-keepattributes SourceFile,LineNumberTable
+#-keepattributes *Annotation*
+#-renamesourcefileattribute SourceFile
 
--keep public class * extends android.app.Activity
--keep public class * extends android.app.Application
--keep public class * extends android.app.Service
--keep public class * extends android.content.BroadcastReceiver
--keep public class * extends android.content.ContentProvider
--keep public class * extends android.app.backup.BackupAgentHelper
--keep public class * extends android.preference.Preference
--keep public class * extends android.app.AppComponentFactory
--keep class androidx.core.app.CoreComponentFactory { *; }
+#-keepclasseswithmembernames class * {
+#    native <methods>;
+#}
 
--keep public class * implements com.bumptech.glide.module.GlideModule
--keep public class * extends com.bumptech.glide.module.AppGlideModule
--keep public enum com.bumptech.glide.load.ImageHeaderParser$** {
-  **[] $VALUES;
-  public *;
+#-dontwarn com.yalantis.ucrop**
+#-keep class com.yalantis.ucrop** { *; }
+#-keep interface com.yalantis.ucrop** { *; }
+
+#-keep class com.google.android.gms.common.ConnectionResult {
+#    public static final int SUCCESS;
+#}
+
+# Must keep all OSGI Activator and related classes use in aTalk
+-keep class **.*Activator { *; }
+-keep class **.*Impl { *; }
+-keep class **.SQLiteConfigurationStore { *; }
+
+-keep class **.ConnectivityManagerListenerImpl { *; }
+-keep class **.AppNotifications { *; }
+
+-keep class net.java.sip.communicator.util.FileHandler { *; }
+-keep class org.atalk.android.util.AndroidConsoleHandler { *; }
+
+-keep class javax.media.** { *; }
+-keep class net.java.sip.communicator.impl.neomedia.jmfext.** { *; }
+-keep class net.sf.fmj.**  { *; }
+
+-keep class org.atalk.impl.neomedia.device.** { *; }
+-keep class org.atalk.impl.neomedia.jmfext.media.** { *; }
+-keep class org.atalk.impl.neomedia.codec.audio.** { *; }
+-keep class org.atalk.impl.neomedia.codec.video.** { *; }
+-keep class org.atalk.impl.neomedia.recording.BasicWavMux { *; }
+
+# -dontwarn org.bouncycastle.**
+-keep interface org.bouncycastle.** { *; }
+-keep class org.bouncycastle.** { *; }
+#-keep class org.bouncycastle.crypto.** { *; }
+#-keep class org.bouncycastle.tls.** { *; }
+#-keep class org.bouncycastle.cert.** { *; }
+#-keep class org.bouncycastle.jce.provider.BouncyCastleProvider { *; }
+#-keep class org.bouncycastle.jcajce.provider.keystore.** { *; }
+#-keep class org.bouncycastle.jcajce.provider.symmetric.PB* { *; }
+
+-keep public class * extends java.security.Provider {
+    public <init>(...);
+    public <init>();
 }
 
--keepclasseswithmembernames class * {
-    native <methods>;
-}
+#-keep class ch.imvs.sdes4j.srtp.SrtpCryptoSuite {
+#    public static final java.lang.String *;
+#    public static final int *;
+#}
 
--keepclasseswithmembers class * {
-    public <init>(android.content.Context, android.util.AttributeSet);
-}
+# TokenCompleteTextView ProGuard Rules
+-keep class com.tokenautocomplete.** { *; }
+-keep class * extends com.tokenautocomplete.TokenCompleteTextView { *; }
 
--keepclasseswithmembers class * {
-    public <init>(android.content.Context, android.util.AttributeSet, int);
-}
+# Translator ProGuard Rules
+-keep class space.dynomake.libretranslate.type.** { *; }
 
--keepclassmembers class * extends android.app.Activity {
-   public void *(android.view.View);
-}
+# Smack / XMPP ProGuard Rules
+-keep class de.measite.smack.** { *; }
+-keep class org.igniterealtime.jbosh.** { *; }
+-keep class org.jivesoftware.smack.** { *; }
+-keep class org.jivesoftware.smackx.** { *; }
+-keep class org.whispersystems.** { *; }
 
--keepclassmembers enum * {
-    public static **[] values();
-    public static ** valueOf(java.lang.String);
-}
+#-keep class * implements org.jivesoftware.smack.initializer.SmackInitializer { *; }
+#-keep class * implements org.jivesoftware.smack.provider.ProviderFileLoader { *; }
+#-keep class * extends org.jivesoftware.smack.packet.ExtensionElement { *; }
+#-keep class * extends org.jivesoftware.smack.packet.Stanza { *; }
+#-keep class * extends org.jivesoftware.smack.packet.IQ { *; }
+#-keep class * extends org.jivesoftware.smack.sasl.SASLMechanism {
+#    public <init>(...);
+#}
+-dontwarn org.hsluv.HsluvColorConverter
+-dontwarn org.jivesoftware.smackx.stanza_content_encryption.element.ContentElement$Builder
 
--keep class * implements android.os.Parcelable {
-  public static final android.os.Parcelable$Creator *;
-}
-
--dontwarn com.yalantis.ucrop**
--keep class com.yalantis.ucrop** { *; }
--keep interface com.yalantis.ucrop** { *; }
-
--dontwarn org.jivesoftware.**
--keep class org.igniterealtime.jbosh.**{*;}
--keep class org.jivesoftware.smack.**{*;}
--keep class org.jivesoftware.smackx.**{*;}
--keep interface org.jivesoftware.smack.** {*;}
--keep interface org.jivesoftware.smackx.** {*;}
--keepclasseswithmembers class de.measite.smack.** {*;}
-
--keepclasseswithmembers class * extends org.jivesoftware.smack.sasl.SASLMechanism {
-	public <init>(org.jivesoftware.smack.SASLAuthentication);
-}
-
--keep class android.support.v4.app.** { *; }
--keep interface android.support.v4.app.** { *; }
-# -keep public class * extends androidx.preference.PreferenceFragmentCompat
-
-# Library specific rules
--dontnote android.net.http.*
--dontnote org.apache.commons.codec.**
--dontnote org.apache.http.**
--dontnote de.cketti.safecontentresolver.**
-
--dontwarn android.app.**
--dontwarn android.javax.xml.transform.**
--dontwarn com.sun.naming.internal.**
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
 
 -dontwarn java.awt.**
+-dontwarn java.applet.Applet
 -dontwarn java.beans.**
 -dontwarn javax.imageio.**
--dontwarn javax.naming.**
--dontwarn com.bumptech.glide.load.resource.bitmap.VideoDecoder
+-dontwarn javax.sound.**
+-dontwarn javax.swing.**
+
+-dontwarn kotlinx.parcelize.Parcelize
+-dontwarn org.osgi.annotation.versioning.ConsumerType
+-dontwarn org.osgi.annotation.versioning.ProviderType
+-dontwarn org.ietf.jgss.**
+
+# Apache Commons Logging & HttpClient Rules: BOSH
+-keep class org.apache.commons.logging.** { *; }
+# -keep class org.apache.http.** { *; }
+-dontwarn org.apache.commons.logging.**
+-dontwarn org.apache.http.**
+
+
+
+

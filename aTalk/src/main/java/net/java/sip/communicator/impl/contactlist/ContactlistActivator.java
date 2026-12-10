@@ -19,7 +19,7 @@ import net.java.sip.communicator.util.ServiceUtils;
 
 import org.atalk.impl.timberlog.TimberLog;
 import org.atalk.service.fileaccess.FileAccessService;
-import org.atalk.service.resources.ResourceManagementService;
+
 import org.osgi.framework.BundleActivator;
 import org.osgi.framework.BundleContext;
 
@@ -35,8 +35,6 @@ public class ContactlistActivator implements BundleActivator {
     private static FileAccessService fileAccessService;
 
     private static AccountManager accountManager;
-
-    private static ResourceManagementService resourcesService;
 
     private static BundleContext bundleContext;
 
@@ -83,18 +81,6 @@ public class ContactlistActivator implements BundleActivator {
             fileAccessService = ServiceUtils.getService(bundleContext, FileAccessService.class);
         }
         return fileAccessService;
-    }
-
-    /**
-     * Returns the <code>ResourceManagementService</code>, through which we will access all resources.
-     *
-     * @return the <code>ResourceManagementService</code>, through which we will access all resources.
-     */
-    public static ResourceManagementService getResources() {
-        if (resourcesService == null) {
-            resourcesService = ServiceUtils.getService(bundleContext, ResourceManagementService.class);
-        }
-        return resourcesService;
     }
 
     /**

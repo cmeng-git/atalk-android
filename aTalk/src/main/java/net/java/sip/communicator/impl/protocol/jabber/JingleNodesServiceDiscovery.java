@@ -40,13 +40,12 @@ public class JingleNodesServiceDiscovery implements Runnable {
     /**
      * Property containing jingle nodes prefix to search for.
      */
-    private static final String JINGLE_NODES_SEARCH_PREFIX_PROP = "protocol.jabber.JINGLE_NODES_SEARCH_PREFIXES";
+    private static final String JN_SEARCH_PREFIX = "relay, jinglenodes, jn, jnodes";
 
     /**
-     * Property containing jingle nodes prefix to search for.
+     * Default is to stop when first prefix is found
      */
-    private static final String JINGLE_NODES_SEARCH_PREFIXES_STOP_ON_FIRST_PROP
-            = "protocol.jabber.JINGLE_NODES_SEARCH_PREFIXES_STOP_ON_FIRST";
+    private static final boolean JN_SEARCH_STOP_ON_FIRST = true;
 
     /**
      * Synchronization object to monitor auto discovery.
@@ -93,22 +92,10 @@ public class JingleNodesServiceDiscovery implements Runnable {
             Timber.i("Start Jingle Nodes discovery!");
 
             SmackServiceNode.MappedNodes nodes = null;
-            String searchNodesWithPrefix = JabberActivator.getResources().getSettingsString(JINGLE_NODES_SEARCH_PREFIX_PROP);
-            if (StringUtils.isEmpty(searchNodesWithPrefix)) {
-                searchNodesWithPrefix = JabberActivator.getConfigurationService().getString(JINGLE_NODES_SEARCH_PREFIX_PROP);
-            }
-
-            // if there are no default prefix settings or this option is turned off, just process
-            // with default service discovery making list empty.
-            if (StringUtils.isEmpty(searchNodesWithPrefix)
-                    || searchNodesWithPrefix.equalsIgnoreCase("off")) {
-                searchNodesWithPrefix = "";
-            }
-
             try {
                 nodes = searchServicesWithPrefix(service, connection, 6, 3, 20, JingleChannelIQ.UDP,
                         accountID.isJingleNodesSearchBuddiesEnabled(),
-                        accountID.isJingleNodesAutoDiscoveryEnabled(), searchNodesWithPrefix);
+                        accountID.isJingleNodesAutoDiscoveryEnabled(), JN_SEARCH_PREFIX);
             }
             catch (NotConnectedException | InterruptedException e) {
                 Timber.e(e, "Search failed");
@@ -136,7 +123,7 @@ public class JingleNodesServiceDiscovery implements Runnable {
      * @param autoDiscover is auto discover turned on
      * @param prefix the coma separated list of prefixes to be searched first.
      *
-     * @return
+     * @return the found MappedNodes.
      */
     private SmackServiceNode.MappedNodes searchServicesWithPrefix(SmackServiceNode service,
             XMPPConnection xmppConnection, int maxEntries, int maxDepth, int maxSearchNodes,
@@ -203,7 +190,7 @@ public class JingleNodesServiceDiscovery implements Runnable {
      * @param visited nodes already visited
      * @param prefix the coma separated list of prefixes to be searched first.
      *
-     * @return
+     * @return true to continue searching the remaining prefixes.
      */
     private static boolean searchDiscoItems(SmackServiceNode service,
             XMPPConnection xmppConnection, int maxEntries, Jid startPoint,
@@ -212,27 +199,17 @@ public class JingleNodesServiceDiscovery implements Runnable {
             throws InterruptedException, NotConnectedException {
         String[] prefixes = prefix.split(",");
 
-        // default is to stop when first one is found
-        boolean stopOnFirst = true;
-
-        String stopOnFirstDefaultValue
-                = JabberActivator.getResources().getSettingsString(JINGLE_NODES_SEARCH_PREFIXES_STOP_ON_FIRST_PROP);
-        if (stopOnFirstDefaultValue != null) {
-            stopOnFirst = Boolean.parseBoolean(stopOnFirstDefaultValue);
-        }
-        stopOnFirst = JabberActivator.getConfigurationService()
-                .getBoolean(JINGLE_NODES_SEARCH_PREFIXES_STOP_ON_FIRST_PROP, stopOnFirst);
-
         final DiscoverItems items = new DiscoverItems();
         items.setTo(startPoint);
 
         DiscoverItems result;
-        StanzaCollector collector = xmppConnection.createStanzaCollectorAndSend(items);
-        try {
-            result = collector.nextResult(Math.round(SmackConfiguration.getDefaultReplyTimeout() * 1.5));
-        }
-        finally {
-            collector.cancel();
+        try (StanzaCollector collector = xmppConnection.createStanzaCollectorAndSend(items)) {
+            try {
+                result = collector.nextResult(Math.round(SmackConfiguration.getDefaultReplyTimeout() * 1.5));
+            }
+            finally {
+                collector.cancel();
+            }
         }
 
         if (result != null) {
@@ -243,9 +220,9 @@ public class JingleNodesServiceDiscovery implements Runnable {
                         if (StringUtils.isNotEmpty(pref) && item.getEntityID().toString().startsWith(pref.trim())) {
                             SmackServiceNode.deepSearch(xmppConnection, maxEntries, item.getEntityID(),
                                     mappedNodes, maxDepth, maxSearchNodes, protocol, visited);
-
-                            if (stopOnFirst)
-                                return false;// stop and don't continue
+                            // stop and don't continue
+                            if (JN_SEARCH_STOP_ON_FIRST)
+                                return false;
                         }
                     }
                 }
@@ -253,13 +230,13 @@ public class JingleNodesServiceDiscovery implements Runnable {
             // now search rest
             for (DiscoverItems.Item item : result.getItems()) {
                 if (item != null) {
-                    // we may searched already this node if it starts with some of the prefixes
+                    // we may search already this node if it starts with some of the prefixes
                     if (!visited.containsKey(item.getEntityID()))
                         SmackServiceNode.deepSearch(xmppConnection, maxEntries, item.getEntityID(),
                                 mappedNodes, maxDepth, maxSearchNodes, protocol, visited);
 
-                    if (stopOnFirst)
-                        return false;// stop and don't continue
+                    if (JN_SEARCH_STOP_ON_FIRST)
+                        return false;
                 }
             }
         }

@@ -468,9 +468,6 @@ public class SystemActivityNotificationsServiceImpl
                     return false;
             }
         }
-        else if (OSUtils.IS_MAC) {
-            return SystemActivityNotifications.isLoaded();
-        }
         else if (OSUtils.IS_LINUX) {
             switch (eventID) {
                 case SystemActivityEvent.EVENT_SLEEP:

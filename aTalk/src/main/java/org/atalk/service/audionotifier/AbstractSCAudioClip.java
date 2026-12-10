@@ -15,8 +15,9 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import net.java.sip.communicator.plugin.notificationwiring.SoundProperties;
+
 import org.atalk.android.aTalkApp;
-import org.atalk.impl.androidresources.AppResourceServiceImpl;
 
 import timber.log.Timber;
 
@@ -41,7 +42,7 @@ public abstract class AbstractSCAudioClip implements SCAudioClip {
      * <code>AbstractSCAudioClip</code> monitors its <code>mute</code> property/state in order to silence
      * the played audio as appropriate/necessary.
      */
-    private final AudioNotifierService audioNotifier;
+    private final AudioNotifierService mAudioNotifier;
 
     private Runnable command;
 
@@ -81,18 +82,17 @@ public abstract class AbstractSCAudioClip implements SCAudioClip {
      * The <code>String</code> uri of the audio to be played by this instance.
      * <code>AbstractSCAudioClip</code> does not use it and just remembers it in order to make it available to extenders.
      */
-    protected final String uri;
+    protected final String mUri;
 
     /**
      * An instance for playback of android OS ringTone
      */
-    private Ringtone ringtone;
-
+    private Ringtone mRingtone;
     // private int currentVolume;
 
     protected AbstractSCAudioClip(String uri, AudioNotifierService audioNotifier) {
-        this.uri = uri;
-        this.audioNotifier = audioNotifier;
+        mUri = uri;
+        mAudioNotifier = audioNotifier;
     }
 
     /**
@@ -200,7 +200,7 @@ public abstract class AbstractSCAudioClip implements SCAudioClip {
                                 if (!equals(command))
                                     return;
                             }
-                            if (uri.startsWith(AppResourceServiceImpl.PROTOCOL)) {
+                            if (mUri.startsWith(SoundProperties.ATALK_RESOURCE)) {
                                 // setNotificationVolume();
                                 runInPlayThread(loopCondition);
                             }
@@ -257,7 +257,7 @@ public abstract class AbstractSCAudioClip implements SCAudioClip {
             boolean interrupted = false;
 
             while (isStarted()) {
-                if (audioNotifier.isMute()) {
+                if (mAudioNotifier.isMute()) {
                     /*
                      * If the AudioNotifierService has muted the sounds, we will have to really
                      * wait a bit in order to not fall into a busy wait.
@@ -272,7 +272,6 @@ public abstract class AbstractSCAudioClip implements SCAudioClip {
                     }
                 }
                 else {
-                    enterRunOnceInPlayThread();
                     try {
                         if (!runOnceInPlayThread())
                             break;
@@ -388,7 +387,7 @@ public abstract class AbstractSCAudioClip implements SCAudioClip {
             boolean interrupted = false;
 
             while (isStarted()) {
-                if (audioNotifier.isMute()) {
+                if (mAudioNotifier.isMute()) {
                     /*
                      * If the AudioNotifierService has muted the sounds, we will have to really
                      * wait a bit in order to not fall into a busy wait.
@@ -403,7 +402,7 @@ public abstract class AbstractSCAudioClip implements SCAudioClip {
                     }
                 }
                 else {
-                    if ((ringtone == null) || !ringtone.isPlaying()) {
+                    if ((mRingtone == null) || !mRingtone.isPlaying()) {
                         try {
                             if (!ringTonePlayBack(loopCondition))
                                 break;
@@ -488,10 +487,10 @@ public abstract class AbstractSCAudioClip implements SCAudioClip {
     private boolean ringTonePlayBack(Callable<Boolean> loopCondition)
             throws Exception {
         // stop previously play ringTone if any and create new ringTone
-        if (ringtone != null) {
+        if (mRingtone != null) {
             try {
-                ringtone.stop();
-                ringtone = null;
+                mRingtone.stop();
+                mRingtone = null;
             }
             catch (IllegalStateException ex) {
                 // just ignore any ringtone stop exception
@@ -500,13 +499,11 @@ public abstract class AbstractSCAudioClip implements SCAudioClip {
         }
 
         Context ctx = aTalkApp.getInstance();
-        ringtone = RingtoneManager.getRingtone(ctx, Uri.parse(uri));
-        if (ringtone == null)
+        mRingtone = RingtoneManager.getRingtone(ctx, Uri.parse(mUri));
+        if (mRingtone == null)
             return false;
 
-        boolean loop = (loopCondition != null) && loopCondition.call() && (getLoopInterval() > 0);
-
-        // cmeng: seem android ring tone already follow the system ring tone setting or mute state.
+        // cmeng: seem android ringtone already follow the system ringtone setting or mute state.
         // AudioManager am = aTalkApp.getAudioManager();
         // int currentVolume = am.getStreamVolume(AudioManager.STREAM_RING);
         // am.setStreamVolume(AudioManager.STREAM_RING, currentVolume, AudioManager.FLAG_SHOW_UI);
@@ -514,7 +511,9 @@ public abstract class AbstractSCAudioClip implements SCAudioClip {
         //        loop, currentVolume, ringtone.getTitle(ctx));
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            ringtone.setLooping(loop);  // may not be necessary as this is taken care by RingTone playing
+            boolean loop = (loopCondition != null) && loopCondition.call() && (getLoopInterval() > 0);
+
+            mRingtone.setLooping(loop);  // may not be necessary as this is taken care by RingTone playing
             /*
              * Set the ringTone playback volume according to system RingTone setting
              * Seem above am.setStreamVolume() is also working for all android devices
@@ -524,17 +523,17 @@ public abstract class AbstractSCAudioClip implements SCAudioClip {
             // Timber.d("RingTone playing volume %s/%s, %s", currentVolume, maxVolume, ringVolume);
             // ringtone.setVolume(ringVolume);
         }
-        ringtone.play();
+        mRingtone.play();
         return true;
     }
 
     private void ringToneStop() {
-        if (!uri.startsWith(AppResourceServiceImpl.PROTOCOL)) {
-            if (ringtone != null) {
+        if (!mUri.startsWith(SoundProperties.ATALK_RESOURCE)) {
+            if (mRingtone != null) {
                 // Timber.d("Ring tone playback stopping: %s = %s", ringtone.getTitle(aTalkApp.getInstance()), uri);
                 try {
-                    ringtone.stop();
-                    ringtone = null;
+                    mRingtone.stop();
+                    mRingtone = null;
                 }
                 catch (IllegalStateException ex) {
                     Timber.w("Ringtone stopping exception %s", ex.getMessage());

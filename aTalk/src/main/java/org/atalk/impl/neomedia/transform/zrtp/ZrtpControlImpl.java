@@ -5,6 +5,13 @@
  */
 package org.atalk.impl.neomedia.transform.zrtp;
 
+import java.math.BigInteger;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.security.SecureRandom;
+import java.util.EnumSet;
+
 import net.java.sip.communicator.service.protocol.AccountID;
 import net.java.sip.communicator.service.protocol.ProtocolProviderFactory;
 
@@ -16,14 +23,8 @@ import org.atalk.service.neomedia.SrtpControl;
 import org.atalk.service.neomedia.SrtpControlType;
 import org.atalk.service.neomedia.ZrtpControl;
 import org.atalk.util.MediaType;
-import org.jxmpp.jid.BareJid;
 
-import java.math.BigInteger;
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.security.SecureRandom;
-import java.util.EnumSet;
+import org.jxmpp.jid.BareJid;
 
 import gnu.java.zrtp.ZrtpCodes;
 import gnu.java.zrtp.utils.ZrtpUtils;
@@ -35,14 +36,12 @@ import gnu.java.zrtp.utils.ZrtpUtils;
  * @author Eng Chong Meng
  * @author MilanKral
  */
-public class ZrtpControlImpl extends AbstractSrtpControl<ZRTPTransformEngine> implements ZrtpControl
-{
+public class ZrtpControlImpl extends AbstractSrtpControl<ZRTPTransformEngine> implements ZrtpControl {
     /**
      * Additional info codes for and data to support ZRTP4J. These could be added to the library.
      * However they are specific for this implementation, needing them for various GUI changes.
      */
-    public static enum ZRTPCustomInfoCodes
-    {
+    public static enum ZRTPCustomInfoCodes {
         ZRTPDisabledByCallEnd,
         ZRTPEnabledByDefault,
         ZRTPEngineInitFailure,
@@ -64,8 +63,7 @@ public class ZrtpControlImpl extends AbstractSrtpControl<ZRTPTransformEngine> im
     /**
      * Creates the control.
      */
-    public ZrtpControlImpl(final byte[] myZid)
-    {
+    public ZrtpControlImpl(final byte[] myZid) {
         super(SrtpControlType.ZRTP);
         this.myZid = myZid;
     }
@@ -74,8 +72,7 @@ public class ZrtpControlImpl extends AbstractSrtpControl<ZRTPTransformEngine> im
      * Cleans up the current zrtp control and its engine.
      */
     @Override
-    public void doCleanup()
-    {
+    public void doCleanup() {
         super.doCleanup();
         zrtpConnector = null;
     }
@@ -85,8 +82,7 @@ public class ZrtpControlImpl extends AbstractSrtpControl<ZRTPTransformEngine> im
      *
      * @see net.java.sip.communicator.service.neomedia.ZrtpControl#getCiperString()
      */
-    public String getCipherString()
-    {
+    public String getCipherString() {
         return getTransformEngine().getUserCallback().getCipherString();
     }
 
@@ -95,8 +91,7 @@ public class ZrtpControlImpl extends AbstractSrtpControl<ZRTPTransformEngine> im
      *
      * @return the integer representation of the negotiated ZRTP protocol version.
      */
-    public int getCurrentProtocolVersion()
-    {
+    public int getCurrentProtocolVersion() {
         ZRTPTransformEngine zrtpEngine = getTransformEngine();
         return (zrtpEngine != null) ? zrtpEngine.getCurrentProtocolVersion() : 0;
     }
@@ -106,10 +101,10 @@ public class ZrtpControlImpl extends AbstractSrtpControl<ZRTPTransformEngine> im
      *
      * @param index Hello hash of the Hello packet identified by index. Index must be
      * 0 <= index < SUPPORTED_ZRTP_VERSIONS.
+     *
      * @return String the zrtp hello hash.
      */
-    public String getHelloHash(int index)
-    {
+    public String getHelloHash(int index) {
         return getTransformEngine().getHelloHash(index);
     }
 
@@ -118,12 +113,12 @@ public class ZrtpControlImpl extends AbstractSrtpControl<ZRTPTransformEngine> im
      *
      * @param index Hello hash of the Hello packet identified by index.
      * Index must be 0 <= index < SUPPORTED_ZRTP_VERSIONS.
+     *
      * @return String array containing the version string at offset 0, the Hello hash value as
      * hex-digits at offset 1. Hello hash is available immediately after class
      * instantiation. Returns {@code null} if ZRTP is not available.
      */
-    public String[] getHelloHashSep(int index)
-    {
+    public String[] getHelloHashSep(int index) {
         return getTransformEngine().getHelloHashSep(index);
     }
 
@@ -132,8 +127,7 @@ public class ZrtpControlImpl extends AbstractSrtpControl<ZRTPTransformEngine> im
      *
      * @return the number of supported ZRTP protocol versions.
      */
-    public int getNumberSupportedVersions()
-    {
+    public int getNumberSupportedVersions() {
         ZRTPTransformEngine zrtpEngine = getTransformEngine();
         return (zrtpEngine != null) ? zrtpEngine.getNumberSupportedVersions() : 0;
     }
@@ -145,8 +139,7 @@ public class ZrtpControlImpl extends AbstractSrtpControl<ZRTPTransformEngine> im
      * @return a String containing the Hello hash value as hex-digits. Peer Hello hash is available
      * after we received a Hello packet from our peer. If peer's hello hash is not available return null.
      */
-    public String getPeerHelloHash()
-    {
+    public String getPeerHelloHash() {
         ZRTPTransformEngine zrtpEngine = getTransformEngine();
         return (zrtpEngine != null) ? zrtpEngine.getPeerHelloHash() : "";
     }
@@ -156,8 +149,7 @@ public class ZrtpControlImpl extends AbstractSrtpControl<ZRTPTransformEngine> im
      *
      * @see net.java.sip.communicator.service.neomedia.ZrtpControl#getPeerZid ()
      */
-    public byte[] getPeerZid()
-    {
+    public byte[] getPeerZid() {
         return getTransformEngine().getPeerZid();
     }
 
@@ -166,8 +158,7 @@ public class ZrtpControlImpl extends AbstractSrtpControl<ZRTPTransformEngine> im
      *
      * @see net.java.sip.communicator.service.neomedia.ZrtpControl#getPeerZidString()
      */
-    public String getPeerZidString()
-    {
+    public String getPeerZidString() {
         byte[] zid = getPeerZid();
         return new String(ZrtpUtils.bytesToHexString(zid, zid.length));
     }
@@ -177,8 +168,7 @@ public class ZrtpControlImpl extends AbstractSrtpControl<ZRTPTransformEngine> im
      *
      * @return the default enabled/disabled status value for secure communication
      */
-    public boolean getSecureCommunicationStatus()
-    {
+    public boolean getSecureCommunicationStatus() {
         ZRTPTransformEngine zrtpEngine = getTransformEngine();
         return (zrtpEngine != null) && zrtpEngine.getSecureCommunicationStatus();
     }
@@ -188,8 +178,7 @@ public class ZrtpControlImpl extends AbstractSrtpControl<ZRTPTransformEngine> im
      *
      * @see net.java.sip.communicator.service.neomedia.ZrtpControl#getSecurityString ()
      */
-    public String getSecurityString()
-    {
+    public String getSecurityString() {
         return getTransformEngine().getUserCallback().getSecurityString();
     }
 
@@ -199,8 +188,7 @@ public class ZrtpControlImpl extends AbstractSrtpControl<ZRTPTransformEngine> im
      *
      * @return the timeout value that will we will wait and fire timeout secure event if call is not secured.
      */
-    public long getTimeoutValue()
-    {
+    public long getTimeoutValue() {
         // this is the default value as mentioned in rfc6189
         // we will later grab this setting from zrtp
         return 3750;
@@ -213,8 +201,7 @@ public class ZrtpControlImpl extends AbstractSrtpControl<ZRTPTransformEngine> im
      * @return a new <code>ZRTPTransformEngine</code> instance to be associated with and used by this
      * <code>ZrtpControlImpl</code> instance
      */
-    protected ZRTPTransformEngine createTransformEngine()
-    {
+    protected ZRTPTransformEngine createTransformEngine() {
         ZRTPTransformEngine transformEngine = new ZRTPTransformEngine();
 
         // NOTE: set paranoid mode before initializing
@@ -232,8 +219,7 @@ public class ZrtpControlImpl extends AbstractSrtpControl<ZRTPTransformEngine> im
      *
      * @see net.java.sip.communicator.service.neomedia.ZrtpControl#isSecurityVerified ()
      */
-    public boolean isSecurityVerified()
-    {
+    public boolean isSecurityVerified() {
         return getTransformEngine().getUserCallback().isSecurityVerified();
     }
 
@@ -242,8 +228,7 @@ public class ZrtpControlImpl extends AbstractSrtpControl<ZRTPTransformEngine> im
      *
      * @return false
      */
-    public boolean requiresSecureSignalingTransport()
-    {
+    public boolean requiresSecureSignalingTransport() {
         return false;
     }
 
@@ -252,8 +237,7 @@ public class ZrtpControlImpl extends AbstractSrtpControl<ZRTPTransformEngine> im
      *
      * @param connector the <code>RTPConnector</code> which is to use or uses this ZRTP engine
      */
-    public void setConnector(AbstractRTPConnector connector)
-    {
+    public void setConnector(AbstractRTPConnector connector) {
         zrtpConnector = connector;
     }
 
@@ -263,8 +247,7 @@ public class ZrtpControlImpl extends AbstractSrtpControl<ZRTPTransformEngine> im
      * @param masterSession whether current control, controls the master session
      */
     @Override
-    public void setMasterSession(boolean masterSession)
-    {
+    public void setMasterSession(boolean masterSession) {
         // by default its not master, change only if set to be master
         // sometimes (jingle) streams are re-initing and
         // we must reuse old value (true) event that false is submitted
@@ -280,8 +263,7 @@ public class ZrtpControlImpl extends AbstractSrtpControl<ZRTPTransformEngine> im
      * @param master master SRTP data
      */
     @Override
-    public void setMultistream(SrtpControl master)
-    {
+    public void setMultistream(SrtpControl master) {
         if (master == null || master == this)
             return;
 
@@ -301,8 +283,7 @@ public class ZrtpControlImpl extends AbstractSrtpControl<ZRTPTransformEngine> im
      *
      * @param verified the new SAS verification status
      */
-    public void setSASVerification(boolean verified)
-    {
+    public void setSASVerification(boolean verified) {
         ZRTPTransformEngine engine = getTransformEngine();
 
         if (verified)
@@ -316,8 +297,7 @@ public class ZrtpControlImpl extends AbstractSrtpControl<ZRTPTransformEngine> im
      *
      * @param mediaType the media type of the stream this control controls.
      */
-    public void start(MediaType mediaType)
-    {
+    public void start(MediaType mediaType) {
         boolean zrtpAutoStart;
 
         // ZRTP engine initialization
@@ -358,8 +338,7 @@ public class ZrtpControlImpl extends AbstractSrtpControl<ZRTPTransformEngine> im
      *
      * @see net.java.sip.communicator.service.neomedia.ZrtpControl#setReceivedSignaledZRTPVersion(String)
      */
-    public void setReceivedSignaledZRTPVersion(final String version)
-    {
+    public void setReceivedSignaledZRTPVersion(final String version) {
         getTransformEngine().setReceivedSignaledZRTPVersion(version);
     }
 
@@ -368,8 +347,7 @@ public class ZrtpControlImpl extends AbstractSrtpControl<ZRTPTransformEngine> im
      *
      * @see net.java.sip.communicator.service.neomedia.ZrtpControl#isSecurityVerified(String)
      */
-    public void setReceivedSignaledZRTPHashValue(final String value)
-    {
+    public void setReceivedSignaledZRTPHashValue(final String value) {
         getTransformEngine().setReceivedSignaledZRTPHashValue(value);
     }
 
@@ -378,10 +356,10 @@ public class ZrtpControlImpl extends AbstractSrtpControl<ZRTPTransformEngine> im
      *
      * @param accountID Use the ZID salt value for this account
      * @param peerJid peer JID. Muss be a base JID, without resources part, because the resource can change too often.
+     *
      * @return computed ZID
      */
-    public static byte[] generateMyZid(final AccountID accountID, final BareJid peerJid)
-    {
+    public static byte[] generateMyZid(final AccountID accountID, final BareJid peerJid) {
         final String ZIDSalt = getAccountZIDSalt(accountID);
         final byte[] zid = new byte[12];
         try {
@@ -392,9 +370,11 @@ public class ZrtpControlImpl extends AbstractSrtpControl<ZRTPTransformEngine> im
             final byte[] result = md.digest();
             System.arraycopy(result, 0, zid, 0, 12);
 
-        } catch (NumberFormatException e) {
+        }
+        catch (NumberFormatException e) {
             aTalkApp.showToastMessage(R.string.zid_reset_summary);
-        } catch (NoSuchAlgorithmException e) {
+        }
+        catch (NoSuchAlgorithmException e) {
             throw new IllegalArgumentException("generateMyZid");
         }
 
@@ -405,10 +385,10 @@ public class ZrtpControlImpl extends AbstractSrtpControl<ZRTPTransformEngine> im
      * Generate a new ZID salt if none is defined for the accountId (happen in testing.
      *
      * @param accountID Use the ZID salt value for this account
+     *
      * @return the found or new ZIDSalt
      */
-    public static String getAccountZIDSalt(AccountID accountID)
-    {
+    public static String getAccountZIDSalt(AccountID accountID) {
         String ZIDSalt = accountID.getAccountPropertyString(ProtocolProviderFactory.ZID_SALT);
         if (ZIDSalt == null) {
             ZIDSalt = new BigInteger(256, new SecureRandom()).toString(32);

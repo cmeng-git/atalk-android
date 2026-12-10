@@ -5,7 +5,11 @@
  */
 package net.java.sip.communicator.impl.globaldisplaydetails;
 
-import static org.atalk.android.gui.call.CallUIUtils.DEFAULT_PERSONAL_PHOTO;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.List;
 
 import net.java.sip.communicator.service.globaldisplaydetails.GlobalDisplayDetailsService;
 import net.java.sip.communicator.service.globaldisplaydetails.event.GlobalAvatarChangeEvent;
@@ -25,16 +29,16 @@ import net.java.sip.communicator.service.protocol.event.ServerStoredDetailsChang
 import net.java.sip.communicator.service.protocol.event.ServerStoredDetailsChangeListener;
 import net.java.sip.communicator.util.account.AccountUtils;
 
+import org.atalk.android.R;
+import org.atalk.android.aTalkApp;
+import org.atalk.android.util.AppImageUtil;
+
 import org.apache.commons.lang3.StringUtils;
+
 import org.jivesoftware.smackx.avatar.AvatarManager;
+
 import org.jxmpp.jid.BareJid;
 import org.jxmpp.jid.EntityBareJid;
-
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.List;
 
 /**
  * The <code>GlobalDisplayNameImpl</code> offers generic access to a global display name for the local user.
@@ -109,7 +113,7 @@ public class GlobalDisplayDetailsImpl implements GlobalDisplayDetailsService,
         // assume first registered provider if null;
         if (pps == null) {
             Collection<ProtocolProviderService> providers = AccountUtils.getRegisteredProviders();
-            if (providers.size() == 0)
+            if (providers.isEmpty())
                 return "";
             pps = ((List<ProtocolProviderService>) providers).get(0);
         }
@@ -139,7 +143,7 @@ public class GlobalDisplayDetailsImpl implements GlobalDisplayDetailsService,
         // assume first registered provider if null;
         if (pps == null) {
             Collection<ProtocolProviderService> providers = AccountUtils.getRegisteredProviders();
-            if (providers.size() == 0)
+            if (providers.isEmpty())
                 return null;
             pps = ((List<ProtocolProviderService>) providers).get(0);
         }
@@ -234,7 +238,7 @@ public class GlobalDisplayDetailsImpl implements GlobalDisplayDetailsService,
 
         // If there is no avatar image set, then displays the default one.
         if (globalAvatar == null) {
-            globalAvatar = GlobalDisplayDetailsActivator.getResources().getImageInBytes(DEFAULT_PERSONAL_PHOTO);
+            globalAvatar = AppImageUtil.getImageBytes(aTalkApp.getInstance(), R.drawable.person_photo);
         }
         fireGlobalAvatarEvent(globalAvatar);
     }

@@ -5,7 +5,7 @@
  */
 package net.java.sip.communicator.plugin.notificationwiring;
 
-import org.atalk.service.resources.ResourceManagementService;
+import org.atalk.android.R;
 
 /**
  * Manages the access to the properties file containing all sounds paths.
@@ -15,7 +15,12 @@ import org.atalk.service.resources.ResourceManagementService;
  */
 public final class SoundProperties {
     /**
-     * The incoming message sound id resolved to wav file in raw resouce directory.
+     * android resource path prefix for /res/raw
+     */
+    public static final String ATALK_RESOURCE = "atalk.resource://";
+
+    /**
+     * The incoming message sound id resolved to wav file in raw resource directory.
      */
     public static final String INCOMING_MESSAGE;
 
@@ -65,7 +70,7 @@ public final class SoundProperties {
     public static final String HANG_UP;
 
     /*
-     * Call NotificationActivator.getResources() once because
+     * Call NotificationActivator.getContactResources() once because
      * (1) it's not a trivial getter, it caches the reference so it always checks whether
      * the cache has already been built and
      * (2) accessing a local variable is supposed to be faster than calling a method
@@ -73,18 +78,16 @@ public final class SoundProperties {
      * supposed to be slower because it will be accessing a field, not a local variable).
      */
     static {
-        ResourceManagementService resources = NotificationWiringActivator.getResources();
-
-        INCOMING_FILE = resources.getSoundPath("INCOMING_FILE");
-        INCOMING_INVITATION = resources.getSoundPath("INCOMING_INVITATION");
-        INCOMING_MESSAGE = resources.getSoundPath("INCOMING_MESSAGE");
-        INCOMING_CALL = resources.getSoundPath("INCOMING_CALL");
-        OUTGOING_CALL = resources.getSoundPath("OUTGOING_CALL");
-        BUSY = resources.getSoundPath("BUSY");
-        DIALING = resources.getSoundPath("DIALING");
-        HANG_UP = resources.getSoundPath("HANG_UP");
-        CALL_SECURITY_ON = resources.getSoundPath("CALL_SECURITY_ON");
-        CALL_SECURITY_ERROR = resources.getSoundPath("CALL_SECURITY_ERROR");
+        INCOMING_FILE = ATALK_RESOURCE + R.raw.incomingfile;
+        INCOMING_INVITATION = ATALK_RESOURCE + R.raw.incominginvitation;
+        INCOMING_MESSAGE = ATALK_RESOURCE + R.raw.incomingmessage;
+        INCOMING_CALL = ATALK_RESOURCE + R.raw.incomingcall;
+        OUTGOING_CALL = ATALK_RESOURCE + R.raw.ring;
+        BUSY = ATALK_RESOURCE + R.raw.busy;
+        DIALING = ATALK_RESOURCE + R.raw.dialing;
+        HANG_UP = ATALK_RESOURCE + R.raw.hangup;
+        CALL_SECURITY_ON = ATALK_RESOURCE + R.raw.zrtpsecure;
+        CALL_SECURITY_ERROR = ATALK_RESOURCE + R.raw.zrtperror;
     }
 
     private SoundProperties() {

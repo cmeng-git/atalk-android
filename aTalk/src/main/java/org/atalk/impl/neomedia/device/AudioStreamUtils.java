@@ -15,8 +15,9 @@ import java.io.InputStream;
 
 import javax.media.format.AudioFormat;
 
+import net.java.sip.communicator.plugin.notificationwiring.SoundProperties;
+
 import org.atalk.android.aTalkApp;
-import org.atalk.impl.androidresources.AppResourceServiceImpl;
 
 import timber.log.Timber;
 
@@ -38,8 +39,8 @@ public class AudioStreamUtils {
         InputStream audioStream = null;
         try {
             Context context = aTalkApp.getInstance();
-            String resourceUri = getResourceUri(context, uri);
-            audioStream = context.getContentResolver().openInputStream(Uri.parse(resourceUri));
+            Uri resUri = Uri.parse(getResourceUri(context, uri));
+            audioStream = context.getContentResolver().openInputStream(resUri);
         }
         catch (FileNotFoundException t) {
             Timber.e(t, "Error opening file: %s", uri);
@@ -48,20 +49,20 @@ public class AudioStreamUtils {
     }
 
     @NonNull
-    private static String getResourceUri(Context context, String uri) {
+    public static String getResourceUri(Context context, String url) {
         // Android resources don't use file extensions, remove if there is one.
-        int lastPathSeparator = uri.lastIndexOf('/');
+        int lastPathSeparator = url.lastIndexOf('/');
         int extensionStartIx;
         String resourceUri;
 
         if ((lastPathSeparator > -1)
-                && ((extensionStartIx = uri.lastIndexOf('.')) > lastPathSeparator))
-            resourceUri = uri.substring(0, extensionStartIx);
+                && ((extensionStartIx = url.lastIndexOf('.')) > lastPathSeparator))
+            resourceUri = url.substring(0, extensionStartIx);
         else
-            resourceUri = uri;
+            resourceUri = url;
 
         // Must convert to proper androidResource for content access to aTalk raw/*.wav
-        if (uri.startsWith(AppResourceServiceImpl.PROTOCOL)) {
+        if (url.startsWith(SoundProperties.ATALK_RESOURCE)) {
             resourceUri = "android.resource://" + context.getPackageName() + "/" + resourceUri;
         }
         return resourceUri;

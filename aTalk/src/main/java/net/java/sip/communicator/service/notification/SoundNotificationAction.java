@@ -39,7 +39,7 @@ public class SoundNotificationAction extends NotificationAction {
 
     /**
      * Creates an instance of <code>SoundNotification</code> by specifying the sound file descriptor and the loop interval.
-     * By default is enabling simulation output to notification and playback device.
+     * By default, is enabling simulation output to notification and playback device.
      *
      * @param soundDescriptor the sound file descriptor
      * @param loopInterval the loop interval
@@ -69,7 +69,7 @@ public class SoundNotificationAction extends NotificationAction {
 
     /**
      * Returns the loop interval. This is the interval of milliseconds to wait before repeating the sound,
-     * when playing a sound in loop. By default this method returns -1.
+     * when playing a sound in loop. By default, this method returns -1.
      *
      * @return the loop interval
      */

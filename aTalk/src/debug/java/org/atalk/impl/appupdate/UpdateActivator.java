@@ -6,16 +6,15 @@
 package org.atalk.impl.appupdate;
 
 import net.java.sip.communicator.service.update.UpdateService;
-import net.java.sip.communicator.util.ServiceUtils;
 import net.java.sip.communicator.util.SimpleServiceActivator;
 
-import org.atalk.service.configuration.ConfigurationService;
 import org.osgi.framework.BundleContext;
 
 /**
  * Android update service activator.
  *
  * @author Pawel Domas
+ * @author Eng Chong Meng
  */
 public class UpdateActivator extends SimpleServiceActivator<UpdateService> {
     /**
@@ -28,15 +27,6 @@ public class UpdateActivator extends SimpleServiceActivator<UpdateService> {
      */
     public UpdateActivator() {
         super(UpdateService.class, "Android update service");
-    }
-
-    /**
-     * Gets the <code>ConfigurationService</code> using current <code>BundleContext</code>.
-     *
-     * @return the <code>ConfigurationService</code>
-     */
-    public static ConfigurationService getConfiguration() {
-        return ServiceUtils.getService(bundleContext, ConfigurationService.class);
     }
 
     /**

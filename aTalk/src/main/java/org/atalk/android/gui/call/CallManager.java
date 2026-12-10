@@ -55,7 +55,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.jivesoftware.smackx.avatar.AvatarManager;
 import org.jivesoftware.smackx.jingle.JingleManager;
 
-import org.jxmpp.jid.BareJid;
+import org.jxmpp.jid.Jid;
 
 import timber.log.Timber;
 
@@ -348,10 +348,10 @@ public class CallManager {
      */
     public static byte[] getPeerImage(CallPeer peer) {
         byte[] image = null;
-        BareJid peerJid = peer.getPeerJid().asBareJid();
+        Jid peerJid = peer.getPeerJid();
         // We search for a contact corresponding to this call peer and try to get its image.
-        if (peer.getPeerJid() != null) {
-            image = AvatarManager.getAvatarImageByJid(peerJid);
+        if (peerJid != null) {
+            image = AvatarManager.getAvatarImageByJid(peerJid.asBareJid());
         }
         return image;
     }

@@ -15,7 +15,6 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.CompoundButton;
-import android.widget.TextView;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContract;
@@ -37,8 +36,6 @@ import org.atalk.android.R;
 import org.atalk.android.gui.AppGUIActivator;
 import org.atalk.android.gui.actionbar.ActionBarToggleFragment;
 import org.atalk.android.gui.actionbar.ActionBarUtil;
-import org.atalk.impl.androidresources.AppResourceServiceImpl;
-import org.atalk.service.resources.ResourceManagementService;
 
 /**
  * The screen that displays notification event details. It allows user to enable/disable the whole
@@ -63,16 +60,6 @@ public class NotificationDetails extends BaseActivity
      * Notification service instance
      */
     private NotificationService notificationService;
-
-    /**
-     * Resource service instance
-     */
-    private ResourceManagementService rms;
-
-    /**
-     * The description <code>View</code>
-     */
-    private TextView description;
 
     /**
      * Popup handler checkbox <code>View</code>
@@ -115,15 +102,13 @@ public class NotificationDetails extends BaseActivity
         if (eventType == null)
             throw new IllegalArgumentException();
 
-        this.notificationService = ServiceUtils.getService(AppGUIActivator.bundleContext, NotificationService.class);
-        this.rms = ServiceUtils.getService(AppGUIActivator.bundleContext, ResourceManagementService.class);
+        notificationService = ServiceUtils.getService(AppGUIActivator.bundleContext, NotificationService.class);
 
         setContentView(R.layout.notification_details);
-        this.description = findViewById(R.id.description);
-        this.popup = findViewById(R.id.popup);
-        this.soundNotification = findViewById(R.id.soundNotification);
-        this.soundPlayback = findViewById(R.id.soundPlayback);
-        this.vibrate = findViewById(R.id.vibrate);
+        popup = findViewById(R.id.popup);
+        soundNotification = findViewById(R.id.soundNotification);
+        soundPlayback = findViewById(R.id.soundPlayback);
+        vibrate = findViewById(R.id.vibrate);
 
         ActivityResultLauncher<Integer> mPickRingTone = pickRingTone();
         mSoundDescriptor = findViewById(R.id.sound_descriptor);
@@ -135,16 +120,15 @@ public class NotificationDetails extends BaseActivity
                 mPickRingTone.launch(RingtoneManager.TYPE_RINGTONE);
         });
 
-        // ActionBarUtil.setTitle(this, aTalkApp.getStringResourceByName(NotificationSettings.N_PREFIX + eventType));
-        eventTitle = rms.getI18NString(NotificationSettings.NOTICE_PREFIX + eventType);
+        eventTitle = NotificationSettings.getNotificationString(this, eventType);
         ActionBarUtil.setTitle(this, eventTitle);
 
         // The SoundNotification init
         initSoundNotification();
 
         if (savedInstanceState == null) {
-            getSupportFragmentManager().beginTransaction().add(ActionBarToggleFragment.newInstance(""),
-                    "action_bar_toggle").commit();
+            getSupportFragmentManager().beginTransaction()
+                    .add(ActionBarToggleFragment.newInstance(""), "action_bar_toggle").commit();
         }
     }
 
@@ -160,7 +144,7 @@ public class NotificationDetails extends BaseActivity
             soundDefaultUri = Uri.parse(soundFile);
 
             String descriptor = soundHandler.getDescriptor();
-            if (descriptor.startsWith(AppResourceServiceImpl.PROTOCOL)) {
+            if (descriptor.startsWith(SoundProperties.ATALK_RESOURCE)) {
                 soundDescriptorUri = soundDefaultUri;
                 ringToneTitle = eventTitle;
             }
@@ -199,11 +183,6 @@ public class NotificationDetails extends BaseActivity
      */
     private void updateDisplay() {
         boolean enable = notificationService.isActive(eventType);
-
-        // Description
-        // description.setText(aTalkApp.getStringResourceByName(NotificationSettings.N_PREFIX + eventType + "_description"));
-        description.setText(rms.getI18NString(NotificationSettings.NOTICE_PREFIX + eventType + ".description"));
-        description.setEnabled(enable);
 
         // The popup
         NotificationAction popupHandler
@@ -311,8 +290,9 @@ public class NotificationDetails extends BaseActivity
         @Override
         public Intent createIntent(@NonNull Context context, @NonNull Integer ringtoneType) {
             final Intent intent = new Intent(RingtoneManager.ACTION_RINGTONE_PICKER);
-            intent.putExtra(RingtoneManager.EXTRA_RINGTONE_TITLE, eventTitle);
+            intent.putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, true);
 
+            intent.putExtra(RingtoneManager.EXTRA_RINGTONE_TITLE, eventTitle);
             intent.putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, ringtoneType);
             intent.putExtra(RingtoneManager.EXTRA_RINGTONE_DEFAULT_URI, soundDefaultUri);
             intent.putExtra(RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, soundDescriptorUri);
@@ -341,7 +321,7 @@ public class NotificationDetails extends BaseActivity
     }
 
     /**
-     * Update the display and setup the SoundNotification with the newly user selected ringTone
+     * Update the display and set up the SoundNotification with the new user selected ringTone
      *
      * @param ringToneUri user selected ringtone Uri
      */

@@ -21,7 +21,7 @@ import net.java.sip.communicator.util.ServiceUtils;
 import org.atalk.service.configuration.ConfigurationService;
 import org.atalk.service.fileaccess.FileAccessService;
 import org.atalk.service.log.LogUploadService;
-import org.atalk.service.resources.ResourceManagementService;
+
 import org.osgi.framework.BundleActivator;
 import org.osgi.framework.BundleContext;
 import org.osgi.framework.ServiceReference;
@@ -38,11 +38,6 @@ public class LoggingUtilsActivator implements BundleActivator {
      * The OSGI bundle context.
      */
     private static BundleContext bundleContext = null;
-
-    /**
-     * The resource service.
-     */
-    private static ResourceManagementService resourceService;
 
     /**
      * The configuration service.
@@ -99,20 +94,6 @@ public class LoggingUtilsActivator implements BundleActivator {
             throws Exception {
         logUploadServReg.unregister();
         logUploadImpl.dispose();
-    }
-
-    /**
-     * Returns the <code>ResourceManagementService</code> obtained from the bundle context.
-     *
-     * @return the <code>ResourceManagementService</code> obtained from the bundle context
-     */
-    public static ResourceManagementService getResourceService() {
-        if (resourceService == null) {
-            ServiceReference<?> resourceReference
-                    = bundleContext.getServiceReference(ResourceManagementService.class.getName());
-            resourceService = (ResourceManagementService) bundleContext.getService(resourceReference);
-        }
-        return resourceService;
     }
 
     /**

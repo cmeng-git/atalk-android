@@ -1,25 +1,5 @@
 package javax.media;
 
-import net.sf.fmj.media.MergingCaptureDevicePullBufferDataSource;
-import net.sf.fmj.media.MergingCaptureDevicePullDataSource;
-import net.sf.fmj.media.MergingCaptureDevicePushBufferDataSource;
-import net.sf.fmj.media.MergingCaptureDevicePushDataSource;
-import net.sf.fmj.media.MergingPullBufferDataSource;
-import net.sf.fmj.media.MergingPullDataSource;
-import net.sf.fmj.media.MergingPushBufferDataSource;
-import net.sf.fmj.media.MergingPushDataSource;
-import net.sf.fmj.media.protocol.CloneableCaptureDevicePullBufferDataSource;
-import net.sf.fmj.media.protocol.CloneableCaptureDevicePullDataSource;
-import net.sf.fmj.media.protocol.CloneableCaptureDevicePushBufferDataSource;
-import net.sf.fmj.media.protocol.CloneableCaptureDevicePushDataSource;
-import net.sf.fmj.media.protocol.CloneablePullBufferDataSource;
-import net.sf.fmj.media.protocol.CloneablePullDataSource;
-import net.sf.fmj.media.protocol.CloneablePushBufferDataSource;
-import net.sf.fmj.media.protocol.CloneablePushDataSource;
-import net.sf.fmj.utility.LoggerSingleton;
-
-import org.atalk.impl.timberlog.TimberLog;
-
 import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
@@ -41,6 +21,26 @@ import javax.media.protocol.PushDataSource;
 import javax.media.protocol.SourceCloneable;
 import javax.media.protocol.URLDataSource;
 
+import net.sf.fmj.media.MergingCaptureDevicePullBufferDataSource;
+import net.sf.fmj.media.MergingCaptureDevicePullDataSource;
+import net.sf.fmj.media.MergingCaptureDevicePushBufferDataSource;
+import net.sf.fmj.media.MergingCaptureDevicePushDataSource;
+import net.sf.fmj.media.MergingPullBufferDataSource;
+import net.sf.fmj.media.MergingPullDataSource;
+import net.sf.fmj.media.MergingPushBufferDataSource;
+import net.sf.fmj.media.MergingPushDataSource;
+import net.sf.fmj.media.protocol.CloneableCaptureDevicePullBufferDataSource;
+import net.sf.fmj.media.protocol.CloneableCaptureDevicePullDataSource;
+import net.sf.fmj.media.protocol.CloneableCaptureDevicePushBufferDataSource;
+import net.sf.fmj.media.protocol.CloneableCaptureDevicePushDataSource;
+import net.sf.fmj.media.protocol.CloneablePullBufferDataSource;
+import net.sf.fmj.media.protocol.CloneablePullDataSource;
+import net.sf.fmj.media.protocol.CloneablePushBufferDataSource;
+import net.sf.fmj.media.protocol.CloneablePushDataSource;
+import net.sf.fmj.utility.LoggerSingleton;
+
+import org.atalk.impl.timberlog.TimberLog;
+
 import timber.log.Timber;
 
 /**
@@ -50,24 +50,20 @@ import timber.log.Timber;
  * @author Ken Larson
  * @author Eng Chong Meng
  */
-public final class Manager
-{
-    private static class BlockingRealizer implements ControllerListener
-    {
+public final class Manager {
+    private static class BlockingRealizer implements ControllerListener {
         private final Controller controller;
 
         private volatile boolean realized = false;
         private volatile boolean busy = true;
         private volatile String cannotRealizeExceptionMessage;
 
-        public BlockingRealizer(Controller controller)
-        {
+        public BlockingRealizer(Controller controller) {
             this.controller = controller;
         }
 
         @Override
-        public synchronized void controllerUpdate(ControllerEvent event)
-        {
+        public synchronized void controllerUpdate(ControllerEvent event) {
             if (event instanceof RealizeCompleteEvent) {
                 realized = true;
                 busy = false;
@@ -90,8 +86,7 @@ public final class Manager
         }
 
         public void realize()
-                throws CannotRealizeException, InterruptedException
-        {
+                throws CannotRealizeException, InterruptedException {
             controller.addControllerListener(this);
             controller.realize();
             while (busy) {
@@ -99,7 +94,8 @@ public final class Manager
                     synchronized (this) {
                         wait();
                     }
-                } catch (InterruptedException e) {
+                }
+                catch (InterruptedException e) {
                     controller.removeControllerListener(this);
                     throw e;
                 }
@@ -145,17 +141,16 @@ public final class Manager
     }
 
     private static void blockingRealize(Controller controller)
-            throws CannotRealizeException
-    {
+            throws CannotRealizeException {
         try {
             new BlockingRealizer(controller).realize();
-        } catch (InterruptedException e) {
+        }
+        catch (InterruptedException e) {
             throw new CannotRealizeException("Interrupted");
         }
     }
 
-    public static DataSource createCloneableDataSource(DataSource source)
-    {
+    public static DataSource createCloneableDataSource(DataSource source) {
         if (source instanceof SourceCloneable)
             return source;
 
@@ -188,8 +183,7 @@ public final class Manager
     }
 
     public static DataSink createDataSink(DataSource datasource, MediaLocator destLocator)
-            throws NoDataSinkException
-    {
+            throws NoDataSinkException {
         final String protocol = destLocator.getProtocol();
 
         for (String handlerClassName : getDataSinkClassList(protocol)) {
@@ -225,22 +219,28 @@ public final class Manager
                                 return (DataSink) handler2;
                             }
 
-                        } catch (ClassNotFoundException e) {
+                        }
+                        catch (ClassNotFoundException e) {
                             Timber.log(TimberLog.FINER, "createDataSink %s", e.getMessage()); // no need for call stack
-                        } catch (IncompatibleSourceException e) {
+                        }
+                        catch (IncompatibleSourceException e) {
                             Timber.log(TimberLog.FINER, "createDataSink(%s, %s), proxy = %s: %s", datasource, destLocator,
                                     mediaProxy.getDataSource(), e.getMessage());
                             // no need for call stack
-                        } catch (NoClassDefFoundError | Exception e) {
+                        }
+                        catch (NoClassDefFoundError | Exception e) {
                             logger.log(Level.FINE, "" + e, e);
                         }
                     }
                 }
-            } catch (ClassNotFoundException e) {
+            }
+            catch (ClassNotFoundException e) {
                 Timber.log(TimberLog.FINER, "createDataSink: %s", e.getMessage()); // no need for call stack
-            } catch (IncompatibleSourceException e) {
+            }
+            catch (IncompatibleSourceException e) {
                 Timber.log(TimberLog.FINER, "createDataSink(%s, %s): %s", datasource, destLocator, e.getMessage()); // no need for call stack
-            } catch (NoClassDefFoundError | Exception e) {
+            }
+            catch (NoClassDefFoundError | Exception e) {
                 logger.log(Level.FINE, "" + e, e);
             }
         }
@@ -250,8 +250,7 @@ public final class Manager
 
     // does not handle proxies.
     private static DataSink createDataSink(DataSource datasource, String protocol)
-            throws NoDataSinkException
-    {
+            throws NoDataSinkException {
         for (String handlerClassName : getDataSinkClassList(protocol)) {
             try {
                 final Class<?> handlerClass = Class.forName(handlerClassName);
@@ -264,11 +263,14 @@ public final class Manager
                     return (DataSink) handler;
                 }
 
-            } catch (ClassNotFoundException e) {
+            }
+            catch (ClassNotFoundException e) {
                 Timber.log(TimberLog.FINER, "createDataSink: %s", e.getMessage()); // no need for call stack
-            } catch (IncompatibleSourceException e) {
+            }
+            catch (IncompatibleSourceException e) {
                 Timber.log(TimberLog.FINER, "createDataSink(%s, %s): %s", datasource, protocol, e.getMessage()); // no need for call stack
-            } catch (NoClassDefFoundError | Exception e) {
+            }
+            catch (NoClassDefFoundError | Exception e) {
                 logger.log(Level.FINE, "" + e, e);
             }
         }
@@ -276,8 +278,7 @@ public final class Manager
     }
 
     public static DataSource createDataSource(java.net.URL sourceURL)
-            throws java.io.IOException, NoDataSourceException
-    {
+            throws java.io.IOException, NoDataSourceException {
         return createDataSource(new MediaLocator(sourceURL));
     }
 
@@ -285,8 +286,7 @@ public final class Manager
     // accepted by the Handler. So createPlayer(createDataSource(MediaLocator)) is not equivalent to
     // createPlayer(MediaLocator)
     public static DataSource createDataSource(MediaLocator sourceLocator)
-            throws java.io.IOException, NoDataSourceException
-    {
+            throws java.io.IOException, NoDataSourceException {
         final String protocol = sourceLocator.getProtocol();
         for (String dataSourceClassName : getDataSourceList(protocol)) {
             try {
@@ -296,13 +296,16 @@ public final class Manager
                 dataSource.connect();
                 return dataSource;
 
-            } catch (ClassNotFoundException e) {
+            }
+            catch (ClassNotFoundException e) {
                 Timber.log(TimberLog.FINER, "createDataSource: %s", e.getMessage()); // no need for call stack
-            } catch (IOException e) {
+            }
+            catch (IOException e) {
                 logger.log(Level.FINE, "" + e, e);
                 if (RETHROW_IO_EXCEPTIONS)
                     throw e;
-            } catch (NoClassDefFoundError | Exception e) {
+            }
+            catch (NoClassDefFoundError | Exception e) {
                 logger.log(Level.FINE, "" + e, e);
             }
         }
@@ -311,7 +314,8 @@ public final class Manager
         final URL url;
         try {
             url = sourceLocator.getURL();
-        } catch (Exception e) {
+        }
+        catch (Exception e) {
             logger.log(Level.WARNING, "" + e, e);
             throw new NoDataSourceException();
         }
@@ -321,8 +325,7 @@ public final class Manager
     }
 
     public static DataSource createMergingDataSource(DataSource[] sources)
-            throws IncompatibleSourceException
-    {
+            throws IncompatibleSourceException {
         // Note: JMF does not return source[0] if sources.length == 1.
         boolean allPushBufferDataSource = true;
         boolean allPullBufferDataSource = true;
@@ -385,16 +388,18 @@ public final class Manager
     }
 
     public static Player createPlayer(DataSource source)
-            throws java.io.IOException, NoPlayerException
-    {
+            throws java.io.IOException, NoPlayerException {
         try {
             return createPlayer(source, source.getContentType());
-        } catch (NoPlayerException e) { // no need to log, will be logged by call to createProcessor.
-        } catch (IOException e) {
+        }
+        catch (NoPlayerException e) { // no need to log, will be logged by call to createProcessor.
+        }
+        catch (IOException e) {
             logger.log(Level.FINE, "" + e, e);
             if (RETHROW_IO_EXCEPTIONS)
                 throw e;
-        } catch (Exception e) {
+        }
+        catch (Exception e) {
             logger.log(Level.FINER, "" + e, e);
 
         }
@@ -404,8 +409,7 @@ public final class Manager
     }
 
     private static Player createPlayer(DataSource source, String contentType)
-            throws java.io.IOException, NoPlayerException
-    {
+            throws java.io.IOException, NoPlayerException {
         final List<String> classFoundHandlersTried = new ArrayList<>();
         // only include ones where classes were found
         for (String handlerClassName : getHandlerClassList(contentType)) {
@@ -427,20 +431,25 @@ public final class Manager
                     Timber.log(TimberLog.FINER, "Not Player, and not MediaProxy: %s", handler.getClass().getName());
                     classFoundHandlersTried.add(handlerClassName);
                 }
-            } catch (ClassNotFoundException e) {
+            }
+            catch (ClassNotFoundException e) {
                 // don't add to classFoundHandlersTried
                 Timber.log(TimberLog.FINER, "createPlayer: %s", e.getMessage()); // no need for call stack
-            } catch (IncompatibleSourceException e) {
+            }
+            catch (IncompatibleSourceException e) {
                 classFoundHandlersTried.add(handlerClassName);
                 Timber.log(TimberLog.FINER, "createPlayer(%s, %s): %s", source, contentType, e.getMessage()); // no need for call stack
-            } catch (IOException e) {
+            }
+            catch (IOException e) {
                 classFoundHandlersTried.add(handlerClassName);
                 logger.log(Level.FINE, "" + e, e);
                 if (RETHROW_IO_EXCEPTIONS)
                     throw e;
-            } catch (NoPlayerException e) {
+            }
+            catch (NoPlayerException e) {
                 classFoundHandlersTried.add(handlerClassName);
-            } catch (NoClassDefFoundError | Exception e) {
+            }
+            catch (NoClassDefFoundError | Exception e) {
                 classFoundHandlersTried.add(handlerClassName);
                 logger.log(Level.FINE, "" + e, e);
             }
@@ -459,14 +468,12 @@ public final class Manager
     }
 
     public static Player createPlayer(java.net.URL sourceURL)
-            throws java.io.IOException, NoPlayerException
-    {
+            throws java.io.IOException, NoPlayerException {
         return createPlayer(new MediaLocator(sourceURL));
     }
 
     public static Player createPlayer(MediaLocator sourceLocator)
-            throws java.io.IOException, NoPlayerException
-    {
+            throws java.io.IOException, NoPlayerException {
         final String protocol = sourceLocator.getProtocol();
         for (String dataSourceClassName : getDataSourceList(protocol)) {
             try {
@@ -505,14 +512,18 @@ public final class Manager
                 // this is one of the weaknesses of the JMF architecture, that
                 // it potentially needs to open a media data source multiple times
                 // in order to figure out what to do with it.
-            } catch (NoPlayerException e) { // no need to log, will be logged by call to createPlayer.
-            } catch (ClassNotFoundException e) {
+            }
+            catch (NoPlayerException e) { // no need to log, will be logged by call to createPlayer.
+            }
+            catch (ClassNotFoundException e) {
                 Timber.log(TimberLog.FINER, "createPlayer: %s", e.getMessage()); // no need for call stack
-            } catch (IOException e) {
+            }
+            catch (IOException e) {
                 logger.log(Level.FINE, "" + e, e);
                 if (RETHROW_IO_EXCEPTIONS)
                     throw e;
-            } catch (NoClassDefFoundError | Exception e) {
+            }
+            catch (NoClassDefFoundError | Exception e) {
                 logger.log(Level.FINE, "" + e, e);
             }
         }
@@ -521,7 +532,8 @@ public final class Manager
         final URL url;
         try {
             url = sourceLocator.getURL();
-        } catch (Exception e) {
+        }
+        catch (Exception e) {
             logger.log(Level.WARNING, "" + e, e);
             throw new NoPlayerException();
         }
@@ -536,8 +548,7 @@ public final class Manager
     }
 
     public static Processor createProcessor(DataSource source)
-            throws java.io.IOException, NoProcessorException
-    {
+            throws java.io.IOException, NoProcessorException {
         // cmeng - Android has no handler for raw type - so go straight to unknown
         String contentType = source.getContentType();
         if (contentType.equals("raw")) {
@@ -548,14 +559,17 @@ public final class Manager
             Timber.d("### Creating Processor for DataSource ###: %s for type: %s", source, contentType);
             Processor processor = createProcessor(source, contentType);
             return processor;
-        } catch (IOException e) {
+        }
+        catch (IOException e) {
             logger.log(Level.FINE, "" + e, e);
             if (RETHROW_IO_EXCEPTIONS)
                 throw e;
-        } catch (NoProcessorException e) {
+        }
+        catch (NoProcessorException e) {
             Timber.i("Failed to create Processor for DataSource#1: %s and type: %s", source, source.getContentType());
             // no need to log, will be logged by call to createProcessor.
-        } catch (Exception e) {
+        }
+        catch (Exception e) {
             logger.log(Level.FINE, "" + e, e);
         }
         Timber.i("### Re-attempt to create Processor for DataSource ###: %s with type: unknown", source);
@@ -563,8 +577,7 @@ public final class Manager
     }
 
     private static Processor createProcessor(DataSource source, String contentType)
-            throws java.io.IOException, NoProcessorException
-    {
+            throws java.io.IOException, NoProcessorException {
         for (String handlerClassName : getProcessorClassList(contentType)) {
             Timber.i("### Creating Processor with className: %s for type: %s", handlerClassName, contentType);
             try {
@@ -580,17 +593,22 @@ public final class Manager
                     final MediaProxy mediaProxy = (MediaProxy) handler;
                     return createProcessor(mediaProxy.getDataSource());
                 }
-            } catch (ClassNotFoundException e) {
+            }
+            catch (ClassNotFoundException e) {
                 Timber.log(TimberLog.FINER, "createProcessor: Class not found: %s", e.getMessage()); // no need for call stack
-            } catch (IncompatibleSourceException e) {
+            }
+            catch (IncompatibleSourceException e) {
                 Timber.log(TimberLog.FINER, "createProcessor(%s, %s): %s", source, contentType, e.getMessage()); // no need for call stack
-            } catch (NoProcessorException e) {
+            }
+            catch (NoProcessorException e) {
                 // no need to log, will be logged by call to createProcessor.
-            } catch (IOException e) {
+            }
+            catch (IOException e) {
                 logger.log(Level.FINE, "" + e, e);
                 if (RETHROW_IO_EXCEPTIONS)
                     throw e;
-            } catch (NoClassDefFoundError | Exception e) {
+            }
+            catch (NoClassDefFoundError | Exception e) {
                 logger.log(Level.FINE, "" + e, e);
             }
         }
@@ -598,14 +616,12 @@ public final class Manager
     }
 
     public static Processor createProcessor(java.net.URL sourceURL)
-            throws java.io.IOException, NoProcessorException
-    {
+            throws java.io.IOException, NoProcessorException {
         return createProcessor(new MediaLocator(sourceURL));
     }
 
     public static Processor createProcessor(MediaLocator sourceLocator)
-            throws java.io.IOException, NoProcessorException
-    {
+            throws java.io.IOException, NoProcessorException {
         final String protocol = sourceLocator.getProtocol();
         for (String dataSourceClassName : getDataSourceList(protocol)) {
             try {
@@ -615,15 +631,19 @@ public final class Manager
                 dataSource.connect();
                 return createProcessor(dataSource);
 
-            } catch (ClassNotFoundException e) {
+            }
+            catch (ClassNotFoundException e) {
                 Timber.log(TimberLog.FINER, "createProcessor: %s", e.getMessage()); // no need for call stack
-            } catch (IOException e) {
+            }
+            catch (IOException e) {
                 logger.log(Level.FINE, "" + e, e);
                 if (RETHROW_IO_EXCEPTIONS)
                     throw e;
-            } catch (NoProcessorException e) {
+            }
+            catch (NoProcessorException e) {
                 // no need to log, will be logged by call to createProcessor.
-            } catch (NoClassDefFoundError | Exception e) {
+            }
+            catch (NoClassDefFoundError | Exception e) {
                 logger.log(Level.FINE, "" + e, e);
             }
         }
@@ -632,7 +652,8 @@ public final class Manager
         final URL url;
         try {
             url = sourceLocator.getURL();
-        } catch (Exception e) {
+        }
+        catch (Exception e) {
             logger.log(Level.WARNING, "" + e, e);
             throw new NoProcessorException();
         }
@@ -642,32 +663,28 @@ public final class Manager
     }
 
     public static Player createRealizedPlayer(DataSource source)
-            throws java.io.IOException, NoPlayerException, CannotRealizeException
-    {
+            throws java.io.IOException, NoPlayerException, CannotRealizeException {
         final Player player = createPlayer(source);
         blockingRealize(player);
         return player;
     }
 
     public static Player createRealizedPlayer(java.net.URL sourceURL)
-            throws java.io.IOException, NoPlayerException, CannotRealizeException
-    {
+            throws java.io.IOException, NoPlayerException, CannotRealizeException {
         final Player player = createPlayer(sourceURL);
         blockingRealize(player);
         return player;
     }
 
     public static Player createRealizedPlayer(MediaLocator ml)
-            throws java.io.IOException, NoPlayerException, CannotRealizeException
-    {
+            throws java.io.IOException, NoPlayerException, CannotRealizeException {
         final Player player = createPlayer(ml);
         blockingRealize(player);
         return player;
     }
 
     public static Processor createRealizedProcessor(ProcessorModel model)
-            throws java.io.IOException, NoProcessorException, CannotRealizeException
-    {
+            throws java.io.IOException, NoProcessorException, CannotRealizeException {
         // TODO: verify that this implementation is JMF-compatible
         // TODO: according to
         // http://www.ee.iitm.ac.in/~tgvenky/JMFBook/SampleSections/8.3.pdf,
@@ -773,13 +790,11 @@ public final class Manager
         return processor;
     }
 
-    public static String getCacheDirectory()
-    {
+    public static String getCacheDirectory() {
         return System.getProperty("java.io.tmpdir");
     }
 
-    public static Vector<String> getClassList(String contentName, Vector<?> packages, String component2, String className)
-    {
+    public static Vector<String> getClassList(String contentName, Vector<?> packages, String component2, String className) {
         final Vector<String> result = new Vector<>();
         if (USE_MEDIA_PREFIX) {
             result.add("media." + component2 + "." + contentName + "." + className);
@@ -791,38 +806,31 @@ public final class Manager
         return result;
     }
 
-    public static Vector<String> getDataSinkClassList(String contentName)
-    {
+    public static Vector<String> getDataSinkClassList(String contentName) {
         return getClassList(toPackageFriendly(contentName), PackageManager.getContentPrefixList(), "datasink", "Handler");
     }
 
-    public static Vector<String> getDataSourceList(String protocolName)
-    {
+    public static Vector<String> getDataSourceList(String protocolName) {
         return getClassList(protocolName, PackageManager.getProtocolPrefixList(), "protocol", "DataSource");
     }
 
-    public static Vector<String> getHandlerClassList(String contentName)
-    {
+    public static Vector<String> getHandlerClassList(String contentName) {
         return getClassList(toPackageFriendly(contentName), PackageManager.getContentPrefixList(), "content", "Handler");
     }
 
-    public static Object getHint(int hint)
-    {
+    public static Object getHint(int hint) {
         return hints.get(hint);
     }
 
-    public static Vector<String> getProcessorClassList(String contentName)
-    {
+    public static Vector<String> getProcessorClassList(String contentName) {
         return getClassList(toPackageFriendly(contentName), PackageManager.getContentPrefixList(), "processor", "Handler");
     }
 
-    public static TimeBase getSystemTimeBase()
-    {
+    public static TimeBase getSystemTimeBase() {
         return systemTimeBase;
     }
 
-    public static String getVersion()
-    {
+    public static String getVersion() {
         // try to load fmj.build.properties as a resource, look for build=.
         // this will succeed only for release builds, not when running from
         // CVS. This allows us to see what build a user is running.
@@ -830,9 +838,10 @@ public final class Manager
             final Properties p = new Properties();
             p.load(Manager.class.getResourceAsStream("/" + "fmj.build.properties"));
             final String s = p.getProperty("build");
-            if (s != null && !s.equals(""))
+            if (s != null && !s.isEmpty())
                 return "FMJ " + s.trim();
-        } catch (Exception e) { // ignore, fall through...
+        }
+        catch (Exception e) { // ignore, fall through...
         }
 
         return "FMJ non-release x.x"; // this is just a generic reponse when
@@ -842,13 +851,11 @@ public final class Manager
         // return "2.1.1e";
     }
 
-    public static void setHint(int hint, Object value)
-    {
+    public static void setHint(int hint, Object value) {
         hints.put(hint, value);
     }
 
-    private static char toPackageFriendly(char c)
-    {
+    private static char toPackageFriendly(char c) {
         if (c >= 'a' && c <= 'z')
             return c;
         else if (c >= 'A' && c <= 'Z')
@@ -863,8 +870,7 @@ public final class Manager
             return '_';
     }
 
-    private static String toPackageFriendly(String contentName)
-    {
+    private static String toPackageFriendly(String contentName) {
         final StringBuilder b = new StringBuilder();
         for (int i = 0; i < contentName.length(); ++i) {
             final char c = contentName.charAt(i);

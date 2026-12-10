@@ -17,24 +17,6 @@
  */
 package org.ice4j.ice;
 
-import org.atalk.util.concurrent.CustomizableThreadFactory;
-import org.atalk.util.concurrent.ExecutorFactory;
-import org.atalk.util.logging2.LogContext;
-import org.atalk.util.logging2.Logger;
-import org.atalk.util.logging2.LoggerImpl;
-import org.ice4j.StackProperties;
-import org.ice4j.Transport;
-import org.ice4j.TransportAddress;
-import org.ice4j.ice.harvest.CandidateHarvester;
-import org.ice4j.ice.harvest.CandidateHarvesterSet;
-import org.ice4j.ice.harvest.HostCandidateHarvester;
-import org.ice4j.ice.harvest.MappingCandidateHarvester;
-import org.ice4j.ice.harvest.MappingCandidateHarvesters;
-import org.ice4j.ice.harvest.TrickleCallback;
-import org.ice4j.stack.StunStack;
-import org.ice4j.stack.TransactionID;
-import org.ice4j.util.PeriodicRunnable;
-
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.io.IOException;
@@ -56,6 +38,25 @@ import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 
+import org.atalk.util.concurrent.CustomizableThreadFactory;
+import org.atalk.util.concurrent.ExecutorFactory;
+import org.atalk.util.logging2.LogContext;
+import org.atalk.util.logging2.Logger;
+import org.atalk.util.logging2.LoggerImpl;
+
+import org.ice4j.StackProperties;
+import org.ice4j.Transport;
+import org.ice4j.TransportAddress;
+import org.ice4j.ice.harvest.CandidateHarvester;
+import org.ice4j.ice.harvest.CandidateHarvesterSet;
+import org.ice4j.ice.harvest.HostCandidateHarvester;
+import org.ice4j.ice.harvest.MappingCandidateHarvester;
+import org.ice4j.ice.harvest.MappingCandidateHarvesters;
+import org.ice4j.ice.harvest.TrickleCallback;
+import org.ice4j.stack.StunStack;
+import org.ice4j.stack.TransactionID;
+import org.ice4j.util.PeriodicRunnable;
+
 /**
  * An <tt>Agent</tt> could be described as the main class (i.e. the chef d'orchestre) of an ICE implementation.
  * <p>
@@ -76,8 +77,7 @@ import java.util.logging.Level;
  * @author Boris Grozev
  * @author Eng Chong Meng
  */
-public class Agent
-{
+public class Agent {
     /**
      * Default value for {@link StackProperties#CONSENT_FRESHNESS_INTERVAL}.
      */
@@ -138,11 +138,9 @@ public class Agent
     /**
      * Termination task which will be scheduled with timeout
      */
-    private final Runnable terminationRunnable = new Runnable()
-    {
+    private final Runnable terminationRunnable = new Runnable() {
         @Override
-        public void run()
-        {
+        public void run() {
             terminate(IceProcessingState.TERMINATED);
             synchronized (terminationFutureSyncRoot) {
                 terminationFuture = null;
@@ -324,8 +322,7 @@ public class Agent
     /**
      * Creates an empty <tt>Agent</tt> with no streams, and no address.
      */
-    public Agent()
-    {
+    public Agent() {
         this(null, null);
     }
 
@@ -334,8 +331,7 @@ public class Agent
      *
      * @param parentLogger the logger to be used by the agent and all of its components.
      */
-    public Agent(Logger parentLogger)
-    {
+    public Agent(Logger parentLogger) {
         this(null, parentLogger);
     }
 
@@ -345,8 +341,7 @@ public class Agent
      * @param ufragPrefix an optional prefix to the generated local ICE username fragment.
      * @param parentLogger the logger to be used by the agent and all of its components.
      */
-    public Agent(String ufragPrefix, Logger parentLogger)
-    {
+    public Agent(String ufragPrefix, Logger parentLogger) {
         SecureRandom random = new SecureRandom();
 
         String ufrag = ufragPrefix == null ? "" : ufragPrefix;
@@ -391,8 +386,7 @@ public class Agent
      *
      * @param tieBreakerInput the value to set.
      */
-    public void setTieBreaker(long tieBreakerInput)
-    {
+    public void setTieBreaker(long tieBreakerInput) {
         tieBreaker = tieBreakerInput;
     }
 
@@ -400,10 +394,10 @@ public class Agent
      * Creates a new media stream and stores it.
      *
      * @param mediaStreamName the name of the media stream
+     *
      * @return the newly created and stored <tt>IceMediaStream</tt>
      */
-    public IceMediaStream createMediaStream(String mediaStreamName)
-    {
+    public IceMediaStream createMediaStream(String mediaStreamName) {
         logger.debug(() -> "Create media stream for " + mediaStreamName);
 
         IceMediaStream mediaStream = new IceMediaStream(Agent.this, mediaStreamName);
@@ -432,7 +426,9 @@ public class Agent
      * moving to the next one (i.e. <tt>minPort + 1</tt>)
      * @param maxPort the maximum port number where we should try binding
      * before giving up and throwing an exception.
+     *
      * @return the newly created {@link Component} and with a list containing all and only local candidates.
+     *
      * @throws IllegalArgumentException if either <tt>minPort</tt> or
      * <tt>maxPort</tt> is not a valid port number or if <tt>minPort &gt;
      * maxPort</tt>, or if <tt>transport</tt> is not currently supported.
@@ -441,8 +437,7 @@ public class Agent
      * <tt>minPort</tt> and <tt>maxPort</tt> before reaching the maximum allowed number of retries.
      */
     public Component createComponent(IceMediaStream stream, int preferredPort, int minPort, int maxPort)
-            throws IllegalArgumentException, IOException, BindException
-    {
+            throws IllegalArgumentException, IOException, BindException {
         return createComponent(stream, preferredPort, minPort, maxPort, KeepAliveStrategy.SELECTED_ONLY,
                 StackProperties.getBoolean(StackProperties.USE_COMPONENT_SOCKET, true));
     }
@@ -460,7 +455,9 @@ public class Agent
      * before giving up and throwing an exception.
      * @param keepAliveStrategy the keep-alive strategy, which dictates which
      * candidates pairs are going to be kept alive.
+     *
      * @return the newly created {@link Component} and with a list containing all and only local candidates.
+     *
      * @throws IllegalArgumentException if either <tt>minPort</tt> or
      * <tt>maxPort</tt> is not a valid port number or if <tt>minPort &gt;
      * maxPort</tt>, or if <tt>transport</tt> is not currently supported.
@@ -470,8 +467,7 @@ public class Agent
      */
     public Component createComponent(IceMediaStream stream, int preferredPort, int minPort, int maxPort,
             KeepAliveStrategy keepAliveStrategy)
-            throws IllegalArgumentException, IOException, BindException
-    {
+            throws IllegalArgumentException, IOException, BindException {
         return createComponent(stream, preferredPort, minPort, maxPort, keepAliveStrategy, true);
     }
 
@@ -493,7 +489,9 @@ public class Agent
      * @param useComponentSocket whether to use the component socket mode (in
      * which case the socket is available through the {@link Component} directly),
      * or not (in which case the socket is available through the selected {@link CandidatePair}).
+     *
      * @return the newly created {@link Component} and with a list containing all and only local candidates.
+     *
      * @throws IllegalArgumentException if either <tt>minPort</tt> or
      * <tt>maxPort</tt> is not a valid port number or if <tt>minPort &gt;
      * maxPort</tt>, or if <tt>transport</tt> is not currently supported.
@@ -503,8 +501,7 @@ public class Agent
      */
     public Component createComponent(IceMediaStream stream, int preferredPort, int minPort, int maxPort,
             KeepAliveStrategy keepAliveStrategy, boolean useComponentSocket)
-            throws IllegalArgumentException, IOException, BindException
-    {
+            throws IllegalArgumentException, IOException, BindException {
         Component component = stream.createComponent(keepAliveStrategy, useComponentSocket);
 
         gatherCandidates(component, preferredPort, minPort, maxPort);
@@ -536,12 +533,13 @@ public class Agent
      * @param useComponentSocket whether to use the component socket mode (in
      * which case the socket is available through the {@link Component} directly),
      * or not (in which case the socket is available through the selected {@link CandidatePair}).
+     *
      * @return the newly created {@link Component} and with a list containing all and only local candidates.
+     *
      * @throws IOException if an error occurs while the underlying resolver lib is using sockets.
      */
     public Component createComponent(IceMediaStream stream, KeepAliveStrategy keepAliveStrategy, boolean useComponentSocket)
-            throws IllegalArgumentException, IOException
-    {
+            throws IllegalArgumentException, IOException {
         return createComponent(stream, 0, 0, 0, keepAliveStrategy, useComponentSocket);
     }
 
@@ -554,18 +552,17 @@ public class Agent
      *
      * @param local the {@code LocalCandidate} to initialize the new instance with
      * @param remote the {@code RemoteCandidate} to initialize the new instance with
+     *
      * @return a new {@code CandidatePair} instance initializes with {@code local} and {@code remote}
      */
-    protected CandidatePair createCandidatePair(LocalCandidate local, RemoteCandidate remote)
-    {
+    protected CandidatePair createCandidatePair(LocalCandidate local, RemoteCandidate remote) {
         return new CandidatePair(local, remote);
     }
 
     /**
      * Sets the flag for whether this {@link Agent} instance should use dynamic ports.
      */
-    public void setUseDynamicPorts(boolean value)
-    {
+    public void setUseDynamicPorts(boolean value) {
         useDynamicPorts = value;
     }
 
@@ -585,14 +582,14 @@ public class Agent
      * moving to the next one (i.e. <tt>minPort + 1</tt>)
      * @param maxPort the maximum port number where we should try binding
      * before giving up and throwing an exception.
+     *
      * @throws IllegalArgumentException if either <tt>minPort</tt> or
      * <tt>maxPort</tt> is not a valid port number or if <tt>minPort &gt; maxPort</tt>.
      * @throws IOException if an error occurs while the underlying resolver lib
      * is gathering candidates and we end up without even a single one.
      */
     private void gatherCandidates(Component component, int preferredPort, int minPort, int maxPort)
-            throws IllegalArgumentException, IOException
-    {
+            throws IllegalArgumentException, IOException {
         logger.info("Gathering candidates for component " + component.toShortString()
                 + ". Local ufrag " + getLocalUfrag());
 
@@ -635,11 +632,11 @@ public class Agent
      * discovered candidates to <tt>trickleCallback</tt>.
      *
      * @param trickleCallback the callback that will be notified for all newly discovered candidates.
+     *
      * @throws IllegalStateException if we try calling this method without being in a trickling state.
      */
     public void startCandidateTrickle(TrickleCallback trickleCallback)
-            throws IllegalStateException
-    {
+            throws IllegalStateException {
         if (!isTrickling()) {
             throw new IllegalStateException("Trying to start trickling without enabling it on the agent!");
         }
@@ -663,8 +660,7 @@ public class Agent
     /**
      * Initializes all stream check lists and begins the checks.
      */
-    public void startConnectivityEstablishment()
-    {
+    public void startConnectivityEstablishment() {
         synchronized (startLock) {
             logger.info("Start ICE connectivity establishment. Local ufrag " + getLocalUfrag());
             shutdown = false;
@@ -672,7 +668,8 @@ public class Agent
 
             try {
                 initCheckLists();
-            } catch (ArithmeticException e) {
+            }
+            catch (ArithmeticException e) {
                 setState(IceProcessingState.FAILED);
                 return;
             }
@@ -701,8 +698,7 @@ public class Agent
      * could be the fact that the remote party canceled some of the streams or
      * that it is using rtcp-mux or bundle.
      */
-    private void pruneNonMatchedStreams()
-    {
+    private void pruneNonMatchedStreams() {
         // The previous behavior allows users of ice4j to run an Agent with
         // remote candidates for only some of the streams/components, in which
         // case the component without remote candidates are removed here, and
@@ -751,8 +747,7 @@ public class Agent
      * ways and connectivity checks have started (regardless of their current
      * state) and <tt>false</tt> otherwise.
      */
-    public boolean isStarted()
-    {
+    public boolean isStarted() {
         return state != IceProcessingState.WAITING
                 && state != IceProcessingState.COMPLETED
                 && state != IceProcessingState.TERMINATED;
@@ -764,8 +759,7 @@ public class Agent
      * @return <tt>true</tt> if ICE processing is in the {@link IceProcessingState#FAILED},
      * {@link IceProcessingState#COMPLETED} or {@link IceProcessingState#TERMINATED} and <tt>false</tt> otherwise.
      */
-    public boolean isOver()
-    {
+    public boolean isOver() {
         IceProcessingState state = getState();
 
         return (state != null) && state.isOver();
@@ -776,8 +770,7 @@ public class Agent
      *
      * @return the state of ICE processing for this <tt>Agent</tt>.
      */
-    public IceProcessingState getState()
-    {
+    public IceProcessingState getState() {
         return state;
     }
 
@@ -787,8 +780,7 @@ public class Agent
      *
      * @param l the listener to register.
      */
-    public void addStateChangeListener(PropertyChangeListener l)
-    {
+    public void addStateChangeListener(PropertyChangeListener l) {
         synchronized (stateListeners) {
             if (!stateListeners.contains(l))
                 stateListeners.add(l);
@@ -801,8 +793,7 @@ public class Agent
      *
      * @param l the listener to remove.
      */
-    public void removeStateChangeListener(PropertyChangeListener l)
-    {
+    public void removeStateChangeListener(PropertyChangeListener l) {
         synchronized (stateListeners) {
             stateListeners.remove(l);
         }
@@ -815,8 +806,7 @@ public class Agent
      * @param oldState the {@link IceProcessingState} we had before the change
      * @param newState the {@link IceProcessingState} we had after the change
      */
-    private void fireStateChange(IceProcessingState oldState, IceProcessingState newState)
-    {
+    private void fireStateChange(IceProcessingState oldState, IceProcessingState newState) {
         PropertyChangeListener[] stateListenersCopy;
 
         synchronized (stateListeners) {
@@ -839,10 +829,10 @@ public class Agent
      * <tt>newState</tt> and triggers the corresponding change event.
      *
      * @param newState the new state of ICE processing for this <tt>Agent</tt>.
+     *
      * @return <tt>true</tt> iff the state of this <tt>Agent</tt> changed as a result of this call.
      */
-    private boolean setState(IceProcessingState newState)
-    {
+    private boolean setState(IceProcessingState newState) {
         IceProcessingState oldState;
         synchronized (stateSyncRoot) {
             oldState = state;
@@ -864,8 +854,7 @@ public class Agent
      * Creates, initializes and orders the list of candidate pairs that would
      * be used for the connectivity checks for all components in this stream.
      */
-    protected void initCheckLists()
-    {
+    protected void initCheckLists() {
         // First init the check list.
         List<IceMediaStream> streams = getStreamsWithPendingConnectivityEstablishment();
         int streamCount = streams.size();
@@ -904,8 +893,7 @@ public class Agent
      *
      * @param harvester a <tt>CandidateHarvester</tt> that this agent should use when gathering candidates.
      */
-    public void addCandidateHarvester(CandidateHarvester harvester)
-    {
+    public void addCandidateHarvester(CandidateHarvester harvester) {
         if (harvester.isHostHarvester())
             hostHarvesters.add(harvester);
         else
@@ -917,8 +905,7 @@ public class Agent
      *
      * @return the set of harvesters currently in use by this agent.
      */
-    public CandidateHarvesterSet getHarvesters()
-    {
+    public CandidateHarvesterSet getHarvesters() {
         return harvesters;
     }
 
@@ -929,8 +916,7 @@ public class Agent
      * @return that user name that should be advertised in session descriptions
      * containing ICE data from this agent.
      */
-    public String getLocalUfrag()
-    {
+    public String getLocalUfrag() {
         return ufrag;
     }
 
@@ -941,8 +927,7 @@ public class Agent
      * @return that password that should be advertised in session descriptions
      * containing ICE data from this agent.
      */
-    public String getLocalPassword()
-    {
+    public String getLocalPassword() {
         return password;
     }
 
@@ -963,11 +948,11 @@ public class Agent
      * utilize the username LFRAG:RFRAG and a password of LPASS.
      *
      * @param media media name that we want to generate local username for.
+     *
      * @return a user name that this <tt>Agent</tt> can use in connectivity
      * check for outgoing Binding Requests.
      */
-    public String generateLocalUserName(String media)
-    {
+    public String generateLocalUserName(String media) {
         IceMediaStream stream = getStream(media);
         String ret;
 
@@ -1007,11 +992,11 @@ public class Agent
      * utilize the username LFRAG:RFRAG and a password of LPASS.
      *
      * @param media media name that we want to generate local username for.
+     *
      * @return a user name that a peer <tt>Agent</tt> would use in connectivity
      * check for outgoing Binding Requests.
      */
-    public String generateRemoteUserName(String media)
-    {
+    public String generateRemoteUserName(String media) {
         IceMediaStream stream = getStream(media);
 
         return (stream == null) ? null : (getLocalUfrag() + ":" + stream.getRemoteUfrag());
@@ -1023,10 +1008,10 @@ public class Agent
      *
      * @param remoteCandidate remote candidate
      * @param localCandidate local candidate
+     *
      * @return a user name that this <tt>Agent</tt> can use in connectivity check for outgoing Binding Requests.
      */
-    public String generateLocalUserName(RemoteCandidate remoteCandidate, LocalCandidate localCandidate)
-    {
+    public String generateLocalUserName(RemoteCandidate remoteCandidate, LocalCandidate localCandidate) {
         return generateUserName(remoteCandidate, localCandidate);
     }
 
@@ -1036,10 +1021,10 @@ public class Agent
      *
      * @param remoteCandidate remote candidate
      * @param localCandidate local candidate
+     *
      * @return a user name that a peer <tt>Agent</tt> would use in connectivity check for outgoing Binding Requests.
      */
-    public String generateRemoteUserName(RemoteCandidate remoteCandidate, LocalCandidate localCandidate)
-    {
+    public String generateRemoteUserName(RemoteCandidate remoteCandidate, LocalCandidate localCandidate) {
         return generateUserName(localCandidate, remoteCandidate);
     }
 
@@ -1050,10 +1035,10 @@ public class Agent
      *
      * @param candidate1 The first candidate of a candidatePair.
      * @param candidate2 The second candidate of a candidatePair.
+     *
      * @return a user name that a peer <tt>Agent</tt> would use in connectivity check for outgoing Binding Requests.
      */
-    private String generateUserName(Candidate<?> candidate1, Candidate<?> candidate2)
-    {
+    private String generateUserName(Candidate<?> candidate1, Candidate<?> candidate2) {
         /*
          * FIXME Are the invocations of Candidate.getUfrag() necessary for their
          * side effects alone? For example, to make sure that neither of the Candidates is null?
@@ -1071,8 +1056,7 @@ public class Agent
      *
      * @return the {@link FoundationsRegistry} of this agent
      */
-    public final FoundationsRegistry getFoundationsRegistry()
-    {
+    public final FoundationsRegistry getFoundationsRegistry() {
         return foundationsRegistry;
     }
 
@@ -1082,11 +1066,11 @@ public class Agent
      *
      * @param name the name of the stream that we'd like to obtain a reference
      * to.
+     *
      * @return the <tt>IceMediaStream</tt> with the specified <tt>name</tt> or
      * <tt>null</tt> if no such stream has been registered with this <tt>Agent</tt> yet.
      */
-    public IceMediaStream getStream(String name)
-    {
+    public IceMediaStream getStream(String name) {
         synchronized (mediaStreams) {
             return mediaStreams.get(name);
         }
@@ -1097,8 +1081,7 @@ public class Agent
      *
      * @return a <tt>List</tt> containing the names of all currently registered media streams.
      */
-    public List<String> getStreamNames()
-    {
+    public List<String> getStreamNames() {
         synchronized (mediaStreams) {
             return new LinkedList<>(mediaStreams.keySet());
         }
@@ -1109,8 +1092,7 @@ public class Agent
      *
      * @return a <tt>List</tt> containing all <tt>IceMediaStream</tt>s currently registered with this agent.
      */
-    public List<IceMediaStream> getStreams()
-    {
+    public List<IceMediaStream> getStreams() {
         synchronized (mediaStreams) {
             return new LinkedList<>(mediaStreams.values());
         }
@@ -1121,8 +1103,7 @@ public class Agent
      *
      * @return the number of <tt>IceMediaStream</tt>s currently registered with this agent.
      */
-    public int getStreamCount()
-    {
+    public int getStreamCount() {
         synchronized (mediaStreams) {
             return mediaStreams.size();
         }
@@ -1139,8 +1120,7 @@ public class Agent
      * @return a <tt>List</tt> of the <tt>IceMediaStream</tt>s registered with
      * this <tt>Agent</tt> for which connectivity is pending.
      */
-    List<IceMediaStream> getStreamsWithPendingConnectivityEstablishment()
-    {
+    List<IceMediaStream> getStreamsWithPendingConnectivityEstablishment() {
         /*
          * Lyubomir: We want to support establishing connectivity for streams
          * which have been created after connectivity has been established for
@@ -1168,8 +1148,7 @@ public class Agent
      *
      * @return the <tt>StunStack</tt> used by this <tt>Agent</tt>
      */
-    public synchronized StunStack getStunStack()
-    {
+    public synchronized StunStack getStunStack() {
         if (stunStack == null)
             stunStack = new StunStack();
         return stunStack;
@@ -1180,8 +1159,7 @@ public class Agent
      *
      * @param stunStack the stunStack to be used by this Agent.
      */
-    public void setStunStack(StunStack stunStack)
-    {
+    public void setStunStack(StunStack stunStack) {
         this.stunStack = stunStack;
     }
 
@@ -1190,8 +1168,7 @@ public class Agent
      *
      * @return the number of {@link CheckList}s that are currently active.
      */
-    protected int getActiveCheckListCount()
-    {
+    protected int getActiveCheckListCount() {
         synchronized (mediaStreams) {
             int i = 0;
             Collection<IceMediaStream> streams = mediaStreams.values();
@@ -1211,8 +1188,7 @@ public class Agent
      * @return a <tt>String</tt> representation of this agent.
      */
     @Override
-    public String toString()
-    {
+    public String toString() {
         StringBuilder buff = new StringBuilder("ICE Agent (stream-count=");
 
         buff.append(getStreamCount());
@@ -1235,8 +1211,7 @@ public class Agent
      *
      * @return this agent's tie-breaker number
      */
-    public long getTieBreaker()
-    {
+    public long getTieBreaker() {
         return tieBreaker;
     }
 
@@ -1246,8 +1221,7 @@ public class Agent
      * @param isControlling <tt>true</tt> if this is to be the controlling
      * <tt>Agent</tt> and <tt>false</tt> otherwise.
      */
-    public void setControlling(boolean isControlling)
-    {
+    public void setControlling(boolean isControlling) {
         if (this.isControlling != isControlling) {
             logger.info("Changing agent " + this +
                     " role from controlling = " + this.isControlling +
@@ -1273,8 +1247,7 @@ public class Agent
      *
      * @param stream the <tt>Component</tt> we'd like to remove and free.
      */
-    public void removeStream(IceMediaStream stream)
-    {
+    public void removeStream(IceMediaStream stream) {
         synchronized (mediaStreams) {
             mediaStreams.remove(stream.getName());
         }
@@ -1294,8 +1267,7 @@ public class Agent
      * @return <tt>true</tt> if this is to be the controlling <tt>Agent</tt>
      * and <tt>false</tt> otherwise.
      */
-    public boolean isControlling()
-    {
+    public boolean isControlling() {
         return isControlling;
     }
 
@@ -1305,12 +1277,12 @@ public class Agent
      * streams or <tt>null</tt> if it doesn't.
      *
      * @param address the {@link TransportAddress} we are looking for.
+     *
      * @return the local <tt>LocalCandidate</tt> with the specified
      * <tt>address</tt> if it belongs to any of this {@link Agent}'s
      * streams or <tt>null</tt> if it doesn't.
      */
-    public LocalCandidate findLocalCandidate(TransportAddress address)
-    {
+    public LocalCandidate findLocalCandidate(TransportAddress address) {
         return findLocalCandidate(address, null);
     }
 
@@ -1322,12 +1294,12 @@ public class Agent
      *
      * @param address the {@link TransportAddress} we are looking for.
      * @param base an optional base to match.
+     *
      * @return the local <tt>LocalCandidate</tt> with the specified
      * <tt>address</tt> if it belongs to any of this {@link Agent}'s
      * streams or <tt>null</tt> if it doesn't.
      */
-    public LocalCandidate findLocalCandidate(TransportAddress address, LocalCandidate base)
-    {
+    public LocalCandidate findLocalCandidate(TransportAddress address, LocalCandidate base) {
         for (IceMediaStream stream : mediaStreams.values()) {
             LocalCandidate localCandidate = stream.findLocalCandidate(address, base);
 
@@ -1344,12 +1316,12 @@ public class Agent
      * streams or <tt>null</tt> if it doesn't.
      *
      * @param remoteAddress the {@link TransportAddress} we are looking for.
+     *
      * @return the remote <tt>Candidate</tt> with the specified
      * <tt>remoteAddress</tt> if it belongs to any of this {@link Agent}'s
      * streams or <tt>null</tt> if it doesn't.
      */
-    public RemoteCandidate findRemoteCandidate(TransportAddress remoteAddress)
-    {
+    public RemoteCandidate findRemoteCandidate(TransportAddress remoteAddress) {
         for (IceMediaStream stream : mediaStreams.values()) {
             RemoteCandidate cnd = stream.findRemoteCandidate(remoteAddress);
 
@@ -1367,12 +1339,12 @@ public class Agent
      *
      * @param localAddress the local {@link TransportAddress} of the pair we are looking for.
      * @param remoteAddress the remote {@link TransportAddress} of the pair we are looking for.
+     *
      * @return the {@link CandidatePair} with the specified remote and local
      * addresses or <tt>null</tt> if neither of the {@link CheckList}s in this
      * {@link Agent}'s streams contain such a pair.
      */
-    public CandidatePair findCandidatePair(TransportAddress localAddress, TransportAddress remoteAddress)
-    {
+    public CandidatePair findCandidatePair(TransportAddress localAddress, TransportAddress remoteAddress) {
         synchronized (mediaStreams) {
             for (IceMediaStream stream : mediaStreams.values()) {
                 CandidatePair pair = stream.findCandidatePair(localAddress, remoteAddress);
@@ -1391,13 +1363,13 @@ public class Agent
      *
      * @param localUFrag local user fragment
      * @param remoteUFrag remote user fragment
+     *
      * @return the {@link CandidatePair} with the specified remote and local
      * addresses or <tt>null</tt> if neither of the {@link CheckList}s in this
      * {@link Agent}'s streams contain such a pair.
      */
     public CandidatePair findCandidatePair(String localUFrag,
-            String remoteUFrag)
-    {
+            String remoteUFrag) {
         synchronized (mediaStreams) {
             for (IceMediaStream stream : mediaStreams.values()) {
                 CandidatePair pair = stream.findCandidatePair(localUFrag, remoteUFrag);
@@ -1427,8 +1399,7 @@ public class Agent
      * {@link org.ice4j.message.Request} contained the USE-CANDIDATE ICE attribute.
      */
     protected void incomingCheckReceived(TransportAddress remoteAddress, TransportAddress localAddress,
-            long priority, String remoteUFrag, String localUFrag, boolean useCandidate)
-    {
+            long priority, String remoteUFrag, String localUFrag, boolean useCandidate) {
         String ufrag = null;
         LocalCandidate localCandidate = findLocalCandidate(localAddress);
 
@@ -1487,8 +1458,7 @@ public class Agent
      * @param triggerPair the pair containing the local and remote candidate
      * that we'd need to trigger a check for.
      */
-    private void triggerCheck(CandidatePair triggerPair)
-    {
+    private void triggerCheck(CandidatePair triggerPair) {
         //first check whether we already know about the remote address in case
         //we've just discovered a peer-reflexive candidate.
         CandidatePair knownPair = findCandidatePair(
@@ -1584,8 +1554,7 @@ public class Agent
      *
      * @param validPair the {@link CandidatePair} we'd like to validate.
      */
-    protected void validatePair(CandidatePair validPair)
-    {
+    protected void validatePair(CandidatePair validPair) {
         Component parentComponent = validPair.getParentComponent();
         IceMediaStream parentStream = parentComponent.getParentStream();
 
@@ -1600,13 +1569,13 @@ public class Agent
      *
      * @param pair the {@link CandidatePair} that we'd like to nominate and that
      * we'd like to schedule a triggered check for.
+     *
      * @throws IllegalStateException if this <tt>Agent</tt> is not a controlling
      * agent and can therefore not nominate pairs.
      * @see Agent#setNominationStrategy(NominationStrategy)
      */
     public synchronized void nominate(CandidatePair pair)
-            throws IllegalStateException
-    {
+            throws IllegalStateException {
         if (!isControlling()) {
             throw new IllegalStateException("Only controlling agents can nominate pairs");
         }
@@ -1630,8 +1599,7 @@ public class Agent
      *
      * @return the strategy that we are using for nominating valid {@link CandidatePair}s.
      */
-    public NominationStrategy getNominationStrategy()
-    {
+    public NominationStrategy getNominationStrategy() {
         return this.nominator.getStrategy();
     }
 
@@ -1641,8 +1609,7 @@ public class Agent
      *
      * @param strategy the strategy that we'd like to use for nominating valid {@link CandidatePair}s.
      */
-    public void setNominationStrategy(NominationStrategy strategy)
-    {
+    public void setNominationStrategy(NominationStrategy strategy) {
         this.nominator.setStrategy(strategy);
     }
 
@@ -1653,8 +1620,7 @@ public class Agent
      *
      * @param nominatedPair the {@link CandidatePair} whose nomination has just been confirmed.
      */
-    protected void nominationConfirmed(CandidatePair nominatedPair)
-    {
+    protected void nominationConfirmed(CandidatePair nominatedPair) {
         nominatedPair.nominate();
 
         Component parentComponent = nominatedPair.getParentComponent();
@@ -1681,8 +1647,7 @@ public class Agent
      * or a timeout event the method goes through all check lists and tries
      * to assess the state of ICE processing.
      */
-    protected void checkListStatesUpdated()
-    {
+    protected void checkListStatesUpdated() {
         boolean allListsEnded = true;
         boolean atLeastOneListSucceeded = false;
 
@@ -1755,8 +1720,7 @@ public class Agent
      * of local candidates that were selected as well as the server that
      * were used (if any) to obtain them.
      */
-    private void logCandTypes()
-    {
+    private void logCandTypes() {
         List<IceMediaStream> strms = getStreams();
 
         for (IceMediaStream stream : strms) {
@@ -1804,8 +1768,7 @@ public class Agent
      *
      * @return the number of host {@link Candidate}s in this {@link Agent}.
      */
-    protected int countHostCandidates()
-    {
+    protected int countHostCandidates() {
         int num = 0;
 
         synchronized (mediaStreams) {
@@ -1825,8 +1788,7 @@ public class Agent
      * @param taValue the value of the <tt>Ta</tt> timer that the application
      * would like us to use rather than calculate one.
      */
-    public void setTa(long taValue)
-    {
+    public void setTa(long taValue) {
         this.taValue = taValue;
     }
 
@@ -1847,8 +1809,7 @@ public class Agent
      * number and type of {@link IceMediaStream}s this agent will be using or
      * a pre-configured value if the application has set one.
      */
-    protected long calculateTa()
-    {
+    protected long calculateTa() {
         //if application specified a value - use it. other wise return ....
         // eeeer ... a "dynamically" calculated one ;)
         if (taValue != -1)
@@ -1890,8 +1851,7 @@ public class Agent
      * @return the value of the retransmission timer to use in STUN
      * transactions, while harvesting addresses.
      */
-    protected long calculateStunHarvestRTO()
-    {
+    protected long calculateStunHarvestRTO() {
         /* RFC 5245 says:
          * RTO = MAX (100ms, Ta * (number of pairs))
          * where the number of pairs refers to the number of pairs of candidates
@@ -1913,8 +1873,7 @@ public class Agent
      * @return the value of the retransmission timer to use in STUN connectivity
      * check transactions..
      */
-    protected long calculateStunConnCheckRTO()
-    {
+    protected long calculateStunConnCheckRTO() {
         /* RFC 5245 says:
          * For connectivity checks, RTO SHOULD be configurable and SHOULD have
          * a default of:
@@ -1934,8 +1893,7 @@ public class Agent
     /**
      * Initializes and starts the {@link #terminationFuture}
      */
-    private void scheduleTermination()
-    {
+    private void scheduleTermination() {
         /*
          * RFC 5245 says: Once ICE processing has reached the Completed state for
          * all peers for media streams using those candidates, the agent SHOULD
@@ -1972,8 +1930,7 @@ public class Agent
      * Schedules repeated background task which sends STUN keep-alives
      * once this <tt>Agent</tt> is <tt>COMPLETED</tt>.
      */
-    private void scheduleStunKeepAlive()
-    {
+    private void scheduleStunKeepAlive() {
         boolean noKeepAlives = StackProperties.getBoolean(StackProperties.NO_KEEP_ALIVES, false);
         if (noKeepAlives || !stunKeepAliveRunner.shouldRunStunKeepAlive()) {
             return;
@@ -1990,8 +1947,7 @@ public class Agent
      * @param terminationState the state that we'd like processing to terminate
      * with i.e. either {@link IceProcessingState#TERMINATED} or {@link IceProcessingState#FAILED}
      */
-    private void terminate(IceProcessingState terminationState)
-    {
+    private void terminate(IceProcessingState terminationState) {
         if (!IceProcessingState.FAILED.equals(terminationState)
                 && !IceProcessingState.TERMINATED.equals(terminationState))
             throw new IllegalArgumentException("terminationState");
@@ -2016,18 +1972,19 @@ public class Agent
      * case its length is less than <tt>min</tt> or greater than <tt>max</tt>
      * @param min the minimum length in (ICE) characters of the returned <tt>String</tt>
      * @param max the maximum length in (ICE) characters of the returned <tt>String</tt>
+     *
      * @return <tt>s</tt> if its length is greater than or equal to
      * <tt>min</tt> and less than or equal to <tt>max</tt>; a new
      * <tt>String</tt> which is equal to <tt>s</tt> with prepended ICE
      * characters if the length of <tt>s</tt> is less than <tt>min</tt>; a new
      * <tt>String</tt> which is composed of the first <tt>max</tt> characters of
      * <tt>s</tt> if the length of <tt>s</tt> is greater than <tt>max</tt>
+     *
      * @throws IllegalArgumentException if <tt>min</tt> is negative or
      * <tt>max</tt> is less than <tt>min</tt>
      * @throws NullPointerException if <tt>s</tt> is equal to <tt>null</tt>
      */
-    private String ensureIceAttributeLength(String s, int min, int max)
-    {
+    private String ensureIceAttributeLength(String s, int min, int max) {
         if (s == null)
             throw new NullPointerException("s");
         if (min < 0)
@@ -2062,8 +2019,7 @@ public class Agent
      */
     @Override
     protected void finalize()
-            throws Throwable
-    {
+            throws Throwable {
         free();
         super.finalize();
     }
@@ -2074,8 +2030,7 @@ public class Agent
      * and <tt>Candidate</tt>s. This method will also place the agent in the
      * terminated state in case it wasn't already there.
      */
-    public void free()
-    {
+    public void free() {
         logger.debug(() -> "Free ICE agent");
 
         shutdown = true;
@@ -2117,7 +2072,8 @@ public class Agent
             try {
                 removeStream(stream);
                 logger.debug("remove stream " + stream.getName());
-            } catch (Throwable t) {
+            }
+            catch (Throwable t) {
                 logger.debug(() -> "remove stream " + stream.getName() + " failed: " + t);
                 if (t instanceof InterruptedException)
                     interrupted = true;
@@ -2138,8 +2094,7 @@ public class Agent
      *
      * @return the current generation of this ICE Agent
      */
-    public int getGeneration()
-    {
+    public int getGeneration() {
         return generation;
     }
 
@@ -2150,8 +2105,7 @@ public class Agent
      *
      * @param generation the current generation of this ICE Agent
      */
-    public void setGeneration(int generation)
-    {
+    public void setGeneration(int generation) {
         this.generation = generation;
     }
 
@@ -2160,11 +2114,11 @@ public class Agent
      * with name <tt>streamName</tt> of this Agent, or <tt>null</tt>.
      *
      * @param streamName The stream name.
+     *
      * @return the selected pair for the RTP component for the ICE media stream
      * with name <tt>streamName</tt> of this Agent, or <tt>null</tt>.
      */
-    private CandidatePair getSelectedPair(String streamName)
-    {
+    private CandidatePair getSelectedPair(String streamName) {
         IceMediaStream stream = getStream(streamName);
         if (stream != null) {
             Component component = stream.getComponent(Component.RTP);
@@ -2178,10 +2132,10 @@ public class Agent
      * Returns the selected local candidate for this Agent.
      *
      * @param streamName The stream name (AUDIO, VIDEO);
+     *
      * @return The selected local candidate for this Agent. Null if no pair is selected.
      */
-    public LocalCandidate getSelectedLocalCandidate(String streamName)
-    {
+    public LocalCandidate getSelectedLocalCandidate(String streamName) {
         CandidatePair candidatePair = getSelectedPair(streamName);
 
         return (candidatePair == null) ? null : candidatePair.getLocalCandidate();
@@ -2191,11 +2145,11 @@ public class Agent
      * Returns the selected remote candidate for this Agent.
      *
      * @param streamName The stream name (AUDIO, VIDEO);
+     *
      * @return The selected remote candidate for this Agent. Null if no pair is
      * selected.
      */
-    public RemoteCandidate getSelectedRemoteCandidate(String streamName)
-    {
+    public RemoteCandidate getSelectedRemoteCandidate(String streamName) {
         CandidatePair candidatePair = getSelectedPair(streamName);
 
         return (candidatePair == null) ? null : candidatePair.getRemoteCandidate();
@@ -2211,8 +2165,7 @@ public class Agent
      * @return <tt>false</tt> if this agent is configured to perform all
      * harvesting when components are being added and <tt>false</tt> otherwise.
      */
-    public boolean isTrickling()
-    {
+    public boolean isTrickling() {
         return trickle;
     }
 
@@ -2226,8 +2179,7 @@ public class Agent
      * @param trickle <tt>false</tt> if this agent is configured to perform all
      * harvesting when components are being added and <tt>false</tt> otherwise.
      */
-    public void setTrickling(boolean trickle)
-    {
+    public void setTrickling(boolean trickle) {
         this.trickle = trickle;
     }
 
@@ -2236,10 +2188,10 @@ public class Agent
      * Returns the harvesting time (in ms) for the harvester given in parameter.
      *
      * @param harvesterName The class name if the harvester.
+     *
      * @return The harvesting time (in ms) for the harvester given in parameter.
      */
-    public long getHarvestingTime(String harvesterName)
-    {
+    public long getHarvestingTime(String harvesterName) {
         long harvestingTime;
         for (CandidateHarvester harvester : harvesters) {
             if (harvester.getClass().getName().endsWith(harvesterName)) {
@@ -2259,12 +2211,12 @@ public class Agent
      *
      * @param harvesterName the class name of the harvester for which the
      * number of completed harvests is to be returned
+     *
      * @return the number of harvests that the harvester with the specified
      * <tt>harvesterName</tt> has completed so far if such a harvester exists
      * and has completed at least one harvest; otherwise, zero
      */
-    public int getHarvestCount(String harvesterName)
-    {
+    public int getHarvestCount(String harvesterName) {
         int harvestCount;
 
         for (CandidateHarvester harvester : harvesters) {
@@ -2286,8 +2238,7 @@ public class Agent
      *
      * @return the total time this agent has spent harvesting.
      */
-    public long getTotalHarvestingTime()
-    {
+    public long getTotalHarvestingTime() {
         long harvestDuration = 0;
 
         for (CandidateHarvester harvester : harvesters) {
@@ -2304,8 +2255,7 @@ public class Agent
      *
      * @return the number of harvests this agent has completed.
      */
-    public int getHarvestCount()
-    {
+    public int getHarvestCount() {
         int harvestCount = 0;
 
         for (CandidateHarvester harvester : harvesters) {
@@ -2320,8 +2270,7 @@ public class Agent
      *
      * @return <tt>true</tt> if this <tt>Agent</tt> is to perform consent freshness; otherwise, <tt>false</tt>
      */
-    public boolean getPerformConsentFreshness()
-    {
+    public boolean getPerformConsentFreshness() {
         return performConsentFreshness;
     }
 
@@ -2331,8 +2280,7 @@ public class Agent
      * @param performConsentFreshness <tt>true</tt> if this <tt>Agent</tt> is to
      * perform consent freshness; otherwise, <tt>false</tt>
      */
-    public void setPerformConsentFreshness(boolean performConsentFreshness)
-    {
+    public void setPerformConsentFreshness(boolean performConsentFreshness) {
         this.performConsentFreshness = performConsentFreshness;
     }
 
@@ -2341,32 +2289,28 @@ public class Agent
      *
      * @param level the level to set.
      */
-    public void setLoggingLevel(Level level)
-    {
+    public void setLoggingLevel(Level level) {
         logger.setLevel(level);
     }
 
     /**
      * Gets the logging level for this {@link Agent} and its components.
      */
-    public Level getLoggingLevel()
-    {
+    public Level getLoggingLevel() {
         return logger.getLevel();
     }
 
     /**
      * @return this {@link Agent}'s {@link Logger}.
      */
-    protected Logger getLogger()
-    {
+    protected Logger getLogger() {
         return logger;
     }
 
     /**
      * A class to schedule and perform Stun keep-alive checks
      */
-    private final class StunKeepAliveRunner extends PeriodicRunnable
-    {
+    private final class StunKeepAliveRunner extends PeriodicRunnable {
         private final long consentFreshnessInterval
                 = Long.getLong(StackProperties.CONSENT_FRESHNESS_INTERVAL, DEFAULT_CONSENT_FRESHNESS_INTERVAL);
 
@@ -2381,14 +2325,12 @@ public class Agent
 
         private int keepAliveSent = 0;
 
-        StunKeepAliveRunner()
-        {
+        StunKeepAliveRunner() {
             super(agentTasksScheduler, agentTasksExecutor);
         }
 
         @Override
-        protected Duration getDelayUntilNextRun()
-        {
+        protected Duration getDelayUntilNextRun() {
             if (shouldRunStunKeepAlive()) {
                 return Duration.ofMillis(keepAliveSent == 0 ? 0 : consentFreshnessInterval);
             }
@@ -2396,17 +2338,16 @@ public class Agent
         }
 
         @Override
-        protected void run()
-        {
+        protected void run() {
             try {
                 sendKeepAlive();
-            } catch (Exception e) {
+            }
+            catch (Exception e) {
                 logger.warn("Error while sending keep alive", e);
             }
         }
 
-        private void sendKeepAlive()
-        {
+        private void sendKeepAlive() {
             ++keepAliveSent;
 
             for (IceMediaStream stream : getStreams()) {
@@ -2436,8 +2377,7 @@ public class Agent
          * @return <tt>true</tt> if <tt>{@link #stunKeepAliveRunner}</tt>
          * should run otherwise, <tt>false</tt>
          */
-        boolean shouldRunStunKeepAlive()
-        {
+        boolean shouldRunStunKeepAlive() {
             IceProcessingState state = Agent.this.state;
 
             return

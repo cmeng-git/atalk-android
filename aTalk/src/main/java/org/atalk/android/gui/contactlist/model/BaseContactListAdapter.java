@@ -5,6 +5,8 @@
  */
 package org.atalk.android.gui.contactlist.model;
 
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
@@ -36,6 +38,8 @@ import org.atalk.android.gui.contactlist.ContactListFragment;
 import org.atalk.android.gui.util.AppUtils;
 import org.atalk.android.gui.util.ViewUtil;
 import org.atalk.android.gui.widgets.UnreadCountCustomView;
+import org.atalk.android.util.AppImageUtil;
+
 import org.jivesoftware.smackx.avatar.useravatar.UserAvatarManager;
 import org.jxmpp.jid.BareJid;
 import org.jxmpp.jid.DomainBareJid;
@@ -195,12 +199,13 @@ public abstract class BaseContactListAdapter extends BaseExpandableListAdapter
      *
      * @param avatarView the avatar image view
      */
-    private void setAvatar(ImageView avatarView, Drawable avatarImage) {
-        if (avatarImage == null) {
-            avatarImage = ResourcesCompat.getDrawable(aTalkApp.getAppResources(),
-                    R.drawable.contact_avatar, null);
+    public static void setAvatar(ImageView avatarView, byte[] avatarImage) {
+        if (avatarImage == null || avatarImage.length == 0) {
+            avatarView.setImageResource(R.drawable.contact_avatar);
+        } else {
+            Bitmap avatar = BitmapFactory.decodeByteArray(avatarImage, 0, avatarImage.length);
+            avatarView.setImageBitmap(avatar);
         }
-        avatarView.setImageDrawable(avatarImage);
     }
 
     /**
@@ -216,12 +221,9 @@ public abstract class BaseContactListAdapter extends BaseExpandableListAdapter
 
         if (contactView != null) {
             ImageView statusView = contactView.findViewById(R.id.contactStatusIcon);
-
-            if (statusView == null) {
-                Timber.w("No status view found for %s", contactImpl);
-                return;
+            if (statusView != null) {
+                statusView.setImageDrawable(getContactRenderer(groupIndex).getStatusIcon(contactImpl));
             }
-            statusView.setImageDrawable(getContactRenderer(groupIndex).getStatusImage(contactImpl));
         }
     }
 
@@ -231,14 +233,12 @@ public abstract class BaseContactListAdapter extends BaseExpandableListAdapter
 
         if (contactView != null) {
             ImageView blockView = contactView.findViewById(R.id.contactBlockIcon);
-            if (blockView == null) {
-                Timber.w("No contact blocking status view found for %s", contact);
-                return;
+            if (blockView != null) {
+                if (contact.isContactBlock())
+                    blockView.setImageResource(R.drawable.contact_block);
+                else
+                    blockView.setImageDrawable(null);
             }
-            if (contact.isContactBlock())
-                blockView.setImageResource(R.drawable.contact_block);
-            else
-                blockView.setImageDrawable(null);
         }
     }
 
@@ -250,15 +250,14 @@ public abstract class BaseContactListAdapter extends BaseExpandableListAdapter
      */
     public void updateUnreadCount(final MetaContact metaContact, final int count) {
         ContactViewHolder contactViewHolder = mContactViewHolder.get(metaContact);
-        if (contactViewHolder == null)
-            return;
-
-        if (count == 0) {
-            contactViewHolder.unreadCount.setVisibility(View.GONE);
-        }
-        else {
-            contactViewHolder.unreadCount.setVisibility(View.VISIBLE);
-            contactViewHolder.unreadCount.setUnreadCount(count);
+        if (contactViewHolder != null) {
+            if (count == 0) {
+                contactViewHolder.unreadCount.setVisibility(View.GONE);
+            }
+            else {
+                contactViewHolder.unreadCount.setVisibility(View.VISIBLE);
+                contactViewHolder.unreadCount.setUnreadCount(count);
+            }
         }
     }
 
@@ -309,8 +308,7 @@ public abstract class BaseContactListAdapter extends BaseExpandableListAdapter
      * @param parent the parent view group
      */
     @Override
-    public View getChildView(int groupPosition, int childPosition, boolean isLastChild,
-            View convertView, ViewGroup parent) {
+    public View getChildView(int groupPosition, int childPosition, boolean isLastChild, View convertView, ViewGroup parent) {
         // Keeps reference to avoid future findViewById()
         ContactViewHolder contactViewHolder;
         Object child = getChild(groupPosition, childPosition);
@@ -410,7 +408,7 @@ public abstract class BaseContactListAdapter extends BaseExpandableListAdapter
 
         // Set avatar.
         setAvatar(contactViewHolder.avatarView, renderer.getAvatarImage(child));
-        contactViewHolder.statusView.setImageDrawable(renderer.getStatusImage(child));
+        contactViewHolder.statusView.setImageDrawable(renderer.getStatusIcon(child));
 
         // Show both voice and video call buttons.
         boolean isShowVideoCall = renderer.isShowVideoCallBtn(child);

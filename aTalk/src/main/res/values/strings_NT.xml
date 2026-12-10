@@ -73,7 +73,6 @@
     <string name="auto_accept_filesize">524288</string>
 
     <!-- Convert letters in phone numbers -->
-    <string name="settings_phone_allow_alpha"><![CDATA[*e.g. +1–800–MYPHONE –>+1–800–694663]]></string>
 
     <!-- Camera used -->
     <string name="settings_camera_back">Back</string>

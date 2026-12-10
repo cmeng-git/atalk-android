@@ -12,27 +12,24 @@ import androidx.annotation.NonNull;
  * audio capture, notification and playback.
  *
  * @author Lyubomir Marinov
+ * @author Eng Chong Meng
  */
-public class NoneAudioSystem extends AudioSystem
-{
-    public static final String LOCATOR_PROTOCOL = "none";
+public class NoneAudioSystem extends AudioSystem {
+    public static final String PROTOCOL_NONE = "none";
 
     public NoneAudioSystem()
-            throws Exception
-    {
-        super(LOCATOR_PROTOCOL);
+            throws Exception {
+        super(PROTOCOL_NONE);
     }
 
     @Override
     protected void doInitialize()
-            throws Exception
-    {
+            throws Exception {
     }
 
     @NonNull
     @Override
-    public String toString()
-    {
+    public String toString() {
         return "None";
     }
 }

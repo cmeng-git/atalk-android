@@ -7,13 +7,13 @@ package org.atalk.android.util;
 
 import android.util.Log;
 
-import org.atalk.android.R;
-import org.atalk.android.aTalkApp;
-
 import java.util.logging.Handler;
 import java.util.logging.Level;
 import java.util.logging.LogManager;
 import java.util.logging.LogRecord;
+
+import org.atalk.android.R;
+import org.atalk.android.aTalkApp;
 
 /**
  * Android console handler that outputs to <code>android.util.Log</code>.
@@ -21,8 +21,7 @@ import java.util.logging.LogRecord;
  * @author Pawel Domas
  * @author Eng Chong Meng
  */
-public class AndroidConsoleHandler extends Handler
-{
+public class AndroidConsoleHandler extends Handler {
     /**
      * Tag used for output(can be used to filter logcat).
      */
@@ -33,34 +32,29 @@ public class AndroidConsoleHandler extends Handler
      */
     private boolean useAndroidLevels = true;
 
-    static boolean isUseAndroidLevels()
-    {
+    static boolean isUseAndroidLevels() {
         String property = LogManager.getLogManager()
                 .getProperty(AndroidConsoleHandler.class.getName() + ".useAndroidLevels");
 
         return property == null || property.equals("true");
     }
 
-    public AndroidConsoleHandler()
-    {
+    public AndroidConsoleHandler() {
         // TODO: failed to set formatter through the properties
         setFormatter(new AndroidLogFormatter());
         useAndroidLevels = isUseAndroidLevels();
     }
 
     @Override
-    public void close()
-    {
+    public void close() {
     }
 
     @Override
-    public void flush()
-    {
+    public void flush() {
     }
 
     @Override
-    public void publish(LogRecord record)
-    {
+    public void publish(LogRecord record) {
         try {
             if (this.isLoggable(record)) {
                 String msg = getFormatter().format(record);
@@ -86,7 +80,8 @@ public class AndroidConsoleHandler extends Handler
                     }
                 }
             }
-        } catch (Exception e) {
+        }
+        catch (Exception e) {
             // What a Terrible Failure :)
             Log.wtf(TAG, "Error publishing log output", e);
         }

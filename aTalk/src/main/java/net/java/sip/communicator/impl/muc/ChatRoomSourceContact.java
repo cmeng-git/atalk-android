@@ -27,8 +27,7 @@ import net.java.sip.communicator.service.protocol.ProtocolProviderService;
  * @author Hristo Terezov
  * @author Eng Chong Meng
  */
-public class ChatRoomSourceContact extends BaseChatRoomSourceContact
-{
+public class ChatRoomSourceContact extends BaseChatRoomSourceContact {
     /**
      * The protocol provider of the chat room associated with the contact.
      */
@@ -44,8 +43,7 @@ public class ChatRoomSourceContact extends BaseChatRoomSourceContact
      * @param isAutoJoin the auto join state.
      */
     public ChatRoomSourceContact(String chatRoomName, String chatRoomID, ChatRoomQuery query,
-            ProtocolProviderService pps, boolean isAutoJoin)
-    {
+            ProtocolProviderService pps, boolean isAutoJoin) {
         super(chatRoomName, chatRoomID, query, pps);
         this.isAutoJoin = isAutoJoin;
         initContactProperties(getChatRoomStateByName());
@@ -58,8 +56,7 @@ public class ChatRoomSourceContact extends BaseChatRoomSourceContact
      * @param query the query associated with the contact.
      * @param isAutoJoin the auto join state
      */
-    public ChatRoomSourceContact(ChatRoom chatRoom, ChatRoomQuery query, boolean isAutoJoin)
-    {
+    public ChatRoomSourceContact(ChatRoom chatRoom, ChatRoomQuery query, boolean isAutoJoin) {
         super(chatRoom.getName(), chatRoom.getName(), query, chatRoom.getParentProvider());
         this.isAutoJoin = isAutoJoin;
 
@@ -74,8 +71,7 @@ public class ChatRoomSourceContact extends BaseChatRoomSourceContact
      *
      * @return the presence status of the chat room associated with the contact.
      */
-    private PresenceStatus getChatRoomStateByName()
-    {
+    private PresenceStatus getChatRoomStateByName() {
         for (ChatRoom room : getProvider().getOperationSet(OperationSetMultiUserChat.class).getCurrentlyJoinedChatRooms()) {
             if (room.getName().equals(getChatRoomName())) {
                 return ChatRoomPresenceStatus.CHAT_ROOM_ONLINE;
@@ -90,8 +86,7 @@ public class ChatRoomSourceContact extends BaseChatRoomSourceContact
      * @return the index of this contact in its parent
      */
     @Override
-    public int getIndex()
-    {
+    public int getIndex() {
         return ((ChatRoomQuery) parentQuery).indexOf(this);
     }
 
@@ -100,8 +95,7 @@ public class ChatRoomSourceContact extends BaseChatRoomSourceContact
      *
      * @return the auto join state of the contact.
      */
-    public boolean isAutoJoin()
-    {
+    public boolean isAutoJoin() {
         return isAutoJoin;
     }
 
@@ -110,8 +104,7 @@ public class ChatRoomSourceContact extends BaseChatRoomSourceContact
      *
      * @param isAutoJoin the auto join state to be set.
      */
-    public void setAutoJoin(boolean isAutoJoin)
-    {
+    public void setAutoJoin(boolean isAutoJoin) {
         this.isAutoJoin = isAutoJoin;
     }
 }

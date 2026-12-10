@@ -1,21 +1,22 @@
 package org.atalk.android.gui.call;
 
+import java.util.Iterator;
+
 import net.java.sip.communicator.service.protocol.Call;
 import net.java.sip.communicator.service.protocol.CallPeer;
 import net.java.sip.communicator.service.protocol.Contact;
-import net.java.sip.communicator.util.UtilActivator;
+
+import org.atalk.android.R;
+import org.atalk.android.aTalkApp;
+import org.atalk.android.util.AppImageUtil;
 
 import org.apache.commons.lang3.StringUtils;
-
-import java.util.Iterator;
 
 /**
  * @author Yana Stamcheva
  * @author Eng Chong Meng
  */
 public class CallUIUtils {
-    public final static String DEFAULT_PERSONAL_PHOTO = "personphoto";
-
     public static byte[] getCalleeAvatar(Call incomingCall) {
         Iterator<? extends CallPeer> peersIter = incomingCall.getCallPeers();
         if (incomingCall.getCallPeerCount() == 1) {
@@ -24,7 +25,7 @@ public class CallUIUtils {
             if (image != null && image.length > 0)
                 return image;
         }
-        return UtilActivator.getResources().getImageInBytes(DEFAULT_PERSONAL_PHOTO);
+        return AppImageUtil.getImageBytes(aTalkApp.getInstance(), R.drawable.person_photo);
     }
 
     public static String getCalleeAddress(Call incomingCall) {

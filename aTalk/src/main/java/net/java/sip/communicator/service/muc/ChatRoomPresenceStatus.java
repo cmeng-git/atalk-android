@@ -23,8 +23,7 @@ import net.java.sip.communicator.service.protocol.PresenceStatus;
  * @author Hristo Terezov
  * @author Eng Chong Meng
  */
-public class ChatRoomPresenceStatus extends PresenceStatus
-{
+public class ChatRoomPresenceStatus extends PresenceStatus {
     /**
      * An integer above which all values of the status coefficient indicate eagerness to communicate
      */
@@ -63,14 +62,12 @@ public class ChatRoomPresenceStatus extends PresenceStatus
      * @param status the connectivity coefficient for the specified status
      * @param statusName String
      */
-    protected ChatRoomPresenceStatus(int status, String statusName)
-    {
+    protected ChatRoomPresenceStatus(int status, String statusName) {
         super(status, statusName);
     }
 
     @Override
-    public boolean isOnline()
-    {
+    public boolean isOnline() {
         return getStatus() == CHAT_ROOM_ONLINE_THRESHOLD;
     }
 }

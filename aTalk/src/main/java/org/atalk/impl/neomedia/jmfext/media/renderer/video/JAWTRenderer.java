@@ -5,12 +5,6 @@
  */
 package org.atalk.impl.neomedia.jmfext.media.renderer.video;
 
-import org.atalk.impl.timberlog.TimberLog;
-import org.atalk.impl.neomedia.codec.video.SwScale;
-import org.atalk.impl.neomedia.jmfext.media.renderer.AbstractRenderer;
-import org.atalk.util.OSUtils;
-import org.atalk.util.swing.VideoLayout;
-
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Graphics;
@@ -27,6 +21,12 @@ import javax.media.format.YUVFormat;
 import javax.media.renderer.VideoRenderer;
 import javax.swing.SwingUtilities;
 
+import org.atalk.impl.neomedia.codec.video.SwScale;
+import org.atalk.impl.neomedia.jmfext.media.renderer.AbstractRenderer;
+import org.atalk.impl.timberlog.TimberLog;
+import org.atalk.util.OSUtils;
+import org.atalk.util.swing.VideoLayout;
+
 import timber.log.Timber;
 
 /**
@@ -35,8 +35,7 @@ import timber.log.Timber;
  * @author Lyubomir Marinov
  * @author Eng Chong Meng
  */
-public class JAWTRenderer extends AbstractRenderer<VideoFormat> implements VideoRenderer
-{
+public class JAWTRenderer extends AbstractRenderer<VideoFormat> implements VideoRenderer {
     /**
      * The default, initial height and width to set on the <code>Component</code>s of
      * <code>JAWTRenderer</code>s before video frames with actual sizes are processed. Introduced to
@@ -53,7 +52,7 @@ public class JAWTRenderer extends AbstractRenderer<VideoFormat> implements Video
     /**
      * The array of supported input formats.
      */
-    private static final Format[] SUPPORTED_INPUT_FORMATS = new Format[]{
+    private static final Format[] SUPPORTED_INPUT_FORMATS = new Format[] {
             OSUtils.IS_LINUX ? new YUVFormat(
                     null /* size */,
                     Format.NOT_SPECIFIED /* maxDataLength */,
@@ -74,7 +73,7 @@ public class JAWTRenderer extends AbstractRenderer<VideoFormat> implements Video
                     32,
                     0x000000ff, 0x0000ff00, 0x00ff0000)
 
-                    : new RGBFormat(
+                      : new RGBFormat(
                     null,
                     Format.NOT_SPECIFIED,
                     Format.intArray,
@@ -109,8 +108,10 @@ public class JAWTRenderer extends AbstractRenderer<VideoFormat> implements Video
      * @param component the AWT <code>Component</code> into which a <code>JAWTRenderer</code> and the native
      * counterpart to be opened are to draw. The platform-specific info of <code>component</code>
      * is not guaranteed to be valid.
+     *
      * @return a handle to a native counterpart of a <code>JAWTRenderer</code> which is to draw into
      * the specified AWT <code>Component</code>
+     *
      * @throws ResourceUnavailableException if there is a problem during opening
      */
     private static native long open(Component component)
@@ -127,6 +128,7 @@ public class JAWTRenderer extends AbstractRenderer<VideoFormat> implements Video
      * <code>component</code> is guaranteed to be valid only during the execution of <code>paint</code>.
      * @param g the <code>Graphics</code> context into which the drawing is to be performed
      * @param zOrder
+     *
      * @return <code>true</code> if the native counterpart of a <code>JAWTRenderer</code> wants to continue
      * receiving the <code>paint</code> calls on the AWT <code>Component</code>; otherwise, false.
      * For example, after the native counterpart has been able to acquire the native handle
@@ -152,6 +154,7 @@ public class JAWTRenderer extends AbstractRenderer<VideoFormat> implements Video
      * the data to be processed and rendered
      * @param width the width of the video frame in <code>data</code>
      * @param height the height of the video frame in <code>data</code>
+     *
      * @return <code>true</code> if data has been successfully processed
      */
     static native boolean process(long handle, Component component, int[] data, int offset,
@@ -191,18 +194,16 @@ public class JAWTRenderer extends AbstractRenderer<VideoFormat> implements Video
     /**
      * Initializes a new <code>JAWTRenderer</code> instance.
      */
-    public JAWTRenderer()
-    {
+    public JAWTRenderer() {
     }
 
     /**
      * Closes this <code>PlugIn</code> and releases the resources it has retained during its execution.
-     * No more data will be accepted by this <code>PlugIn</code> afterwards. A closed <code>PlugIn</code>
+     * No more data will be accepted by this <code>PlugIn</code> afterward. A closed <code>PlugIn</code>
      * can be reinstated by calling <code>open</code> again.
      */
     @Override
-    public synchronized void close()
-    {
+    public synchronized void close() {
         if (handle != 0) {
             close(handle, component);
             handle = 0;
@@ -217,8 +218,7 @@ public class JAWTRenderer extends AbstractRenderer<VideoFormat> implements Video
      * rendered; <code>null</code> if the entire component is used
      */
     @Override
-    public Rectangle getBounds()
-    {
+    public Rectangle getBounds() {
         return null;
     }
 
@@ -228,8 +228,7 @@ public class JAWTRenderer extends AbstractRenderer<VideoFormat> implements Video
      * @return the AWT <code>Component</code> into which this <code>VideoRenderer</code> draws
      */
     @Override
-    public synchronized Component getComponent()
-    {
+    public synchronized Component getComponent() {
         if (component == null) {
             StringBuilder componentClassName = new StringBuilder();
 
@@ -245,8 +244,9 @@ public class JAWTRenderer extends AbstractRenderer<VideoFormat> implements Video
                 Class<?> componentClass = Class.forName(componentClassName.toString());
                 Constructor<?> componentConstructor = componentClass.getConstructor(JAWTRenderer.class);
                 component = (Component) componentConstructor.newInstance(this);
-            } catch (ClassNotFoundException | NoSuchMethodException | InvocationTargetException
-                    | InstantiationException | IllegalAccessException cnfe) {
+            }
+            catch (ClassNotFoundException | NoSuchMethodException | InvocationTargetException
+                   | InstantiationException | IllegalAccessException cnfe) {
                 reflectiveOperationException = cnfe;
             }
             if (reflectiveOperationException != null)
@@ -270,8 +270,7 @@ public class JAWTRenderer extends AbstractRenderer<VideoFormat> implements Video
      *
      * @return the handle to the native counterpart of this <code>JAWTRenderer</code>
      */
-    public long getHandle()
-    {
+    public long getHandle() {
         return handle;
     }
 
@@ -282,8 +281,7 @@ public class JAWTRenderer extends AbstractRenderer<VideoFormat> implements Video
      * @return the <code>Object</code> which synchronizes the access to the handle to the native
      * counterpart of this <code>JAWTRenderer</code>
      */
-    public Object getHandleLock()
-    {
+    public Object getHandleLock() {
         return this;
     }
 
@@ -293,8 +291,7 @@ public class JAWTRenderer extends AbstractRenderer<VideoFormat> implements Video
      * @return the human-readable name of this <code>PlugIn</code>
      */
     @Override
-    public String getName()
-    {
+    public String getName() {
         return PLUGIN_NAME;
     }
 
@@ -305,8 +302,7 @@ public class JAWTRenderer extends AbstractRenderer<VideoFormat> implements Video
      * supported by this <code>Renderer</code>
      */
     @Override
-    public Format[] getSupportedInputFormats()
-    {
+    public Format[] getSupportedInputFormats() {
         return SUPPORTED_INPUT_FORMATS.clone();
     }
 
@@ -319,8 +315,7 @@ public class JAWTRenderer extends AbstractRenderer<VideoFormat> implements Video
      */
     @Override
     public void open()
-            throws ResourceUnavailableException
-    {
+            throws ResourceUnavailableException {
         boolean addNotify;
         final Component component;
 
@@ -354,12 +349,12 @@ public class JAWTRenderer extends AbstractRenderer<VideoFormat> implements Video
      * device represented by this <code>Renderer</code>.
      *
      * @param buffer a <code>Buffer</code> containing the data to be processed and rendered
+     *
      * @return <code>BUFFER_PROCESSED_OK</code> if the processing is successful; otherwise, the other
      * possible return codes defined in the <code>PlugIn</code> interface
      */
     @Override
-    public synchronized int process(Buffer buffer)
-    {
+    public synchronized int process(Buffer buffer) {
         if (buffer.isDiscard())
             return BUFFER_PROCESSED_OK;
 
@@ -410,8 +405,7 @@ public class JAWTRenderer extends AbstractRenderer<VideoFormat> implements Video
      * procedure is executed on the AWT event dispatching thread because an AWT <code>Component</code>'s
      * properties (such as <code>preferredSize</code>) should be accessed in the AWT event dispatching thread.
      */
-    private void reflectInputFormatOnComponent()
-    {
+    private void reflectInputFormatOnComponent() {
         if (SwingUtilities.isEventDispatchThread()) {
             reflectInputFormatOnComponentInEventDispatchThread();
         }
@@ -425,8 +419,7 @@ public class JAWTRenderer extends AbstractRenderer<VideoFormat> implements Video
      * properties of the <code>inputFormat</code> of this <code>Renderer</code>. The invocation is presumed
      * to be performed on the AWT event dispatching thread.
      */
-    private void reflectInputFormatOnComponentInEventDispatchThread()
-    {
+    private void reflectInputFormatOnComponentInEventDispatchThread() {
         // Reflect the width and height of the input onto the prefSize of our
         // AWT Component (if necessary).
         if ((component != null) && (width > 0) && (height > 0)) {
@@ -470,8 +463,7 @@ public class JAWTRenderer extends AbstractRenderer<VideoFormat> implements Video
      * rendered; <code>null</code> if the entire component is to be used
      */
     @Override
-    public void setBounds(Rectangle bounds)
-    {
+    public void setBounds(Rectangle bounds) {
     }
 
     /**
@@ -480,12 +472,12 @@ public class JAWTRenderer extends AbstractRenderer<VideoFormat> implements Video
      * always returns <code>false</code>.
      *
      * @param component the AWT <code>Component</code> into which this <code>VideoRenderer</code> is to draw
+     *
      * @return <code>true</code> if this <code>VideoRenderer</code> accepted the specified
      * <code>component</code> as the AWT <code>Component</code> into which it is to draw; <code>false</code>, otherwise
      */
     @Override
-    public boolean setComponent(Component component)
-    {
+    public boolean setComponent(Component component) {
         return false;
     }
 
@@ -494,14 +486,14 @@ public class JAWTRenderer extends AbstractRenderer<VideoFormat> implements Video
      *
      * @param format the <code>Format</code> to be set as the <code>Format</code> of the input to be processed by
      * this <code>Renderer</code>
+     *
      * @return the <code>Format</code> of the input to be processed by this <code>Renderer</code> if the
      * specified <code>format</code> is supported or <code>null</code> if the specified
      * <code>format</code> is not supported by this <code>Renderer</code>. Typically, it is the
      * supported input <code>Format</code> which most closely matches the specified <code>Format</code>.
      */
     @Override
-    public synchronized Format setInputFormat(Format format)
-    {
+    public synchronized Format setInputFormat(Format format) {
         VideoFormat oldInputFormat = inputFormat;
         Format newInputFormat = super.setInputFormat(format);
 
@@ -512,7 +504,7 @@ public class JAWTRenderer extends AbstractRenderer<VideoFormat> implements Video
 
         Timber.log(TimberLog.FINER, "%s %08x set to input in %s", getClass().getName(), hashCode(), inputFormat);
 
-        // Know the width and height of the input because we'll be depicting it
+        // Know the width and height of the input because we'll be depicting it,
         // and we may want, for example, to report them as the preferred size of
         // our AWT Component. More importantly, know them because they determine
         // certain arguments to be passed to the native counterpart of this
@@ -536,15 +528,13 @@ public class JAWTRenderer extends AbstractRenderer<VideoFormat> implements Video
      * Starts the rendering process. Begins rendering any data available in the internal buffers of this <code>Renderer</code>.
      */
     @Override
-    public void start()
-    {
+    public void start() {
     }
 
     /**
      * Stops the rendering process.
      */
     @Override
-    public void stop()
-    {
+    public void stop() {
     }
 }

@@ -164,7 +164,7 @@ public class MetaContactImpl extends DataObject implements MetaContact {
     /**
      * Returns a Contact, encapsulated by this MetaContact and coming from the specified ProtocolProviderService.
      * In order to prevent problems with concurrency, the <code>Iterator</code>
-     * returned by this method is not be over the actual list of contacts but over a copy of that list.
+     * returned by this method is not over the actual list of contacts but over a copy of that list.
      *
      * @param provider a reference to the <code>ProtocolProviderService</code> that we'd like to get a <code>Contact</code> for.
      *
@@ -578,8 +578,8 @@ public class MetaContactImpl extends DataObject implements MetaContact {
     /**
      * Returns the avatar of this contact, that can be used when including this
      * <code>MetaContact</code> in user interface. The isLazy parameter would tell
-     * the implementation if it could return the locally stored avatar or it
-     * should obtain the avatar right from the server.
+     * the implementation if it could return the locally stored avatar,
+     * or it should obtain the avatar right from the server.
      *
      * @param isLazy Indicates if this method should return the locally stored avatar or it should
      * obtain the avatar right from the server.
@@ -651,7 +651,7 @@ public class MetaContactImpl extends DataObject implements MetaContact {
     /**
      * Sets a name that can be used when displaying this contact in user interface components.
      *
-     * @param displayName a human readable String representing this <code>MetaContact</code>
+     * @param displayName a human-readable String representing this <code>MetaContact</code>
      */
     void setDisplayName(String displayName) {
         synchronized (getParentGroupModLock()) {

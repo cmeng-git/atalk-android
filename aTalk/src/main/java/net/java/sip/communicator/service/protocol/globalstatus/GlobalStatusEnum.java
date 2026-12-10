@@ -19,6 +19,8 @@ import net.java.sip.communicator.util.ConfigurationUtils;
 
 import java.util.ArrayList;
 
+import org.atalk.android.R;
+
 /**
  * The global statuses available to the system.
  *
@@ -58,43 +60,40 @@ public class GlobalStatusEnum extends PresenceStatus {
     /**
      * The Online status. Indicate that the user is able and willing to communicate.
      */
-    public static final GlobalStatusEnum ONLINE = new GlobalStatusEnum(65, ONLINE_STATUS,
-            loadIcon("statusicons.USER_ONLINE_ICON"), "service.gui.ONLINE");
+    public static final GlobalStatusEnum ONLINE = new GlobalStatusEnum(65,
+            ONLINE_STATUS, R.drawable.global_online);
 
     /**
      * The Free For Chat status. Indicates that the user is eager to communicate.
      */
     public static final GlobalStatusEnum FREE_FOR_CHAT = new GlobalStatusEnum(85,
-            FREE_FOR_CHAT_STATUS, loadIcon("statusicons.USER_FFC_ICON"),
-            "service.gui.FFC_STATUS");
+            FREE_FOR_CHAT_STATUS, R.drawable.global_ffc);
 
     /**
      * The Away status. Indicates that the user has connectivity but might not be able to
      * immediately act upon initiation of communication.
      */
-    public static final GlobalStatusEnum AWAY = new GlobalStatusEnum(48, AWAY_STATUS,
-            loadIcon("statusicons.USER_AWAY_ICON"), "service.gui.AWAY_STATUS");
+    public static final GlobalStatusEnum AWAY = new GlobalStatusEnum(48,
+            AWAY_STATUS, R.drawable.global_away);
 
     /**
      * The Away status. Indicates that the user has connectivity but might not be able to
      * immediately act upon initiation of communication.
      */
     public static final GlobalStatusEnum EXTENDED_AWAY = new GlobalStatusEnum(35,
-            EXTENDED_AWAY_STATUS, loadIcon("statusicons.USER_EXTENDED_AWAY_ICON"),
-            "service.gui.EXTENDED_AWAY_STATUS");
+            EXTENDED_AWAY_STATUS, R.drawable.global_extended_away);
 
     /**
      * The DND status. Indicates that the user has connectivity but prefers not to be contacted.
      */
     public static final GlobalStatusEnum DO_NOT_DISTURB = new GlobalStatusEnum(30,
-            DO_NOT_DISTURB_STATUS, loadIcon("statusicons.USER_DND_ICON"),
-            "service.gui.DND_STATUS");
+            DO_NOT_DISTURB_STATUS, R.drawable.global_dnd);
 
     /**
      * The Offline status. Indicates the user does not seem to be connected to any network.
      */
-    public static final GlobalStatusEnum OFFLINE = new GlobalStatusEnum(0, OFFLINE_STATUS,
-            loadIcon("statusicons.USER_OFFLINE_ICON"), "service.gui.OFFLINE");
+    public static final GlobalStatusEnum OFFLINE = new GlobalStatusEnum(0,
+            OFFLINE_STATUS, R.drawable.global_offline);
 
     /**
      * The set of states currently supported.
@@ -113,41 +112,15 @@ public class GlobalStatusEnum extends PresenceStatus {
         globalStatusSet.add(OFFLINE);
     }
 
-    private final String i18NKey;
-
     /**
      * Creates a status with the specified connectivity coeff, name and icon.
      *
      * @param status the connectivity coefficient for the specified status
      * @param statusName String
-     * @param statusIcon the icon associated with this status
-     * @param i18NKey the i18NKey string - not use in aTalk
+     * @param statusIcon the drawable icon associated with this status
      */
-    protected GlobalStatusEnum(int status, String statusName, byte[] statusIcon, String i18NKey) {
+    protected GlobalStatusEnum(int status, String statusName, int statusIcon) {
         super(status, statusName, statusIcon);
-        this.i18NKey = i18NKey;
-    }
-
-    /**
-     * Loads an image from a given image path.
-     *
-     * @param imagePath The identifier of the image.
-     *
-     * @return The image for the given identifier.
-     */
-    public static byte[] loadIcon(String imagePath) {
-        return ProtocolProviderActivator.getResourceService().getImageInBytes(imagePath);
-    }
-
-    /**
-     * Returns the i18n name of the status.
-     *
-     * @param status the status.
-     *
-     * @return the i18n name of the status.
-     */
-    public static String getI18NStatusName(GlobalStatusEnum status) {
-        return ProtocolProviderActivator.getResourceService().getI18NString(status.i18NKey);
     }
 
     /**

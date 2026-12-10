@@ -6,7 +6,6 @@
 package org.atalk.android.gui.actionbar;
 
 import android.content.res.Resources;
-import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.LayerDrawable;
@@ -113,16 +112,13 @@ public class ActionBarUtil {
      * @param activity the <code>Activity</code>, for which we get the action bar title
      * @param statusIcon display Icon per the user status
      */
-    public static void setStatusIcon(AppCompatActivity activity, byte[] statusIcon) {
+    public static void setStatusIcon(AppCompatActivity activity, Drawable statusIcon) {
         ActionBar actionBar = activity.getSupportActionBar();
         if (actionBar != null) {
-            Bitmap avatarStatusBmp = AppImageUtil.bitmapFromBytes(statusIcon);
-            if (avatarStatusBmp != null) {
-                ImageView actionBarStatus = activity.findViewById(R.id.globalStatusIcon);
-                // actionBarStatus is null while search option is selected
-                if (actionBarStatus != null)
-                    actionBarStatus.setImageBitmap(avatarStatusBmp);
-            }
+            ImageView actionBarStatus = activity.findViewById(R.id.globalStatusIcon);
+            // actionBarStatus is null while search option is selected
+            if (actionBarStatus != null)
+                actionBarStatus.setImageDrawable(statusIcon);
         }
     }
 

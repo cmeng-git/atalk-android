@@ -176,7 +176,7 @@ public class RTCPTCCPacket extends RTCPFBPacket
         int packetsRemaining = packetStatusCount;
         while (packetsRemaining > 0) {
             if (currentPscOff + CHUNK_SIZE_BYTES > fciOff + fciLen) {
-                Timber.w("% sreached the end while reading chunks", PARSE_ERROR);
+                Timber.w("%s reached the end while reading chunks", PARSE_ERROR);
                 return null;
             }
 

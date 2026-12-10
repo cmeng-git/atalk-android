@@ -14,7 +14,6 @@ import android.view.ViewGroup;
 import java.awt.Dimension;
 import java.net.InetSocketAddress;
 import java.util.Date;
-import java.util.Locale;
 
 import net.java.sip.communicator.service.protocol.Call;
 import net.java.sip.communicator.service.protocol.CallPeer;
@@ -32,6 +31,8 @@ import org.atalk.service.neomedia.SrtpControl;
 import org.atalk.service.neomedia.StreamConnector;
 import org.atalk.service.neomedia.ZrtpControl;
 import org.atalk.util.MediaType;
+
+import org.ice4j.ice.IceProcessingState;
 
 // Disambiguation
 
@@ -208,10 +209,23 @@ public class CallInfoDialogFragment extends BaseDialogFragment {
         ensureVisible(viewContainer, R.id.iceStateLabel, iceStateVisible);
 
         if (iceStateVisible) {
-            Resources resources = getResources();
-            int strId = resources.getIdentifier("service_gui_callinfo_ICE_STATE_" + iceState.toUpperCase(Locale.US),
-                    "string", mFragmentActivity.getPackageName());
-            setTextViewValue(R.id.iceState, resources.getString(strId));
+            int strId = -1;
+            switch (IceProcessingState.valueOf(iceState)) {
+            case WAITING:
+                strId = R.string.callinfo_ice_state_Waiting;
+                break;
+            case RUNNING:
+                strId = R.string.callinfo_ice_state_Running;
+                break;
+            case COMPLETED:
+                strId = R.string.callinfo_ice_state_Completed;
+                break;
+            case FAILED:
+                strId = R.string.callinfo_ice_state_Failed;
+                break;
+            }
+            if (strId != -1)
+                setTextViewValue(R.id.iceState, mContext.getString(strId));
         }
 
         // Total harvesting time.

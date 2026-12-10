@@ -22,7 +22,6 @@ import java.util.Vector;
 
 import net.java.sip.communicator.impl.protocol.jabber.OperationSetPersistentPresenceJabberImpl.ContactChangesListener;
 import net.java.sip.communicator.service.contactlist.MetaContactGroup;
-import net.java.sip.communicator.service.customavatar.CustomAvatarService;
 import net.java.sip.communicator.service.protocol.AccountID;
 import net.java.sip.communicator.service.protocol.Contact;
 import net.java.sip.communicator.service.protocol.ContactGroup;
@@ -38,6 +37,7 @@ import net.java.sip.communicator.service.protocol.event.SubscriptionEvent;
 
 import org.atalk.impl.timberlog.TimberLog;
 import org.atalk.persistance.DatabaseBackend;
+
 import org.jivesoftware.smack.SmackException;
 import org.jivesoftware.smack.SmackException.NoResponseException;
 import org.jivesoftware.smack.SmackException.NotConnectedException;
@@ -54,16 +54,17 @@ import org.jivesoftware.smack.roster.Roster;
 import org.jivesoftware.smack.roster.RosterEntry;
 import org.jivesoftware.smack.roster.RosterGroup;
 import org.jivesoftware.smack.roster.RosterListener;
+
 import org.jivesoftware.smackx.avatar.AvatarManager;
 import org.jivesoftware.smackx.avatar.vcardavatar.VCardAvatarManager;
 import org.jivesoftware.smackx.nick.packet.Nick;
+
 import org.jxmpp.jid.BareJid;
 import org.jxmpp.jid.EntityBareJid;
 import org.jxmpp.jid.Jid;
 import org.jxmpp.jid.impl.JidCreate;
 import org.jxmpp.jid.parts.Localpart;
 import org.jxmpp.stringprep.XmppStringprepException;
-import org.osgi.framework.ServiceReference;
 
 import timber.log.Timber;
 
@@ -474,7 +475,7 @@ public class ServerStoredContactListJabberImpl {
             }
             else {
                 accountUuid = parent.getProtocolProvider().getAccountID().getAccountUuid();
-                parentNames = new String[]{mcGroupName};
+                parentNames = new String[] {mcGroupName};
             }
         }
 
@@ -510,25 +511,27 @@ public class ServerStoredContactListJabberImpl {
          */
         try {
             addContactToRoster(contactJid, contactJid.toString(), parentNames);
-        } catch (XMPPErrorException ex) {
+        }
+        catch (XMPPErrorException ex) {
             String errTxt = "Error adding new jabber roster entry";
             Timber.e(ex, "%s", errTxt);
             int errorCode = OperationFailedException.INTERNAL_ERROR;
             StanzaError error = ex.getStanzaError();
             if (error != null) {
                 switch (error.getCondition()) {
-                    case forbidden:
-                    case not_allowed:
-                    case not_authorized:
-                        errorCode = OperationFailedException.FORBIDDEN;
-                        break;
-                    default:
-                        errorCode = OperationFailedException.INTERNAL_SERVER_ERROR;
+                case forbidden:
+                case not_allowed:
+                case not_authorized:
+                    errorCode = OperationFailedException.FORBIDDEN;
+                    break;
+                default:
+                    errorCode = OperationFailedException.INTERNAL_SERVER_ERROR;
                 }
                 errTxt = error.getDescriptiveText();
             }
             throw new OperationFailedException(errTxt, errorCode, ex);
-        } catch (NotLoggedInException | NoResponseException | NotConnectedException | InterruptedException ex) {
+        }
+        catch (NotLoggedInException | NoResponseException | NotConnectedException | InterruptedException ex) {
             Timber.w("addContact: %s", ex.getMessage());
         }
     }
@@ -537,7 +540,9 @@ public class ServerStoredContactListJabberImpl {
         if (mRoster.isSubscriptionPreApprovalSupported()) {
             try {
                 mRoster.preApproveAndCreateEntry(contactJid, displayName, parentNames);
-            } catch (SmackException.FeatureNotSupportedException ignored) {}
+            }
+            catch (SmackException.FeatureNotSupportedException ignored) {
+            }
         }
         else {
             mRoster.createItemAndRequestSubscription(contactJid, displayName, parentNames);
@@ -696,10 +701,12 @@ public class ServerStoredContactListJabberImpl {
                 if (item.isPersistent())
                     mRoster.removeEntry(item.getSourceEntry());
             }
-        } catch (XMPPException ex) {
+        }
+        catch (XMPPException ex) {
             Timber.e(ex, "Error removing group");
             throw new OperationFailedException(ex.getMessage(), OperationFailedException.GENERAL_ERROR, ex);
-        } catch (NotLoggedInException | NoResponseException | NotConnectedException | InterruptedException e) {
+        }
+        catch (NotLoggedInException | NoResponseException | NotConnectedException | InterruptedException e) {
             Timber.w("removeGroup: %s", e.getMessage());
         }
     }
@@ -728,7 +735,8 @@ public class ServerStoredContactListJabberImpl {
         if (entry != null) {
             try {
                 mRoster.removeEntry(entry);
-            } catch (XMPPErrorException ex) {
+            }
+            catch (XMPPErrorException ex) {
                 String errTxt = "Error removing contact";
                 int errorCode = OperationFailedException.INTERNAL_ERROR;
                 StanzaError error = ex.getStanzaError();
@@ -743,7 +751,8 @@ public class ServerStoredContactListJabberImpl {
                 }
                 Timber.e(ex, "%s", errTxt);
                 throw new OperationFailedException(errTxt, errorCode, ex);
-            } catch (NotLoggedInException | NoResponseException | NotConnectedException | InterruptedException ex) {
+            }
+            catch (NotLoggedInException | NoResponseException | NotConnectedException | InterruptedException ex) {
                 Timber.w("removeContact: %s", ex.getMessage());
             }
         }
@@ -759,7 +768,8 @@ public class ServerStoredContactListJabberImpl {
         try {
             groupToRename.getSourceGroup().setName(newName);
             groupToRename.setNameCopy(newName);
-        } catch (NotConnectedException | NoResponseException | XMPPErrorException | InterruptedException e) {
+        }
+        catch (NotConnectedException | NoResponseException | XMPPErrorException | InterruptedException e) {
             Timber.e("Could not rename %s to %s", groupToRename, newName);
         }
         groupToRename.setNameCopy(newName);
@@ -787,7 +797,8 @@ public class ServerStoredContactListJabberImpl {
             try {
                 addContact(newParent, contactAddress);
                 return;
-            } catch (OperationFailedException ex) {
+            }
+            catch (OperationFailedException ex) {
                 Timber.e(ex, "Cannot move contact!");
                 throw new OperationFailedException(ex.getMessage(), OperationFailedException.GENERAL_ERROR, ex);
             }
@@ -799,14 +810,17 @@ public class ServerStoredContactListJabberImpl {
         try {
             // Do not use getSourceEntry() to getJid(); may be null if contact is not in roster.
             addContactToRoster(contact.getJid().asBareJid(), contact.getDisplayName(),
-                    new String[]{newParent.getGroupName()});
+                    new String[] {newParent.getGroupName()});
             newParent.addContact(contact);
-        } catch (XMPPException ex) {
+        }
+        catch (XMPPException ex) {
             Timber.e(ex, "Cannot move contact!");
             throw new OperationFailedException(ex.getMessage(), OperationFailedException.GENERAL_ERROR, ex);
-        } catch (NotLoggedInException | NoResponseException | NotConnectedException | InterruptedException e) {
+        }
+        catch (NotLoggedInException | NoResponseException | NotConnectedException | InterruptedException e) {
             Timber.w("moveContact: %s", e.getMessage());
-        } finally {
+        }
+        finally {
             // Reset to default
             xmppConnection.setReplyTimeout(ProtocolProviderServiceJabberImpl.SMACK_DEFAULT_REPLY_TIMEOUT);
         }
@@ -826,7 +840,8 @@ public class ServerStoredContactListJabberImpl {
         AvatarManager avatarManager = AvatarManager.getInstanceFor(xmppConnection);
         try {
             avatarManager.saveAccountRoster(xmppConnection.getUser().asBareJid());
-        } catch (XmppStringprepException e) {
+        }
+        catch (XmppStringprepException e) {
             Timber.w("init: %s", e.getMessage());
         }
 
@@ -859,7 +874,8 @@ public class ServerStoredContactListJabberImpl {
         if (initialStatus != null) {
             try {
                 parentOperationSet.publishPresenceStatus(initialStatus, initialStatusMessage);
-            } catch (Exception ex) {
+            }
+            catch (Exception ex) {
                 Timber.e(ex, "Error publishing initial presence");
             }
         }
@@ -872,7 +888,8 @@ public class ServerStoredContactListJabberImpl {
                 PresenceBuilder presenceBuilder = connection.getStanzaFactory().buildPresenceStanza()
                         .ofType(Presence.Type.available);
                 connection.sendStanza(presenceBuilder.build());
-            } catch (NotConnectedException | InterruptedException e) {
+            }
+            catch (NotConnectedException | InterruptedException e) {
                 Timber.w("sendInitialStatus: %s", e.getMessage());
             }
         }
@@ -1517,7 +1534,8 @@ public class ServerStoredContactListJabberImpl {
                     if (contactsForUpdate.isEmpty())
                         retrieveIfNecessary = false;
                 }
-            } catch (InterruptedException ex) {
+            }
+            catch (InterruptedException ex) {
                 Timber.e(ex, "ImageRetriever error waiting will stop now!");
             }
         }
@@ -1569,40 +1587,13 @@ public class ServerStoredContactListJabberImpl {
                         ServerStoredDetails.ImageDetail imgDetail = (ServerStoredDetails.ImageDetail) iter.next();
                         result = imgDetail.getBytes();
                     }
-                } catch (Exception ex) {
-                    Timber.d(ex, "Cannot load image for contact %s: %s", userJid, ex.getMessage());
                 }
-                if (result == null) {
-                    result = searchForCustomAvatar(userJid.toString());
+                catch (Exception ex) {
+                    Timber.d(ex, "Cannot load image for contact %s: %s", userJid, ex.getMessage());
                 }
             }
             return result;
         }
-    }
-
-    /**
-     * Query custom avatar services and returns the first found avatar.
-     *
-     * @return the found avatar if any.
-     */
-    private byte[] searchForCustomAvatar(String address) {
-        try {
-            ServiceReference<?>[] refs = JabberActivator.bundleContext
-                    .getServiceReferences(CustomAvatarService.class.getName(), null);
-
-            if (refs == null)
-                return null;
-
-            for (ServiceReference<?> ref : refs) {
-                CustomAvatarService avatarService = (CustomAvatarService) JabberActivator.bundleContext.getService(ref);
-                byte[] res = avatarService.getAvatar(address);
-                if (res != null)
-                    return res;
-            }
-        } catch (Throwable t) {
-            // if something is wrong just return empty image
-        }
-        return null;
     }
 
     /**
@@ -1630,7 +1621,7 @@ public class ServerStoredContactListJabberImpl {
         if (oldGroup instanceof ContactGroupJabberImpl && oldGroup.countContacts() == 0) {
             // in xmpp if group is empty it is removed
             rootGroup.removeSubGroup((ContactGroupJabberImpl) oldGroup);
-            fireGroupEvent((ContactGroupJabberImpl) oldGroup, ServerStoredGroupEvent.GROUP_REMOVED_EVENT);
+            fireGroupEvent(oldGroup, ServerStoredGroupEvent.GROUP_REMOVED_EVENT);
         }
     }
 
@@ -1649,7 +1640,8 @@ public class ServerStoredContactListJabberImpl {
                 return JidCreate.entityBareFrom(Localpart.from(id), accountJid.getDomain());
             }
             return temp.asEntityBareJidOrThrow();
-        } catch (XmppStringprepException | IllegalArgumentException e) {
+        }
+        catch (XmppStringprepException | IllegalArgumentException e) {
             throw new OperationFailedException("Could not parse: " + id, 0, e);
         }
     }

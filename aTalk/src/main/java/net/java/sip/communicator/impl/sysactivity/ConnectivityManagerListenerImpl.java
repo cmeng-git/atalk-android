@@ -22,9 +22,7 @@ import org.atalk.android.aTalkApp;
  *
  * @author Damian Minkov
  */
-public class ConnectivityManagerListenerImpl extends BroadcastReceiver
-        implements SystemActivityManager
-{
+public class ConnectivityManagerListenerImpl extends BroadcastReceiver implements SystemActivityManager {
     /**
      * The action name we will receive broadcasts for to get informed
      * for connectivity changes.
@@ -46,8 +44,7 @@ public class ConnectivityManagerListenerImpl extends BroadcastReceiver
      *
      * @return the ConnectivityManagerListenerImpl.
      */
-    public static ConnectivityManagerListenerImpl getInstance()
-    {
+    public static ConnectivityManagerListenerImpl getInstance() {
         if (connectivityManagerListenerImpl == null)
             connectivityManagerListenerImpl = new ConnectivityManagerListenerImpl();
 
@@ -57,8 +54,7 @@ public class ConnectivityManagerListenerImpl extends BroadcastReceiver
     /**
      * Starts
      */
-    public void start()
-    {
+    public void start() {
         ContextCompat.registerReceiver(aTalkApp.getInstance(), this,
                 new IntentFilter(CONNECTIVITY_CHANGE_ACTION), ContextCompat.RECEIVER_EXPORTED);
         connected = true;
@@ -67,8 +63,7 @@ public class ConnectivityManagerListenerImpl extends BroadcastReceiver
     /**
      * Stops.
      */
-    public void stop()
-    {
+    public void stop() {
         aTalkApp.getInstance().unregisterReceiver(this);
         connected = false;
     }
@@ -78,8 +73,7 @@ public class ConnectivityManagerListenerImpl extends BroadcastReceiver
      *
      * @return whether we are connected and working.
      */
-    public boolean isConnected()
-    {
+    public boolean isConnected() {
         return connected;
     }
 
@@ -89,8 +83,7 @@ public class ConnectivityManagerListenerImpl extends BroadcastReceiver
      * @param context the context.
      * @param intent the intent for the broadcast.
      */
-    public void onReceive(Context context, Intent intent)
-    {
+    public void onReceive(Context context, Intent intent) {
         if (intent.getAction().equals(CONNECTIVITY_CHANGE_ACTION)) {
             SystemActivityEvent evt = new SystemActivityEvent(
                     SysActivityActivator.getSystemActivityService(), SystemActivityEvent.EVENT_NETWORK_CHANGE);

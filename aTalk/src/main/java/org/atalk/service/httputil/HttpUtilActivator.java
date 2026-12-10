@@ -18,11 +18,10 @@ package org.atalk.service.httputil;
 import net.java.sip.communicator.service.certificate.CertificateService;
 import net.java.sip.communicator.service.credentialsstorage.CredentialsStorageService;
 import net.java.sip.communicator.service.gui.AuthenticationWindowService;
-import net.java.sip.communicator.service.resources.ResourceManagementServiceUtils;
 import net.java.sip.communicator.util.ServiceUtils;
 
 import org.atalk.service.configuration.ConfigurationService;
-import org.atalk.service.resources.ResourceManagementService;
+
 import org.osgi.framework.BundleActivator;
 import org.osgi.framework.BundleContext;
 import org.osgi.framework.ServiceReference;
@@ -47,11 +46,6 @@ public class HttpUtilActivator implements BundleActivator {
      * The bundle context.
      */
     private static BundleContext bundleContext;
-
-    /**
-     * The resource service.
-     */
-    private static ResourceManagementService resourceService;
 
     /**
      * A reference to the ConfigurationService implementation instance that
@@ -111,20 +105,7 @@ public class HttpUtilActivator implements BundleActivator {
             throws Exception {
         guiCertificateVerification = null;
         credentialsService = null;
-        resourceService = null;
         configurationService = null;
-    }
-
-    /**
-     * Returns the service giving access to all application resources.
-     *
-     * @return the service giving access to all application resources.
-     */
-    public static ResourceManagementService getResources() {
-        if (resourceService == null) {
-            resourceService = ResourceManagementServiceUtils.getService(bundleContext);
-        }
-        return resourceService;
     }
 
     /**

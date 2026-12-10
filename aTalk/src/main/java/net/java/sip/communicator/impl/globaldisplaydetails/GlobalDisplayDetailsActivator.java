@@ -14,7 +14,7 @@ import net.java.sip.communicator.util.ServiceUtils;
 import net.java.sip.communicator.util.UtilActivator;
 
 import org.atalk.service.configuration.ConfigurationService;
-import org.atalk.service.resources.ResourceManagementService;
+
 import org.osgi.framework.Bundle;
 import org.osgi.framework.BundleActivator;
 import org.osgi.framework.BundleContext;
@@ -33,11 +33,6 @@ public class GlobalDisplayDetailsActivator implements BundleActivator, ServiceLi
      * The bundle context.
      */
     private static BundleContext bundleContext;
-
-    /**
-     * The service giving access to image and string application resources.
-     */
-    private static ResourceManagementService resourcesService;
 
     /**
      * The service giving access to the configuration resources.
@@ -90,7 +85,8 @@ public class GlobalDisplayDetailsActivator implements BundleActivator, ServiceLi
         ServiceReference[] ppsRefs = null;
         try {
             ppsRefs = bundleContext.getServiceReferences(ProtocolProviderService.class.getName(), null);
-        } catch (InvalidSyntaxException e) {
+        }
+        catch (InvalidSyntaxException e) {
             // TODO Auto-generated catch block
             Timber.e("Exception: %s", e.getMessage());
         }
@@ -120,18 +116,6 @@ public class GlobalDisplayDetailsActivator implements BundleActivator, ServiceLi
      */
     public void stop(BundleContext bundleContext)
             throws Exception {
-    }
-
-    /**
-     * Returns the <code>ResourceManagementService</code>, through which we will access all resources.
-     *
-     * @return the <code>ResourceManagementService</code>, through which we will access all resources.
-     */
-    public static ResourceManagementService getResources() {
-        if (resourcesService == null) {
-            resourcesService = ServiceUtils.getService(bundleContext, ResourceManagementService.class);
-        }
-        return resourcesService;
     }
 
     /**
@@ -194,13 +178,13 @@ public class GlobalDisplayDetailsActivator implements BundleActivator, ServiceLi
         ProtocolProviderService pps = (ProtocolProviderService) service;
 
         switch (event.getType()) {
-            case ServiceEvent.REGISTERED:
-                this.handleProviderAdded(pps);
-                break;
-            case ServiceEvent.UNREGISTERING:
-                pps.removeRegistrationStateChangeListener(displayDetailsImpl);
-                globalStatusService.handleProviderRemoved(pps);
-                break;
+        case ServiceEvent.REGISTERED:
+            this.handleProviderAdded(pps);
+            break;
+        case ServiceEvent.UNREGISTERING:
+            pps.removeRegistrationStateChangeListener(displayDetailsImpl);
+            globalStatusService.handleProviderRemoved(pps);
+            break;
         }
     }
 }

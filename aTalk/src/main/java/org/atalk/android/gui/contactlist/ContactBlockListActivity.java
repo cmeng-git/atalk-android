@@ -170,9 +170,7 @@ public class ContactBlockListActivity extends BaseActivity
     public Drawable getStatusIcon(Contact contact) {
         PresenceStatus presenceStatus = contact.getPresenceStatus();
         if (presenceStatus != null) {
-            byte[] statusBlob = StatusUtil.getContactStatusIcon(presenceStatus);
-            if (statusBlob != null)
-                return AppImageUtil.drawableFromBytes(statusBlob);
+            return presenceStatus.getStatusIcon();
         }
         return null;
     }

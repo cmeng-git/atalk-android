@@ -238,7 +238,7 @@ public class CallHistoryFragment extends BaseFragment
             callRecordViewHolder.metaContact = metaContact;
 
             if (metaContact != null) {
-                BitmapDrawable avatar = MetaContactRenderer.getAvatarDrawable(metaContact);
+                byte[] avatar = MetaContactRenderer.getAvatarImage(metaContact);
                 ChatFragment.setAvatar(callRecordViewHolder.avatar, avatar);
             }
             setCallState(callRecordViewHolder.callType, callRecord);

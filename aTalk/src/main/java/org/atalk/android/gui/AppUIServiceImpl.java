@@ -417,24 +417,6 @@ public class AppUIServiceImpl implements UIService {
     }
 
     /**
-     * Determines whether the Mac OS X screen menu bar is being used by the UI for its main menu
-     * instead of the Windows-like menu bars at the top of the windows.
-     * <p>
-     * A common use of the returned indicator is for the purposes of platform-sensitive UI since
-     * Mac OS X employs a single screen menu bar, Windows and Linux/GTK+ use per-window menu bars
-     * and it is inconsistent on Mac OS X to have the Window-like menu bars.
-     * </p>
-     *
-     * @return <code>true</code> if the Mac OS X screen menu bar is being used by the UI for its main
-     * menu instead of the Windows-like menu bars at the top of the windows; otherwise,
-     * <code>false</code>
-     */
-    @Override
-    public boolean useMacOSXScreenMenuBar() {
-        return false;
-    }
-
-    /**
      * Provides all currently instantiated <code>Chats</code>.
      *
      * @return all active <code>Chats</code>.
@@ -462,14 +444,6 @@ public class AppUIServiceImpl implements UIService {
     @Override
     public void removeChatListener(ChatListener listener) {
         ChatSessionManager.removeChatListener(listener);
-    }
-
-    /**
-     * Repaints and revalidates the whole UI. This method is meant to be used to runtime apply a
-     * skin and refresh automatically the user interface.
-     */
-    @Override
-    public void repaintUI() {
     }
 
     /**

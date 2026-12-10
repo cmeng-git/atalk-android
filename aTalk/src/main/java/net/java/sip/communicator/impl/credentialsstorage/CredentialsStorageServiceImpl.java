@@ -108,10 +108,9 @@ public class CredentialsStorageServiceImpl implements CredentialsStorageService 
      */
     public synchronized boolean storePassword(String accountUuid, String password) {
         if (createCrypto()) {
-            String encryptedPassword = null;
             try {
                 if (password != null) {
-                    encryptedPassword = crypto.encrypt(password);
+                    String encryptedPassword = crypto.encrypt(password);
                     setEncrypted(accountUuid, encryptedPassword);
                 }
                 else {
@@ -401,7 +400,7 @@ public class CredentialsStorageServiceImpl implements CredentialsStorageService 
             master = masterPasswordInputService.showInputDialog(correct);
             if (master == null)
                 return null;
-            correct = ((master.length() != 0) && verifyMasterPassword(master));
+            correct = ((!master.isEmpty()) && verifyMasterPassword(master));
         }
         while (!correct);
         return master;

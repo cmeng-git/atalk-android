@@ -6,11 +6,11 @@ import android.content.Intent;
 import android.os.Build;
 import android.text.TextUtils;
 
-import net.java.sip.communicator.impl.configuration.SQLiteConfigurationStore;
 import net.java.sip.communicator.util.ConfigurationUtils;
 
 import org.atalk.android.aTalkApp;
 import org.atalk.android.gui.LauncherActivity;
+import org.atalk.impl.configuration.SQLiteConfigurationStore;
 import org.atalk.persistance.DatabaseBackend;
 
 import timber.log.Timber;
@@ -36,7 +36,7 @@ public class SystemEventReceiver extends BroadcastReceiver {
             }
             // API-37 broadcasts ACTION_BOOT_COMPLETED on aTalk boot start up, causing aTalk to exit immediately.
             // else {
-                // System.exit(0);
+            // System.exit(0);
             // }
         }
     }

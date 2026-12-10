@@ -220,7 +220,7 @@ public class MediaUtils {
 
         // Adaptive Multi-Rate Wideband (AMR-WB)
         // Checks whether ffmpeg is enabled and whether AMR-WB is available in the provided binaries
-        boolean enableFfmpeg = cfg.getBoolean(MediaService.ENABLE_FFMPEG_CODECS_PNAME, true);
+        boolean enableFfmpeg = MediaService.ENABLE_FFMPEG_CODECS;
         boolean amrwbEnabled = false;
         if (enableFfmpeg) {
             try {
@@ -252,8 +252,7 @@ public class MediaUtils {
 
         // register h264 media formats if codec is present or there is
         // a property that forces enabling the formats (in case of videobridge)
-        if (h264Enabled
-                || cfg.getBoolean(MediaService.ENABLE_H264_FORMAT_PNAME, false)) {
+        if (h264Enabled || MediaService.ENABLE_H264_FORMAT) {
             Map<String, String> h264FormatParams = new HashMap<>();
             String packetizationMode = VideoMediaFormatImpl.H264_PACKETIZATION_MODE_FMTP;
             Map<String, String> h264AdvancedAttributes = new HashMap<>();

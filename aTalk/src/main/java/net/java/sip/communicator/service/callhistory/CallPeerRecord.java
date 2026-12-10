@@ -15,13 +15,13 @@
  */
 package net.java.sip.communicator.service.callhistory;
 
+import java.util.Date;
+
 import net.java.sip.communicator.service.protocol.CallPeerState;
 
 import org.jxmpp.jid.BareJid;
 import org.jxmpp.jid.impl.JidCreate;
 import org.jxmpp.stringprep.XmppStringprepException;
-
-import java.util.Date;
 
 /**
  * Structure used for encapsulating data when writing or reading Call History Data. Also These
@@ -31,8 +31,7 @@ import java.util.Date;
  * @author Hristo Terezov
  * @author Eng Chong Meng
  */
-public class CallPeerRecord
-{
+public class CallPeerRecord {
     /**
      * The peer address - entityFullJid or callParticipantID.
      */
@@ -70,8 +69,7 @@ public class CallPeerRecord
      * @param startTime Date
      * @param endTime Date
      */
-    public CallPeerRecord(String peerAddress, Date startTime, Date endTime)
-    {
+    public CallPeerRecord(String peerAddress, Date startTime, Date endTime) {
         this.peerAddress = peerAddress;
         this.startTime = startTime;
         this.endTime = endTime;
@@ -82,8 +80,7 @@ public class CallPeerRecord
      *
      * @return Date
      */
-    public Date getEndTime()
-    {
+    public Date getEndTime() {
         return endTime;
     }
 
@@ -92,8 +89,7 @@ public class CallPeerRecord
      *
      * @return String
      */
-    public String getPeerAddress()
-    {
+    public String getPeerAddress() {
         return peerAddress;
     }
 
@@ -102,17 +98,16 @@ public class CallPeerRecord
      *
      * @return the call peer display name
      */
-    public String getDisplayName()
-    {
+    public String getDisplayName() {
         return displayName;
     }
 
-    public BareJid getPeerJid()
-    {
+    public BareJid getPeerJid() {
         String peer = peerAddress.split("/")[0];
         try {
             return JidCreate.bareFrom(peer);
-        } catch (XmppStringprepException e) {
+        }
+        catch (XmppStringprepException e) {
             e.printStackTrace();
         }
         return null;
@@ -123,8 +118,7 @@ public class CallPeerRecord
      *
      * @return Date
      */
-    public Date getStartTime()
-    {
+    public Date getStartTime() {
         return startTime;
     }
 
@@ -133,8 +127,7 @@ public class CallPeerRecord
      *
      * @return CallPeerState
      */
-    public CallPeerState getState()
-    {
+    public CallPeerState getState() {
         return state;
     }
 
@@ -143,8 +136,7 @@ public class CallPeerRecord
      *
      * @param address the address to be set.
      */
-    public void setPeerSecondaryAddress(String address)
-    {
+    public void setPeerSecondaryAddress(String address) {
         secondaryPeerAddress = address;
     }
 
@@ -153,8 +145,7 @@ public class CallPeerRecord
      *
      * @return the secondary address to the <code>CallPeerRecord</code>
      */
-    public String getPeerSecondaryAddress()
-    {
+    public String getPeerSecondaryAddress() {
         return secondaryPeerAddress;
     }
 }

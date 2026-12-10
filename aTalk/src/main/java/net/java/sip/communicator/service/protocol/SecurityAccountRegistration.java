@@ -97,7 +97,7 @@ public abstract class SecurityAccountRegistration implements Serializable {
 
         randomZIDSalt();
         mTlsCertificateSA = DEFAULT_SIGNATURE_AND_HASH_ALGORITHM;
-        mSdesCipherSuites = UtilActivator.getResources().getSettingsString(SDesControl.SDES_CIPHER_SUITES);
+        mSdesCipherSuites = SDesControl.SDES_CIPHER_SUITES;
     }
 
     /**

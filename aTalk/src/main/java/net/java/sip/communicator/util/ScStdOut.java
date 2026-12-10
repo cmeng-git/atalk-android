@@ -23,7 +23,7 @@ public class ScStdOut extends PrintStream
      * This PrintStream contains System.out when the class were initiated.
      * Normally that would be the system default System.out
      */
-    private PrintStream systemOut;
+    private final PrintStream systemOut;
 
     public static void setStdOutPrintingEnabled(boolean enabled)
     {

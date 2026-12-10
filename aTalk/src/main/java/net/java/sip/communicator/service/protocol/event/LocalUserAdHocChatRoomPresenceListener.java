@@ -22,8 +22,7 @@ import java.util.EventListener;
  * @author Valentin Martinet
  * @author Eng Chong Meng
  */
-public interface LocalUserAdHocChatRoomPresenceListener extends EventListener
-{
+public interface LocalUserAdHocChatRoomPresenceListener extends EventListener {
     /**
      * Called to notify interested parties that a change in our presence in an ad-hoc chat room has
      * occurred. Changes may include us being join, left.

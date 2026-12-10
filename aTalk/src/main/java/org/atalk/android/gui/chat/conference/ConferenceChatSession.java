@@ -5,6 +5,7 @@
  */
 package org.atalk.android.gui.chat.conference;
 
+import android.graphics.drawable.Drawable;
 import android.os.Handler;
 import android.os.Looper;
 
@@ -65,7 +66,7 @@ public class ConferenceChatSession extends ChatSession implements ChatRoomMember
     /**
      * The object used for rendering.
      */
-    private final ChatPanel sessionRenderer;
+    private final ChatPanel mChatPanel;
 
     /**
      * Creates an instance of <code>ConferenceChatSession</code>, by specifying the sessionRenderer to
@@ -77,7 +78,7 @@ public class ConferenceChatSession extends ChatSession implements ChatRoomMember
      */
 
     public ConferenceChatSession(ChatPanel chatPanel, ChatRoomWrapper chatRoomWrapper) {
-        this.sessionRenderer = chatPanel;
+        mChatPanel = chatPanel;
         this.chatRoomWrapper = chatRoomWrapper;
 
         currentChatTransport = new ConferenceChatTransport(this, chatRoomWrapper.getChatRoom());
@@ -304,14 +305,14 @@ public class ConferenceChatSession extends ChatSession implements ChatRoomMember
     }
 
     /**
-     * Returns the <code>ChatSessionRenderer</code> that provides the connection between this chat
+     * Returns the <code>ChatPanel</code> that provides the connection between this chat
      * session and its UI.
      *
-     * @return The <code>ChatSessionRenderer</code>.
+     * @return The <code>ChatPanel</code>.
      */
     @Override
-    public ChatPanel getChatSessionRenderer() {
-        return sessionRenderer;
+    public ChatPanel getChatPanel() {
+        return mChatPanel;
     }
 
     /**
@@ -356,7 +357,7 @@ public class ConferenceChatSession extends ChatSession implements ChatRoomMember
                 if (!evt.isReasonUserList()) {
                     statusMessage = aTalkApp.getResString(
                             R.string.chatroom_user_joined, sourceChatRoom.getName());
-                    sessionRenderer.updateChatContactStatus(chatContact, statusMessage);
+                    mChatPanel.updateChatContactStatus(chatContact, statusMessage);
                 }
             }
             else if (eventType.equals(ChatRoomMemberPresenceChangeEvent.MEMBER_LEFT)
@@ -390,7 +391,7 @@ public class ConferenceChatSession extends ChatSession implements ChatRoomMember
                 if (contact != null) {
                     synchronized (chatParticipants) {
                         chatParticipants.remove(contact);
-                        sessionRenderer.updateChatContactStatus(contact, statusMessage);
+                        mChatPanel.updateChatContactStatus(contact, statusMessage);
                     }
                 }
             }
@@ -407,7 +408,7 @@ public class ConferenceChatSession extends ChatSession implements ChatRoomMember
      */
     public void chatRoomPropertyChanged(ChatRoomPropertyChangeEvent evt) {
         if (evt.getPropertyName().equals(ChatRoomPropertyChangeEvent.CHAT_ROOM_SUBJECT)) {
-            sessionRenderer.setChatSubject((String) evt.getNewValue(), (String) evt.getOldValue());
+            mChatPanel.setChatSubject((String) evt.getNewValue(), (String) evt.getOldValue());
         }
     }
 
@@ -449,7 +450,7 @@ public class ConferenceChatSession extends ChatSession implements ChatRoomMember
         chatRoom.addMemberPresenceListener(this);
 
         // Load the subject of the chat room.
-        sessionRenderer.setChatSubject(chatRoom.getSubject(), null);
+        mChatPanel.setChatSubject(chatRoom.getSubject(), null);
     }
 
     /**
@@ -458,7 +459,7 @@ public class ConferenceChatSession extends ChatSession implements ChatRoomMember
      * @return the status icon corresponding to this chat room
      */
     @Override
-    public byte[] getChatStatusIcon() {
+    public Drawable getChatStatusIcon() {
         boolean isJoined = (chatRoomWrapper.getChatRoom() != null) && chatRoomWrapper.getChatRoom().isJoined();
         PresenceStatus status = isJoined ? GlobalStatusEnum.ONLINE : GlobalStatusEnum.OFFLINE;
         return status.getStatusIcon();

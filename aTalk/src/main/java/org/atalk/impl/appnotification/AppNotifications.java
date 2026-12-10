@@ -59,7 +59,6 @@ public class AppNotifications implements BundleActivator {
 
     /**
      * Overrides SIP default notifications to suit Android devices available resources
-     * <p>
      * {@inheritDoc}
      */
     public void start(BundleContext bundleContext)
@@ -75,7 +74,7 @@ public class AppNotifications implements BundleActivator {
 
         // Incoming call: Adds basic vibrate notification for incoming call
         VibrateNotificationAction inCallVibrate
-                = new VibrateNotificationAction(NotificationManager.INCOMING_CALL, new long[]{1800, 1000}, 0);
+                = new VibrateNotificationAction(NotificationManager.INCOMING_CALL, new long[] {1800, 1000}, 0);
         notificationService.registerDefaultNotificationForEvent(NotificationManager.INCOMING_CALL, inCallVibrate);
 
         //  cmeng 20200525: added back for JingleMessage support

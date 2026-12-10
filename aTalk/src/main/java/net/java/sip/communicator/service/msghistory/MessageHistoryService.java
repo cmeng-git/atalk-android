@@ -29,9 +29,10 @@ import org.atalk.android.gui.chat.chatsession.ChatSessionRecord;
  */
 public interface MessageHistoryService {
     /**
-     * Name of the property that indicates whether the logging of messages is enabled.
+     * Name of the property in DB that indicates whether the logging of messages is enabled.
      */
     String PNAME_IS_MESSAGE_HISTORY_ENABLED = "msghistory.IS_MESSAGE_HISTORY_ENABLED";
+    boolean DEFAULT_MSG_HISTORY_ENABLE = true;
 
     /**
      * Name of the property that indicates whether the recent messages is enabled.
@@ -95,7 +96,7 @@ public interface MessageHistoryService {
      * @param startDate Date the start date of the conversations
      * @param endDate Date the end date of the conversations
      * @param keywords array of keywords
-     * @param caseSensitive is keywords search case sensitive
+     * @param caseSensitive is keywords search case-sensitive
      *
      * @return Collection of MessageReceivedEvents or MessageDeliveredEvents
      */
@@ -117,7 +118,7 @@ public interface MessageHistoryService {
      *
      * @param contact MetaContact
      * @param keyword keyword
-     * @param caseSensitive is keywords search case sensitive
+     * @param caseSensitive is keywords search case-sensitive
      *
      * @return Collection of MessageReceivedEvents or MessageDeliveredEvents
      */
@@ -138,7 +139,7 @@ public interface MessageHistoryService {
      *
      * @param contact MetaContact
      * @param keywords keyword
-     * @param caseSensitive is keywords search case sensitive
+     * @param caseSensitive is keywords search case-sensitive
      *
      * @return Collection of MessageReceivedEvents or MessageDeliveredEvents
      */

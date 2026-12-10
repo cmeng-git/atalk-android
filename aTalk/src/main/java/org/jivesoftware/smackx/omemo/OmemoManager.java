@@ -1093,12 +1093,15 @@ public final class OmemoManager extends Manager implements JingleEnvelopeManager
         connection().removeAsyncStanzaListener(this::internalOmemoMessageStanzaListener);
         carbonManager.removeCarbonCopyReceivedListener(this::internalOmemoCarbonCopyListener);
 
-        // Add both omemo PEP_NODE_DEVICES_x namespaces to PepEventListener.
-        pepDeviceListEventListener_Omemo = new PepEventOmemoListener(true);
+        // Enable PepEventOmemoListener for OmemoDeviceListElement_VOmemo only if user selected omemo2 support
+        // Otherwise, publishing device list mixes both axolotl and omemo:2 elements
+        if (isOmemo2Enable) {
+            pepDeviceListEventListener_Omemo = new PepEventOmemoListener(true);
+            pepManager.addPepEventListener(OmemoConstants.PEP_NODE_DEVICES_V_OMEMO, OmemoDeviceListElement.class,
+                    pepDeviceListEventListener_Omemo);
+        }
+        // backword compatible with omemo2 is selected.
         pepDeviceListEventListener_Axolotl = new PepEventOmemoListener(false);
-
-        pepManager.addPepEventListener(OmemoConstants.PEP_NODE_DEVICES_V_OMEMO, OmemoDeviceListElement.class,
-                pepDeviceListEventListener_Omemo);
         pepManager.addPepEventListener(OmemoConstants.PEP_NODE_DEVICES_V_AXOLOTL, OmemoDeviceListElement.class,
                 pepDeviceListEventListener_Axolotl);
 
@@ -1204,10 +1207,10 @@ public final class OmemoManager extends Manager implements JingleEnvelopeManager
     }
 
     private class PepEventOmemoListener implements PepEventListener<OmemoDeviceListElement> {
-        final boolean isOmemo2;
+        final boolean vOmemo2;
 
-        PepEventOmemoListener(boolean vOmemo2) {
-            isOmemo2 = vOmemo2;
+        PepEventOmemoListener(boolean omemo2) {
+            vOmemo2 = omemo2;
         }
 
         @Override
@@ -1216,7 +1219,6 @@ public final class OmemoManager extends Manager implements JingleEnvelopeManager
             OmemoCachedDeviceList deviceList;
             try {
                 getOmemoService().getOmemoStoreBackend().mergeCachedDeviceList(getOwnDevice(), from, receivedDeviceList);
-
                 if (!from.asBareJid().equals(getOwnJid())) {
                     return;
                 }
@@ -1227,13 +1229,8 @@ public final class OmemoManager extends Manager implements JingleEnvelopeManager
                 return;
             }
 
-            final OmemoDeviceListElement newDeviceList;
-            if (isOmemo2) {
-                newDeviceList = new OmemoDeviceListElement_VOmemo(deviceList);
-            }
-            else {
-                newDeviceList = new OmemoDeviceListElement_VAxolotl(deviceList);
-            }
+            final OmemoDeviceListElement newDeviceList = vOmemo2 ?
+                    new OmemoDeviceListElement_VOmemo(deviceList) : new OmemoDeviceListElement_VAxolotl(deviceList);
 
             if (!newDeviceList.copyDevices().equals(receivedDeviceList.copyDevices())) {
                 LOGGER.log(Level.FINE, "Republish deviceList due to changes:\n" +
@@ -1242,14 +1239,16 @@ public final class OmemoManager extends Manager implements JingleEnvelopeManager
                 Async.go(new Runnable() {
                     @Override
                     public void run() {
-                        // If the received itemId != ITEM_ID_CURRENT, it must be purged from the server. Otherwise this
-                        // will leads to endless loop in receiving the pepEvent from this item (as it not being updated)
+                        // If the received itemId != ITEM_ID_CURRENT, it must be purged from the server. Otherwise, this
+                        // will lead to endless loop in receiving the pepEvent from this item (as it not being updated)
                         if (!id.equals(OmemoService.ITEM_ID_CURRENT)) {
                             EventElement event = ((EventElement) message.getExtension(EventElement.QNAME));
                             ItemsExtension itemExt = (ItemsExtension) event.getExtensions().get(0);
                             deleteNodeItem(itemExt.getNode(), id);
                             return;
                         }
+
+                        // Proceed to publishDeviceList only if the received deviceList is the same as omemo mode
                         try {
                             // LOGGER.log(Level.INFO, "received (new) DeviceList: " + receivedDeviceList.getDevices()
                             //        + " (" + newDeviceList.getDevices() + ")");
@@ -1372,7 +1371,7 @@ public final class OmemoManager extends Manager implements JingleEnvelopeManager
     /**
      * Get the bareJid of the user from the authenticated XMPP connection.
      * If our deviceId is unknown, use the bareJid to look up deviceIds available in the omemoStore.
-     * If there are ids available, choose the smallest one. Otherwise generate a random deviceId.
+     * If there are ids available, choose the smallest one. Otherwise, generate a random deviceId.
      *
      * @param manager OmemoManager
      */
@@ -1398,8 +1397,8 @@ public final class OmemoManager extends Manager implements JingleEnvelopeManager
 
     @Override
     public XmlElement encryptJingleTransfer(FullJid recipient, byte[] keyData)
-            throws
-            JingleEncryptionException, InterruptedException, NoSuchAlgorithmException, SmackException.NotConnectedException, SmackException.NoResponseException {
+            throws JingleEncryptionException, InterruptedException, NoSuchAlgorithmException,
+            SmackException.NotConnectedException, SmackException.NoResponseException {
         BareJid bareJid = recipient.asBareJid();
         Message sendMessage;
         try {
@@ -1422,8 +1421,8 @@ public final class OmemoManager extends Manager implements JingleEnvelopeManager
 
     @Override
     public byte[] decryptJingleTransfer(FullJid sender, XmlElement envelope)
-            throws
-            JingleEncryptionException, InterruptedException, XMPPException.XMPPErrorException, SmackException.NotConnectedException, SmackException.NoResponseException {
+            throws JingleEncryptionException, InterruptedException, XMPPException.XMPPErrorException,
+            SmackException.NotConnectedException, SmackException.NoResponseException {
         if (!(envelope.getNamespace().equals(OMEMO_NAMESPACE_V_AXOLOTL) || envelope.getNamespace().equals(OMEMO_NAMESPACE_V_OMEMO))
                 || !envelope.getElementName().equals(OmemoElement.NAME_ENCRYPTED)) {
             throw new IllegalArgumentException("Passed XmlElement MUST be an OmemoElement!");

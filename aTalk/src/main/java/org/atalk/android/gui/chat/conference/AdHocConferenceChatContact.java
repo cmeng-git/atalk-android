@@ -24,6 +24,7 @@ import org.atalk.android.gui.chat.ChatContact;
  *
  * @author Valentin Martinet
  * @author Lubomir Marinov
+ * @author Eng Chong Meng
  */
 public class AdHocConferenceChatContact extends ChatContact<Contact> {
 
@@ -38,7 +39,7 @@ public class AdHocConferenceChatContact extends ChatContact<Contact> {
 
     @Override
     protected byte[] getAvatarBytes() {
-        return descriptor.getImage(false);
+        return mDescriptor.getImage(false);
     }
 
     /**
@@ -48,7 +49,7 @@ public class AdHocConferenceChatContact extends ChatContact<Contact> {
      */
     @Override
     public String getName() {
-        String name = descriptor.getDisplayName();
+        String name = mDescriptor.getDisplayName();
         if (StringUtils.isEmpty(name))
             name = aTalkApp.getResString(R.string.unknown_user);
         return name;
@@ -59,6 +60,6 @@ public class AdHocConferenceChatContact extends ChatContact<Contact> {
      */
     @Override
     public String getUID() {
-        return descriptor.getAddress();
+        return mDescriptor.getAddress();
     }
 }

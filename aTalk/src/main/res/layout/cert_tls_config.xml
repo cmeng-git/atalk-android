@@ -56,8 +56,14 @@
         android:orientation="horizontal">
 
         <Button
+            android:id="@+id/cmd_cancel"
+            style="@style/ButtonTop"
+            android:text="@string/cancel" />
+
+        <Button
             android:id="@+id/cmd_add"
             style="@style/ButtonTop"
+            android:layout_marginEnd="4dp"
             android:text="@string/add" />
 
         <Button

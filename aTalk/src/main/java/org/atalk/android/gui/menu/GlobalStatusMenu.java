@@ -329,7 +329,7 @@ public class GlobalStatusMenu
                 new Thread(() -> {
                     // Try to publish selected status
                     try {
-                        // cmeng: set state to false to force it to execute offline->online
+                        // cmeng: set state false to force it to execute offline->online
                         if (globalStatus != null) {
                             globalStatus.publishStatus(pps, selectedStatus, false);
                         }

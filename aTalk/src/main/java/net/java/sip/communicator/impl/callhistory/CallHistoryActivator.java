@@ -23,7 +23,6 @@ import net.java.sip.communicator.service.protocol.ProtocolProviderFactory;
 import net.java.sip.communicator.service.protocol.ProtocolProviderService;
 import net.java.sip.communicator.util.ServiceUtils;
 
-import org.atalk.service.resources.ResourceManagementService;
 import org.osgi.framework.BundleActivator;
 import org.osgi.framework.BundleContext;
 import org.osgi.framework.InvalidSyntaxException;
@@ -48,11 +47,6 @@ public class CallHistoryActivator implements BundleActivator {
      * The <code>CallHistoryServiceImpl</code> instantiated in the start method of this bundle.
      */
     private static CallHistoryServiceImpl callHistoryService = null;
-
-    /**
-     * The service responsible for resources.
-     */
-    private static ResourceManagementService resourcesService;
 
     /**
      * The map containing all registered
@@ -106,18 +100,6 @@ public class CallHistoryActivator implements BundleActivator {
     }
 
     /**
-     * Returns the <code>ResourceManagementService</code>, through which we will access all resources.
-     *
-     * @return the <code>ResourceManagementService</code>, through which we will access all resources.
-     */
-    public static ResourceManagementService getResources() {
-        if (resourcesService == null) {
-            resourcesService = ServiceUtils.getService(bundleContext, ResourceManagementService.class);
-        }
-        return resourcesService;
-    }
-
-    /**
      * Returns all <code>ProtocolProviderFactory</code>s obtained from the bundle context.
      *
      * @return all <code>ProtocolProviderFactory</code>s obtained from the bundle context
@@ -127,7 +109,8 @@ public class CallHistoryActivator implements BundleActivator {
 
         try {
             serRefs = bundleContext.getServiceReferences(ProtocolProviderFactory.class.getName(), null);
-        } catch (InvalidSyntaxException e) {
+        }
+        catch (InvalidSyntaxException e) {
             Timber.e(e, "Error while retrieving service refs");
             return null;
         }

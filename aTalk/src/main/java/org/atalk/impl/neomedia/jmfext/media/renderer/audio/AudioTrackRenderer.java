@@ -28,6 +28,8 @@ import javax.media.Renderer;
 import javax.media.ResourceUnavailableException;
 import javax.media.format.AudioFormat;
 
+import org.atalk.android.gui.call.CallVolumeCtrlFragment;
+
 import timber.log.Timber;
 
 /**
@@ -69,9 +71,9 @@ public class AudioTrackRenderer extends AbstractAudioRenderer<AudioSystem> {
      * The indicator which determines whether the gain specified by {@link #gainControl} is to be
      * applied in a software manner using
      * {@link BasicVolumeControl#applyGain(GainControl, byte[], int, int)} or in a hardware manner
-     * using {@link AudioTrack#setStereoVolume(float, float)}.
+     * using {@link AudioTrack#setVolume(float)}.
      *
-     * Currently we use software gain control. Output volume is controlled using
+     * Currently, we use software gain control. Output volume is controlled using
      * <code>AudioManager</code> by adjusting stream volume. When the minimum value is reached we keep
      * lowering the volume using software gain control. The opposite happens for the maximum volume.
      * See {@link CallVolumeCtrlFragment}.

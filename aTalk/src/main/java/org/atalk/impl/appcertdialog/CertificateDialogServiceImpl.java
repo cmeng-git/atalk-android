@@ -5,14 +5,14 @@
  */
 package org.atalk.impl.appcertdialog;
 
+import java.security.cert.Certificate;
+import java.util.HashMap;
+import java.util.Map;
+
 import net.java.sip.communicator.service.certificate.VerifyCertificateDialogService;
 
 import org.atalk.android.R;
 import org.atalk.android.aTalkApp;
-
-import java.security.cert.Certificate;
-import java.util.HashMap;
-import java.util.Map;
 
 import timber.log.Timber;
 
@@ -22,8 +22,7 @@ import timber.log.Timber;
  * @author Pawel Domas
  * @author Eng Chong Meng
  */
-class CertificateDialogServiceImpl implements VerifyCertificateDialogService
-{
+class CertificateDialogServiceImpl implements VerifyCertificateDialogService {
     /**
      * Maps request ids to <code>VerifyCertDialog</code> so that they can be retrieved by Android
      * <code>Activity</code> or <code>Fragments</code>.
@@ -34,8 +33,7 @@ class CertificateDialogServiceImpl implements VerifyCertificateDialogService
      * {@inheritDoc}
      */
     @Override
-    public VerifyCertificateDialog createDialog(Certificate[] certs, String title, String message)
-    {
+    public VerifyCertificateDialog createDialog(Certificate[] certs, String title, String message) {
         if (title == null)
             title = aTalkApp.getResString(R.string.cert_dialog_title);
 
@@ -53,10 +51,10 @@ class CertificateDialogServiceImpl implements VerifyCertificateDialogService
      * Retrieves the dialog for given <code>requestId</code>.
      *
      * @param requestId dialog's request identifier assigned during dialog creation.
+     *
      * @return the dialog for given <code>requestId</code>.
      */
-    public VerifyCertDialog retrieveDialog(Long requestId)
-    {
+    public VerifyCertDialog retrieveDialog(Long requestId) {
         Timber.d("%d getting dialog: %d", hashCode(), requestId);
         return requestMap.get(requestId);
     }

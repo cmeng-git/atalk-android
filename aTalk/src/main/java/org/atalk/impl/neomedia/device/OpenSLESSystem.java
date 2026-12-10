@@ -5,9 +5,6 @@
  */
 package org.atalk.impl.neomedia.device;
 
-import org.atalk.impl.neomedia.jmfext.media.renderer.audio.OpenSLESRenderer;
-import org.atalk.service.neomedia.codec.Constants;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
@@ -18,14 +15,16 @@ import javax.media.MediaLocator;
 import javax.media.Renderer;
 import javax.media.format.AudioFormat;
 
+import org.atalk.impl.neomedia.jmfext.media.renderer.audio.OpenSLESRenderer;
+import org.atalk.service.neomedia.codec.Constants;
+
 /**
  * Discovers and registers OpenSL ES capture devices with FMJ.
  *
  * @author Lyubomir Marinov
  * @author Eng Chong Meng
  */
-public class OpenSLESSystem extends AudioSystem
-{
+public class OpenSLESSystem extends AudioSystem {
     /**
      * The identifier denoting the set of input devices that the implementation receives audio from
      * by default.
@@ -56,20 +55,17 @@ public class OpenSLESSystem extends AudioSystem
      * devices with FMJ
      */
     public OpenSLESSystem()
-            throws Exception
-    {
+            throws Exception {
         super(LOCATOR_PROTOCOL_OPENSLES);
     }
 
     @Override
-    public Renderer createRenderer(boolean playback)
-    {
+    public Renderer createRenderer(boolean playback) {
         return new OpenSLESRenderer(playback);
     }
 
     protected void doInitialize()
-            throws Exception
-    {
+            throws Exception {
         List<Format> formats = new ArrayList<>();
         double[] supportedSampleRates = Constants.AUDIO_SAMPLE_RATES;
 
@@ -138,12 +134,13 @@ public class OpenSLESSystem extends AudioSystem
      * Obtains an audio input stream from the URL provided.
      *
      * @param url a valid url to a sound resource.
+     *
      * @return the input stream to audio data.
+     *
      * @throws java.io.IOException if an I/O exception occurs
      */
     public InputStream getAudioInputStream(String url)
-            throws IOException
-    {
+            throws IOException {
         return AudioStreamUtils.getAudioInputStream(url);
     }
 
@@ -151,10 +148,10 @@ public class OpenSLESSystem extends AudioSystem
      * Returns the audio format for the <code>InputStream</code>. Or null if format cannot be obtained.
      *
      * @param audioInputStream the input stream.
+     *
      * @return the format of the audio stream.
      */
-    public AudioFormat getFormat(InputStream audioInputStream)
-    {
+    public AudioFormat getFormat(InputStream audioInputStream) {
         return AudioStreamUtils.getFormat(audioInputStream);
     }
 }

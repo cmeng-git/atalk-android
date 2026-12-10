@@ -58,7 +58,7 @@ public interface UIContactRenderer {
      *
      * @return contact avatar image.
      */
-    Drawable getAvatarImage(Object contactImpl);
+    byte[] getAvatarImage(Object contactImpl);
 
     /**
      * Returns contact status image.
@@ -67,7 +67,7 @@ public interface UIContactRenderer {
      *
      * @return contact status image.
      */
-    Drawable getStatusImage(Object contactImpl);
+    Drawable getStatusIcon(Object contactImpl);
 
     /**
      * Returns <code>true</code> if video call button should be displayed for given contact. That is if contact has valid
