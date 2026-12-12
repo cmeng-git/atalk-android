@@ -204,7 +204,7 @@
     <string name="connection_failed_message">帐户连接登录失败：用户名：%1$s\n 服务器名称：%2$s\n请检查您的网络连接或联系您的网络管理员以获取更多信息。</string>
     <string name="connecting">正在连接</string>
     <string name="contact_active">** %1$s 在聊天会话中处于在线状态</string>
-    <string name="contact_composing">** %1$s 正在撰写信息</string>
+    <string name="contact_composing">** %1$s 正在撰写短信</string>
     <string name="contact_inactive">** %1$s 暂时离开</string>
     <string name="contact_gone">** %1$s 已离开聊天会话</string>
     <string name="contact_info">联系方式</string>
@@ -317,10 +317,10 @@
     <string name="history_contact">历史 - %1$s</string>
     <string name="history_erase_for_contact">删除此联系历史</string>
     <string name="history_erase_all">删除所有联系人聊天记录</string>
-    <string name="history_purge_for_contact_warning">您确定要删除 %1$s 的所有选定信息吗？</string>
-    <string name="history_purge_all_warning">您确定要删除所有实体的所有信息吗？</string>
+    <string name="history_purge_for_contact_warning">您确定要删除 %1$s 的所有选定短信吗？</string>
+    <string name="history_purge_all_warning">您确定要删除所有实体的所有短信吗？</string>
     <string name="history_purge_count">删除历史记录条数：%1$s</string>
-    <string name="history_purge_error">删除 %1$s 的本地存储信息时出错。</string>
+    <string name="history_purge_error">删除 %1$s 的本地存储短信时出错。</string>
     <string name="history_purge_media">从我的手机中删除媒体</string>
     <string name="chatroom_alternate_venue">备用地点：</string>
     <string name="chatroom_alternate_address">您可以在以下聊天室继续对话：%1$s</string>
@@ -395,14 +395,14 @@
     <string name="move_contact">移动联系人</string>
     <string name="move_contact_to_group">移至群组</string>
     <string name="nickname">昵称</string>
-    <string name="message_delivery_error">发送信息失败。</string>
+    <string name="message_delivery_error">发送消息失败。</string>
     <string name="message_delivery_internal_error">发生内部错误。这很可能是一个错误。请通过调试日志报告。</string>
-    <string name="message_delivery_not_supported">您使用的协议不支持离线信息。您可以尝试通过其他协议联系 %1$s 或等到他/她上线。</string>
-    <string name="message_delivery_unknown_error">传递您的信息时发生未知错误。</string>
+    <string name="message_delivery_not_supported">您使用的协议不支持离线短信。您可以尝试通过其他协议联系 %1$s 或等到他/她上线。</string>
+    <string name="message_delivery_unknown_error">传递您的短信时发生未知错误。</string>
     <string name="message_delivery_unsupported_operation">不支持的操作。</string>
     <string name="message_delivery_network_error">出现网络问题。请检查您的网络配置并重试。</string>
     <string name="message_received">%1$s 写了</string>
-    <string name="message_delivery_not_registered">您必须先登录才能发送信息。</string>
+    <string name="message_delivery_not_registered">您必须先登录才能发送短信。</string>
     <string name="mutually_on_hole">相互搁置</string>
     <string name="name">名称</string>
     <string name="add_new_account">添加新账户</string>
@@ -427,7 +427,7 @@
     <string name="mic_control_title">麦克风增益级别</string>
     <string name="btn_mute_tooltip">调整麦克风声音</string>
     <string name="presence_not_supported">%1$s 不支持在线状态</string>
-    <string name="proactive_notification">正在写信息 (%1$s)</string>
+    <string name="proactive_notification">正在写短信 (%1$s)</string>
     <string name="recent_messages">最近对话</string>
     <string name="received_">%1$s 已收到</string>
     <string name="referred">推荐</string>
@@ -457,8 +457,8 @@
     <string name="send_log_subject">aTalk 错误报告</string>
     <string name="send_log_title">通过电子邮件报告 aTalk 错误</string>
     <string name="send_log_info">以下信息可以帮助开发者解决问题：\n\n 1. 问题发生前你做的最后一件事是什么？\n\n\n 2. 您看到的问题是什么，包括显示的快照（如果有）？\n\n\n 3. 能否或如何重现问题？</string>
-    <string name="send_message_failed">发送信息失败：%1$s</string>
-    <string name="send_message_not_supported">您选择的实体不支持即时聊天信息：%1$s</string>
+    <string name="send_message_failed">发送短信失败：%1$s</string>
+    <string name="send_message_not_supported">您选择的实体不支持即时聊天短信：%1$s</string>
     <string name="server_chatroom">服务器聊天室</string>
     <string name="shutting_down">正在关闭…</string>
     <string name="status">状态</string>
@@ -489,7 +489,7 @@
     <string name="security_info">安全信息</string>
     <string name="security_warning">安全警告</string>
     <string name="username_password_null">请输入正确的用户名或/和密码。</string>
-    <string name="username_change_warning">警告：将帐户用户名更改为 \'%1$s\' 也会删除现有帐户 \'%3$s\' 的 %2$s 信息。继续吗？</string>
+    <string name="username_change_warning">警告：将帐户用户名更改为 \'%1$s\' 也会删除现有帐户 \'%3$s\' 的 %2$s 短信。继续吗？</string>
     <string name="user_exist_error">该用户已存在于所选网络中。请选择其他用户或网络。</string>
     <string name="jan">一月</string>
     <string name="feb">二月</string>
@@ -559,7 +559,7 @@
     <string name="cert_dialog_client_description">&lt;html&gt;%1$s 无法验证 连接客户端的身份。&lt;br /&gt;&lt;br /&gt; 该证书不受信任（自签名证书），这意味着客户端的 无法自动验证身份。&lt;br /&gt;&lt;br /&gt; 仅针对此实例继续连接？&lt;br /&gt; 有关更多选项和信息，请单击“显示证书”。&lt;/html&gt;</string>
     <string name="cert_dialog_peer_description">&lt;html&gt;%1$s 无法验证 对等点 %2$s 的身份。&lt;br /&gt;&lt;br /&gt; 该证书不受信任（自签名证书），这意味着对等方的 无法自动验证身份。&lt;br /&gt;&lt;br /&gt; 仅针对此实例继续连接？&lt;br /&gt; 有关更多选项和信息，请单击“显示证书”。&lt;/html&gt;</string>
     <string name="proceed">继续</string>
-    <string name="cert_info_issued_to"><b>颁发给</b></string>
+    <string name="cert_info_issued_to">&lt;b&gt;颁发给&lt;/b&gt;</string>
     <string name="cert_info_chain">证书链：</string>
     <string name="cert_info_C">国家名称：</string>
     <string name="cert_info_CN">通用名称：</string>
@@ -567,16 +567,16 @@
     <string name="cert_info_O">组织：</string>
     <string name="cert_info_OU">组织单位：</string>
     <string name="cert_info_ST">州或省名称：</string>
-    <string name="cert_info_issued_by"><b>颁发者</b></string>
+    <string name="cert_info_issued_by">&lt;b&gt;颁发者&lt;/b&gt;</string>
     <string name="cert_info_validity">&lt;b&gt;有效期&lt;&lt;/b&gt;</string>
     <string name="cert_info_issued_on">颁发于：</string>
     <string name="cert_info_expires_on">过期时间：</string>
     <string name="cert_info_fingerprints">&lt;b&gt;指纹&lt;&lt;/b&gt;</string>
-    <string name="cert_info_details"><b>证书信息</b></string>
+    <string name="cert_info_details">&lt;b&gt;证书信息&lt;/b&gt;</string>
     <string name="cert_info_SN">序列号：</string>
     <string name="cert_info_version">版本：</string>
     <string name="cert_info_sign_algo">签名算法：</string>
-    <string name="cert_info_pubkey_info"><b>公钥信息</b></string>
+    <string name="cert_info_pubkey_info">&lt;b&gt;公钥信息&lt;/b&gt;</string>
     <string name="cert_info_algo">算法：</string>
     <string name="cert_info_pubkey">公钥：</string>
     <string name="cert_info_key_bits">%1$s 位</string>
@@ -674,7 +674,7 @@
     <string name="contactinfo_contact_extended_description">扩展联系信息</string>
     <string name="contactinfo_not_specified">[未指定]</string>
     <string name="contactinfo_user_pictures">用户图片</string>
-    <string name="contactinfo_status_message">状态信息</string>
+    <string name="contactinfo_status_message">状态短信</string>
     <!-- Notification strings -->
     <string name="notificationconfig_event_BusyCall">通话忙</string>
     <string name="notificationconfig_event_CallSaved">通话已保存</string>
@@ -685,13 +685,13 @@
     <string name="notificationconfig_event_IncomingCall">来电</string>
     <string name="notificationconfig_event_IncomingFile">传入文件</string>
     <string name="notificationconfig_event_IncomingInvitation">传入邀请</string>
-    <string name="notificationconfig_event_IncomingMessage">传入信息</string>
+    <string name="notificationconfig_event_IncomingMessage">传入短信</string>
     <string name="notificationconfig_event_LogFilesArchived">存档的日志文件</string>
     <string name="notificationconfig_event_MissedCall">未接来电</string>
     <string name="notificationconfig_event_NetworkNotifications">网络通知</string>
     <string name="notificationconfig_event_ProactiveNotification">输入通知</string>
     <string name="notificationconfig_event_OutgoingCall">去电</string>
-    <string name="notificationconfig_event_SecurityMessage">安全信息</string>
+    <string name="notificationconfig_event_SecurityMessage">安全短信</string>
     <string name="notificationconfig_notification_sound">通知设备上的声音</string>
     <string name="notificationconfig_playback_sound">播放设备上的声音</string>
     <string name="notificationconfig_popup_notification">弹出通知</string>
@@ -704,31 +704,31 @@
     <string name="media_configform_audio_device_config_changed">音频设备配置已更改</string>
     <string name="media_configform_audio_device_config_management_click">点击此处进行设备管理</string>
     <string name="media_configform_preview">预览</string>
-    <string name="media_security_checksum_mismatch"><html>内部 ZRTP 数据包校验和不匹配。<br/>如果您经常看到此信息，这可能意味着拒绝服务攻击！</html></string>
-    <string name="media_security_data_send_failed"><html>发送加密数据失败。互联网数据连接或对等端已关闭。<br/><b>您的通话不安全</b><br/>错误代码：%1$s</html></string>
-    <string name="imedia_security_retry_rate_exceeded"><html>安全协商期间重试次数过多。这可能意味着对方有网络连接问题。<br/><b>您的通话不安全</b><br/>错误代码：%1$s</html></string>
+    <string name="media_security_checksum_mismatch">&lt;html&gt;内部 ZRTP 数据包校验和不匹配。&lt;br/&gt;如果您经常看到此短信，这可能意味着拒绝服务攻击！&lt;/html&gt;</string>
+    <string name="media_security_data_send_failed">&lt;html&gt;发送加密数据失败。互联网数据连接或对等端已关闭。&lt;br/&gt;&lt;b&gt;您的通话不安全&lt;/b&gt;&lt;br/&gt;错误代码：%1$s&lt;/html&gt;</string>
+    <string name="imedia_security_retry_rate_exceeded">&lt;html&gt;安全协商期间重试次数过多。这可能意味着对方有网络连接问题。&lt;br/&gt;&lt;b&gt;您的通话不安全&lt;/b&gt;&lt;br/&gt;错误代码：%1$s&lt;/html&gt;</string>
     <string name="media_security_internal_protocol_error">&lt;html&gt;出现内部协议错误。&lt;br/&gt;&lt;b&gt;你的调用不安全&lt;/b&gt;&lt;br/&gt;错误代码：%1$s&lt;/html &gt;</string>
     <string name="media_security_warning_no_rs_match">&lt;html&gt;没有可用的保留共享秘密。&lt;br/&gt;&lt;b&gt;建议使用 SAS 验证&lt;/b&gt;&lt;/html&gt;</string>
     <string name="media_security_warning_no_expected_rs_match">&lt;html&gt;缺少预期的保留共享机密。&lt;br/&gt;&lt;b&gt;需要 SAS 验证&lt;/b&gt;&lt;br/&gt;如果 SAS 代码不匹配，则挂断 然后重试&lt;/html&gt;</string>
     <string name="media_security_zrtp_generic_message">&lt;html&gt;检测到严重的 ZRTP 问题。&lt;br/&gt;&lt;b&gt;您的通话不安全&lt;/b&gt;&lt;br/&gt;错误代码：%1$s&lt;/html&gt;</string>
-    <string name="media_security_zrtp_handshake_timeout">通话不安全； RTP 握手超时：%1$s</string>
+    <string name="media_security_zrtp_handshake_timeout">通话不安全； RTP 握手超时：%s</string>
     <!-- DTLS-SRTP Securing -->
     <string name="media_security_encryption_ended">通话加密结束：%1$s</string>
     <!-- Crypto OMEMO -->
     <string name="menu_crypto_plain_text">纯文本</string>
     <string name="omemo_authbuddy_authenticate_buddy">验证好友</string>
-    <string name="omemo_authbuddy_authenticate_info">您有未经身份验证的好友。未经验证的好友无法收到 OMEMO 信息。检查以进行身份验证。</string>
+    <string name="omemo_authbuddy_authenticate_info">您有未经身份验证的好友。未经验证的好友无法收到 OMEMO 短信。检查以进行身份验证。</string>
     <string name="omemo_authbuddy_local_fingerprint">我的指纹 %1$s:\n%2$s</string>
     <string name="omemo_authbuddy_verify_buddy">验证好友</string>
     <string name="omemo_identity_keypairs_missing">为 %1$s 创建 OMEMO IdentityKeyPairs</string>
     <string name="omemo_identity_key_invalid">omemoDevice 的 IdentityKey 无效：%1$s。\n异常：%2$s。</string>
     <string name="omemo_identity_key_missing">%1$s 的 OMEMO IdentityKey 丢失。\n继续从服务器下载。</string>
     <string name="omemo_identity_keypairs_invalid">omemoDevice 的 IdentityKeyPairs 无效：%1$s。\n异常：%2$s。</string>
-    <string name="omemo_init_failed_corrupted_omemoKey_exception">初始化 OmemoManager 失败，omemo 信息传递不工作。如果问题仍然存在重新启动后，请继续为失败的 omomoDevice 执行“重新生成 OMEMO 身份”：%1$s。\n\n异常：%2$s。</string>
-    <string name="omemo_init_failed_no_response">初始化 OmemoManager 失败，omemo 信息可能无法正常工作：%1$s</string>
+    <string name="omemo_init_failed_corrupted_omemoKey_exception">初始化 OmemoManager 失败，omemo 短信传递不工作。如果问题仍然存在重新启动后，请继续为失败的 omomoDevice 执行“重新生成 OMEMO 身份”：%1$s。\n\n异常：%2$s。</string>
+    <string name="omemo_init_failed_no_response">初始化 OmemoManager 失败，omemo 短信可能无法正常工作：%1$s</string>
     <string name="omemo_init_failed_title">OmemoManager 初始化失败</string>
     <string name="omemo_menu_authenticated">OMEMO 认证</string>
-    <string name="omemo_send_error">信息发送失败。请在更正所有错误后重试：%1$s</string>
+    <string name="omemo_send_error">短信发送失败。请在更正所有错误后重试：%1$s</string>
     <string name="omemo_menu_unauthenticated">OMEMO 未认证</string>
     <string name="omemo_menu_untrusted">OMEMO 不受信任</string>
     <string name="omemo_purge_inactive_device_error">无法删除不活动的 omemo 设备：%1$s。</string>
@@ -873,7 +873,7 @@
     <string name="settings_webview_dlg_title">进入网站链接默认访问页面：</string>
     <string name="settings_webview_page">网站链接访问页面</string>
     <!-- Messaging settings -->
-    <string name="settings_messaging">信息</string>
+    <string name="settings_messaging">短信</string>
     <!-- Group messages in one window -->
 
     <!-- Log chat history -->
@@ -882,13 +882,13 @@
     <string name="settings_history_logging">永久保存聊天记录</string>
     <string name="settings_history_mam_warning">为离线用户设置 MAM 选项时出错：%1$s</string>
     <!-- Show x recent messages in new chats -->
-    <string name="settings_history_dlg_title">应显示多少条最近的信息？</string>
-    <string name="settings_history_size">显示最近的信息</string>
-    <string name="settings_history_summary">新聊天中有 %d 条最近信息</string>
+    <string name="settings_history_dlg_title">应显示多少条最近的短信？</string>
+    <string name="settings_history_size">显示最近的短信</string>
+    <string name="settings_history_summary">新聊天中有 %d 条最近短信</string>
     <string name="settings_history_show">显示历史</string>
     <!-- Tell others when we have received and read the messages -->
-    <string name="settings_message_delivery_receipt">信息发送回执</string>
-    <string name="settings_message_delivery_receipt_summary">让您的联系人知道您何时收到并阅读他们的信息</string>
+    <string name="settings_message_delivery_receipt">短信发送回执</string>
+    <string name="settings_message_delivery_receipt_summary">让您的联系人知道您何时收到并阅读他们的短信</string>
     <!-- Tell others when we are writing to them -->
     <string name="settings_typing_notifications">发送聊天状态通知</string>
     <!-- Enable option to send thumbnail preview for image file sending -->
@@ -940,7 +940,7 @@
     <string name="settings_theme_light">浅色</string>
     <string name="settings_theme">主题</string>
     <!-- TTS Language -->
-    <string name="tts_delay">信息文本到语音延迟（毫秒）</string>
+    <string name="tts_delay">短信文本到语音延迟（毫秒）</string>
     <string name="tts_settings">常规 TTS 设置…</string>
     <string name="tts_disable">禁用文本 ➡ 言语</string>
     <string name="tts_enable">启用文本 ➡ 言语</string>
@@ -995,10 +995,10 @@
     <string name="settings_video_max_bw">RTP 步调阈值（kBytes/s）</string>
     <string name="settings_video_fps_target">目标帧率（每秒）</string>
     <!-- Chat Security settings -->
-    <string name="settings_messaging_security_summary">信息加密安全设置</string>
-    <string name="settings_messaging_security">信息加密</string>
+    <string name="settings_messaging_security_summary">短信加密安全设置</string>
+    <string name="settings_messaging_security">短信加密</string>
     <!-- OMEMO security category-->
-    <string name="omemo_messaging_security">OMEMO 信息加密</string>
+    <string name="omemo_messaging_security">OMEMO 短信加密</string>
     <!-- OMEMO:2 Enable screen -->
     <string name="omemo2_access_mode">omemo:2 访问模式</string>
     <string name="omemo2_enable">启用 omemo:2 支持</string>
@@ -1038,15 +1038,15 @@
     <string name="crypto_menu_fingerprint_distrust">不信任指纹</string>
     <string name="crypto_menu_fingerprint_trust">信任指纹</string>
     <string name="crypto_msg_omemo_session_setup_failed">OMEMO 会话设置不成功！ %1$s</string>
-    <string name="crypto_msg_omemo_session_untrusted">找到零个可信任的好友来接收 OMEMO 信息！</string>
-    <string name="crypto_msg_omemo_session_unverified">发送 OMEMO 信息给一些未验证指纹的未知好友！</string>
+    <string name="crypto_msg_omemo_session_untrusted">找到零个可信任的好友来接收 OMEMO 短信！</string>
+    <string name="crypto_msg_omemo_session_unverified">发送 OMEMO 短信给一些未验证指纹的未知好友！</string>
     <string name="crypto_msg_omemo_session_unverified_untrusted">与一些不信任或未经验证指纹的好友进行多用户聊天！</string>
     <string name="crypto_msg_omemo_session_verified">*** 所有好友都已通过身份验证！ ***</string>
     <string name="crypto_fingerprint_status">已验证：%1$s</string>
     <string name="crypto_no_key_present">没有密钥存在</string>
     <string name="crypto_fingerprint_copy">指纹已复制到剪贴板！</string>
-    <string name="crypto_omemo_distrust_messaging_stop">停止向好友发送 OMEMO 信息：%1$s</string>
-    <string name="crypto_omemo_trust_messaging_resume">继续向好友发送 OMEMO 信息：%1$s</string>
+    <string name="crypto_omemo_distrust_messaging_stop">停止向好友发送 OMEMO 短信：%1$s</string>
+    <string name="crypto_omemo_trust_messaging_resume">继续向好友发送 OMEMO 短信：%1$s</string>
     <!-- Language Translation settings -->
     <string name="translation">语言翻译</string>
     <string name="translation_received">翻译信息接收</string>
