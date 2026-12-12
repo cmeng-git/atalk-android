@@ -138,7 +138,7 @@
     <string name="call_audio">Zvukový hovor</string>
     <string name="call_answered">%1$s Používateľ prijal hovor.</string>
     <string name="call_disable_on_fault">aTalk sa nepodarilo inicializovať %1$s\n Všetky mediálne hovory/služby budú vypnuté.\n %2$s</string>
-    <string name="call_ended">Diaľkový volajúci hovor ukončil: %1$s</string>
+    <string name="call_ended">Hovor ukončený</string>
     <string name="call_ended_by_remote">Diaľkový volajúci hovor ukončil: %1$s</string>
     <string name="call_error">Vzdialená strana vracia chybu: %1$s</string>
     <string name="call_failed">Hovor zlyhal</string>
@@ -407,19 +407,19 @@
     <string name="network_assert_error">Pred komunikáciou musí byť poskytovateľ Jabber prihlásený.</string>
     <string name="no">žiadny</string>
     <string name="not_authorized">Nie je povolené</string>
-    <string name="not_authorized_hint">"Nemáte oprávnenie na prístup na server. Skontrolujte nastavenia účtu, heslo alebo povoľte registráciu IB a skúste to znova:\n%s "</string>
+    <string name="not_authorized_hint">Nemáte oprávnenie na prístup na server. Skontrolujte nastavenia účtu, heslo alebo povoľte registráciu IB a skúste to znova:\n%1$s</string>
     <string name="offline">Odpojený</string>
     <string name="ok">OK</string>
     <string name="online">Pripojený</string>
     <string name="open_file_vai_image">Kliknutím otvorte súbor.</string>
     <string name="play">hrať</string>
     <string name="rename">premenovanie</string>
-    <string name="registration_required">"Chyba pri registrácii účtu na serveri:\n%s "</string>
+    <string name="registration_required">Chyba pri registrácii účtu na serveri:\n%1$s</string>
     <string name="save">Uložiť</string>
     <string name="submit">Predložiť</string>
     <string name="user_login">Prosím prihláste sa</string>
     <string name="work">Práca</string>
-    <string name="xmpp_connection_error">"Pri stretnutí s XMPP došlo k problému:\n%s "</string>
+    <string name="xmpp_connection_error">Pri stretnutí s XMPP došlo k problému:\n%1$s</string>
     <!-- Call -->
     <string name="btn_video_tooltip">Prepnúť video</string>
     <string name="mic_control_title">Úroveň zisku mikrofónu</string>
@@ -618,7 +618,7 @@
     <string name="update_up_to_date">Vaša aktuálna nainštalovaná verzia: (%1$s-%2$s) je aktuálna. Online dostupná verzia: (%3$s-%4$s).</string>
     <string name="update_new_version_none">Žiadna nová verzia</string>
     <string name="update_install_update">Nainštalujte aktualizácie</string>
-    <string name="update_download_failed">Nepodarilo sa stiahnuť novú aktualizáciu!</string>
+    <string name="update_download_failed">Nepodarilo sa stiahnuť novú aktualizáciu (%s)!</string>
     <string name="update_version_invalid">Stiahnutý súbor apk sa nezhoduje; skutočné: %1$s (%2$s)</string>
     <string name="update_new_version_available">K dispozícii je nová verzia softvéru (%1$s).</string>
     <!-- account info -->
@@ -711,7 +711,7 @@
     <string name="media_security_warning_no_rs_match">&lt;html&gt;No retained shared secret available.&lt;br/&gt;&lt;b&gt;SAS verification is recommended&lt;/b&gt;&lt;/html&gt;</string>
     <string name="media_security_warning_no_expected_rs_match">&lt;html&gt;An expected retained shared secret is missing.&lt;br/&gt;&lt;b&gt;SAS verification is required&lt;/b&gt;&lt;br/&gt;If SAS codes do not match then hangup and try again&lt;/html&gt;</string>
     <string name="media_security_zrtp_generic_message">&lt;html&gt;A severe ZRTP problem was detected.&lt;br/&gt;&lt;b&gt;Your call is not secure&lt;/b&gt;&lt;br/&gt;Error code: %1$s&lt;/html&gt;</string>
-    <string name="media_security_zrtp_handshake_timeout">Hovor nie je bezpečný; Časový limit na nadviazanie spojenia RTP vypršal: %s</string>
+    <string name="media_security_zrtp_handshake_timeout">Hovor nie je bezpečný; Časový limit na nadviazanie spojenia RTP vypršal: %1$s</string>
     <!-- DTLS-SRTP Securing -->
     <string name="media_security_encryption_ended">Šifrovanie hovorov skončilo: %1$s</string>
     <!-- Crypto OMEMO -->
@@ -857,7 +857,7 @@
     <string name="jbr_user_id">ID POUŽÍVATEĽA</string>
     <string name="jbr_user_name_password">Používateľské meno a heslo</string>
     <!-- Telephony -->
-    <string name="contact_phone">Meno kontaktu / Telefón / Jid:</string>
+    <string name="contact_phone">Meno kontaktu, Telefón, (JID)</string>
     <string name="call_via">Volať prostredníctvom:</string>
     <string name="contact_phone_empty">Kontaktné telefónne číslo nemôže byť prázdne!</string>
     <string name="recipient_error_non_ascii">Špeciálne znaky momentálne nie sú podporované!</string>
