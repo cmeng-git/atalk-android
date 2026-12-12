@@ -740,12 +740,8 @@
     <string name="tls_cert">شهادة TLS للعميل</string>
     <string name="tls_cert_prompt">يرجى اختيار شهادة TLS</string>
     <string name="tls_cert_summary">الشهادة المستخدمة في مصادقة المستخدم مع الخادم</string>
-    <!-- Reset ZID -->
-    <string name="zid_reset_summary"></string>
     <string name="zid_reset_title">إعادة تعيين ZID</string>
     <string name="zid_reset_done">تم إعادة تعيين ZID</string>
-    <!-- Settings -->
-    <string name="commit_progress_message"></string>
     <string name="commit_progress_title">جارٍ التثبيت…</string>
     <string name="settings_not_set">(غير محدد)</string>
     <!-- Encoding settings -->
@@ -1107,5 +1103,4 @@
     <string name="location_permission_dialog_message">هل تريد تفعيل إذن الموقع الآن؟</string>
     <string name="location_services_off">خدمات الموقع مغلقة</string>
     <string name="open_location_settings">هل تريد تفعيل خدمات الموقع الآن؟</string>
-    <string name="settings_webview_dlg_title"></string>
 </resources>

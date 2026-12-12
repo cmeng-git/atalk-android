@@ -331,20 +331,6 @@
     <string name="chatroom_history_erase_per">Hapus obrolan iniRiwayat riwayat</string>
     <string name="chatroom_history_erase_all">Hapus semua riwayat chatRooms</string>
     <string name="chatroom_info">Info ChatRoom</string>
-    <string name="chatroom_info_name"></string>
-    <string name="chatroom_info_subject"></string>
-    <string name="chatroom_info_description"></string>
-    <string name="chatroom_info_occupants"></string>
-    <string name="chatroom_info_member_only"></string>
-    <string name="chatroom_info_moderated"></string>
-    <string name="chatroom_info_non_anonymous"></string>
-    <string name="chatroom_info_password_protected"></string>
-    <string name="chatroom_info_persistent"></string>
-    <string name="chatroom_info_max_history_fetch"></string>
-    <string name="chatroom_info_contact_jid"></string>
-    <string name="chatroom_info_subject_modifiable"></string>
-    <string name="chatroom_info_language"></string>
-    <string name="chatroom_info_ldap_group"></string>
     <string name="chatroom_create_error">Gagal membuat ruang obrolan:\n%1$s.</string>
     <string name="chatroom_create_join">Buah / Bergabung ruang obrolan</string>
     <string name="chatroom_destroy">Hancurkan chatRoom ini</string>
@@ -1130,5 +1116,4 @@
     <string name="location_permission_dialog_message">Aktifkan izin Lokasi sekarang?</string>
     <string name="location_services_off">Layanan lokasi diTutup</string>
     <string name="open_location_settings">Aktifkan layanan lokasi sekarang?</string>
-    <string name="altitude"></string>
 </resources>

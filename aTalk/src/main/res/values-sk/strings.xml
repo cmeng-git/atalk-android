@@ -119,7 +119,6 @@
     <string name="add_group_failed">Nepodarilo sa pridať skupinu s názvom: %1$s .</string>
     <string name="add_group_error_empty_name">Názov skupiny nesmie byť prázdny.</string>
     <string name="add_group_name">Zadajte názov skupiny</string>
-    <string name="answer"></string>
     <string name="apply">Použiť</string>
     <string name="apply_changes">Použiť nastavenia účtu (~60S) …</string>
     <string name="at">na</string>
@@ -1129,6 +1128,4 @@
     <string name="location_permission_dialog_message">Povoliť zisťovanie polohy?</string>
     <string name="location_services_off">Služba určovania polohy je VYPNUTÁ</string>
     <string name="open_location_settings">Povoliť služby určovania polohy?</string>
-    <string name="settings_bosh_proxy"></string>
-    <string name="altitude"></string>
 </resources>

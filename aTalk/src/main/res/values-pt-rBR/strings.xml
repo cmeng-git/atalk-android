@@ -1129,5 +1129,4 @@
     <string name="location_permission_dialog_message">Ativar permissão de localização agora?</string>
     <string name="location_services_off">Serviços de localização desativados</string>
     <string name="open_location_settings">Ativar serviços de localização agora?</string>
-    <string name="altitude"></string>
 </resources>

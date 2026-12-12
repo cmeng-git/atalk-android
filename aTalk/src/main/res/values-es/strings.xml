@@ -244,7 +244,6 @@
     <string name="latitude">Latitud:</string>
     <string name="location">Localización:</string>
     <string name="longitude">Longitud:</string>
-    <string name="altitude"></string>
     <string name="geo_send">Enviar localización GPS</string>
     <string name="geo_street_views_map">Mapa StreetViews</string>
     <string name="geo_share">Compartir ubicaciones geográficas</string>

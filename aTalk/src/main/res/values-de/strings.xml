@@ -159,8 +159,6 @@
     <string name="call_no_audio_codec">Kein Audiocodec aktiviert.</string>
     <string name="call_no_device_codec_H">Das Gerät oder der Codec ist in \'Einstellungen…\' nicht richtig konfiguriert: %1$s</string>
     <string name="call_no_matching_format">Es wurden keine passenden Mediaformate zum eigehenden Anruf %1$s gefunden. Bitte überprüfe das Gerät und dessen Codecs unter \'Einstellungen…\'.</string>
-    <string name="call_video"></string>
-    <string name="call_with"></string>
     <string name="cancel">Zurück</string>
     <string name="contact_invalid">Der ausgewählte Kontakt ist nicht gültig: %1$s</string>
     <string name="dismiss">Entlassen</string>
@@ -332,20 +330,6 @@
     <string name="chatroom_history_erase_per">Chatverlauf von diesem Chatraum löschen</string>
     <string name="chatroom_history_erase_all">Sämtliche Chatverläufe aller Chaträume löschen.</string>
     <string name="chatroom_info">Chatraum Info</string>
-    <string name="chatroom_info_name"></string>
-    <string name="chatroom_info_subject"></string>
-    <string name="chatroom_info_description"></string>
-    <string name="chatroom_info_occupants"></string>
-    <string name="chatroom_info_member_only"></string>
-    <string name="chatroom_info_moderated"></string>
-    <string name="chatroom_info_non_anonymous"></string>
-    <string name="chatroom_info_password_protected"></string>
-    <string name="chatroom_info_persistent"></string>
-    <string name="chatroom_info_max_history_fetch"></string>
-    <string name="chatroom_info_contact_jid"></string>
-    <string name="chatroom_info_subject_modifiable"></string>
-    <string name="chatroom_info_language"></string>
-    <string name="chatroom_info_ldap_group"></string>
     <string name="chatroom_create_error">Kann Chatraum nicht erstellen:\n%1$s</string>
     <string name="chatroom_create_join">Chatraum beitreten / beitreten</string>
     <string name="chatroom_destroy">Diesen Chatraum löschen</string>
@@ -1131,5 +1115,4 @@
     <string name="location_permission_dialog_message">Jetzt Standortberechtigung aktivieren?</string>
     <string name="location_services_off">Standortdienste AUS</string>
     <string name="open_location_settings">Standortdienste jetzt aktivieren?</string>
-    <string name="settings_crypto_priv_key_empty"></string>
 </resources>
