@@ -419,7 +419,7 @@
 
     <string name="join_automatically">Pripojte sa automaticky</string>
     <string name="lmc_not_supported">Príjemca nepodporuje opravu poslednej správy</string>
-    <string name="last_seen">Dnes:%1$s</string>
+    <string name="last_seen">Dnes: %1$s</string>
     <string name="leave_chat_room">Opustiť diskusnú miestnosť</string>
     <string name="locally_on_hold">Lokálne podržané</string>
     <string name="login_credential">Prihlasovacie poverenia používateľa</string>

@@ -394,7 +394,7 @@
 
     <string name="join_automatically">Liity automaattisesti</string>
     <string name="lmc_not_supported">Vastaanottaja ei tue viimeisen viestin korjausta</string>
-    <string name="last_seen">Tänään:%1$s</string>
+    <string name="last_seen">Tänään: %1$s</string>
     <string name="leave_chat_room">Lähde keskusteluhuoneesta</string>
     <string name="locally_on_hold">Paikallisesti pidossa</string>
     <string name="login_credential">Sisäänkirjautumisen Käyttäjätunnukset</string>

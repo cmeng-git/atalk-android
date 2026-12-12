@@ -420,7 +420,7 @@
 
     <string name="join_automatically">Join automatically</string>
     <string name="lmc_not_supported">The recipient does not support Last message correction</string>
-    <string name="last_seen">Today:%1$s</string>
+    <string name="last_seen">Today: %1$s</string>
     <string name="leave_chat_room">Leave chatRoom</string>
     <string name="locally_on_hold">Locally on hold</string>
     <string name="login_credential">Login User Credentials</string>
@@ -786,7 +786,7 @@
     <string name="media_security_warning_no_rs_match">&lt;html>No retained shared secret available.&lt;br/>&lt;b>SAS verification is recommended&lt;/b>&lt;/html></string>
     <string name="media_security_warning_no_expected_rs_match">&lt;html>An expected retained shared secret is missing.&lt;br/>&lt;b>SAS verification is required&lt;/b>&lt;br/>If SAS codes do not match then hangup and try again&lt;/html></string>
     <string name="media_security_zrtp_generic_message">&lt;html>A severe ZRTP problem was detected.&lt;br/>&lt;b>Your call is not secure&lt;/b>&lt;br/>Error code: %1$s&lt;/html></string>
-    <string name="media_security_zrtp_handshake_timeout">The call is not secure; RTP handshake timeout:%1$s</string>
+    <string name="media_security_zrtp_handshake_timeout">The call is not secure; RTP handshake timeout: %1$s</string>
 
     <!-- DTLS-SRTP Securing -->
     <string name="media_security_encryption_ended">The call encryption has ended: %1$s</string>
@@ -944,14 +944,14 @@
     <string name="jbr_telephony_domain">Telephony domain</string>
     <string name="jbr_telephony_voip_pbx">Telephony VoIP-PBX</string>
     <string name="jbr_telephony_summary">Configure telephony options…</string>
-    <string name="jbr_use_default_stun">Use Jitsi STUN server (fallback)</string>
+    <string name="jbr_use_default_stun">Use STUN server (fallback)</string>
     <string name="jbr_use_ice">Use ICE</string>
     <string name="jbr_use_upnp">Use UPnP</string>
     <string name="jbr_user_id">USER ID</string>
-    <string name="jbr_user_name_password">User name and password</string>
+    <string name="jbr_user_name_password">Username and password</string>
 
     <!-- Telephony -->
-    <string name="contact_phone">Contact Name/Phone/Jid</string>
+    <string name="contact_phone">Contact Name, phone or XMPP address (JID)</string>
     <string name="call_via">Call via:</string>
     <string name="contact_phone_empty">Contact phone number cannot be empty!</string>
     <string name="recipient_error_non_ascii">Special characters are currently not supported!</string>
