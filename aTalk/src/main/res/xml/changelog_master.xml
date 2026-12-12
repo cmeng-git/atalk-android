@@ -7,8 +7,13 @@
 -->
 
 <changelog>
-    <release version="6.6.0 (12/10/2026)" versioncode="606000">
+    <release version="6.6.1 (12/12/2026)" versioncode="606010">
         <change>Please read &lt;a href='https://cmeng-git.github.io/atalk/faq.html#ui_01'&gt;aTalk UI design &amp; Implementation&lt;/a&gt; before using aTalk.</change>
+        <change>Disable R8 App Optimization. It Causes major problem in last 6.6.0 release for field users.</change>
+        <change>Fix FileNotFoundException in MediaPlayer: No content provider in malformed wav file Id.</change>
+    </release>
+
+    <release version="6.6.0 (12/10/2026)" versioncode="606000">
         <change>Fix "Chatroom info change" crashes on access; context not initialize and missing newInstance() function.</change>
         <change>Enable R8 App Optimization, enforced by Google Play Store. Current poor optimization implementation causes most aTalk features to fail. Required aTalk source changes and 100% retesting of every aTalk features.</change>
         <change>Avoid use of getIdentifier(), getI18NString(), and fix incorrect string Id access; shrinkResources option does not take care their usages.</change>

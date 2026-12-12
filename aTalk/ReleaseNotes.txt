@@ -1,5 +1,24 @@
 Project aTalk-Android Release Notes:
 =========================================================================
+Version:        6.6.1 (606010)
+Release Date:   12/12/2026
+Author:         cmeng
+- Disable R8 App Optimization. It Causes major problem in last 6.6.0 release for field users.
+- Fix FileNotFoundException in MediaPlayer: No content provider in malformed wav file Id.
+
+*** Observation AI fixed ***
+The FileNotFoundException: No content provider: 2131820548 error occurs when ContentResolver / MediaPlayer attempts
+ to resolve a raw resource ID string ("2131820548") or an incorrectly formatted custom URI
+ ("android.resource://org.atalk.android/atalk.resource://2131820548").
+1. SoundProperties defines internal sound resources using the prefix "atalk.resource://" concatenated with resource IDs
+   (e.g., "atalk.resource://2131820548").
+2. AudioStreamUtils.getResourceUri() was appending the url to "android.resource://" + context.getPackageName() + "/" without stripping
+   "atalk.resource://", resulting in malformed URIs like "android.resource://org.atalk.android/atalk.resource://2131820548".
+3. When ContentResolver.openAssetFileDescriptor() or MediaPlayer.setDataSource() received these URIs or raw numeric strings ("2131820548"),
+   ContentResolver failed to parse them as valid android.resource URIs and tried to look up a ContentProvider named "2131820548",
+   throwing FileNotFoundException: No content provider: 2131820548.
+
+=========================================================================
 Version:        6.6.0 (606000)
 Release Date:   12/10/2026
 Author:         cmeng

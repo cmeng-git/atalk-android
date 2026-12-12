@@ -19,6 +19,8 @@ import net.java.sip.communicator.plugin.notificationwiring.SoundProperties;
 
 import org.atalk.android.aTalkApp;
 
+import org.atalk.impl.neomedia.device.AudioStreamUtils;
+
 import timber.log.Timber;
 
 /**
@@ -200,7 +202,9 @@ public abstract class AbstractSCAudioClip implements SCAudioClip {
                                 if (!equals(command))
                                     return;
                             }
-                            if (mUri.startsWith(SoundProperties.ATALK_RESOURCE)) {
+                            if (mUri != null && (mUri.startsWith(SoundProperties.ATALK_RESOURCE)
+                                    || mUri.startsWith("android.resource://")
+                                    || mUri.matches("\\d+"))) {
                                 // setNotificationVolume();
                                 runInPlayThread(loopCondition);
                             }
@@ -499,7 +503,8 @@ public abstract class AbstractSCAudioClip implements SCAudioClip {
         }
 
         Context ctx = aTalkApp.getInstance();
-        mRingtone = RingtoneManager.getRingtone(ctx, Uri.parse(mUri));
+        String resourceUri = AudioStreamUtils.getResourceUri(ctx, mUri);
+        mRingtone = RingtoneManager.getRingtone(ctx, Uri.parse(resourceUri));
         if (mRingtone == null)
             return false;
 
@@ -528,7 +533,9 @@ public abstract class AbstractSCAudioClip implements SCAudioClip {
     }
 
     private void ringToneStop() {
-        if (!mUri.startsWith(SoundProperties.ATALK_RESOURCE)) {
+        if (mUri == null || (!mUri.startsWith(SoundProperties.ATALK_RESOURCE)
+                && !mUri.startsWith("android.resource://")
+                && !mUri.matches("\\d+"))) {
             if (mRingtone != null) {
                 // Timber.d("Ring tone playback stopping: %s = %s", ringtone.getTitle(aTalkApp.getInstance()), uri);
                 try {

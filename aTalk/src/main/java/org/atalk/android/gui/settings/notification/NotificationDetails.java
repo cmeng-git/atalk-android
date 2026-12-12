@@ -23,6 +23,7 @@ import androidx.annotation.Nullable;
 import androidx.core.content.IntentCompat;
 
 import net.java.sip.communicator.plugin.notificationwiring.SoundProperties;
+import org.atalk.impl.neomedia.device.AudioStreamUtils;
 import net.java.sip.communicator.service.notification.NotificationAction;
 import net.java.sip.communicator.service.notification.NotificationChangeListener;
 import net.java.sip.communicator.service.notification.NotificationService;
@@ -140,17 +141,21 @@ public class NotificationDetails extends BaseActivity
                 notificationService.getEventNotificationAction(eventType, NotificationAction.ACTION_SOUND);
 
         if (soundHandler != null) {
-            String soundFile = "android.resource://" + getPackageName() + "/" + SoundProperties.getSoundDescriptor(eventType);
-            soundDefaultUri = Uri.parse(soundFile);
+            String soundDescriptor = SoundProperties.getSoundDescriptor(eventType);
+            if (soundDescriptor != null) {
+                soundDefaultUri = Uri.parse(AudioStreamUtils.getResourceUri(this, soundDescriptor));
+            }
 
             String descriptor = soundHandler.getDescriptor();
-            if (descriptor.startsWith(SoundProperties.ATALK_RESOURCE)) {
+            if (descriptor == null || descriptor.startsWith(SoundProperties.ATALK_RESOURCE)
+                    || descriptor.matches("\\d+")) {
                 soundDescriptorUri = soundDefaultUri;
                 ringToneTitle = eventTitle;
             }
             else {
-                soundDescriptorUri = Uri.parse(descriptor);
-                ringToneTitle = RingtoneManager.getRingtone(this, soundDescriptorUri).getTitle(this);
+                soundDescriptorUri = Uri.parse(AudioStreamUtils.getResourceUri(this, descriptor));
+                Ringtone ringtone = RingtoneManager.getRingtone(this, soundDescriptorUri);
+                ringToneTitle = (ringtone != null) ? ringtone.getTitle(this) : eventTitle;
             }
         }
     }
@@ -268,16 +273,18 @@ public class NotificationDetails extends BaseActivity
      * @param v playback view
      */
     public void onPlayBackClicked(View v) {
-        if (ringTone == null) {
+        if (ringTone == null && soundDescriptorUri != null) {
             ringTone = RingtoneManager.getRingtone(this, soundDescriptorUri);
         }
 
-        if (ringTone.isPlaying()) {
-            ringTone.stop();
-            ringTone = null;
+        if (ringTone != null) {
+            if (ringTone.isPlaying()) {
+                ringTone.stop();
+                ringTone = null;
+            }
+            else
+                ringTone.play();
         }
-        else
-            ringTone.play();
     }
 
     /**
@@ -327,14 +334,14 @@ public class NotificationDetails extends BaseActivity
      */
     private void updateSoundNotification(Uri ringToneUri) {
         String soundDescriptor;
-        if (soundDefaultUri.equals(ringToneUri)) {
+        if (soundDefaultUri != null && soundDefaultUri.equals(ringToneUri)) {
             ringToneTitle = eventTitle;
             soundDescriptor = SoundProperties.getSoundDescriptor(eventType);
         }
         else {
             ringTone = RingtoneManager.getRingtone(this, ringToneUri);
-            ringToneTitle = ringTone.getTitle(this);
-            soundDescriptor = ringToneUri.toString();
+            ringToneTitle = (ringTone != null) ? ringTone.getTitle(this) : eventTitle;
+            soundDescriptor = (ringToneUri != null) ? ringToneUri.toString() : null;
         }
         soundDescriptorUri = ringToneUri;
 

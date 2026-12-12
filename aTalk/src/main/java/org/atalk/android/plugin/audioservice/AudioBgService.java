@@ -39,6 +39,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+import org.atalk.impl.neomedia.device.AudioStreamUtils;
 import org.atalk.persistance.FileBackend;
 
 import timber.log.Timber;
@@ -232,11 +233,12 @@ public class AudioBgService extends Service implements MediaPlayer.OnCompletionL
 
         try {
             mPlayer.setOnCompletionListener(this);
-            if (uri.toString().startsWith("http")) {
-                mPlayer.setDataSource(uri.toString());
+            String uriStr = AudioStreamUtils.getResourceUri(this, uri.toString());
+            if (uriStr.startsWith("http")) {
+                mPlayer.setDataSource(uriStr);
             }
             else {
-                mPlayer.setDataSource(this, uri);
+                mPlayer.setDataSource(this, Uri.parse(uriStr));
             }
             mPlayer.prepare();
         }

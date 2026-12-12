@@ -63,8 +63,8 @@ android {
         namespace = 'org.atalk.android'
         applicationId = 'org.atalk.android'
 
-        versionCode 606000
-        versionName "6.6.0"
+        versionCode 606010
+        versionName "6.6.1"
 
         minSdkVersion rootProject.minSdk
         targetSdkVersion rootProject.compileSdk
@@ -135,13 +135,13 @@ android {
             // AGP 9.3: Enables code shrinking, obfuscation, and optimization
             // minifyEnabled = true
             // shrinkResources = false
-            optimization { enable = true }
+            // optimization { enable = true }
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
 
         debug {
             debuggable = true
-            optimization { enable = true }
+            // optimization { enable = true }
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
@@ -259,7 +259,7 @@ dependencies {
     // or its super classes (declaration of 'org.apache.commons.codec.binary.BinaryCodec' appears in /system/framework/org.apache.http.legacy.jar)
     implementation 'commons-codec:commons-codec:1.23.0'
     implementation 'org.apache.commons:commons-text:1.15.0'
-    implementation 'org.apache.james:apache-mime4j-core:0.8.15'
+    implementation 'org.apache.james:apache-mime4j-core:0.8.16'
     implementation 'org.bitlet:weupnp:0.1.4'
 
     // Do classRename sdes4j:1.1.5 import 'org.apache.commons.codec.binary.Base64' to '.binary.ApacheBase64'
@@ -303,8 +303,9 @@ dependencies {
     //noinspection DuplicatePlatformClasses
     implementation 'commons-logging:commons-logging:1.4.0' // required by BOSH with optimization
 
-    // implementation "org.igniterealtime.jbosh:jbosh:0.9.2"
     implementation "org.igniterealtime.smack:smack-android-extensions:$smackVersion"
+    implementation "org.igniterealtime.jbosh:jbosh:0.9.2"
+
     implementation "org.igniterealtime.smack:smack-bosh:$smackVersion"
     implementation "org.igniterealtime.smack:smack-core:$smackVersion"
     // implementation "org.igniterealtime.smack:smack-experimental:$smackVersion"

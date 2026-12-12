@@ -50,6 +50,9 @@ public class AudioStreamUtils {
 
     @NonNull
     public static String getResourceUri(Context context, String url) {
+        if (url == null)
+            return "";
+
         // Android resources don't use file extensions, remove if there is one.
         int lastPathSeparator = url.lastIndexOf('/');
         int extensionStartIx;
@@ -62,7 +65,11 @@ public class AudioStreamUtils {
             resourceUri = url;
 
         // Must convert to proper androidResource for content access to aTalk raw/*.wav
-        if (url.startsWith(SoundProperties.ATALK_RESOURCE)) {
+        if (resourceUri.startsWith(SoundProperties.ATALK_RESOURCE)) {
+            resourceUri = "android.resource://" + context.getPackageName() + "/"
+                    + resourceUri.substring(SoundProperties.ATALK_RESOURCE.length());
+        }
+        else if (resourceUri.matches("\\d+")) {
             resourceUri = "android.resource://" + context.getPackageName() + "/" + resourceUri;
         }
         return resourceUri;

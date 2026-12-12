@@ -8,8 +8,6 @@ package org.atalk.android.gui.contactlist.model;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 
-import androidx.appcompat.content.res.AppCompatResources;
-
 import java.util.Iterator;
 
 import net.java.sip.communicator.service.contactlist.MetaContact;
@@ -26,8 +24,8 @@ import net.java.sip.communicator.util.StatusUtil;
 import org.atalk.android.R;
 import org.atalk.android.aTalkApp;
 import org.atalk.android.gui.chat.ChatSessionManager;
-import org.atalk.android.util.AppImageUtil;
 import org.atalk.android.gui.util.DrawableCache;
+import org.atalk.android.util.AppImageUtil;
 import org.atalk.impl.neomedia.device.util.AndroidCamera;
 
 import org.apache.commons.lang3.StringUtils;
@@ -215,6 +213,6 @@ public class MetaContactRenderer implements UIContactRenderer {
             else
                 status = (contactStatus.compareTo(status) > 0) ? contactStatus : status;
         }
-       return StatusUtil.getContactStatusIcon(status);
+        return StatusUtil.getContactStatusIcon(status);
     }
 }
