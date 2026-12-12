@@ -52,7 +52,7 @@
     <string name="choose_network">Choose a network</string>
     <string name="encrypt_choices">Encrypt Choices</string>
     <string name="encrypt_unencrypted">Unencrypted</string>
-    <string name="notification_setting">Notification Settings&#8230;</string>
+    <string name="notification_setting">Notification Settings…</string>
     <string name="open_file_no_application">No application found to open file</string>
     <string name="password">password</string>
     <string name="password_change_on_server_failed">Password change on server failed:\n%1$s</string>
@@ -61,7 +61,7 @@
     <string name="call_info">Call info</string>
     <string name="call_info_zrtp">"Call ZRTP info</string>
     <string name="save_password">Save password</string>
-    <string name="system_settings">Settings&#8230;</string>
+    <string name="system_settings">Settings…</string>
     <string name="username_hint">username@example.com</string>
     <string name="username_">Username:</string>
 
@@ -111,7 +111,7 @@
     <string name="accept">Accept</string>
     <string name="account">Account</string>
     <string name="account_me">Me</string>
-    <string name="account_settings">Account settings&#8230;</string>
+    <string name="account_settings">Account settings…</string>
     <string name="account_unregistered">%1$s is not registered</string>
     <string name="add">Add</string>
     <string name="add_contact">Add contact</string>
@@ -128,9 +128,9 @@
     <string name="add_group_failed">Failed to add group with name: %1$s.</string>
     <string name="add_group_error_empty_name">The group name must not be empty.</string>
     <string name="add_group_name">Enter group name</string>
-    <string name="answer">Answer&#8230;</string>
+    <string name="answer">Answer…</string>
     <string name="apply">Apply</string>
-    <string name="apply_changes">Applying account changes (~60S) &#8230;</string>
+    <string name="apply_changes">Applying account changes (~60S) …</string>
     <string name="at">at</string>
     <string name="authentication_failed">Authentication failed for %1$s. The password you entered is not valid.</string>
     <string name="authentication_requested_by_server">The %1$s server has requested your authentication.</string>
@@ -180,8 +180,8 @@
     <string name="reason">Reason:</string>
     <string name="set">Set</string>
     <string name="share">Share…</string>
-    <string name="share_text">Share text&#8230;</string>
-    <string name="share_file">Share file&#8230;</string>
+    <string name="share_text">Share text…</string>
+    <string name="share_file">Share file…</string>
     <string name="snooze">Snooze</string>
 
     <!-- ExoPlayer -->
@@ -234,7 +234,7 @@
 
     <string name="create">Create</string>
     <string name="create_call_failed">Failed to create the call.</string>
-    <string name="create_group">Create group&#8230;</string>
+    <string name="create_group">Create group…</string>
     <string name="create_group_name_invalid">Invalid group name: %1$s</string>
     <string name="create_group_name">In the field below enter the name of the group you would like to create.</string>
 
@@ -284,7 +284,7 @@
     <string name="purge_debug_log">Purge aTalk Debug Log File</string>
     <string name="purge_sql_db">Purge aTalk SQL DataBase - Danger!</string>
     <string name="refresh_apply">Apply</string>
-    <string name="refresh_store">Refresh persistent stores&#8230;</string>
+    <string name="refresh_store">Refresh persistent stores…</string>
     <string name="refresh_store_avatar">XEP-0084/XEP-0153: Avatar</string>
     <string name="refresh_store_caps">XEP-0115: Entity Capabilities</string>
     <string name="refresh_store_disc_info">XEP-0030: Service Discovery</string>
@@ -319,7 +319,7 @@
     <string name="file_sending_to">Sending file to %1$s</string>
     <string name="file_transfer_accepted">File transfer has been accepted</string>
     <string name="file_transfer_canceled">File transfer has been canceled</string>
-    <string name="file_transfer_preparing">Preparing file transfer with %1$s. Please wait&#8230;</string>
+    <string name="file_transfer_preparing">Preparing file transfer with %1$s. Please wait…</string>
     <string name="file_transfer_declined">File transfer has been declined</string>
     <string name="file_transfer_request_received">%1$s is sharing a file with you</string>
     <string name="file_transfer_send_error">An error occurred while sending file to %1$s</string>
@@ -420,7 +420,7 @@
 
     <string name="join_automatically">Join automatically</string>
     <string name="lmc_not_supported">The recipient does not support Last message correction</string>
-    <string name="last_seen">Today:%1$s</string>
+    <string name="last_seen">Today: %1$s</string>
     <string name="leave_chat_room">Leave chatRoom</string>
     <string name="locally_on_hold">Locally on hold</string>
     <string name="login_credential">Login User Credentials</string>
@@ -470,7 +470,7 @@
     <string name="recent_messages">Recent conversations</string>
     <string name="received_">%1$s received</string>
     <string name="referred">Referred</string>
-    <string name="restoring_">Restoring&#8230;</string>
+    <string name="restoring_">Restoring…</string>
 
     <string name="decline">Decline</string>
     <string name="remove">Remove</string>
@@ -506,7 +506,7 @@
     <string name="send_message_failed">Failed to send message: %1$s</string>
     <string name="send_message_not_supported">The entity you have selected does not support instant chat messaging: %1$s</string>
     <string name="server_chatroom">Server Chat Rooms</string>
-    <string name="shutting_down">shutting down&#8230;</string>
+    <string name="shutting_down">shutting down…</string>
     <string name="status">Status</string>
     <string name="type_your_request_reason">Type your request reason</string>
     <string name="unknown">Unknown</string>
@@ -652,7 +652,7 @@
     <string name="certificate_show">Show Certificate</string>
     <string name="unsaved_changes">You have unsaved changes. Save or Cancel and exit.</string>
     <string name="unsaved_changes_title">UnSaved Changes</string>
-    <string name="please_wait">Please wait&#8230;</string>
+    <string name="please_wait">Please wait…</string>
 
     <!-- Security info -->
     <string name="security_audio_not_secure">Audio not secure</string>
@@ -786,7 +786,7 @@
     <string name="media_security_warning_no_rs_match">&lt;html>No retained shared secret available.&lt;br/>&lt;b>SAS verification is recommended&lt;/b>&lt;/html></string>
     <string name="media_security_warning_no_expected_rs_match">&lt;html>An expected retained shared secret is missing.&lt;br/>&lt;b>SAS verification is required&lt;/b>&lt;br/>If SAS codes do not match then hangup and try again&lt;/html></string>
     <string name="media_security_zrtp_generic_message">&lt;html>A severe ZRTP problem was detected.&lt;br/>&lt;b>Your call is not secure&lt;/b>&lt;br/>Error code: %1$s&lt;/html></string>
-    <string name="media_security_zrtp_handshake_timeout">The call is not secure; RTP handshake timeout:%1$s</string>
+    <string name="media_security_zrtp_handshake_timeout">The call is not secure; RTP handshake timeout: %1$s</string>
 
     <!-- DTLS-SRTP Securing -->
     <string name="media_security_encryption_ended">The call encryption has ended: %1$s</string>
@@ -853,8 +853,8 @@
     <string name="zid_reset_done">ZID has been reset</string>
 
     <!-- Settings -->
-    <string name="commit_progress_message">Storing account changes, please wait&#8230;</string>
-    <string name="commit_progress_title">"Committing&#8230;"</string>
+    <string name="commit_progress_message">Storing account changes, please wait…</string>
+    <string name="commit_progress_title">"Committing…"</string>
     <string name="settings_not_set">(Not set)</string>
 
     <!-- Encoding settings -->
@@ -868,7 +868,7 @@
 
     <!-- STUN/Jingle Nodes list -->
     <string name="service_gui_SERVERS_LIST_ADD_SERVER">Add server</string>
-    <string name="service_gui_SERVERS_LIST_EMPTY">The list is empty. Click to add new entry&#8230;</string>
+    <string name="service_gui_SERVERS_LIST_EMPTY">The list is empty. Click to add new entry…</string>
 
     <!-- Jingle Nodes edit -->
     <string name="service_gui_JINGLE_EDIT_JID">JID Address</string>
@@ -902,7 +902,7 @@
 
     <!-- Jabber preferences -->
     <string name="jbr_auto_stun_discovery">Auto discover STUN/TURN servers</string>
-    <string name="jbr_connection_summary">Set Connection details&#8230;</string>
+    <string name="jbr_connection_summary">Set Connection details…</string>
     <string name="jbr_connection">Connection Settings</string>
     <string name="jbr_jingle_disable">Disable media calls (Jingle)</string>
     <string name="jbr_jingle_summary">(audio and video calls with XMPP)</string>
@@ -911,9 +911,9 @@
     <string name="jbr_gmail_notifications">Gmail notifications for new messages</string>
     <string name="jbr_google_contact_search">Google Contacts search</string>
     <string name="jbr_gtalk_domain">Domain that will use GTalk call</string>
-    <string name="jbr_ice_summary">Configure ICE options&#8230;</string>
+    <string name="jbr_ice_summary">Configure ICE options…</string>
     <string name="jbr_jingle_auto">Auto discover Jingle Nodes relays</string>
-    <string name="jbr_jingle_list">Additional Jingle Nodes&#8230;</string>
+    <string name="jbr_jingle_list">Additional Jingle Nodes…</string>
     <string name="jbr_jingle_list_summary">User defined additional Jingle Nodes for use</string>
     <string name="jbr_jingle_nodes">Jingle Nodes</string>
     <string name="jbr_jingle_use">Use jingle nodes</string>
@@ -939,19 +939,19 @@
     <string name="jbr_server_options">Server options</string>
     <string name="jbr_store_password">Remember password</string>
     <string name="jbr_store_password_summary">Save password for auto login on application start up</string>
-    <string name="jbr_stun_list">Additional STUN/TURN servers&#8230;</string>
+    <string name="jbr_stun_list">Additional STUN/TURN servers…</string>
     <string name="jbr_stun_list_summary">User defined additional STUN/TURN servers for use</string>
     <string name="jbr_telephony_domain">Telephony domain</string>
     <string name="jbr_telephony_voip_pbx">Telephony VoIP-PBX</string>
-    <string name="jbr_telephony_summary">Configure telephony options&#8230;</string>
-    <string name="jbr_use_default_stun">Use Jitsi STUN server (fallback)</string>
+    <string name="jbr_telephony_summary">Configure telephony options…</string>
+    <string name="jbr_use_default_stun">Use STUN server (fallback)</string>
     <string name="jbr_use_ice">Use ICE</string>
     <string name="jbr_use_upnp">Use UPnP</string>
     <string name="jbr_user_id">USER ID</string>
-    <string name="jbr_user_name_password">User name and password</string>
+    <string name="jbr_user_name_password">Username and password</string>
 
     <!-- Telephony -->
-    <string name="contact_phone">Contact Name/Phone/Jid</string>
+    <string name="contact_phone">Contact Name, phone or XMPP address (JID)</string>
     <string name="call_via">Call via:</string>
     <string name="contact_phone_empty">Contact phone number cannot be empty!</string>
     <string name="recipient_error_non_ascii">Special characters are currently not supported!</string>
@@ -1056,7 +1056,7 @@
 
     <!-- TTS Language -->
     <string name="tts_delay">Message Text to Speech delay (ms)</string>
-    <string name="tts_settings">General TTS settings&#8230;</string>
+    <string name="tts_settings">General TTS settings…</string>
     <string name="tts_disable">Disable Text &#x27A1; Speech</string>
     <string name="tts_enable">Enable Text &#x27A1; Speech</string>
     <string name="tts_synthesis">Enter text to speak or synthesized and save to file:</string>
