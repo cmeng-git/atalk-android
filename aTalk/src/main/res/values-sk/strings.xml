@@ -52,7 +52,7 @@
     <string name="choose_network">Vyberte sieť</string>
     <string name="encrypt_choices">Možnosti šifrovania</string>
     <string name="encrypt_unencrypted">nešifrované</string>
-    <string name="notification_setting">Nastavenia upozornení&#8230;</string>
+    <string name="notification_setting">Nastavenia upozornení…</string>
     <string name="open_file_no_application">Nenašli sa žiadne aplikácie na otvorenie súboru</string>
     <string name="password">heslo</string>
     <string name="password_change_on_server_failed">Zmena hesla na serveri zlyhala:\n%1$s</string>
@@ -61,7 +61,7 @@
     <string name="call_info">Informácie o hovore</string>
     <string name="call_info_zrtp">"Informácie o ZRTP</string>
     <string name="save_password">Uložiť heslo</string>
-    <string name="system_settings">Nastavenie&#8230;</string>
+    <string name="system_settings">Nastavenie…</string>
     <string name="username_hint">pouzivatel@napriklad.sk</string>
     <string name="username_">Používateľské meno:</string>
 
@@ -111,7 +111,7 @@
     <string name="accept">Súhlasiť</string>
     <string name="account">Účet</string>
     <string name="account_me">Ja</string>
-    <string name="account_settings">Nastavenia účtu&#8230;</string>
+    <string name="account_settings">Nastavenia účtu…</string>
     <string name="account_unregistered">%1$s nie je zaregistrovaný</string>
     <string name="add">Pridať</string>
     <string name="add_contact">Pridať kontakt</string>
@@ -130,7 +130,7 @@
     <string name="add_group_name">Zadajte názov skupiny</string>
     <string name="answer">Odpoveď…</string>
     <string name="apply">Použiť</string>
-    <string name="apply_changes">Použiť nastavenia účtu (~60S) &#8230;</string>
+    <string name="apply_changes">Použiť nastavenia účtu (~60S) …</string>
     <string name="at">na</string>
     <string name="authentication_failed">Autorizácia zlyhala pre %1$s . Zadané heslo nie je platné.</string>
     <string name="authentication_requested_by_server">Server %1$s požiadal o vaše prihlásenie.</string>
@@ -180,8 +180,8 @@
     <string name="reason">Dôvod:</string>
     <string name="set">Nastaviť</string>
     <string name="share">Zdieľam…</string>
-    <string name="share_text">Zdieľajte text&#8230;</string>
-    <string name="share_file">Zdieľajte súbor&#8230;</string>
+    <string name="share_text">Zdieľajte text…</string>
+    <string name="share_file">Zdieľajte súbor…</string>
     <string name="snooze">Zdriemnutie</string>
 
     <!-- ExoPlayer -->
@@ -234,7 +234,7 @@
 
     <string name="create">Vytvoriť</string>
     <string name="create_call_failed">Hovor sa nepodarilo vytvoriť.</string>
-    <string name="create_group">Vytvoriť skupinu&#8230;</string>
+    <string name="create_group">Vytvoriť skupinu…</string>
     <string name="create_group_name_invalid">Neveljavno ime skupine: %1$s</string>
     <string name="create_group_name">Do poľa nižšie zadajte názov skupiny, ktorú chcete vytvoriť.</string>
 
@@ -283,7 +283,7 @@
     <string name="purge_debug_log">Vyčistite Debug súbor</string>
     <string name="purge_sql_db">Vyčistiť aTalk SQL DataBase - nebezpečné!</string>
     <string name="refresh_apply">Použiť</string>
-    <string name="refresh_store">Obnoviť trvalé úložiska&#8230;</string>
+    <string name="refresh_store">Obnoviť trvalé úložiska…</string>
     <string name="refresh_store_avatar">XEP-0084/XEP-0153: Avatar</string>
     <string name="refresh_store_caps">XEP-0115: Entity Capabilities</string>
     <string name="refresh_store_disc_info">XEP-0030: Service Discovery</string>
@@ -318,7 +318,7 @@
     <string name="file_sending_to">Odosiela sa súbor do %1$s</string>
     <string name="file_transfer_accepted">Prenos súboru bol prijatý</string>
     <string name="file_transfer_canceled">Prenos súboru bol zrušený</string>
-    <string name="file_transfer_preparing">Príprava prenosu súboru s %1$s. Prosím čakajte&#8230;</string>
+    <string name="file_transfer_preparing">Príprava prenosu súboru s %1$s. Prosím čakajte…</string>
     <string name="file_transfer_declined">Prenos súboru bol zavrnil</string>
     <string name="file_transfer_request_received">%1$s s vami zdieľa súbor</string>
     <string name="file_transfer_send_error">Pri odosielaní súboru do %1$s sa vyskytla chyba</string>
@@ -469,7 +469,7 @@
     <string name="recent_messages">Posledné konverzácie</string>
     <string name="received_">Prijaté: %1$s</string>
     <string name="referred">Uvedené</string>
-    <string name="restoring_">obnovenie&#8230;</string>
+    <string name="restoring_">obnovenie…</string>
 
     <string name="decline">Zavrnil</string>
     <string name="remove">Remove</string>
@@ -505,7 +505,7 @@
     <string name="send_message_failed">Nepodarilo sa odoslať správu: %1$s</string>
     <string name="send_message_not_supported">Subjekt, ktorý ste vybrali, nepodporuje okamžité diskusné správy: %1$s</string>
     <string name="server_chatroom">Diskusné miestnosti servera</string>
-    <string name="shutting_down">Vypínanie&#8230;</string>
+    <string name="shutting_down">Vypínanie…</string>
     <string name="status">Postavenie</string>
     <string name="type_your_request_reason">Zadajte dôvod žiadosti</string>
     <string name="unknown">Neznámy</string>
@@ -651,7 +651,7 @@
     <string name="certificate_show">Zobraziť certifikát</string>
     <string name="unsaved_changes">Máte neuložené zmeny. Uloženie alebo zrušenie a ukončenie.</string>
     <string name="unsaved_changes_title">Neuložené zmeny</string>
-    <string name="please_wait">Prosím čakajte&#8230;</string>
+    <string name="please_wait">Prosím čakajte…</string>
 
     <!-- Security info -->
     <string name="security_audio_not_secure">Zvuk nie je zabezpečený</string>
@@ -850,8 +850,8 @@
     <string name="zid_reset_done">ZID bol generovaný nanovo</string>
 
     <!-- Settings -->
-    <string name="commit_progress_message">Na ukladanie zmien účtu čakajte&#8230;</string>
-    <string name="commit_progress_title">"Záväzok&#8230;"</string>
+    <string name="commit_progress_message">Na ukladanie zmien účtu čakajte…</string>
+    <string name="commit_progress_title">"Záväzok…"</string>
     <string name="settings_not_set">(Nie je nastavené)</string>
 
     <!-- Encoding settings -->
@@ -865,7 +865,7 @@
 
     <!-- STUN/Jingle Nodes list -->
     <string name="service_gui_SERVERS_LIST_ADD_SERVER">Pridať server</string>
-    <string name="service_gui_SERVERS_LIST_EMPTY">Zoznam je prázdny. Kliknutím pridajte nový záznam&#8230;</string>
+    <string name="service_gui_SERVERS_LIST_EMPTY">Zoznam je prázdny. Kliknutím pridajte nový záznam…</string>
 
     <!-- Jingle Nodes edit -->
     <string name="service_gui_JINGLE_EDIT_JID">Adresa JID</string>
@@ -899,7 +899,7 @@
 
     <!-- Jabber preferences -->
     <string name="jbr_auto_stun_discovery">Automatické zistenie serverov STUN / TURN</string>
-    <string name="jbr_connection_summary">Nastavte podrobnosti pripojenia&#8230;</string>
+    <string name="jbr_connection_summary">Nastavte podrobnosti pripojenia…</string>
     <string name="jbr_connection">Nastavenia pripojenia</string>
     <string name="jbr_jingle_disable">Zakázať mediálne hovory (Jingle)</string>
     <string name="jbr_jingle_summary">(zvukové a videohovory s XMPP)</string>
@@ -908,9 +908,9 @@
     <string name="jbr_gmail_notifications">Upozornenia služby Gmail týkajúce sa nových správ</string>
     <string name="jbr_google_contact_search">Vyhľadávanie kontaktov Google</string>
     <string name="jbr_gtalk_domain">Doména, ktorá bude používať hovor GTalk</string>
-    <string name="jbr_ice_summary">Konfigurovať možnosti ICE&#8230;</string>
+    <string name="jbr_ice_summary">Konfigurovať možnosti ICE…</string>
     <string name="jbr_jingle_auto">Automatické zistenie relé Jingle Nodes</string>
-    <string name="jbr_jingle_list">Dodatočné uzlové uzly&#8230;</string>
+    <string name="jbr_jingle_list">Dodatočné uzlové uzly…</string>
     <string name="jbr_jingle_list_summary">Užívateľ definoval ďalšie uzly spojenia na použitie</string>
     <string name="jbr_jingle_nodes">Uzly jingle</string>
     <string name="jbr_jingle_use">Použite uzlové uzly</string>
@@ -936,11 +936,11 @@
     <string name="jbr_server_options">Možnosti servera</string>
     <string name="jbr_store_password">Zapamätať heslo</string>
     <string name="jbr_store_password_summary">Uložte heslo pre automatické prihlásenie pri spustení aplikácie</string>
-    <string name="jbr_stun_list">Ďalšie servery STUN / TURN&#8230;</string>
+    <string name="jbr_stun_list">Ďalšie servery STUN / TURN…</string>
     <string name="jbr_stun_list_summary">Užívateľ definoval ďalšie servery STUN / TURN na použitie</string>
     <string name="jbr_telephony_domain">Telefónna doména</string>
     <string name="jbr_telephony_voip_pbx">Telefonovanie VoIP-PBX</string>
-    <string name="jbr_telephony_summary">Nakonfigurujte možnosti telefonovania&#8230;</string>
+    <string name="jbr_telephony_summary">Nakonfigurujte možnosti telefonovania…</string>
     <string name="jbr_use_default_stun">Použite server Jitsi STUN (záložný server)</string>
     <string name="jbr_use_ice">Použite ICE</string>
     <string name="jbr_use_upnp">Použite UPnP</string>
@@ -1053,7 +1053,7 @@
 
     <!-- TTS Language -->
     <string name="tts_delay">Oneskorenie textu na reč (ms)</string>
-    <string name="tts_settings">Všeobecné nastavenia TTS&#8230;</string>
+    <string name="tts_settings">Všeobecné nastavenia TTS…</string>
     <string name="tts_disable">Disable Text &#x27A1; Speech</string>
     <string name="tts_enable">Enable Text &#x27A1; Speech</string>
     <string name="tts_synthesis">Zadajte text, ktorý chcete vysloviť alebo syntetizovať, a uložte ho do súboru:</string>
