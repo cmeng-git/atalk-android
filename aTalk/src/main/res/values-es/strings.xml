@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!--
 # aTalk, the OpenSource Java VoIP and Instant Messaging client.
 # Distributable under LGPL license.
 # See terms of license at gnu.org.
@@ -24,9 +25,7 @@
 # string with {0}, {1} means the string is still not being used/implemented in aTalk. They are kept for reference and may use later;
 # you can proceed to translate these string replacing {0}, {1} with %1$s, %2$s etc
 #
--->
-
-<resources>
+--><resources>
     <string name="accept_call_video">Contestar a la llamada con vídeo</string>
     <string name="account_delete_on_server_successful">Eliminar cuenta en el servidor exitosamente:\n%1$s</string>
     <string name="account_delete_on_server_unregistered">Error al eliminar la cuenta en el servidor, ¡usuario no registrado!</string>
@@ -35,7 +34,6 @@
     <string name="account_server_override">Sobrescribir la configuración del servidor</string>
     <string name="account_ibr_on_server">Registrar una cuenta nueva en el servidor</string>
     <string name="account_server_ip">Conectar al servidor con IP</string>
-
     <string name="ibr_registration">Registro IB</string>
     <string name="captcha_ibr_request">Registro con Captcha</string>
     <string name="captcha_ibr_failed">¡El registro con Captcha ha fallado!\n%1$s</string>
@@ -44,39 +42,35 @@
     <string name="captcha_ibr_pwd_empty">Error: ¡el campo de contraseña está vacío!</string>
     <string name="captcha_ibr_hint">Ingresar el texto que ves</string>
     <string name="captcha_ibr_retry">Haga clic en \'Aceptar\' para volver a intentarlo o en \'Cancelar\' para finalizar</string>
-
     <string name="captcha_challenge">Captcha</string>
     <string name="captcha_text_empty">La entrada de texto captcha no puede estar vacía</string>
     <string name="captcha_verification_valid">La verificación de CAPTCHA es válida</string>
     <string name="captcha_verification_failed">La verificación de CAPTCHA ha fallado</string>
     <string name="captcha_wait_timeout">%1$s timeout de CAPTCHA de sala;\npor favor, vuelva a unirse a sala y vuelva a intentarlo.</string>
-
     <string name="choose_network">Escoger una red</string>
     <string name="encrypt_choices">Opciones de cifrado</string>
     <string name="encrypt_unencrypted">No cifrado</string>
-    <string name="notification_setting">Configuración de notificaciones&#8230;</string>
+    <string name="notification_setting">Configuración de notificaciones…</string>
     <string name="open_file_no_application">No se ha encontrado ninguna aplicación para abrir el archivo</string>
     <string name="password">contraseña</string>
     <string name="password_change_on_server_failed">Error al cambiar la contraseña en el servidor:\n%1$s</string>
     <string name="password_change_on_server_successful">¡El cambio de contraseña en el servidor fue exitoso!</string>
     <string name="password_">Contraseña:</string>
     <string name="call_info">Información de la llamada</string>
-    <string name="call_info_zrtp">"Información ZRTP de llamada</string>
+    <string name="call_info_zrtp">Información ZRTP de llamada</string>
     <string name="save_password">Guardar la contraseña</string>
-    <string name="system_settings">Ajustes&#8230;</string>
+    <string name="system_settings">Ajustes…</string>
     <string name="username_hint">usuario@ejemplo.com</string>
     <string name="username_">Usuario:</string>
-
     <!-- Call Transfer -->
     <string name="call_hang_up">Llamada colgada</string>
     <string name="call_on_hold">Poner llamada en espera</string>
     <string name="call_max_transfer">¡Se permite un máximo de 2 llamadas para la transferencia de llamadas atendidas!</string>
     <string name="call_transfer_call">Transferir llamada</string>
     <string name="call_transfer">Transferir</string>
-    <string name="call_transfer_failed">Error al continuar con la transferencia de llamadas: %1$s &#8674; %2$s\n%3$s</string>
+    <string name="call_transfer_failed">Error al continuar con la transferencia de llamadas: %1$s ⇢ %2$s\n%3$s</string>
     <string name="call_transfer_hint">Seleccione el nombre del contacto al que desea transferir y presione Transferir.</string>
-    <string name="call_transfer_msg">%1$s transferencia de llamadas a %2$s</string>
-
+    <string name="call_transfer_msg">%1$s transferencia de llamadas a… %2$s</string>
     <string name="attach_picture">Fotos</string>
     <string name="attach_take_picture">Hacer Foto</string>
     <string name="attach_video">Vídeos</string>
@@ -96,7 +90,6 @@
     <string name="retract_remote">Este mensaje fue eliminado</string>
     <string name="select_all">Seleccionar todo</string>
     <string name="subject">Asunto</string>
-
     <!-- Block Command -->
     <string name="contact_block_text">¿Quieres bloquear a \'%1$s\' para que no pueda enviarte mensajes?</string>
     <string name="contact_unblock_text">¿Quieres desbloquear a \'%1$s\' y permitirle que te envíe mensajes?</string>
@@ -108,12 +101,11 @@
     <string name="unblock">Desbloquear</string>
     <string name="block_list_title">Lista contactos bloqueados</string>
     <string name="block_list_show">Mostrar contactos bloqueados</string>
-
     <!-- General -->
     <string name="accept">Aceptar</string>
     <string name="account">Cuenta</string>
     <string name="account_me">Yo</string>
-    <string name="account_settings">Configuraciones de la cuenta&#8230;</string>
+    <string name="account_settings">Configuraciones de la cuenta…</string>
     <string name="account_unregistered">%1$s no está registrado</string>
     <string name="add">Añadir</string>
     <string name="add_contact">Añadir contacto</string>
@@ -130,9 +122,9 @@
     <string name="add_group_failed">No se ha podido añadir un grupo con nombre: %1$s.</string>
     <string name="add_group_error_empty_name">El nombre del grupo no debe estar vacío.</string>
     <string name="add_group_name">Introducir el nombre del grupo</string>
-    <string name="answer">Responder&#8230;</string>
+    <string name="answer">Responder…</string>
     <string name="apply">Aplicar</string>
-    <string name="apply_changes">Aplicando los cambios en la cuenta (~60S) &#8230;</string>
+    <string name="apply_changes">Aplicando los cambios en la cuenta (~60S) …</string>
     <string name="at">a</string>
     <string name="authentication_failed">Falló la autenticación para %1$s. La contraseña introducida no es válida.</string>
     <string name="authentication_requested_by_server">El servidor %1$s ha solicitado su autenticación.</string>
@@ -140,18 +132,17 @@
     <string name="authorize">Autorizar</string>
     <string name="authorization_accepted">el contacto ha aceptado su solicitud de autorización.</string>
     <string name="authorization_rejected">el contacto ha rechazado su solicitud de autorización.</string>
-    <string name="authorization_request_info">El contacto%1$s solicita autorización.</string>
+    <string name="authorization_request_info">El contacto %s solicita autorización.</string>
     <string name="authorization_request">Solicitud de autorización</string>
     <string name="avatar_size_hint">Icono recomendado: 64*64 (96*96 px cuadrado max)</string>
     <string name="away">Ausente</string>
-    <string name="avatar_set_error">Fallo al configurar el avatar para%1$s</string>
+    <string name="avatar_set_error">Fallo al configurar el avatar para %s</string>
     <string name="avatar_retrieving">Recuperando avatar para %1$s</string>
-
     <string name="busy">Ocupado</string>
     <string name="call_audio">Llamada de audio</string>
     <string name="call_answered">%1$s ha contestado la llamada.</string>
     <string name="call_disable_on_fault">aTalk no ha podido inicializar %1$s\nTodas las llamadas/servicios de medios estarán deshabilitados.\n%2$s</string>
-    <string name="call_ended">Finalizó la llamada</string>
+    <string name="call_ended">La persona que llama ha finalizado la llamada.: %1$s</string>
     <string name="call_ended_by_remote">La persona que llama ha finalizado la llamada.: %1$s</string>
     <string name="call_error">La parte remota devuelve un error: %1$s</string>
     <string name="call_failed">Llamada fallida</string>
@@ -173,7 +164,6 @@
     <string name="call_no_matching_format">No hay formatos de medios que coincidan con la oferta %1$s para recibir llamadas. Por favor, compruebar la configuración del dispositivo y el códec en \'Ajustes…\'.</string>
     <string name="call_video">Vídeo llamada</string>
     <string name="call_with">Llamar con:</string>
-
     <string name="cancel">Cancelar</string>
     <string name="contact_invalid">El contacto seleccionado no es válido: %1$s</string>
     <string name="dismiss">Descartar</string>
@@ -182,15 +172,13 @@
     <string name="reason">Motivo:</string>
     <string name="set">Conjunto</string>
     <string name="share">Compartir…</string>
-    <string name="share_text">Compartir texto&#8230;</string>
-    <string name="share_file">Compartir archivo&#8230;</string>
+    <string name="share_text">Compartir texto…</string>
+    <string name="share_file">Compartir archivo…</string>
     <string name="snooze">Posponer</string>
-
     <!-- ExoPlayer -->
     <string name="playback_error">No se puede encontrar ningún contenido multimedia para reproducir</string>
     <string name="playback_completed">Fin de reproducción multimedia</string>
     <string name="playback_rate">Tasa de reproducción: %1$s</string>
-
     <!-- Conference Chat -->
     <string name="change_nickname_error">Error al cambiar el alias para %1$s: %2$s</string>
     <string name="change_nickname_null">El contenido del campo Alias no puede ser nulo</string>
@@ -210,14 +198,13 @@
     <string name="chatroom_required_password">La sala %1$s requiere contraseña para ser miembro.</string>
     <string name="chatroom_status_disable">Deshabilitar estado de la sala</string>
     <string name="chatroom_status_enable">Habilitar estado de la sala</string>
-    <string name="chatroom_subject_changed">Asunto de la sala cambiado: \'%1$s\' => \'%2$s\'</string>
+    <string name="chatroom_subject_changed">Asunto de la sala cambiado: \'%1$s\' =&gt; \'%2$s\'</string>
     <string name="close_all_active_chats">Cerrar todos los chats activos</string>
     <string name="close_current_chat">Cerrar la sesión actual del chat</string>
     <string name="connected">Conectado</string>
     <string name="connecting_">Conectando %1$s</string>
     <string name="connecting_status">Conectando…</string>
-    <string name="connection_failed_message">Fallo en el login de conexión de la cuenta: Nombre de usuario: %1$s\n
-        Nombre del servidor: %2$s\nComprobar la conexión de red o ponerse en contacto con el administrador de red para obtener mas información.</string>
+    <string name="connection_failed_message">Fallo en el login de conexión de la cuenta: Nombre de usuario: %1$s\n Nombre del servidor: %2$s\nComprobar la conexión de red o ponerse en contacto con el administrador de red para obtener mas información.</string>
     <string name="connecting">Conectando</string>
     <string name="contact_active">** %1$s está activo en esta sesión de chat</string>
     <string name="contact_composing">** %1$s está escribiendo un mensaje</string>
@@ -233,36 +220,31 @@
     <string name="contact_rename_title">Cambiar el nombre del contacto</string>
     <string name="contact_offline_hide">Ocultar contactos fuera de línea</string>
     <string name="contact_offline_show">Mostrar contactos fuera de línea</string>
-
     <string name="create">Crear</string>
     <string name="create_call_failed">No se ha podido realizar la llamada.</string>
-    <string name="create_group">Crear un grupo&#8230;</string>
+    <string name="create_group">Crear un grupo…</string>
     <string name="create_group_name_invalid">Nombre de grupo no válido: %1$s</string>
     <string name="create_group_name">En el siguiente campo introducir el nombre del grupo que desea crear.</string>
-
     <!-- About Dialog -->
     <string name="aboutDialog_help"><a href="https://cmeng-git.github.io/atalk">Ayuda online</a></string>
     <string name="About">Acerca de</string>
-    <string name="version_">Versión%1$s</string>
+    <string name="version_">Versión %s</string>
     <string name="check_new_version">Comprobar actualizaciones</string>
     <string name="show_history_log">Historial de cambios</string>
     <string name="online_help">Ayuda online</string>
-
     <!-- HTTP Authorization Request Dialog -->
     <string name="http_authorization_request">Solicitud de autorización HTTP</string>
     <string name="http_authorization_request_instruction">HTTP (%1$s) Autorización para %2$s\nCódigo de validación: %3$s\n¿Acepta esta solicitud de cuenta:\n%4$s?\n\nVerifique que el ID dado coincida con el sitio si está disponible</string>
-    <string name="app_libraries">aTalk utiliza las siguientes bibliotecas de terceros:%1$s</string>
-    <string name="atalk_doap">aTalk funciona a la perfección con casi todos los servidores XMPP disponibles en la red, limitado únicamente por las características compatibles de los servidores. Consulte &lt;a href="https://xmpp.org/doap/atalk.doap">atalk.doap&lt;/a> para obtener una lista de los XEP compatibles, estándares para clientes XMPP.</string>
+    <string name="app_libraries">aTalk utiliza las siguientes bibliotecas de terceros: %s</string>
+    <string name="atalk_doap">aTalk funciona a la perfección con casi todos los servidores XMPP disponibles en la red, limitado únicamente por las características compatibles de los servidores. Consulte &lt;a href="https://xmpp.org/doap/atalk.doap"&gt;atalk.doap&lt;/a&gt; para obtener una lista de los XEP compatibles, estándares para clientes XMPP.</string>
     <string name="powered_by">Desarrollado por atalk.org</string>
-
     <!-- PTT Chat -->
     <string name="chat_audio_cancel">&lt;deslizar a la izquierda\npara cancelar</string>
-
     <!-- GPS Location -->
     <string name="latitude">Latitud:</string>
     <string name="location">Localización:</string>
     <string name="longitude">Longitud:</string>
-    <string name="altitude">Altitud:</string>
+    <string name="altitude"></string>
     <string name="geo_send">Enviar localización GPS</string>
     <string name="geo_street_views_map">Mapa StreetViews</string>
     <string name="geo_share">Compartir ubicaciones geográficas</string>
@@ -272,28 +254,24 @@
     <string name="single_location_fix">Fijación de posición única</string>
     <string name="follow_me_start">Sígueme (%1$dm) @%2$dS</string>
     <string name="follow_me_stop">Deja de seguirme (%1$dm) @%2$dS</string>
-
     <!-- Google Map -->
     <string name="split_street_view_panorama_and_map_label">Vista panorámica y mapa de StreetView</string>
-
     <!-- Location Permissions -->
-    <string name="permission_location_rationale">El acceso al servicio de localización es necesario para usar la función \"mi localización"\, que muestra tu posición actual en el mapa.</string>
-    <string name="permission_location_denied">Este ejemplo requiere permiso de ubicación para habilitar la capa \"mi ubicación"\. Por favor, inténtalo de nuevo y concede acceso para usar la ubicación.\nSi el permiso ha sido denegado permanentemente, se puede habilitar desde la Configuración del sistema &gt; Apps &gt; \'Google Maps API Demos\'.</string>
+    <string name="permission_location_rationale">El acceso al servicio de localización es necesario para usar la función \"mi localización\" que muestra tu posición actual en el mapa.</string>
+    <string name="permission_location_denied">Este ejemplo requiere permiso de ubicación para habilitar la capa \"mi ubicación\" Por favor, inténtalo de nuevo y concede acceso para usar la ubicación.\nSi el permiso ha sido denegado permanentemente, se puede habilitar desde la Configuración del sistema &gt; Apps &gt; \'Google Maps API Demos\'.</string>
     <string name="permission_location_required">Se requiere permiso de ubicación para esta demostración.</string>
-
     <!-- Persistent Store -->
     <string name="export_sql_db">Exportar la base de datos aTalk SQL</string>
     <string name="purge_debug_log">Purgar el archivo de registro de depuración de aTalk</string>
     <string name="purge_sql_db">Purgar la base de datos SQL de aTalk - ¡Peligro!</string>
     <string name="refresh_apply">Aplicar</string>
-    <string name="refresh_store">Refrescar los almacenamientos persistentes&#8230;</string>
+    <string name="refresh_store">Refrescar los almacenamientos persistentes…</string>
     <string name="refresh_store_avatar">XEP-0084/XEP-0153: Avatar</string>
     <string name="refresh_store_caps">XEP-0115: Capacidades de las Entidades</string>
     <string name="refresh_store_disc_info">XEP-0030: Descubrimiento de servicios</string>
     <string name="refresh_store_hint">Compruebe que el ítem no tenga un almacenamiento persistente que deba limpiarse y refrescarse; realice esta operación sólo cuando sea necesario.!\n</string>
     <string name="refresh_store_roster">XEP-0237: Lista de participantes</string>
     <string name="refresh_store_omemo">XEP-0384: Cifrado OMEMO</string>
-
     <string name="video_format_not_supported">Error al configurar la vista previa de la cámara del dispositivo en: %1$s; Excepción: %2$s.</string>
     <string name="disconnected">Desconectado</string>
     <string name="disconnecting_">Desconectando %1$s</string>
@@ -302,7 +280,6 @@
     <string name="contact_display_name">Nombre del contacto que mostrar</string>
     <string name="do_not_disturb">No molestar</string>
     <string name="duration">duración</string>
-
     <string name="edit_status_message_tip">Fijar mensaje de estado</string>
     <string name="enter_name_or_number">Introduzca nombre o número</string>
     <string name="error">Error</string>
@@ -310,7 +287,6 @@
     <string name="exit">Salir</string>
     <string name="extended_away">Ausencia extendida</string>
     <string name="free_for_chat">Disponible para conversar</string>
-
     <!-- File Transfer (xFile prefix with date) -->
     <string name="file_byte_sent">Enviados %1$s</string>
     <string name="file_receive_completed">Se ha recibido el archivo de %1$s</string>
@@ -321,12 +297,11 @@
     <string name="file_sending_to">Enviando el archivo a %1$s</string>
     <string name="file_transfer_accepted">Se ha aceptado la transferencia de archivos</string>
     <string name="file_transfer_canceled">Se ha cancelado la transferencia de archivos</string>
-    <string name="file_transfer_preparing">Preparando la transferencia de archivos con %1$s. Por favor, espere&#8230;</string>
+    <string name="file_transfer_preparing">Preparando la transferencia de archivos con %1$s. Por favor, espere…</string>
     <string name="file_transfer_declined">Se ha declinado la transferencia de archivo</string>
     <string name="file_transfer_request_received">%1$s comparte un archivo contigo</string>
     <string name="file_transfer_send_error">Se ha producido un error al enviar el archivo a %1$s</string>
     <string name="file_transfer_waiting_acceptance">Esperando %1$s para aceptar tu archivo</string>
-
     <string name="purge">Purgar</string>
     <string name="estimated_time_">Tiempo estimado: %1$s</string>
     <string name="file_delivery_error">No se ha podido enviar el archivo seleccionado.%1$s</string>
@@ -340,7 +315,6 @@
     <string name="file_transfer_active">La transferencia de archivos en curso se ha interrumpido. ¡Seguimiento de estado @ %1$s perdido!</string>
     <string name="file_transfer_not_secure">XEP-0096: ¡El protocolo SI File Transfer no admite el envío de archivos cifrados!</string>
     <string name="file_transfer_not_supported">El cliente o servidor de contacto (%1$s) no admite la transferencia de archivos ni los protocolos necesarios</string>
-
     <string name="group_chat">Charla en grupo</string>
     <string name="history">Historial</string>
     <string name="history_contact">Historial - %1$s</string>
@@ -348,17 +322,15 @@
     <string name="history_erase_all">Borrar el historial de chat de todos los contactos</string>
     <string name="history_purge_for_contact_warning">¿Está seguro de que desea purgar todos los mensajes seleccionados para %1$s?</string>
     <string name="history_purge_all_warning">¿Seguro que se quiere borrar todos los mensajes de todos los entidades?</string>
-    <string name="history_purge_count">Número de registros históricos afectados: %1$s</string>
+    <string name="history_purge_count">Número de registros del historial eliminados: %1$s</string>
     <string name="history_purge_error">Error al eliminar mensajes almacenados localmente de %1$s</string>
     <string name="history_purge_media">Eliminar medios de mi teléfono</string>
-
     <string name="chatroom_alternate_venue">Lugar alternativo:</string>
     <string name="chatroom_alternate_address">Se puede continuar la conversación en la siguiente sala: %1$s</string>
     <string name="chatroom_bookmark_title">Marcador de Sala</string>
     <string name="chatroom_bookmark">Marcador</string>
     <string name="chatroom_auto_join">Autounirse</string>
     <string name="chatroom_bookmark_update_failed">Error al actualizar Marcadores para %1$s: %2$s</string>
-
     <string name="chatroom_occupant">Miembros de la sala de charla</string>
     <string name="chatroom_history_erase_per">Borrar el historial de esta sala de charla</string>
     <string name="chatroom_history_erase_all">Borrar el historial de todas las salas de charla</string>
@@ -377,31 +349,26 @@
     <string name="chatroom_info_subject_modifiable">Asunto modificable</string>
     <string name="chatroom_info_language">Idioma</string>
     <string name="chatroom_info_ldap_group">Grupo LDAP</string>
-
     <string name="chatroom_create_error">Error al crear la sala:\n%1$s.</string>
     <string name="chatroom_create_join">Crear / Entrar en una sala</string>
-
     <string name="chatroom_destroy">Destruir esta sala de charla</string>
-    <string name="chatroom_destroy_exception">Se produjo un error al destruir la sala de chat:\n%1$s </string>
+    <string name="chatroom_destroy_exception">Se produjo un error al destruir la sala de chat:\n%1$s</string>
     <string name="chatroom_destroy_error">Error al eliminar la sala en el servidor:\n\'%1$s\'\n%2$s\n\nSe debe purgar la sala local.</string>
     <string name="chatroom_destroy_message">¡Este grupo ha sido destruido!\nMotivo: %1$s</string>
     <string name="chatroom_destroy_note">Para informar a otros participantes, ingrese un motivo y un lugar alternativo para unirse.</string>
     <string name="chatroom_destroy_prompt">Propietario de la cuenta: %1$s.\n¿Seguro que quiere eliminar\n\'%2$s\'\ny todo su historial de charla?</string>
     <string name="chatroom_destroy_reason">chat grupal inactivo</string>
-    <string name="chatroom_destroy_successful">¡\'%1$s\' ha sido eliminado exitosamente!</string>
+    <string name="chatroom_destroy_successful">¡\'%s\' ha sido eliminado exitosamente!</string>
     <string name="chatroom_destroy_title">Destruir la sala de charla</string>
-
     <string name="chatroom_join_failed">Error al unirse a la sala con alias: %1$s\n%2$s.</string>
     <string name="chatroom_join_failed_reason">Error al unirse a la sala %1$s:\n%2$s</string>
-    <string name="chatroom_join_password"> La sala de chat solicita una contraseña.</string>
-    <string name="chatroom_join_failed_registration"> La sala de chat requiere registro.</string>
+    <string name="chatroom_join_password">La sala de chat solicita una contraseña.</string>
+    <string name="chatroom_join_failed_registration">La sala de chat requiere registro.</string>
     <string name="chatroom_join_name">Por favor, introduce el nombre de la sala de chat a la que te gustaría unirte.</string>
-
     <string name="cr_member_start_conversation">Iniciar conversación</string>
     <string name="cr_member_grant_owner_privilege">Otorgar privilegios de propietario</string>
     <string name="cr_member_revoke_owner_privilege">Revocar privilegios de propietario</string>
     <string name="cr_member_kick">Eliminar del chat grupal</string>
-
     <string name="invitation_message">Mensaje de invitación:</string>
     <string name="invitation_received">Invitación recibida</string>
     <string name="invitation_received_message">%1$s te ha invitado a la sala de charla %2$s. Puedes aceptar, rechazar o ignorar esta invitación.</string>
@@ -414,15 +381,13 @@
     <string name="invite_reject_busy">Ocupado</string>
     <string name="ignore">Ignorar</string>
     <string name="info">Información</string>
-
-    <string name="address">"Dirección"</string>
+    <string name="address">Dirección</string>
     <string name="home">Casa</string>
-        <string name="invalid_address">Dirección inválida: %1$s</string>
+    <string name="invalid_address">Dirección inválida: %1$s</string>
     <string name="join">Unirse</string>
-
     <string name="join_automatically">Unirse automáticamente</string>
     <string name="lmc_not_supported">El destinatario no admite la corrección del último mensaje.</string>
-    <string name="last_seen">Hoy:%1$s</string>
+    <string name="last_seen">Hoy: %s</string>
     <string name="leave_chat_room">Abandonar sala</string>
     <string name="locally_on_hold">Localmente retenido</string>
     <string name="login_credential">Credenciales de usuario de inicio de sesión</string>
@@ -433,37 +398,33 @@
     <string name="move_contact">Mover Contacto</string>
     <string name="move_contact_to_group">Mover al grupo</string>
     <string name="nickname">Alias</string>
-
     <string name="message_delivery_error">No se entregó el mensaje.</string>
     <string name="message_delivery_internal_error">Se ha producido un error interno. Lo más probable es que sea un bug. Por favor reportarlo a través de registro de depuración.</string>
-    <string name="message_delivery_not_supported">El protocolo que estás utilizando no admite mensajes sin conexión.
-        Se puede intentar llegar a %1$s a través de otro protocolo o esperar hasta que se conecte.</string>
+    <string name="message_delivery_not_supported">El protocolo que estás utilizando no admite mensajes sin conexión. Se puede intentar llegar a %1$s a través de otro protocolo o esperar hasta que se conecte.</string>
     <string name="message_delivery_unknown_error">Se ha producido un error desconocido al enviar el mensaje.</string>
     <string name="message_delivery_unsupported_operation">Operación no admitida.</string>
     <string name="message_delivery_network_error">Se ha producido un problema en la red. Comprobar la configuración de su red e inténtarlo de nuevo.</string>
     <string name="message_received">%1$s escribió</string>
     <string name="message_delivery_not_registered">Se debes iniciar la sesión primero para enviar el mensaje.</string>
-
     <string name="mutually_on_hole">Mutuamente retenidos</string>
     <string name="name">Nombre</string>
     <string name="add_new_account">Añadir una cuenta nueva</string>
     <string name="network_assert_error">El proveedor de Jabber debe estar registrado antes de poder comunicarse.</string>
     <string name="no">No</string>
     <string name="not_authorized">No autorizado</string>
-    <string name="not_authorized_hint">No tiene autorización para acceder al servidor. Verifique la configuración de la cuenta, la contraseña o habilite el registro IB e intente nuevamente:\n%1$s"</string>
+    <string name="not_authorized_hint">No tiene autorización para acceder al servidor. Verifique la configuración de la cuenta, la contraseña o habilite el registro IB e intente nuevamente:\n%s</string>
     <string name="offline">Fuera de línea</string>
     <string name="ok">OK</string>
     <string name="online">En línea</string>
     <string name="open_file_vai_image">Hacer clic para abrir el archivo.</string>
     <string name="play">Reproducir</string>
     <string name="rename">Renombrar</string>
-    <string name="registration_required">Error en el registro de la cuenta en el servidor:\n%1$s"</string>
+    <string name="registration_required">Error en el registro de la cuenta en el servidor:\n%s</string>
     <string name="save">Guardar</string>
     <string name="submit">Enviar</string>
     <string name="user_login">Por favor Iniciar sesión</string>
     <string name="work">Trabajo</string>
-    <string name="xmpp_connection_error">Se encontró un problema durante la conexión XMPP:\n%1$s"</string>
-
+    <string name="xmpp_connection_error">Se encontró un problema durante la conexión XMPP:\n%s</string>
     <!-- Call -->
     <string name="btn_video_tooltip">Alternar vídeo</string>
     <string name="mic_control_title">Nivel de ganancia del micrófono</string>
@@ -473,8 +434,7 @@
     <string name="recent_messages">Conversaciones recientes</string>
     <string name="received_">%1$s recibido</string>
     <string name="referred">Remitido</string>
-    <string name="restoring_">Restaurando&#8230;</string>
-
+    <string name="restoring_">Restaurando…</string>
     <string name="decline">Declinar</string>
     <string name="remove">Eliminar</string>
     <string name="remove_account">Eliminar cuenta</string>
@@ -485,7 +445,6 @@
     <string name="remove_group_prompt">¿Seguro que se quiere eliminar el grupo: \'%1$s\' y todos sus contactos asociados de la lista de contactos?</string>
     <string name="remotely_on_hold">Remotamente retenido</string>
     <string name="rename_contact">Cambiar el nombre del contacto</string>
-
     <string name="ringing">Zumbido</string>
     <string name="request">Solicitar</string>
     <string name="request_authorization">Solicitar autorización</string>
@@ -495,21 +454,16 @@
     <string name="select_account_owner">Selecciona el propietario de la cuenta</string>
     <string name="assign_group">Contacto asignado al grupo:</string>
     <string name="no_group">Sin grupo</string>
-
     <!-- Logs -->
     <string name="send_log">Informar de Bugs</string>
     <string name="send_log_prompt">aTalk se acaba de recuperar después de un grave cierre. ¿Quieres informar de los errores a los desarrolladores?</string>
     <string name="send_log_subject">Reportar bugs a aTalk</string>
     <string name="send_log_title">Informe de errores de aTalk por correo electrónico</string>
-    <string name="send_log_info">La información a continuación puede ayudar al desarrollador a solucionar el problema:\n\n
-         1. ¿Qué fue lo último que hiciste antes de que ocurriera el problema?\n\n\n
-         2. ¿Cuál fue el problema que ves, incluye una instantánea de la pantalla si está disponible??\n\n\n
-         3. ¿Puedes reproducir el problema?, ¿como?</string>
-
+    <string name="send_log_info">La información a continuación puede ayudar al desarrollador a solucionar el problema:\n\n 1. ¿Qué fue lo último que hiciste antes de que ocurriera el problema?\n\n\n 2. ¿Cuál fue el problema que ves, incluye una instantánea de la pantalla si está disponible??\n\n\n 3. ¿Puedes reproducir el problema?, ¿como?</string>
     <string name="send_message_failed">Error al enviar el mensaje: %1$s</string>
     <string name="send_message_not_supported">La entidad que has seleccionado no admite mensajes de chat instantáneos: %1$s</string>
     <string name="server_chatroom">Servidor de salas de charla</string>
-    <string name="shutting_down">apagando&#8230;</string>
+    <string name="shutting_down">apagando…</string>
     <string name="status">Estado</string>
     <string name="type_your_request_reason">Escribe el motivo de tu solicitud</string>
     <string name="unknown">Desconocido</string>
@@ -523,7 +477,6 @@
     <string name="warning">Advertencia</string>
     <string name="call_in_progress_warning">No se puede hacer esto durante una llamada</string>
     <string name="yes">Sí</string>
-
     <!-- Sign in -->
     <string name="account_create_failed">No se pudo crear una cuenta nueva debido a un error: %1$s</string>
     <string name="general_error">Error general</string>
@@ -541,7 +494,6 @@
     <string name="username_password_null">Por favor, introduzca el nombre de usuario y/o la contraseña adecuados.</string>
     <string name="username_change_warning">Advertencia: Cambiar el nombre de usuario de la cuenta a \'%1$s\' también eliminará los mensajes de %2$s para la cuenta existente \'%3$s\'. ¿Proceder?</string>
     <string name="user_exist_error">Este usuario ya existe en la red seleccionada. Por favor, elijir otro usuario o red.</string>
-
     <string name="jan">Ene</string>
     <string name="feb">Feb</string>
     <string name="mar">Mar</string>
@@ -554,7 +506,6 @@
     <string name="oct">Oct</string>
     <string name="nov">Nov</string>
     <string name="dec">Dic</string>
-
     <!-- Call info -->
     <string name="protocol_ice_failed">No se pudo establecer la conexión (fallo de ICE y no se encontró el relevador)</string>
     <string name="callinfo_audio_info">Información del audio</string>
@@ -586,7 +537,6 @@
     <string name="callinfo_decoded_with_fec">Paquetes decodificados con FEC:</string>
     <string name="callinfo_discarded_percent">Paquetes que se están descartando actualmente:</string>
     <string name="callinfo_discarded_total">Número de paquetes descartados:</string>
-
     <!-- ICE info -->
     <string name="callinfo_harvesting_data">%1$d ms (por %2$d recogidas)</string>
     <string name="callinfo_harvesting_time">Tiempo de recolección:</string>
@@ -604,36 +554,15 @@
     <string name="callinfo_ice_state_Waiting">Reunir candidatos</string>
     <string name="callinfo_ice_state_jitter_buffer_delay">Búfer de fluctuaciones:</string>
     <string name="callinfo_total_harvesting_time">Tiempo total de recolección:</string>
-
     <!-- Security certificates -->
     <string name="trust_always">Confiar siempre en este certificado</string>
     <string name="cert_dialog_title">Verificación de certificado</string>
-    <string name="cert_dialog_description">&lt;html>%1$s no puede verificar
-    la identidad del servidor cuando se conecta a&lt;br/>&lt;b>%2$s&lt;/b>&lt;br/>&lt;br/>
-        El certificado no es de confianza (un certificado autofirmado), lo que significa que la identidad
-        del servidor no puede ser verificada automáticamente.&lt;br/>&lt;br/>
-        ¿Procedemos con la conexión sólo para esta instancia?&lt;br/>
-        Para más opciones e información, haz clic en "Mostrar el Certificado".&lt;/html></string>
-    <string name="cert_dialog_description_no_host">&lt;html>%1$s no puede verificar
-    la identidad del certificado del servidor.&lt;br/>&lt;br/>
-        El certificado no es de confianza (un certificado autofirmado), lo que significa que la identidad
-        del servidor no puede ser verificada automáticamente.&lt;br/>&lt;br/>
-        ¿Procedemos con la conexión sólo para esta instancia?&lt;br/>
-        Para más opciones e información, haz clic en "Mostrar el Certificado".&lt;/html></string>
-    <string name="cert_dialog_client_description">&lt;html>%1$s no se puede verificar
-        la dentidad del cliente que se conecta.&lt;br/>&lt;br/>
-        El certificado no es de confianza (un certificado autofirmado), lo que significa que la identidad
-        del cliente no puede ser verificada automáticamente.&lt;br/>&lt;br/>
-        ¿Procedemos con la conexión sólo para esta instancia?&lt;br/>
-        Para más opciones e información, haz clic en "Mostrar el Certificado".&lt;/html></string>
-    <string name="cert_dialog_peer_description">&lt;html>%1$s no se puede verificar
-        la identidad del par %2$s.&lt;br/>&lt;br/>
-        El certificado no es de confianza (un certificado autofirmado), lo que significa que la identidad
-        del par no puede ser verificada automáticamente.&lt;br/>&lt;br/>
-        ¿Procedemos con la conexión sólo para esta instancia?&lt;br/>
-        Para más opciones e información, haz clic en "Mostrar el Certificado".&lt;/html></string>
+    <string name="cert_dialog_description">&lt;html&gt;%1$s no puede verificar la identidad del servidor cuando se conecta a&lt;br/&gt;&lt;b&gt;%2$s&lt;/b&gt;&lt;br/&gt;&lt;br/&gt; El certificado no es de confianza (un certificado autofirmado), lo que significa que la identidad del servidor no puede ser verificada automáticamente.&lt;br/&gt;&lt;br/&gt; ¿Procedemos con la conexión sólo para esta instancia?&lt;br/&gt; Para más opciones e información, haz clic en Mostrar el Certificado.&lt;/html&gt;</string>
+    <string name="cert_dialog_description_no_host">&lt;html&gt;%1$s no puede verificar la identidad del certificado del servidor.&lt;br/&gt;&lt;br/&gt; El certificado no es de confianza (un certificado autofirmado), lo que significa que la identidad del servidor no puede ser verificada automáticamente.&lt;br/&gt;&lt;br/&gt; ¿Procedemos con la conexión sólo para esta instancia?&lt;br/&gt; Para más opciones e información, haz clic en Mostrar el Certificado.&lt;/html&gt;</string>
+    <string name="cert_dialog_client_description">&lt;html&gt;%1$s no se puede verificar la dentidad del cliente que se conecta.&lt;br/&gt;&lt;br/&gt; El certificado no es de confianza (un certificado autofirmado), lo que significa que la identidad del cliente no puede ser verificada automáticamente.&lt;br/&gt;&lt;br/&gt; ¿Procedemos con la conexión sólo para esta instancia?&lt;br/&gt; Para más opciones e información, haz clic en Mostrar el Certificado.&lt;/html&gt;</string>
+    <string name="cert_dialog_peer_description">&lt;html&gt;%1$s no se puede verificar la identidad del par %2$s.&lt;br/&gt;&lt;br/&gt; El certificado no es de confianza (un certificado autofirmado), lo que significa que la identidad del par no puede ser verificada automáticamente.&lt;br/&gt;&lt;br/&gt; ¿Procedemos con la conexión sólo para esta instancia?&lt;br/&gt; Para más opciones e información, haz clic en Mostrar el Certificado.&lt;/html&gt;</string>
     <string name="proceed">Proceder</string>
-    <string name="cert_info_issued_to">&lt;b>Emitido a&lt;/b></string>
+    <string name="cert_info_issued_to">&lt;b&gt;Emitido a&lt;/b&gt;</string>
     <string name="cert_info_chain">Cadena de certificados:</string>
     <string name="cert_info_C">Nombre del país:</string>
     <string name="cert_info_CN">Nombre común:</string>
@@ -641,16 +570,16 @@
     <string name="cert_info_O">Organización:</string>
     <string name="cert_info_ST">Nombre del Estado o Provincia:</string>
     <string name="cert_info_OU">Unidad organizativa:</string>
-    <string name="cert_info_issued_by">&lt;b>Emitido por&lt;/b></string>
-    <string name="cert_info_validity">&lt;b>Validez&lt;/b></string>
+    <string name="cert_info_issued_by">&lt;b&gt;Emitido por&lt;/b&gt;</string>
+    <string name="cert_info_validity">&lt;b&gt;Validez&lt;/b&gt;</string>
     <string name="cert_info_issued_on">Emitido el:</string>
     <string name="cert_info_expires_on">Caduca el:</string>
-    <string name="cert_info_fingerprints">&lt;b>Huellas digitales&lt;/b></string>
-    <string name="cert_info_details">&lt;b>Información del certificado&lt;/b></string>
+    <string name="cert_info_fingerprints">&lt;b&gt;Huellas digitales&lt;/b&gt;</string>
+    <string name="cert_info_details">&lt;b&gt;Información del certificado&lt;/b&gt;</string>
     <string name="cert_info_SN">Número de Serie:</string>
     <string name="cert_info_version">Versión:</string>
     <string name="cert_info_sign_algo">Algoritmo de firma:</string>
-    <string name="cert_info_pubkey_info">&lt;b>Información de la clave pública&lt;/b></string>
+    <string name="cert_info_pubkey_info">&lt;b&gt;Información de la clave pública&lt;/b&gt;</string>
     <string name="cert_info_algo">Algoritmo:</string>
     <string name="cert_info_pubkey">Clave pública:</string>
     <string name="cert_info_key_bits">%1$s bits</string>
@@ -660,8 +589,7 @@
     <string name="certificate_show">Mostrar el Certificado</string>
     <string name="unsaved_changes">Hay cambios no guardados. Guardar o cancelar y salir.</string>
     <string name="unsaved_changes_title">Cambios no guardados</string>
-    <string name="please_wait">Por favor, espera&#8230;</string>
-
+    <string name="please_wait">Por favor, espera…</string>
     <!-- Security info -->
     <string name="security_audio_not_secure">Audio no seguro</string>
     <string name="security_call_not_secured_tooltip">Llamada no segura.</string>
@@ -681,7 +609,6 @@
     <string name="security_video_not_secured">Vídeo no seguro</string>
     <string name="avatar_chose_icon">Escoger imagen</string>
     <string name="avatar_remove_icon">Eliminar la imagen actual</string>
-
     <!-- Update checker -->
     <string name="update_download">Descargar</string>
     <string name="update_install">Instalar</string>
@@ -694,10 +621,9 @@
     <string name="update_up_to_date">Versión instalada actual: (%1$s-%2$s) está actualizada. Versión disponible en línea: (%3$s-%4$s).</string>
     <string name="update_new_version_none">No hay nueva versión</string>
     <string name="update_install_update">Instalar las actualizaciones</string>
-    <string name="update_download_failed">¡Error al descargar la nueva actualización (%s)!</string>
+    <string name="update_download_failed">¡Error al descargar la nueva actualización!</string>
     <string name="update_version_invalid">El apk descargado no coincide; real: %1$s (%2$s)</string>
     <string name="update_new_version_available">Una nueva versión de software (%1$s) está disponible.</string>
-
     <!-- account info -->
     <string name="accountinfo_about_me">Sobre mi:</string>
     <string name="accountinfo_about_me_hint">Introducir una breve descripción de sí mismo en esta casilla</string>
@@ -724,7 +650,6 @@
     <string name="accountinfo_title">Información de la cuenta</string>
     <string name="accountinfo_work_email">E-mail del trabajo:</string>
     <string name="accountinfo_work_phone">Teléfono del trabajo:</string>
-
     <!-- Certificate configuration plugin -->
     <string name="certconfig_title">Configuración TLS</string>
     <string name="certconfig_trusted_store">Origen de certificados raíz de confianza</string>
@@ -744,10 +669,8 @@
     <string name="certconfig_revocation_title">Opciones de revocación de certificados</string>
     <string name="certconfig_revocation_check_enabled">Verificación de CRL (Lista de revocación de certificados) habilitada</string>
     <string name="certconfig_revocation_ocsp_enabled">Verificación OCSP (Protocolo de estado del certificado en línea) habilitada</string>
-
     <!-- connection info -->
     <string name="connectioninfo_title">Información de la conexión</string>
-
     <!-- contact info -->
     <string name="contactinfo_title">Detalles del contacto</string>
     <string name="contactinfo_contact_summary_description">Resumen de la información de contacto de</string>
@@ -755,7 +678,6 @@
     <string name="contactinfo_not_specified">[No especificado]</string>
     <string name="contactinfo_user_pictures">Imágenes de usuario</string>
     <string name="contactinfo_status_message">Mensaje de estado</string>
-
     <!-- Notification strings -->
     <string name="notificationconfig_event_BusyCall">Llamada Ocupada</string>
     <string name="notificationconfig_event_CallSaved">Llamada guardada</string>
@@ -778,27 +700,23 @@
     <string name="notificationconfig_popup_notification">Notificación emergente</string>
     <string name="notificationconfig_vibration">Vibración</string>
     <string name="notificationconfig_sound_file">Archivo de sonido:</string>
-
     <!-- call recording config -->
     <string name="callrecordingconfig_call_saved">Llamada guardada exitosamente</string>
     <string name="callrecordingconfig_call_saved_to">Guardar en: %1$s</string>
-
     <!-- ZRTP Securing -->
     <string name="media_configform_audio_device_config_changed">La configuración del dispositivo de audio ha cambiado</string>
     <string name="media_configform_audio_device_config_management_click">Haga clic aquí para la administración del dispositivo</string>
     <string name="media_configform_preview">Previsualización</string>
-    <string name="media_security_checksum_mismatch">&lt;html>Desajuste interno de la suma de comprobación de paquetes ZRTP.&lt;br/>¡Si ves este mensaje con frecuencia, puede significar un ataque de denegación de servicio!&lt;/html></string>
-    <string name="media_security_data_send_failed">&lt;html>No se enviaron los datos de cifrado. La conexión de datos de Internet o el par están caídos.&lt;br/>&lt;b>Tu llamada no es segura&lt;/b>&lt;br/>Código de error: %1$s&lt;/html></string>
-    <string name="imedia_security_retry_rate_exceeded">&lt;html>Demasiados reintentos durante la negociación de seguridad. Esto puede significar que la otra parte tiene problemas de conexión a Internet.&lt;br/>&lt;b>Tu llamada no es segura&lt;/b>&lt;br/>Código de error: %1$s&lt;/html></string>
-    <string name="media_security_internal_protocol_error">&lt;html>Se ha producido un error interno de protocolo.&lt;br/>&lt;b>Tu llamada no es segura&lt;/b>&lt;br/>Código de error: %1$s&lt;/html></string>
-    <string name="media_security_warning_no_rs_match">&lt;html>Ningún secreto compartido retenido disponible.&lt;br/>&lt;b>Se recomienda la verificación SAS&lt;/b>&lt;/html></string>
-    <string name="media_security_warning_no_expected_rs_match">&lt;html>Falta un secreto compartido esperado.&lt;br/>&lt;b>Se requiere verificación SAS&lt;/b>&lt;br/>Si los códigos SAS no coinciden, cuelga y vuelva a intentarlo.&lt;/html></string>
-    <string name="media_security_zrtp_generic_message">&lt;html>Se detectó un problema grave de ZRTP. &lt;br/>&lt;b>Su llamada no es segura &lt;/b>&lt;br/>Código de error: %1$s&lt;/html></string>
-    <string name="media_security_zrtp_handshake_timeout">La llamada no es segura; tiempo de espera de protocolo de enlace RTP:%1$s</string>
-
+    <string name="media_security_checksum_mismatch">&lt;html&gt;Desajuste interno de la suma de comprobación de paquetes ZRTP.&lt;br/&gt;¡Si ves este mensaje con frecuencia, puede significar un ataque de denegación de servicio!&lt;/html&gt;</string>
+    <string name="media_security_data_send_failed">&lt;html&gt;No se enviaron los datos de cifrado. La conexión de datos de Internet o el par están caídos.&lt;br/&gt;&lt;b&gt;Tu llamada no es segura&lt;/b&gt;&lt;br/&gt;Código de error: %1$s&lt;/html&gt;</string>
+    <string name="imedia_security_retry_rate_exceeded">&lt;html&gt;Demasiados reintentos durante la negociación de seguridad. Esto puede significar que la otra parte tiene problemas de conexión a Internet.&lt;br/&gt;&lt;b&gt;Tu llamada no es segura&lt;/b&gt;&lt;br/&gt;Código de error: %1$s&lt;/html&gt;</string>
+    <string name="media_security_internal_protocol_error">&lt;html&gt;Se ha producido un error interno de protocolo.&lt;br/&gt;&lt;b&gt;Tu llamada no es segura&lt;/b&gt;&lt;br/&gt;Código de error: %1$s&lt;/html&gt;</string>
+    <string name="media_security_warning_no_rs_match">&lt;html&gt;Ningún secreto compartido retenido disponible.&lt;br/&gt;&lt;b&gt;Se recomienda la verificación SAS&lt;/b&gt;&lt;/html&gt;</string>
+    <string name="media_security_warning_no_expected_rs_match">&lt;html&gt;Falta un secreto compartido esperado.&lt;br/&gt;&lt;b&gt;Se requiere verificación SAS&lt;/b&gt;&lt;br/&gt;Si los códigos SAS no coinciden, cuelga y vuelva a intentarlo.&lt;/html&gt;</string>
+    <string name="media_security_zrtp_generic_message">&lt;html&gt;Se detectó un problema grave de ZRTP. &lt;br/&gt;&lt;b&gt;Su llamada no es segura &lt;/b&gt;&lt;br/&gt;Código de error: %1$s&lt;/html&gt;</string>
+    <string name="media_security_zrtp_handshake_timeout">La llamada no es segura; tiempo de espera de protocolo de enlace RTP: %s</string>
     <!-- DTLS-SRTP Securing -->
     <string name="media_security_encryption_ended">El cifrado de llamadas ha finalizado: %1$s</string>
-
     <!-- Crypto OMEMO -->
     <string name="menu_crypto_plain_text">Texto plano</string>
     <string name="omemo_authbuddy_authenticate_buddy">Autentificar amigo</string>
@@ -809,17 +727,14 @@
     <string name="omemo_identity_key_invalid">Clave de identidad inválido para el dispositivo omemo: %1$s.\nExcepción: %2$s.</string>
     <string name="omemo_identity_key_missing">Falta la Identidad OMEMO para: %1$s\nProceda a descargar desde el servidor.</string>
     <string name="omemo_identity_keypairs_invalid">Identidades inválidos para el dispositivo omemo: %1$s.\nExcepción: %2$s.</string>
-    <string name="omemo_init_failed_corrupted_omemoKey_exception">Falló el inicio de OmemoManager y la mensajería omemo no funciona. Si el problema continúa
-        después de reiniciar, procede a "Regenerar las identidades OMEMO" para el dispositivo Omemo que ha fallado.: %1$s.\n\nExcepción: %2$s.</string>
-    <string name="omemo_init_failed_no_response">Falló el inicio de OmemoManager y es posible que la mensajería omemo no funcione.\n\n
-        No se ha recibido respuesta dentro del tiempo límite de respuesta: %1$s</string>
+    <string name="omemo_init_failed_corrupted_omemoKey_exception">Falló el inicio de OmemoManager y la mensajería omemo no funciona. Si el problema continúa después de reiniciar, procede a Regenerar las identidades OMEMO para el dispositivo Omemo que ha fallado.: %1$s.\n\nExcepción: %2$s.</string>
+    <string name="omemo_init_failed_no_response">Falló el inicio de OmemoManager y es posible que la mensajería omemo no funcione.\n\n No se ha recibido respuesta dentro del tiempo límite de respuesta: %1$s</string>
     <string name="omemo_init_failed_title">Error en el inicio de OmemoManager</string>
     <string name="omemo_menu_authenticated">OMEMO Autenticado</string>
     <string name="omemo_send_error">Mensaje enviado fallido. Por favor, intente de nuevo después de que todos los errores hayan sido corregidos: %1$s</string>
     <string name="omemo_menu_unauthenticated">OMEMO No autenticado</string>
     <string name="omemo_menu_untrusted">OMEMO Sin confianza</string>
     <string name="omemo_purge_inactive_device_error">Error al eliminar el dispositivo omemo inactivo para: %1$s.</string>
-
     <!-- Account proxy settings -->
     <string name="settings_bosh_proxy">Configuración del BOSH/Proxy</string>
     <string name="settings_bosh_proxy_summary">Configurar la conexión a través de BOSH/Proxy para la cuenta</string>
@@ -830,7 +745,6 @@
     <string name="bosh_proxy_use_http">Usar proxy HTTP</string>
     <string name="bosh_proxy_host">Servidor proxy</string>
     <string name="bosh_proxy_port">Puerto del Proxy</string>
-
     <!-- Provisioning Plugin-->
     <string name="provisioning_credentials">Últimas credenciales de aprovisionamiento almacenadas</string>
     <string name="provisioning_forget_password">Olvidar contraseña</string>
@@ -841,55 +755,44 @@
     <string name="provisioning">Aprovisionamiento</string>
     <string name="provisioning_summary">Configurar las opciones de aprovisionamiento</string>
     <string name="provisioning_remove_credentials_message">¿Seguro que se desea eliminar la contraseña de aprovisionamiento?</string>
-
     <!-- DNS config -->
     <string name="settings_dnssec_dane">Seguridad SSL/DNSSEC/DANE</string>
-
     <!-- SSL Certificates -->
     <string name="settings_ssl_certificate">Certificado SSL</string>
     <string name="settings_ssl_certificate_purge">Purgar los certificados aprobados por el usuario para: %1$s</string>
     <string name="settings_ssl_certificate_remove">Eliminar certificado</string>
     <string name="settings_ssl_certificate_summary">Administración de certificados SSL</string>
-
     <!-- Client TLS Certificates -->
     <string name="tls_cert">Certificado de cliente TLS</string>
     <string name="tls_cert_prompt">Por favor, selecciona el certificado TLS</string>
     <string name="tls_cert_summary">Uso del certificado en la autenticación del usuario con el servidor</string>
-
     <!-- Reset ZID -->
     <string name="zid_reset_summary">Restablecer identificador ZRTP de larga duración</string>
     <string name="zid_reset_title">Reiniciar ZID</string>
     <string name="zid_reset_done">ZID ha sido restablecido</string>
-
     <!-- Settings -->
-    <string name="commit_progress_message">Almacenando cambios en la cuenta, por favor espera&#8230;</string>
-    <string name="commit_progress_title">"Efectuando&#8230;"</string>
+    <string name="commit_progress_message">Almacenando cambios en la cuenta, por favor espera…</string>
+    <string name="commit_progress_title">Efectuando…</string>
     <string name="settings_not_set">(No fijado)</string>
-
     <!-- Encoding settings -->
     <string name="enc_override_global">Anular global</string>
-
     <!-- Security protocols dialog -->
     <string name="none">Ninguno</string>
     <string name="sec_protocols_title">Protocolos de seguridad</string>
     <string name="sec_protocols_message">Por favor, seleccionar los protocolos deseados en orden</string>
     <string name="discard">Descartar</string>
-
     <!-- STUN/Jingle Nodes list -->
     <string name="service_gui_SERVERS_LIST_ADD_SERVER">Añadir servidor</string>
-    <string name="service_gui_SERVERS_LIST_EMPTY">La lista está vacía. Hacer clic para añadir una nueva entrada&#8230;</string>
-
+    <string name="service_gui_SERVERS_LIST_EMPTY">La lista está vacía. Hacer clic para añadir una nueva entrada…</string>
     <!-- Jingle Nodes edit -->
     <string name="service_gui_JINGLE_EDIT_JID">Dirección JID</string>
     <string name="service_gui_JINGLE_EDIT_SUPPORT_RELAY">Soporte relé</string>
-
     <!-- STUN edit -->
     <string name="stun_turn_server">Servidor STUN/TURN</string>
     <string name="ip_address">Dirección IP</string>
     <string name="server_port">Puerto del Servidor</string>
     <string name="turn_supported">Soporte TURN</string>
     <string name="username">Nombre usuario</string>
-
     <!-- Security preferences -->
     <string name="security_dtls_srtp">Opciones DTLS_SRTP</string>
     <string name="security_dtls_title">Algoritmo de firma de certificado TLS</string>
@@ -901,17 +804,15 @@
     <string name="security_sdes_dlg_title">Selecciona las suites de cifrado deseadas</string>
     <string name="security_sdes_title">Suites de cifrado SDES</string>
     <string name="security_zrtp_options">Opciones ZRTP</string>
-
     <!-- Common preferences -->
     <string name="audio_encoding">Codificación de audio</string>
     <string name="audio_enc_global_override_summary">Anular formatos de audio globales definidos para esta cuenta</string>
     <string name="call_encryption">Configuración del cifrado de llamadas</string>
     <string name="video_encoding">Codificación de vídeo</string>
     <string name="video_enc_global_override_summary">Anular formatos de vídeo globales definidos para esta cuenta</string>
-
     <!-- Jabber preferences -->
     <string name="jbr_auto_stun_discovery">Auto descubrir servidores STUN/TURN</string>
-    <string name="jbr_connection_summary">Ajustar detalles de la conexión&#8230;</string>
+    <string name="jbr_connection_summary">Ajustar detalles de la conexión…</string>
     <string name="jbr_connection">Ajustes de Configuración</string>
     <string name="jbr_jingle_disable">Desactivar llamadas (Jingle)</string>
     <string name="jbr_jingle_summary">(audio y vídeo llamadas con XMPP)</string>
@@ -920,9 +821,9 @@
     <string name="jbr_gmail_notifications">Notificaciones de Gmail para mensajes nuevos</string>
     <string name="jbr_google_contact_search">Búsqueda de contactos de Google</string>
     <string name="jbr_gtalk_domain">Dominio que usará la llamada GTalk</string>
-    <string name="jbr_ice_summary">Configurar las opciones ICE&#8230;</string>
+    <string name="jbr_ice_summary">Configurar las opciones ICE…</string>
     <string name="jbr_jingle_auto">Descubrir automáticamente los relés de los nodos de Jingle</string>
-    <string name="jbr_jingle_list">Nodos Jingle Adicionales&#8230;</string>
+    <string name="jbr_jingle_list">Nodos Jingle Adicionales…</string>
     <string name="jbr_jingle_list_summary">Nodos Jingle adicionales definidos por el usuario para su uso</string>
     <string name="jbr_jingle_nodes">Nodos Jingle</string>
     <string name="jbr_jingle_use">Usar nodos Jingle</string>
@@ -948,19 +849,18 @@
     <string name="jbr_server_options">Opciones del servidor</string>
     <string name="jbr_store_password">Recordar la contraseña</string>
     <string name="jbr_store_password_summary">Guardar la contraseña para el inicio automático de sesión al iniciar la aplicación</string>
-    <string name="jbr_stun_list">Servidores STUN/TURN adicionales&#8230;</string>
+    <string name="jbr_stun_list">Servidores STUN/TURN adicionales…</string>
     <string name="jbr_stun_list_summary">Servidores STUN/TURN adicionales definidos por el usuario para su uso</string>
     <string name="jbr_telephony_domain">Dominio de telefonía</string>
     <string name="jbr_telephony_voip_pbx">Telefonía VoIP-PBX</string>
-    <string name="jbr_telephony_summary">Configurar las opciones de telefonía&#8230;</string>
+    <string name="jbr_telephony_summary">Configurar las opciones de telefonía…</string>
     <string name="jbr_use_default_stun">Usar el servidor STUN de Jitsi (alternativo)</string>
     <string name="jbr_use_ice">Usar ICE</string>
     <string name="jbr_use_upnp">Usar UPnP</string>
     <string name="jbr_user_id">ID de USUARIO</string>
     <string name="jbr_user_name_password">Nombre de usuario y contraseña</string>
-
     <!-- Telephony -->
-    <string name="contact_phone">Nombre/teléfono/Jid de contacto</string>
+    <string name="contact_phone">Nombre/teléfono/Jid de contacto:</string>
     <string name="call_via">Llamar por:</string>
     <string name="contact_phone_empty">¡El número de teléfono de contacto no puede estar vacío!</string>
     <string name="recipient_error_non_ascii">¡Los caracteres especiales no son compatibles actualmente!</string>
@@ -968,19 +868,15 @@
     <string name="not_in_call_group">%1$s no pertenece al grupo de llamadas definido</string>
     <string name="disco_info_failed">No se encontró el servidor remoto o %1$s no admite el protocolo Jingle.</string>
     <string name="unknown_recipient"><![CDATA[<Destinatario desconocido>]]></string>
-
     <!-- General settings -->
     <string name="disabled">Desactivado</string>
     <string name="enabled">Activado</string>
     <string name="general">General</string>
-
     <!-- WebView default Page -->
     <string name="settings_webview_dlg_title">Ingrese a la página de acceso predeterminado de webView:</string>
     <string name="settings_webview_page">Página de acceso web</string>
-
     <!-- Messaging settings -->
     <string name="settings_messaging">Mensajería</string>
-
     <!-- Group messages in one window -->
 
     <!-- Log chat history -->
@@ -988,31 +884,24 @@
     <string name="settings_history_log_on">Registro del historial de chat</string>
     <string name="settings_history_logging">Registrando historial de chat</string>
     <string name="settings_history_mam_warning">Error al configurar la opción MAM para el usuario sin conexión: %1$s</string>
-
     <!-- Show x recent messages in new chats -->
     <string name="settings_history_dlg_title">¿Cuántos mensajes recientes se deben mostrar?</string>
     <string name="settings_history_size">Mostrar mensajes recientes</string>
     <string name="settings_history_summary">%d mensajes recientes en nuevas charlas</string>
     <string name="settings_history_show">Mostrar el historial</string>
-
     <!-- Tell others when we have received and read the messages -->
     <string name="settings_message_delivery_receipt">Recibo de entrega del mensaje</string>
     <string name="settings_message_delivery_receipt_summary">Permitir a tus contactos saber cuando has recibido y leído sus mensajes</string>
-
     <!-- Tell others when we are writing to them -->
     <string name="settings_typing_notifications">Enviar notificaciones del estado de la charla</string>
-
     <!-- Enable option to send thumbnail preview for image file sending -->
     <string name="settings_thumbnail_option">Enviar/Recibir vista previa en miniatura</string>
-
     <!-- Auto accept downloadable max file size -->
     <string name="settings_file_max_auto_accept">Acepta automáticamente el tamaño máximo de archivo</string>
-
     <!-- Setup subscription Mode: auto or manual approval -->
     <string name="settings_presence_subscribe_approval_mode">Aprobación de suscripción de presencia</string>
     <string name="settings_presence_subscribe_approval_auto">Suscribir aprobación - aceptar automáticamente todo</string>
     <string name="settings_presence_subscribe_approval_manual">Suscribir aprobación - manual</string>
-
     <!-- Bring chat window to front(not sure if this makes sense on Android, so omitted) -->
     <!-- Use task bar/dock alerts on incoming calls and chats -->
 
@@ -1023,58 +912,46 @@
 
     <!-- Notifications -->
     <string name="settings_notifications">Notificaciones</string>
-
     <!-- Popup notifications type -->
     <string name="settings_popup_handler">Tipo de notificaciones emergentes</string>
-
     <string name="pref_heads_up_notifications">Notificaciones emergentes</string>
     <string name="pref_heads_up_notifications_summary">Mostrar ventana emergente al recibir una notificación</string>
-
     <!-- Status bar notifications handler -->
     <string name="popup_auto">Automático</string>
-
     <!-- Events -->
     <string name="settings_event_summary">Configurar avisos individuales</string>
     <string name="settings_event_title">Eventos</string>
-
     <!-- Quite hour settings -->
     <string name="quiet_hours">Horario de silencio</string>
     <string name="quiet_hours_start_time">Hora de comienzo</string>
     <string name="quiet_hours_end_time">Hora de fin</string>
     <string name="quiet_hours_enable">Habilitar horario de silencio</string>
     <string name="quiet_hours_summary">Las notificaciones serán silenciadas durante el horario de silencio</string>
-
     <!-- aTalk icon -->
     <string name="settings_show_icon">Mostrar el icono aTalk</string>
     <string name="settings_show_icon_summary_off">Ocultar el indicador aTalk activo para el aviso</string>
     <string name="settings_show_icon_summary_on">Mostrar el indicador aTalk activo para el aviso</string>
-
     <!-- aTalk auto start -->
     <string name="settings_auto_start">Inicio automático aTalk al reiniciar</string>
     <string name="settings_auto_start_summary_disable">Deshabilitar el inicio automático de Talk en el próximo reinicio</string>
     <string name="settings_auto_start_summary_enable">Habilitar el inicio automático de aTalk en el próximo reinicio</string>
-
     <!-- Locale -->
     <string name="settings_locale">Idioma</string>
     <string name="settings_locale_system">Sistema por defecto</string>
-
     <!-- Theme -->
     <string name="settings_theme_dark">Oscuro</string>
     <string name="settings_theme_light">Claro</string>
     <string name="settings_theme">Tema</string>
-
     <!-- TTS Language -->
     <string name="tts_delay">Retardo en mensaje de texto a voz (ms)</string>
-    <string name="tts_settings">Configuraciones generales de TTS&#8230;</string>
-    <string name="tts_disable">Deshabilitar texto &#x27A1; voz</string>
-    <string name="tts_enable">Habilitar texto &#x27A1; voz</string>
+    <string name="tts_settings">Configuraciones generales de TTS…</string>
+    <string name="tts_disable">Deshabilitar texto ➡ voz</string>
+    <string name="tts_enable">Habilitar texto ➡ voz</string>
     <string name="tts_synthesis">Ingrese texto para hablar o sintetizar y guárdelo en el archivo:</string>
     <string name="tts_voice">Voz TTS predeterminada:</string>
     <string name="loading_wait">Cargando, por favor espere…</string>
-
     <!-- Call settings -->
     <string name="media_call">Llamada medios</string>
-
     <!-- Audio settings -->
     <string name="audio">Audio</string>
     <!-- Echo cancellation -->
@@ -1092,17 +969,14 @@
     <!-- Audio encodings -->
     <string name="settings_audio_codecs">Codecs de Audio</string>
     <string name="settings_audio_codecs_summary">Seleccionar y definir la prioridad de los códecs de audio</string>
-
     <!-- Video settings -->
     <string name="video">Vídeo</string>
-
     <!-- Camera used -->
     <string name="settings_camera">Cámara</string>
     <string name="settings_no_camera">No se encontró ningún dispositivo de cámara compatible</string>
     <string name="settings_use_back_camera">Usar la cámara trasera</string>
     <string name="settings_use_front_camera">Usar la cámara frontal</string>
     <string name="settings_use_match_camera_resolution">Utilice la resolución de cámara más parecida: %1$s</string>
-
     <!-- Video codecs -->
     <string name="settings_direct_surface_decode">Usar decodificación directa de superficie</string>
     <string name="settings_direct_surface_encode">Usar codificación de superficie directa</string>
@@ -1123,11 +997,9 @@
     <string name="settings_video_fps_description">Valores aceptados entre 5 y 30 fps</string>
     <string name="settings_video_max_bw">Umbral de paso RTP (kBytes/s)</string>
     <string name="settings_video_fps_target">Objetivo de frecuencia en la imagen (por seg.)</string>
-
     <!-- Chat Security settings -->
     <string name="settings_messaging_security_summary">Configuración de seguridad de cifrado de mensajes</string>
     <string name="settings_messaging_security">Seguridad en la mensajería</string>
-
     <!-- OMEMO security category-->
     <string name="omemo_messaging_security">Seguridad de mensajería OMEMO</string>
     <!-- OMEMO:2 Enable screen -->
@@ -1137,7 +1009,6 @@
     <string name="omemo2_optout_reason">Exclusión del chat de OMEMO.\n Lo siento, por razones de cumplimiento necesito un registro permanente del lado del servidor de nuestra conversación.</string>
     <string name="omemo2_subscription_failed">¡No se pudo suscribir a los paquetes OMEMO ni a los nodos de publicación de dispositivos!</string>
     <string name="omemo2_summary">Admite el espacio de nombres del elemento OMEMO XEP-0384: \'urn:xmpp:omemo:2\'</string>
-
     <!-- OMEMO device screen -->
     <string name="omemo_blind_trust_before_verification">Confianza ciega antes de la verificación</string>
     <string name="omemo_blind_trust_before_verification_summary">Confiar automáticamente en todos los dispositivos nuevos de contactos que no se hayan verificado anteriormente; solicitar una confirmación manual cuando un contacto verificado agregue nuevos dispositivos.</string>
@@ -1149,7 +1020,6 @@
     <string name="omemo_purge_devices_summary">Eliminar todos los dispositivos inactivos; solo publique el dispositivo activo actual que está utilizando.</string>
     <string name="omemo_purge_device_unused">Purgar identidades no utilizadas</string>
     <string name="omemo_purge_device">Eliminar dispositivos OMEMO</string>
-
     <!-- Key & FingerPrint security category -->
     <string name="key_fingerprint_security">Llave &amp; Seguridad de las huellas digitales</string>
     <!-- Crypto private Keys screen -->
@@ -1159,34 +1029,27 @@
     <!-- Crypto fingerprints screen -->
     <string name="settings_fingerprint_summary">Gestionar todas las huellas dactilares de los dispositivos conocidos\ncolor: azul=dispositivo propio; gris=inactivo</string>
     <string name="settings_fingerprint_title">Huellas digitales de dispositivos criptográficos</string>
-
     <!-- Crypto contextMenu, dialog, message and toast -->
     <string name="crypto_key_generate_prompt">¿Quieres generar una nueva clave para %1$s%2$s?</string>
     <string name="crypto_key_generate_title">Generación de claves privadas</string>
     <string name="crypto_key_regenerate_prompt">¿Quieres regenerar una clave para %1$s\n\n%2$s?</string>
-
     <string name="delete_selected">Borrar los seleccionados</string>
     <string name="regenerate_selected">Regenerar los seleccionados</string>
-
     <string name="crypto_menu_key_generate">Generar una nueva clave</string>
     <string name="crypto_menu_key_regenerate">Regenerar la clave</string>
-
     <string name="crypto_menu_fingerprint_copy">Copia de la huella digital</string>
     <string name="crypto_menu_fingerprint_distrust">Desconfíar de las huellas digitales</string>
     <string name="crypto_menu_fingerprint_trust">Confíe en la huella digital</string>
-
     <string name="crypto_msg_omemo_session_setup_failed">¡La configuración de la sesión de OMEMO no se ha realizado correctamente! %1$s</string>
     <string name="crypto_msg_omemo_session_untrusted">¡Encontrado un amigo ZERO de confianza para recibir mensajes OMEMO!</string>
     <string name="crypto_msg_omemo_session_unverified">¡Enviar mensajes OMEMO a algunos amigos desconocidos con huellas dactilares no verificadas!</string>
     <string name="crypto_msg_omemo_session_unverified_untrusted">¡Sala de charla con algunos amigos sin confianza o con huellas dactilares no verificadas!</string>
     <string name="crypto_msg_omemo_session_verified">*** ¡Todos los amigos han sido autentificados! ***</string>
-
     <string name="crypto_fingerprint_status">Verificado: %1$s</string>
     <string name="crypto_no_key_present">Sin llave presente</string>
     <string name="crypto_fingerprint_copy">¡Huella digital copiada en el portapapeles!</string>
     <string name="crypto_omemo_distrust_messaging_stop">Dejar de enviar más mensajes OMEMO al amigo: %1$s</string>
     <string name="crypto_omemo_trust_messaging_resume">Reanudar el envío de mensajes OMEMO al amigo: %1$s</string>
-
     <!-- Language Translation settings -->
     <string name="translation">Traducción de idiomas</string>
     <string name="translation_received">Traducir mensaje recibido</string>
@@ -1198,16 +1061,13 @@
     <string name="translation_server_apikey">Clave API del servidor de traducción</string>
     <string name="translation_server_apikey_hint">Introduzca solo si corresponde.</string>
     <string name="translation_server">URL del servidor de traducción</string>
-
     <!-- Advanced settings category -->
     <string name="advanced">Avanzado</string>
     <string name="settings_expert">Opciones para expertos</string>
     <string name="settings_expert_summary">Por favor, cuidado con estas opciones</string>
-
     <!-- Protocol category -->
     <string name="port">Puerto</string>
     <string name="protocol">Protocolo</string>
-
     <!-- Opus -->
     <string name="opus">Opus</string>
     <string name="opus_sampling_rate">Frecuencia de muestreo</string>
@@ -1217,7 +1077,6 @@
     <string name="opus_encoder_settings">Configurar los ajustes del codificador Opus</string>
     <string name="opus_use_dtx">Usar DTX</string>
     <string name="opus_use_fec">Usar la banda FEC</string>
-
     <!-- Silk -->
     <string name="silk">Silk</string>
     <string name="silk_encoder_settings">Configurar los ajustes del codificador Silk</string>
@@ -1225,15 +1084,12 @@
     <string name="silk_assume_pl">Asumir siempre la pérdida de paquetes</string>
     <string name="silk_fec_sat">Umbral de actividad del habla (0–1)</string>
     <string name="silk_fec_advertise">Anunciar el soporte de FEC en SDP</string>
-
     <!-- Android Battery Usage Optimization and Full Screen Alert -->
     <string name="battery_optimization">Optimización de la batería</string>
     <string name="battery_optimization_summary">Cuando la optimización del uso de la batería está activada en el dispositivo, esto puede provocar retrasos en las notificaciones o la pérdida de mensajes. \n\nSe recomienda desactivar esta optimización para aTalk.</string>
-
     <string name="fullscreen">Pantalla completa</string>
     <string name="fullscreen_info_title">Se requiere intención de pantalla completa</string>
     <string name="fullscreen_info_summary">aTalk necesita mostrar alertas a pantalla completa para que no te pierdas las llamadas entrantes de alta prioridad cuando el teléfono está bloqueado.</string>
-
     <!-- Android Permissions -->
     <string name="app_info">Información de la App</string>
     <string name="permission_app_info">Información de la App…</string>
@@ -1251,39 +1107,28 @@
     <string name="permission_granted">OTORGADO</string>
     <string name="permission_denied_permanently">DENEGADO PERMANENTEMENTE</string>
     <string name="permission_unknown">DESCONOCIDO</string>
-
     <string name="mic_permission_denied_dialog_title">Solicitud de permiso de grabación de audio</string>
     <string name="mic_permission_denied_feedback">La llamada de audio no estará disponible hasta que concedas la solicitud de permiso</string>
-
     <string name="camera_permission_denied_dialog_title">Solicitud de permiso de cámara</string>
     <string name="camera_permission_denied_feedback">Ninguna actividad asociada a la cámara estará disponible hasta que otorgues la solicitud de permiso</string>
-
     <string name="contacts_permission_denied_dialog_title">Solicitud de permiso de contactos</string>
-    <string name="contacts_permission_denied_feedback">Se requiere el permiso de contactos para acceder a los números de teléfono en la configuración de telefonía VoIP-PBX.</string>
-
+    <string name="contacts_permission_denied_feedback">El permiso de los contactos es necesario para el acceso al estado del teléfono y la configuración de llamadas.</string>
     <string name="music_permission_denied_dialog_title">Solicitud de permiso de música y audio.</string>
     <string name="music_permission_denied_feedback">No se puede acceder al archivo de audio multimedia hasta que usted conceda la solicitud de permiso</string>
-
     <string name="location_permission_denied_dialog_title">Solicitud de permiso de ubicación</string>
     <string name="location_permission_denied_feedback">Las funciones de localización GPS no estarán disponibles hasta que concedas la solicitud de permiso.</string>
-
     <string name="notifications_permission_denied_dialog_title">Solicitud de permiso de notificaciones</string>
     <string name="notifications_permission_denied_feedback">Las notificaciones de aTalk estarán deshabilitadas hasta que concedas la solicitud de permiso.</string>
-
     <string name="video_permission_denied_dialog_title">Solicitud de permiso de fotografía y vídeo.</string>
     <string name="video_permission_denied_feedback">No se puede acceder al archivo multimedia de fotografía y vídeo hasta que usted conceda la solicitud de permiso</string>
-
     <string name="storage_permission_denied_dialog_title">Solicitud de permiso de almacenamiento</string>
     <string name="storage_permission_denied_feedback">No se permitirá guardar el contenido enviado y recibido en un almacenamiento hasta que concedas la solicitud de permiso.</string>
-
     <string name="all_permission_denied_dialog_title">Solicitar todos los permisos</string>
-    <string name="all_permissions_denied_feedback">aTalk puede no funcionar correctamente o puede tener un comportamiento inesperado ya que algunos servicios han sido denegados! Si has seleccionado la opción "Don't ask again" (No preguntar de nuevo), debes ir a Ajustes -> APP INFO para aTalk para habilitar el permiso de acceso a los recursos.</string>
-    <string name="permission_denied_all_alert">aTalk no funcionaría correctamente. ¡Has denegado todos los permisos!\nDebes ir a android Ajustes -> APP INFO para que aTalk habilite el permiso de acceso a los recursos.</string>
-
+    <string name="all_permissions_denied_feedback">aTalk puede no funcionar correctamente o puede tener un comportamiento inesperado ya que algunos servicios han sido denegados! Si has seleccionado la opción Don\'t ask again (No preguntar de nuevo), debes ir a Ajustes -&gt; APP INFO para aTalk para habilitar el permiso de acceso a los recursos.</string>
+    <string name="permission_denied_all_alert">aTalk no funcionaría correctamente. ¡Has denegado todos los permisos!\nDebes ir a android Ajustes -&gt; APP INFO para que aTalk habilite el permiso de acceso a los recursos.</string>
     <string name="permission_rationale_message">Se presenta cada servicio que necesita aTalk; por favor permite que aTalk acceda a estos servicios para obtener todas las funciones soportadas.</string>
     <string name="permission_rationale_settings_button_text">AJUSTES</string>
     <string name="permission_rationale_title">aTalk necesita permisos</string>
-
     <!--Location string constant -->
     <string name="location_permission_dialog_title">Se necesita permiso de ubicación</string>
     <string name="location_permission_dialog_message">¿Habilitar permiso de ubicación ahora?</string>
