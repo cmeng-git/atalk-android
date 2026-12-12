@@ -139,7 +139,7 @@
     <string name="call_audio">Аудиозвонок</string>
     <string name="call_answered">%1$s ответил на звонок.</string>
     <string name="call_disable_on_fault">aTalk не удалось инициализировать %1$s\nЗвонки будут отключены.\n%2$s</string>
-    <string name="call_ended">Звонок завершился</string>
+    <string name="call_ended">Абонент завершил звонок: %1$s</string>
     <string name="call_ended_by_remote">Абонент завершил звонок: %1$s</string>
     <string name="call_error">Отдалённая сторона возвращает ошибку: %1$s</string>
     <string name="call_failed">Не удалось выполнить вызов</string>
@@ -319,7 +319,7 @@
     <string name="history_erase_all">Удалить все истории чатов контактов</string>
     <string name="history_purge_for_contact_warning">Вы уверены, что хотите удалить все выбранные сообщения для %1$s?</string>
     <string name="history_purge_all_warning">Вы действительно хотите очистить все сообщения отовсюду?</string>
-    <string name="history_purge_count">Количество затронутых исторических записей: %1$s</string>
+    <string name="history_purge_count">Количество удалённых записей истории: %1$s</string>
     <string name="history_purge_error">Ошибка удаления локально сохранённых сообщений для %1$s.</string>
     <string name="history_purge_media">Удалить медиа с моего телефона</string>
     <string name="chatroom_alternate_venue">Альтернативное место:</string>
@@ -409,14 +409,14 @@
     <string name="network_assert_error">Поставщик Jabber должен быть подписан, прежде чем сможет общаться.</string>
     <string name="no">Нет</string>
     <string name="not_authorized">Не разрешено</string>
-    <string name="not_authorized_hint">Вы не авторизованы для доступа к серверу. Проверьте настройки учётной записи, пароль или включите регистрацию IB и повторите попытку:\n%1$s</string>
+    <string name="not_authorized_hint">Вы не авторизованы для доступа к серверу. Проверьте настройки учётной записи, пароль или включите регистрацию IB и повторите попытку:\n%s</string>
     <string name="offline">Не в сети</string>
     <string name="ok">OK</string>
     <string name="online">В сети</string>
     <string name="open_file_vai_image">Нажмите, чтобы открыть файл.</string>
     <string name="play">Озвучить</string>
     <string name="rename">Переименовать</string>
-    <string name="registration_required">Ошибка при регистрации учётной записи на сервере:\n%1$s</string>
+    <string name="registration_required">Ошибка при регистрации учётной записи на сервере:\n%s</string>
     <string name="save">Сохранить</string>
     <string name="submit">Отправить</string>
     <string name="user_login">Пожалуйста, войдите</string>
@@ -557,9 +557,9 @@
     <string name="cert_dialog_description">&lt;html&gt;%1$s не может проверить личность сервера при подключении к &lt;br/&gt;&lt;b&gt;%2$s &lt;/b&gt;&lt;br/&gt;&lt;br/&gt; Сертификату не доверяют (самозаверяющий сертификат), что означает, что сервер идентификация не может быть автоматически проверена. &lt;br/&gt;&lt;br/&gt; Продолжить подключение только для этого экземпляра? &lt;br/&gt; Для получения дополнительной информации и информации нажмите «Показать сертификат». &lt;/html&gt;</string>
     <string name="cert_dialog_description_no_host">&lt;html&gt;%1$s не может проверить идентификатор сертификата сервера. &lt;br/&gt;&lt;br/&gt; Сертификату не доверяют (самозаверяющий сертификат), что означает, что сервер идентификация не может быть автоматически проверена. &lt;br/&gt;&lt;br/&gt; Продолжить подключение только для этого экземпляра? &lt;br/&gt; Для получения дополнительной информации и информации нажмите «Показать сертификат». &lt;/html&gt;</string>
     <string name="cert_dialog_client_description">&lt;html&gt;%1$s не может проверить идентичность соединительного клиента. &lt;br/&gt; &lt;br/&gt;Сертификату не доверяют (самозаверяющий сертификат), что означает, что клиентский идентификация не может быть автоматически проверена. &lt;br/&gt;&lt;br/&gt; Продолжить подключение только для этого экземпляра? &lt;br/&gt; Для получения дополнительной информации и информации нажмите «Показать сертификат».&lt;/html&gt;</string>
-    <string name="cert_dialog_peer_description"><html>%1$s не может проверить идентичность контакта %2$s. <br/><br/> Сертификат не доверен (самозаверяный сертификат), что означает, что идентификация контакта не может быть автоматически проверена. <br/><br/> Продолжить подключение только для этого сервера? <br/> Для получения дополнительной информации и информации нажмите «Показать сертификат». </html></string>
+    <string name="cert_dialog_peer_description">&lt;html&gt;%1$s не может проверить идентичность контакта %2$s. &lt;br/&gt;&lt;br/&gt; Сертификат не доверен (самозаверяный сертификат), что означает, что идентификация контакта не может быть автоматически проверена. &lt;br/&gt;&lt;br/&gt; Продолжить подключение только для этого сервера? &lt;br/&gt; Для получения дополнительной информации и информации нажмите «Показать сертификат». &lt;/html&gt;</string>
     <string name="proceed">Продолжить</string>
-    <string name="cert_info_issued_to"><b>Выдан для</b></string>
+    <string name="cert_info_issued_to">&lt;b&gt;Выдан для&lt;/b&gt;</string>
     <string name="cert_info_chain">Цепочка сертификатов:</string>
     <string name="cert_info_C">Название страны:</string>
     <string name="cert_info_CN">Общее имя:</string>
@@ -567,16 +567,16 @@
     <string name="cert_info_O">Организация:</string>
     <string name="cert_info_OU">Организационное подразделение:</string>
     <string name="cert_info_ST">Название штата или провинции:</string>
-    <string name="cert_info_issued_by"><b>Выдано от</b></string>
-    <string name="cert_info_validity"><b>Достоверность</b></string>
+    <string name="cert_info_issued_by">&lt;b&gt;Выдано от&lt;/b&gt;</string>
+    <string name="cert_info_validity">&lt;b&gt;Достоверность&lt;/b&gt;</string>
     <string name="cert_info_issued_on">Выпущено в:</string>
     <string name="cert_info_expires_on">Срок действия:</string>
-    <string name="cert_info_fingerprints"><b>Отпечатки</b></string>
-    <string name="cert_info_details"><b>Информация о сертификате</b></string>
+    <string name="cert_info_fingerprints">&lt;b&gt;Отпечатки&lt;/b&gt;</string>
+    <string name="cert_info_details">&lt;b&gt;Информация о сертификате&lt;/b&gt;</string>
     <string name="cert_info_SN">Серийный номер:</string>
     <string name="cert_info_version">Версия:</string>
     <string name="cert_info_sign_algo">Алгоритм подписи:</string>
-    <string name="cert_info_pubkey_info"><b>Информация публичного ключа</b></string>
+    <string name="cert_info_pubkey_info">&lt;b&gt;Информация публичного ключа&lt;/b&gt;</string>
     <string name="cert_info_algo">Алгоритм:</string>
     <string name="cert_info_pubkey">Публичный ключ:</string>
     <string name="cert_info_key_bits">%1$s битов</string>
@@ -707,10 +707,10 @@
     <string name="media_security_checksum_mismatch">&lt;html&gt;Внутренняя несоответствие контрольной суммы пакета ZRTP. &lt;br/&gt;Если вы часто видите это сообщение, это может означать атаку отказа в обслуживании! &lt;/html&gt;</string>
     <string name="media_security_data_send_failed">&lt;html&gt;Не удалось отправить данные шифрования. Интернет-соединение для передачи данных или одноранговое соединение отключено. &lt;br/&gt;&lt;b&gt;Ваш вызов не является безопасным &lt;/b&gt;&lt;br/&gt;Код ошибки: %1$s &lt;/html&gt;</string>
     <string name="imedia_security_retry_rate_exceeded">&lt;html&gt;Слишком много попыток во время переговоров по безопасности. Это может означать, что у другой стороны проблемы с подключением к Интернету. &lt;br/&gt;&lt;b&gt;Ваш вызов не является безопасным &lt;/b&gt;&lt;br/&gt;Код ошибки: %1$s &lt;/html&gt;</string>
-    <string name="media_security_internal_protocol_error"><html>Произошла ошибка внутреннего протокола. <br/><b>Ваш вызов не защищён </b><br/>Код ошибки: %1$s </html></string>
-    <string name="media_security_warning_no_rs_match"><html>Недоступен сохранённый общий секрет. <br/><b>Рекомендуется проверка SAS </b></html></string>
-    <string name="media_security_warning_no_expected_rs_match"><html>Отсутствует ожидаемый сохранённый общий секрет. <br/><b>Требуется проверка SAS </b><br/>Если коды SAS не совпадают, то зависание и повторите попытку </html></string>
-    <string name="media_security_zrtp_generic_message"><html>Была обнаружена серьёзная проблема ZRTP. <br/><b>Ваш вызов не является безопасным </b><br/>Код ошибки : %1$s </html></string>
+    <string name="media_security_internal_protocol_error">&lt;html&gt;Произошла ошибка внутреннего протокола. &lt;br/&gt;&lt;b&gt;Ваш вызов не защищён &lt;/b&gt;&lt;br/&gt;Код ошибки: %1$s &lt;/html&gt;</string>
+    <string name="media_security_warning_no_rs_match">&lt;html&gt;Недоступен сохранённый общий секрет. &lt;br/&gt;&lt;b&gt;Рекомендуется проверка SAS &lt;/b&gt;&lt;/html&gt;</string>
+    <string name="media_security_warning_no_expected_rs_match">&lt;html&gt;Отсутствует ожидаемый сохранённый общий секрет. &lt;br/&gt;&lt;b&gt;Требуется проверка SAS &lt;/b&gt;&lt;br/&gt;Если коды SAS не совпадают, то зависание и повторите попытку &lt;/html&gt;</string>
+    <string name="media_security_zrtp_generic_message">&lt;html&gt;Была обнаружена серьёзная проблема ZRTP. &lt;br/&gt;&lt;b&gt;Ваш вызов не является безопасным &lt;/b&gt;&lt;br/&gt;Код ошибки : %1$s &lt;/html&gt;</string>
     <string name="media_security_zrtp_handshake_timeout">вызов не является безопасным; Время ожидания рукопожатия RTP: %s</string>
     <!-- DTLS-SRTP Securing -->
     <string name="media_security_encryption_ended">Шифрование звонка закончилось: %1$s</string>
@@ -857,7 +857,7 @@
     <string name="jbr_user_id">ИД пользователя</string>
     <string name="jbr_user_name_password">Имя пользователя и пароль</string>
     <!-- Telephony -->
-    <string name="contact_phone">Имя, телефон или XMPP-адрес (JID)</string>
+    <string name="contact_phone">Имя, телефон или XMPP-адрес (JID):</string>
     <string name="call_via">Позвоните через:</string>
     <string name="contact_phone_empty">Контактный номер телефона не может быть пустым!</string>
     <string name="recipient_error_non_ascii">Специальные символы в настоящее время не поддерживаются!</string>
