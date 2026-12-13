@@ -394,7 +394,7 @@
 
     <string name="join_automatically">الانضمام تلقائيًا</string>
     <string name="lmc_not_supported">لا يدعم المستلم خاصية تصحيح الرسالة الأخيرة</string>
-    <string name="last_seen">اليوم:%1$s</string>
+    <string name="last_seen">اليوم :%1$s</string>
     <string name="leave_chat_room">مغادرة غرفة الدردشة</string>
     <string name="locally_on_hold">في الانتظار محليًا</string>
     <string name="login_credential">بيانات تسجيل دخول المستخدم</string>
