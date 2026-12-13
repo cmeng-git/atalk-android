@@ -430,7 +430,6 @@
     <string name="received_">Prijaté: %1$s</string>
     <string name="referred">Uvedené</string>
     <string name="restoring_">obnovenie…</string>
-
     <string name="decline">Zavrnil</string>
     <string name="remove">Remove</string>
     <string name="remove_account">Odstrániť účet</string>
@@ -586,7 +585,6 @@
     <string name="unsaved_changes">Máte neuložené zmeny. Uloženie alebo zrušenie a ukončenie.</string>
     <string name="unsaved_changes_title">Neuložené zmeny</string>
     <string name="please_wait">Prosím čakajte…</string>
-
     <!-- Security info -->
     <string name="security_audio_not_secure">Zvuk nie je zabezpečený</string>
     <string name="security_call_not_secured_tooltip">Hovor nie je zabezpečený.</string>
@@ -780,7 +778,6 @@
     <!-- STUN/Jingle Nodes list -->
     <string name="service_gui_SERVERS_LIST_ADD_SERVER">Pridať server</string>
     <string name="service_gui_SERVERS_LIST_EMPTY">Zoznam je prázdny. Kliknutím pridajte nový záznam…</string>
-
     <!-- Jingle Nodes edit -->
     <string name="service_gui_JINGLE_EDIT_JID">Adresa JID</string>
     <string name="service_gui_JINGLE_EDIT_SUPPORT_RELAY">Podporné relé</string>
