@@ -67,7 +67,7 @@
     <string name="call_transfer">Передача</string>
     <string name="call_transfer_failed">Не удалось продолжить перевод вызова: %1$s ⇢ %2$s\n%3$s</string>
     <string name="call_transfer_hint">Выберите контакт, который хотите передать, и нажмите Передача.</string>
-    <string name="call_transfer_msg">%1$s перевод вызова на… %2$s</string>
+    <string name="call_transfer_msg">%1$s перевод вызова на %2$s</string>
     <string name="attach_picture">Изображение</string>
     <string name="attach_take_picture">Сделать снимок</string>
     <string name="attach_video">Видео</string>
@@ -82,9 +82,9 @@
     <string name="retract">Отозвать</string>
     <string name="retract_menu">Отозвать сообщение</string>
     <string name="retract_message_prompt">Вы уверены, что хотите отозвать все выбранные исходящие сообщения из %1$s?</string>
-    <string name="retract_not_supported">Получатель не поддерживает отзыв сообщения.</string>
+    <string name="retract_not_supported">У получателя не поддерживается удаление сообщений</string>
     <string name="retract_own">Вы удалили это сообщение</string>
-    <string name="retract_remote">Это сообщение было удалено.</string>
+    <string name="retract_remote">Это сообщение было удалено</string>
     <string name="select_all">Выбрать все</string>
     <string name="subject">Тема</string>
     <!-- Block Command -->
@@ -139,7 +139,7 @@
     <string name="call_audio">Аудиозвонок</string>
     <string name="call_answered">%1$s ответил на звонок.</string>
     <string name="call_disable_on_fault">aTalk не удалось инициализировать %1$s\nЗвонки будут отключены.\n%2$s</string>
-    <string name="call_ended">Абонент завершил звонок: %1$s</string>
+    <string name="call_ended">Звонок закончен</string>
     <string name="call_ended_by_remote">Абонент завершил звонок: %1$s</string>
     <string name="call_error">Отдалённая сторона возвращает ошибку: %1$s</string>
     <string name="call_failed">Не удалось выполнить вызов</string>
@@ -383,8 +383,8 @@
     <string name="invalid_address">Недействительный адрес: %1$s</string>
     <string name="join">Присоединиться</string>
     <string name="join_automatically">Автоматически присоединяться</string>
-    <string name="lmc_not_supported">Получатель не поддерживает функцию исправления последнего сообщения.</string>
-    <string name="last_seen">сегодня: %s</string>
+    <string name="lmc_not_supported">У получателя не поддерживается исправление последнего сообщения</string>
+    <string name="last_seen">Сегодня: %1$s</string>
     <string name="leave_chat_room">Покинуть чат-комнату</string>
     <string name="locally_on_hold">Локально в режиме ожидания</string>
     <string name="login_credential">Учётные данные пользователя</string>
@@ -409,19 +409,19 @@
     <string name="network_assert_error">Поставщик Jabber должен быть подписан, прежде чем сможет общаться.</string>
     <string name="no">Нет</string>
     <string name="not_authorized">Не разрешено</string>
-    <string name="not_authorized_hint">Вы не авторизованы для доступа к серверу. Проверьте настройки учётной записи, пароль или включите регистрацию IB и повторите попытку:\n%s</string>
+    <string name="not_authorized_hint">Вам не разрешён доступ к серверу. Проверьте настройки учётной записи, пароль или включите регистрацию IB и повторите попытку:\n%1$s</string>
     <string name="offline">Не в сети</string>
     <string name="ok">OK</string>
     <string name="online">В сети</string>
     <string name="open_file_vai_image">Нажмите, чтобы открыть файл.</string>
     <string name="play">Озвучить</string>
     <string name="rename">Переименовать</string>
-    <string name="registration_required">Ошибка при регистрации учётной записи на сервере:\n%s</string>
+    <string name="registration_required">Ошибка при регистрации учётной записи на сервере:\n%1$s</string>
     <string name="save">Сохранить</string>
     <string name="submit">Отправить</string>
     <string name="user_login">Пожалуйста, войдите</string>
     <string name="work">Работа</string>
-    <string name="xmpp_connection_error">Проблема с обнаружением при подключении XMPP:\n%s</string>
+    <string name="xmpp_connection_error">Проблема с обнаружением при подключении XMPP:\n%1$s</string>
     <!-- Call -->
     <string name="btn_video_tooltip">Переключить видео</string>
     <string name="mic_control_title">Уровень усиления микрофона</string>
@@ -618,7 +618,7 @@
     <string name="update_up_to_date">Ваша текущая установленная версия: (%1$s-%2$s) обновлена. Доступная новая версия: (%3$s-%4$s).</string>
     <string name="update_new_version_none">Нет новой версии</string>
     <string name="update_install_update">Установить обновления</string>
-    <string name="update_download_failed">Не удалось загрузить новое обновление!</string>
+    <string name="update_download_failed">Не удалось скачать обновление (%s)!</string>
     <string name="update_version_invalid">Загруженный apk не соответствует; действительный: %1$s (%2$s)</string>
     <string name="update_new_version_available">Доступна новая версия программного обеспечения (%1$s).</string>
     <!-- account info -->
@@ -711,7 +711,7 @@
     <string name="media_security_warning_no_rs_match">&lt;html&gt;Недоступен сохранённый общий секрет. &lt;br/&gt;&lt;b&gt;Рекомендуется проверка SAS &lt;/b&gt;&lt;/html&gt;</string>
     <string name="media_security_warning_no_expected_rs_match">&lt;html&gt;Отсутствует ожидаемый сохранённый общий секрет. &lt;br/&gt;&lt;b&gt;Требуется проверка SAS &lt;/b&gt;&lt;br/&gt;Если коды SAS не совпадают, то зависание и повторите попытку &lt;/html&gt;</string>
     <string name="media_security_zrtp_generic_message">&lt;html&gt;Была обнаружена серьёзная проблема ZRTP. &lt;br/&gt;&lt;b&gt;Ваш вызов не является безопасным &lt;/b&gt;&lt;br/&gt;Код ошибки : %1$s &lt;/html&gt;</string>
-    <string name="media_security_zrtp_handshake_timeout">вызов не является безопасным; Время ожидания рукопожатия RTP: %s</string>
+    <string name="media_security_zrtp_handshake_timeout">Вызов не безопасен; Время ожидания рукопожатия RTP: %1$s</string>
     <!-- DTLS-SRTP Securing -->
     <string name="media_security_encryption_ended">Шифрование звонка закончилось: %1$s</string>
     <!-- Crypto OMEMO -->
@@ -857,7 +857,7 @@
     <string name="jbr_user_id">ИД пользователя</string>
     <string name="jbr_user_name_password">Имя пользователя и пароль</string>
     <!-- Telephony -->
-    <string name="contact_phone">Имя, телефон или XMPP-адрес (JID):</string>
+    <string name="contact_phone">Имя, телефон или XMPP-адрес (JID)</string>
     <string name="call_via">Позвоните через:</string>
     <string name="contact_phone_empty">Контактный номер телефона не может быть пустым!</string>
     <string name="recipient_error_non_ascii">Специальные символы в настоящее время не поддерживаются!</string>
@@ -1056,7 +1056,7 @@
     <string name="translation_sent_disable">Перевод отправить отключить</string>
     <string name="translation_sent_enable">Включить отправку перевода</string>
     <string name="translation_server_apikey">Ключ API сервера перевода</string>
-    <string name="translation_server_apikey_hint">Вводить только при наличии соответствующей информации.</string>
+    <string name="translation_server_apikey_hint">Введите только если требуется</string>
     <string name="translation_server">URL сервера перевода</string>
     <!-- Advanced settings category -->
     <string name="advanced">Дополнительно</string>
