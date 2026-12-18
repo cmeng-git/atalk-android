@@ -17,7 +17,6 @@
 package org.atalk.impl.neomedia.jmfext.media.protocol.androidcamera;
 
 import android.graphics.ImageFormat;
-import android.hardware.camera2.CameraAccessException;
 import android.hardware.camera2.CameraDevice;
 import android.media.Image;
 import android.media.ImageReader;
@@ -94,6 +93,12 @@ public class PreviewStream extends CameraStreamBase {
     @Override
     protected void onInitPreview() {
         try {
+            CameraDevice cameraDevice = mCameraDevice;
+            if (cameraDevice == null) {
+                Timber.e("CameraDevice is null in onInitPreview");
+                return;
+            }
+
             /*
              * set up the target surfaces for local video preview display; Before calling obtainObject(),
              * must setViewSize() for use in surfaceHolder.setFixedSize() on surfaceCreated
@@ -107,23 +112,34 @@ public class PreviewStream extends CameraStreamBase {
 
             SurfaceHolder surfaceHolder = mSurfaceProvider.obtainObject(); // this will create the surfaceView
             videoFragment.initLocalPreviewContainer(mSurfaceProvider);
-            Surface previewSurface = surfaceHolder.getSurface();
+            Surface previewSurface = (surfaceHolder != null) ? surfaceHolder.getSurface() : null;
+
+            if (previewSurface == null || !previewSurface.isValid()) {
+                Timber.e("Preview surface is null or invalid");
+                return;
+            }
 
             // Setup ImageReader to retrieve image data for remote video streaming; maxImages = 3 and acquireLatestImage();
             // to fix problem with android camera2 API implementation in throwing waitForFreeSlotThenRelock on fast android devices.
             mImageReader = ImageReader.newInstance(optimizedSize.width, optimizedSize.height, ImageFormat.YUV_420_888, 3);
             mImageReader.setOnImageAvailableListener(mOnImageAvailableListener, mBackgroundHandler);
 
+            Surface readerSurface = mImageReader.getSurface();
+            if (readerSurface == null || !readerSurface.isValid()) {
+                Timber.e("ImageReader surface is null or invalid");
+                return;
+            }
+
             // Need to add both the surface and the ImageReader surface as targets to the preview capture request:
-            mCaptureBuilder = mCameraDevice.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW);
+            mCaptureBuilder = cameraDevice.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW);
             mCaptureBuilder.addTarget(previewSurface);
-            mCaptureBuilder.addTarget(mImageReader.getSurface());
+            mCaptureBuilder.addTarget(readerSurface);
 
             // For picture taking only
             // mPreviewRequestBuilder.set(CaptureRequest.JPEG_ORIENTATION, mSensorOrientation);
-            mCameraDevice.createCaptureSession(Arrays.asList(previewSurface, mImageReader.getSurface()), mSessionStateCallBack, null);
+            cameraDevice.createCaptureSession(Arrays.asList(previewSurface, readerSurface), mSessionStateCallBack, mBackgroundHandler);
         }
-        catch (CameraAccessException e) {
+        catch (Exception e) {
             Timber.e("Camera capture session create exception: %s", e.getMessage());
         }
     }

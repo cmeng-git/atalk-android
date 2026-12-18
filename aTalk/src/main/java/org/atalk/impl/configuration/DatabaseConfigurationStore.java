@@ -56,7 +56,7 @@ public abstract class DatabaseConfigurationStore extends HashtableConfigurationS
      */
     public void reloadConfiguration(File file)
             throws IOException {
-        properties.clear();
+        mProperties.clear();
         reloadConfiguration();
     }
 

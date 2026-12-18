@@ -123,7 +123,7 @@ Other contributors:
 * Following development environment setups are used to build aTalk.apk<br/>
   a. Android Studio Quail 3 | 2026.1.3 Patch 1<br/>
   b. distributionUrl=https://services.gradle.org/distributions/gradle-9.7.1-bin.zip
-  c. classpath 'com.android.tools.build:gradle:9.3.2'
+  c. classpath 'com.android.tools.build:gradle:9.3.3'
   d. Ubuntu 24.04 with proper environment setup for development<br>
   Note: all shell scripts in aTalk are written to run on linux OS only e.g. Ubuntu
 * aTalk uses native jni libraries, required to be downloaded and built manually prior to android NDK build.<br/>

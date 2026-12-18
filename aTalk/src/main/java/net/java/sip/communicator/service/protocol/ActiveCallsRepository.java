@@ -69,10 +69,14 @@ public abstract class ActiveCallsRepository<T extends Call, U extends OperationS
     public void callStateChanged(CallChangeEvent evt) {
         if (evt.getEventType().equals(CallChangeEvent.CALL_STATE_CHANGE)
                 && evt.getNewValue().equals(CallState.CALL_ENDED)) {
-            T sourceCall = activeCalls.remove(evt.getSourceCall().getCallId());
-            Timber.log(TimberLog.FINER, "Removing call %s from the list of active calls because it entered an ENDED state", sourceCall);
-
-            fireCallEvent(CallEvent.CALL_ENDED, sourceCall);
+            Call evtSourceCall = evt.getSourceCall();
+            if (evtSourceCall != null && evtSourceCall.getCallId() != null) {
+                T sourceCall = activeCalls.remove(evtSourceCall.getCallId());
+                if (sourceCall != null) {
+                    Timber.log(TimberLog.FINER, "Removing call %s from the list of active calls because it entered an ENDED state", sourceCall);
+                    fireCallEvent(CallEvent.CALL_ENDED, sourceCall);
+                }
+            }
         }
     }
 

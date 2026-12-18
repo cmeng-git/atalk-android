@@ -62,6 +62,10 @@ public abstract class AbstractOperationSetBasicTelephony<T extends ProtocolProvi
      * @param mediaDirections direction map for media types
      */
     public void fireCallEvent(int eventId, Call sourceCall, Map<MediaType, MediaDirection> mediaDirections) {
+        if (sourceCall == null) {
+            Timber.w("Cannot fire CallEvent with null sourceCall; eventId=%s", eventId);
+            return;
+        }
         fireCallEvent(new CallEvent(sourceCall, eventId, mediaDirections));
     }
 

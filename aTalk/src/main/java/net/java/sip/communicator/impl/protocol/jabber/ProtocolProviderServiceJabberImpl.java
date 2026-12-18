@@ -1633,14 +1633,14 @@ public class ProtocolProviderServiceJabberImpl extends AbstractProtocolProviderS
     }
 
     /*
-     * Perform auto tuning of the ping interval if ping and optimization are both enabled and
+     * Perform auto-tuning of the ping interval if ping and optimization are both enabled and
      * connectionClosedOnError is due to ping activity
      */
     private void tunePingInterval() {
         // Remember the new connection network type, use in next network ClosedOnError for reference
         isLastConnectionMobile = isConnectedMobile();
 
-        // Perform ping auto-tune only if a mobile network connection error, ping and auto tune options are all enabled
+        // Perform ping auto-tune only if a mobile network connection error, ping and auto-tune options are all enabled
         if (!isMobilePingClosedOnError || !mAccountID.isKeepAliveEnable() || !mAccountID.isPingAutoTuneEnable())
             return;
 

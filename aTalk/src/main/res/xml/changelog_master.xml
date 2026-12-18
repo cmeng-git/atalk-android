@@ -5,10 +5,16 @@
      Don't edit the changelog_<name>_branch.xml files in the gh-pages branch.
      They are automatically updated with "ant bump-version".
 -->
-
 <changelog>
-    <release version="6.6.1 (12/12/2026)" versioncode="606010">
+    <release version="6.6.2 (12/18/2026)" versioncode="606020">
         <change>Please read &lt;a href='https://cmeng-git.github.io/atalk/faq.html#ui_01'&gt;aTalk UI design &amp; Implementation&lt;/a&gt; before using aTalk.</change>
+        <change>Need to enable obfuscate in R8 App Optimization for aTalk; enforced by android policy.</change>
+        <change>Improve camera device handling: Uncaught Runtime Exceptions, State &amp; Synchronization Race Conditions, Improper Callback Cleanup and Guarded Cleanup Logic.</change>
+        <change>Update various String.xml per pull request.</change>
+        <change>Bug fixes and enhancements.</change>
+    </release>
+
+    <release version="6.6.1 (12/12/2026)" versioncode="606010">
         <change>Disable R8 App Optimization. It Causes major problem in last 6.6.0 release for field users.</change>
         <change>Fix FileNotFoundException in MediaPlayer: No content provider in malformed wav file Id.</change>
     </release>

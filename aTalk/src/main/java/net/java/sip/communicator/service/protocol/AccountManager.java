@@ -122,6 +122,8 @@ public class AccountManager {
 
         CredentialsStorageService credentialsStorage
                 = ServiceUtils.getService(bundleContext, CredentialsStorageService.class);
+        if (credentialsStorage == null)
+            return;
 
         for (AccountID accountID : accountIDs) {
             Timber.d("Loading account %s", accountID.getAccountJid());
@@ -217,7 +219,7 @@ public class AccountManager {
             return false;
         }
 
-        if ((factoryRefs != null) && (factoryRefs.length > 0)) {
+        if (factoryRefs != null) {
             for (ServiceReference<ProtocolProviderFactory> factoryRef : factoryRefs) {
                 ProtocolProviderFactory factory = bundleContext.getService(factoryRef);
 
@@ -266,7 +268,7 @@ public class AccountManager {
             return null;
         }
 
-        if ((factoryRefs != null) && (factoryRefs.length > 0)) {
+        if (factoryRefs != null) {
             for (ServiceReference<ProtocolProviderFactory> factoryRef : factoryRefs) {
                 ProtocolProviderFactory factory = bundleContext.getService(factoryRef);
                 accounts = getStoredAccounts(factory);
@@ -691,7 +693,7 @@ public class AccountManager {
     /**
      * Checks if the account corresponding to the given <code>accountID</code> is loaded. An account is
      * loaded if its <code>ProtocolProviderService</code> is registered in the bundle context. By
-     * default all accounts are loaded. However the user could manually unload an account, which
+     * default, all accounts are loaded. However, the user could manually unload an account, which
      * would be unregistered from the bundle context, but would remain in the configuration file.
      *
      * @param accountID the identifier of the account to load

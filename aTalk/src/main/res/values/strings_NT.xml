@@ -60,7 +60,7 @@
     <string name="provisioning_UUID">UUID</string>
 
     <!-- STUN/Jingle Nodes list -->
-    <string name="server_stun_descriptor">%1$s:%2$s %3$s</string>
+    <string name="server_stun_descriptor">%1$s: %2$s %3$s</string>
 
     <!-- Jabber preferences -->
     <string name="ice">ICE</string>

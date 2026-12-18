@@ -956,7 +956,7 @@ public class ChatRoomJabberImpl implements ChatRoom, CaptchaDialog.CaptchaDialog
             }
         }
         catch (Throwable e) {
-            Timber.w(e, "Error leaving room (has been destroyed or disconnected): %s", e.getMessage());
+            Timber.w("Error leaving room (has been destroyed or disconnected): %s", e.getMessage());
             // must proceed to clean up the rest even if exception
         }
 

@@ -73,7 +73,7 @@ public abstract class CameraStreamBase extends AbstractPushBufferStream<DataSour
     /**
      * A reference to the opened {@link CameraDevice}.
      */
-    protected static CameraDevice mCameraDevice;
+    protected volatile CameraDevice mCameraDevice;
 
     /**
      * The fixed properties for a given CameraDevice, and can be queried through the CameraManager interface
@@ -283,8 +283,15 @@ public abstract class CameraStreamBase extends AbstractPushBufferStream<DataSour
 
         @Override
         public void onDisconnected(@NonNull CameraDevice cameraDevice) {
-            mCameraDevice.close();
-            mCameraDevice = null;
+            try {
+                cameraDevice.close();
+            }
+            catch (Exception e) {
+                Timber.w("Exception closing cameraDevice on disconnect: %s", e.getMessage());
+            }
+            if (mCameraDevice == cameraDevice) {
+                mCameraDevice = null;
+            }
             mCameraOpenCloseLock.release();
         }
 
@@ -313,8 +320,15 @@ public abstract class CameraStreamBase extends AbstractPushBufferStream<DataSour
             Timber.e("Set camera preview failed: %s", errMessage);
             aTalkApp.showGenericError(R.string.video_format_not_supported, mPreviewSize, errMessage);
 
-            mCameraDevice.close();
-            mCameraDevice = null;
+            try {
+                cameraDevice.close();
+            }
+            catch (Exception e) {
+                Timber.w("Exception closing cameraDevice on error: %s", e.getMessage());
+            }
+            if (mCameraDevice == cameraDevice) {
+                mCameraDevice = null;
+            }
             mCameraOpenCloseLock.release();
         }
     };
@@ -341,22 +355,39 @@ public abstract class CameraStreamBase extends AbstractPushBufferStream<DataSour
      * Update the camera preview. {@link # startPreview()} needs to be called in advance.
      */
     protected void updateCaptureRequest() {
-        // The camera is already closed, so abort
-        if (null == mCameraDevice) {
-            Timber.e("Camera capture session config - camera closed, return");
-            return;
+        if (!updateCaptureRequestImpl()) {
+            Timber.w("updateCaptureRequest failed");
+        }
+    }
+
+    /**
+     * Update the camera preview.
+     *
+     * @return true if repeating request set successfully, false otherwise.
+     */
+    protected boolean updateCaptureRequestImpl() {
+        CameraDevice cameraDevice = mCameraDevice;
+        CameraCaptureSession captureSession = mCaptureSession;
+        CaptureRequest.Builder captureBuilder = mCaptureBuilder;
+
+        // The camera device, capture session, or capture builder is null/closed, so abort
+        if (null == cameraDevice || null == captureSession || null == captureBuilder) {
+            Timber.e("Camera capture session config - camera/session/builder is null, return");
+            return false;
         }
 
         try {
-            // Auto focus should be continuous for camera preview.
-            mCaptureBuilder.set(CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_CONTINUOUS_PICTURE);
-            mCaptureSession.setRepeatingRequest(mCaptureBuilder.build(), null, mBackgroundHandler);
+            // Autofocus should be continuous for camera preview.
+            captureBuilder.set(CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_CONTINUOUS_PICTURE);
+            captureSession.setRepeatingRequest(captureBuilder.build(), null, mBackgroundHandler);
             // Has sluggish video streaming performance, do not use
             // mCaptureSession.capture(mPreviewBuilder.build(), null, mBackgroundHandler);
             inTransition = false;
+            return true;
         }
-        catch (CameraAccessException e) {
+        catch (Exception e) {
             Timber.e("Update capture request exception: %s", e.getMessage());
+            return false;
         }
     }
 
@@ -413,34 +444,52 @@ public abstract class CameraStreamBase extends AbstractPushBufferStream<DataSour
      * Closes the current {@link CameraDevice}.
      */
     protected void closeCamera() {
-        if (mCameraDevice != null) {
-            try {
-                inTransition = true;
-                mCameraOpenCloseLock.acquire();
-                if (null != mCaptureSession) {
+        inTransition = true;
+        try {
+            mCameraOpenCloseLock.acquire();
+            if (null != mCaptureSession) {
+                try {
                     mCaptureSession.stopRepeating();
-                    // mCaptureSession.abortCaptures();
+                }
+                catch (Exception e) {
+                    Timber.w("stopRepeating exception on camera close: %s", e.getMessage());
+                }
+                try {
                     mCaptureSession.close();
-                    mCaptureSession = null;
                 }
+                catch (Exception e) {
+                    Timber.w("CaptureSession close exception: %s", e.getMessage());
+                }
+                mCaptureSession = null;
+            }
 
-                if (null != mCameraDevice) {
+            if (null != mCameraDevice) {
+                try {
                     mCameraDevice.close();
-                    mCameraDevice = null;
                 }
+                catch (Exception e) {
+                    Timber.w("CameraDevice close exception: %s", e.getMessage());
+                }
+                mCameraDevice = null;
+            }
 
-                // (PreviewStream.java:165): OnImage available exception: buffer is inaccessible
-                if (null != mImageReader) {
+            // (PreviewStream.java:165): OnImage available exception: buffer is inaccessible
+            if (null != mImageReader) {
+                try {
                     mImageReader.close();
-                    mImageReader = null;
                 }
+                catch (Exception e) {
+                    Timber.w("ImageReader close exception: %s", e.getMessage());
+                }
+                mImageReader = null;
             }
-            catch (InterruptedException | CameraAccessException e) {
-                throw new RuntimeException("Interrupted while trying to close camera.", e);
-            }
-            finally {
-                mCameraOpenCloseLock.release();
-            }
+            mCaptureBuilder = null;
+        }
+        catch (InterruptedException e) {
+            Timber.e("Interrupted while trying to close camera.");
+        }
+        finally {
+            mCameraOpenCloseLock.release();
         }
     }
 
@@ -463,8 +512,9 @@ public abstract class CameraStreamBase extends AbstractPushBufferStream<DataSour
                     // mCaptureSession.abortCaptures();
                 }
                 initPreviewOrientation(true);
-                updateCaptureRequest();
-                return;
+                if (updateCaptureRequestImpl()) {
+                    return;
+                }
             }
             catch (Exception e) {
                 Timber.e("Close capture session exception: %s", e.getMessage());

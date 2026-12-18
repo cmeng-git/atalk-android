@@ -24,7 +24,7 @@ public abstract class HashtableConfigurationStore<T extends Hashtable>
      * <code>ConfigurationStore</code> instance and which is effectively adapted by this instance to
      * <code>ConfigurationStore</code>.
      */
-    protected final T properties;
+    protected final T mProperties;
 
     /**
      * Creates an instance of this class using <code>properties</code> as the set of properties where
@@ -33,7 +33,7 @@ public abstract class HashtableConfigurationStore<T extends Hashtable>
      * @param properties the map that this store will use for storing and retrieving properties.
      */
     protected HashtableConfigurationStore(T properties) {
-        this.properties = properties;
+        mProperties = properties;
     }
 
     /**
@@ -51,7 +51,7 @@ public abstract class HashtableConfigurationStore<T extends Hashtable>
      * @see ConfigurationStore#getProperty(String)
      */
     public Object getProperty(String name) {
-        Object value = properties.get(name);
+        Object value = mProperties.get(name);
         return (value != null) ? value : System.getProperty(name);
     }
 
@@ -66,8 +66,8 @@ public abstract class HashtableConfigurationStore<T extends Hashtable>
      * @see ConfigurationStore#getPropertyNames(String)
      */
     public String[] getPropertyNames(String name) {
-        synchronized (properties) {
-            Set<?> propertyNames = properties.keySet();
+        synchronized (mProperties) {
+            Set<?> propertyNames = mProperties.keySet();
             return propertyNames.toArray(new String[0]);
         }
     }
@@ -78,8 +78,7 @@ public abstract class HashtableConfigurationStore<T extends Hashtable>
      *
      * @param name the name of a property which is to be determined whether it is a system property
      *
-     * @return <code>true</code> if the specified name stands for a system property; <code>false</code>,
-     * otherwise
+     * @return <code>true</code> if the specified name stands for a system property; <code>false</code>, otherwise
      *
      * @see ConfigurationStore#isSystemProperty(String)
      */
@@ -99,7 +98,7 @@ public abstract class HashtableConfigurationStore<T extends Hashtable>
      * @see ConfigurationStore#removeProperty(String)
      */
     public void removeProperty(String name) {
-        properties.remove(name);
+        mProperties.remove(name);
     }
 
     /**
@@ -114,7 +113,7 @@ public abstract class HashtableConfigurationStore<T extends Hashtable>
      */
     @SuppressWarnings("unchecked")
     public void setNonSystemProperty(String name, Object value) {
-        properties.put(name, value);
+        mProperties.put(name, value);
     }
 
     /**

@@ -63,8 +63,8 @@ android {
         namespace = 'org.atalk.android'
         applicationId = 'org.atalk.android'
 
-        versionCode 606010
-        versionName "6.6.1"
+        versionCode 606020
+        versionName "6.6.2"
 
         minSdkVersion rootProject.minSdk
         targetSdkVersion rootProject.compileSdk
@@ -85,6 +85,7 @@ android {
         }
     }
     ndkVersion = '28.2.13676358'
+    // Still used by jbosh-0.9.2
     useLibrary 'org.apache.http.legacy'
 
     /*
@@ -132,16 +133,13 @@ android {
 
     buildTypes {
         release {
-            // AGP 9.3: Enables code shrinking, obfuscation, and optimization
-            // minifyEnabled = true
-            // shrinkResources = false
-            // optimization { enable = true }
+            optimization { enable = true }
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
 
         debug {
             debuggable = true
-            // optimization { enable = true }
+            optimization { enable = true }
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
@@ -220,12 +218,12 @@ dependencies {
     implementation project(':android-youtube-player:core')
 
     // v1.19.0 required API-37; The upgrade will need AGP 9.x.x, dropping support for case R.id.xxx.
-    implementation 'androidx.core:core-ktx:1.19.1'
+    implementation 'androidx.core:core-ktx:1.20.0'
 
     implementation 'androidx.activity:activity-ktx:1.13.0'
     implementation 'androidx.appcompat:appcompat:1.8.0'
     implementation 'androidx.constraintlayout:constraintlayout:2.2.2'
-    implementation 'androidx.fragment:fragment-ktx:1.9.1'
+    implementation 'androidx.fragment:fragment-ktx:1.9.2'
     implementation 'androidx.legacy:legacy-support-v4:1.0.0'
     implementation 'androidx.legacy:legacy-support-v13:1.0.0'
     implementation 'androidx.lifecycle:lifecycle-extensions:2.2.0'

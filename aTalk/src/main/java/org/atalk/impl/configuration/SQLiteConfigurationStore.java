@@ -73,7 +73,7 @@ public class SQLiteConfigurationStore extends DatabaseConfigurationStore {
     @Override
     public Object getProperty(String name) {
         Cursor cursor = null;
-        Object value = properties.get(name);
+        Object value = mProperties.get(name);
         if (value == null) {
             String[] columns = {COLUMN_VALUE};
             synchronized (openHelper) {

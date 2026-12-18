@@ -6,7 +6,6 @@
 package org.atalk.impl.neomedia.jmfext.media.protocol.androidcamera;
 
 import android.graphics.SurfaceTexture;
-import android.hardware.camera2.CameraAccessException;
 import android.hardware.camera2.CameraDevice;
 import android.media.MediaCodec;
 import android.view.Surface;
@@ -174,6 +173,12 @@ public class SurfaceStream extends CameraStreamBase {
     @Override
     protected void onInitPreview() {
         try {
+            CameraDevice cameraDevice = mCameraDevice;
+            if (cameraDevice == null) {
+                Timber.e("CameraDevice is null in onInitPreview");
+                return;
+            }
+
             // Init capturing parameters for camera image for remote video streaming, and local preview display
             // @see also initSurfaceConsumer();
             // Need to do initLocalPreviewContainer here to take care of device orientation change
@@ -187,16 +192,21 @@ public class SurfaceStream extends CameraStreamBase {
             mSurfaceTexture.setOnFrameAvailableListener(mOnFrameAvailableListener, null);
             Surface mPreviewSurface = new Surface(mSurfaceTexture);
 
-            mCaptureBuilder = mCameraDevice.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW);
+            if (!mPreviewSurface.isValid()) {
+                Timber.e("SurfaceStream previewSurface is null or invalid");
+                return;
+            }
+
+            mCaptureBuilder = cameraDevice.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW);
             mCaptureBuilder.addTarget(mPreviewSurface);
             Timber.d("Camera stream update preview: %s; %s; size %s (%s)", mFormat, mPreviewSurface, mPreviewSize, optimizedSize);
 
             // Has problem with this
             // mCaptureBuilder.addTarget(mEncoderSurface.getSurface());
             // mCameraDevice.createCaptureSession(Arrays.asList(mEncoderSurface.getSurface(), mPreviewSurface), //Collections.singletonList(mPreviewSurface),
-            mCameraDevice.createCaptureSession(Collections.singletonList(mPreviewSurface), mSessionStateCallBack, mBackgroundHandler);
+            cameraDevice.createCaptureSession(Collections.singletonList(mPreviewSurface), mSessionStateCallBack, mBackgroundHandler);
         }
-        catch (CameraAccessException e) {
+        catch (Exception e) {
             Timber.w("Surface stream onInitPreview exception: %s", e.getMessage());
         }
     }

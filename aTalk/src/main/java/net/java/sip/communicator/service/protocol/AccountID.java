@@ -400,11 +400,10 @@ public class AccountID {
         String property = key.toString();
         String value = mAccountProperties.get(property);
         if (value == null) {
-            // try load from accountProperties and keep a copy in mAccountProperties if found
-            // for later retrieval
+            // try load from accountProperties and keep a copy in mAccountProperties if found for later retrieval
             ConfigurationService configService = ProtocolProviderActivator.getConfigurationService();
             if (configService != null) {
-                value = configService.getString(accountUuid + "." + property);
+                value = accountUuid == null ? null : configService.getString(accountUuid + "." + property);
                 if (StringUtils.isNotEmpty(value)) {
                     putAccountProperty(key.toString(), value);
                 }

@@ -1205,6 +1205,7 @@ public class DatabaseBackend extends SQLiteOpenHelper {
             }
             catch (IOException e) {
                 Timber.w("Could not deserialize raw session. %s", e.getMessage());
+                deleteSession(omemoContact);
             }
         }
         cursor.close();

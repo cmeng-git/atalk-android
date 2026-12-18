@@ -34,8 +34,10 @@ public class ConfigurationActivator implements BundleActivator {
         ConfigurationActivator.bundleContext = bundleContext;
         ConfigurationService configurationService = LibJitsi.getConfigurationService();
 
-        configurationService.setProperty("protocol.jabber.DISABLE_CUSTOM_DIGEST_MD5", "true");
-        bundleContext.registerService(ConfigurationService.class.getName(), configurationService, null);
+        if (configurationService != null) {
+            configurationService.setProperty("protocol.jabber.DISABLE_CUSTOM_DIGEST_MD5", "true");
+            bundleContext.registerService(ConfigurationService.class.getName(), configurationService, null);
+        }
     }
 
     /**

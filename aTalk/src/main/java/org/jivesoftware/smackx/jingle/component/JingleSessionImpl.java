@@ -253,14 +253,16 @@ public class JingleSessionImpl extends JingleSession {
      */
     public void terminateSession(JingleReason jingleReason) {
         notifySessionTerminated(jingleReason);
-        try {
-            mConnection.sendIqRequestAndWaitForResponse(jutil.createSessionTerminate(remote, sid, jingleReason));
-        }
-        catch (SmackException.NotConnectedException | InterruptedException | SmackException.NoResponseException |
-               XMPPException.XMPPErrorException e) {
-            LOGGER.log(Level.SEVERE, "Could not send session-terminate: " + e, e);
-        }
-        mManager.unregisterJingleSessionHandler(remote, sid, this);
+        Async.go(() -> {
+            try {
+                mConnection.sendIqRequestAndWaitForResponse(jutil.createSessionTerminate(remote, sid, jingleReason));
+            }
+            catch (SmackException.NotConnectedException | InterruptedException | SmackException.NoResponseException |
+                   XMPPException.XMPPErrorException e) {
+                LOGGER.log(Level.SEVERE, "Could not send session-terminate: " + e, e);
+            }
+            mManager.unregisterJingleSessionHandler(remote, sid, this);
+        });
     }
 
     @Override

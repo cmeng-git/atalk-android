@@ -1,6 +1,8 @@
 # Add project specific ProGuard rules here.
-#-dontobfuscate
-#-dontusemixedcaseclassnames
+# -dontusemixedcaseclassnames
+
+# Ensure R8 retains fully qualified class names. But android requires improvement on Obfuscation.
+# -dontobfuscate
 
 # Preserve the line number information for debugging stack traces.
 #-keepattributes SourceFile,LineNumberTable
@@ -18,6 +20,12 @@
 #-keep class com.google.android.gms.common.ConnectionResult {
 #    public static final int SUCCESS;
 #}
+
+# Ensure R8 retains their fully qualified names; double protection to avoid removal.
+-keep interface org.atalk.service.** { *; }
+-keep class org.atalk.service.** { *; }
+-keep interface net.java.sip.communicator.service.** { *; }
+-keep class net.java.sip.communicator.service.** { *; }
 
 # Must keep all OSGI Activator and related classes use in aTalk
 -keep class **.*Activator { *; }
@@ -101,8 +109,9 @@
 
 # Apache Commons Logging & HttpClient Rules: BOSH
 -keep class org.apache.commons.logging.** { *; }
-# -keep class org.apache.http.** { *; }
+-keep class org.apache.http.** { *; }
 -dontwarn org.apache.commons.logging.**
+-dontwarn org.apache.log4j.**
 -dontwarn org.apache.http.**
 
 

@@ -1,5 +1,63 @@
 Project aTalk-Android Release Notes:
 =========================================================================
+Version:        6.6.2 (606020)
+Release Date:   12/18/2026
+Author:         cmeng
+- Need to enable obfuscate in R8 App Optimization for aTalk; enforced by android policy
+- Improve camera device handling: Uncaught Runtime Exceptions, State & Synchronization Race Conditions, Improper Callback Cleanup and Guarded Cleanup Logic.
+  CameraDevice was already closed occurred on the "CameraBackground" handler thread when CameraDevice or
+  CameraCaptureSession methods were invoked after the camera device was already closed or in transitioning states.
+- fix null source error when dispatching CallEvent: Added Safeguards in ActiveCallsRepository, and Safety Check in AbstractOperationSetBasicTelephony to check for non-null call instance before taking action.
+  If a call event or state change update was triggered again for an already removed or null call instance, activeCalls.remove(...) returned null.
+- Update various String.xml per pull request.
+
+*** Observation AI fixed (obfuscate) ***
+/******/
+- aTalk now automatically invokes repairBrokenSessionWithPreKeyMessage(managerGuard, senderDevice) to fetch a fresh bundle and establish/repair a working session with the sender device.
+  No raw session found for contact swifts@atalk.sytes.net:495696021 and causes endless loop to fetch its bundle. Abort the implementation.
+Cause of the Issue
+1. Broken/Stale Session Retention: When an incoming OMEMO message failed double-ratchet decryption because of session state desynchronization or corrupt key data
+   (NoRawSessionException: InvalidMessageException: No valid sessions), OmemoService.repairBrokenSessionWithPreKeyMessage() attempted to fetch a fresh prekey bundle and
+   rebuild a session using buildFreshSessionWithDevice(). However, the old broken SessionRecord in the database was not deleted prior to fetching the new bundle.
+2. libsignal loaded the existing SessionRecord (which contained invalid/corrupt session states), archived it, and appended the new state.
+   Subsequent incoming messages evaluated against the invalid session states still triggered NoRawSessionException.
+3. If loadSession() in DatabaseBackend encountered deserialization errors (IOException), it logged the failure but left the corrupt row in the SQLite database,
+   causing containsSession() to return true continuously.
+4. Additionally, e.getDeviceWithoutSession() could evaluate to null if the exception lacked a device reference, leaving repairBrokenSessionWithPreKeyMessage()
+   unable to target the sender device.
+Solution
+1. Purge Broken Sessions on Repair: Updated   OmemoService.java's repairBrokenSessionWithPreKeyMessage() to explicitly call getOmemoStoreBackend().removeRawSession(manager.getOwnDevice(), brokenDevice);
+   before building a fresh session. This purges the corrupted/desynchronized session from SQLite so SessionBuilder builds a clean, fresh session state.
+2. Fallback Device Resolution: Updated NoRawSessionException catch blocks in onOmemoMessageStanzaReceived(), onOmemoCarbonCopyReceived(), and decryptStanza()
+   to fallback to senderDevice if e.getDeviceWithoutSession() is null or lacks a JID.
+3. Database Cleanup on Deserialization Failure: Updated   DatabaseBackend.java's loadSession() to call deleteSession(omemoContact) whenever SessionRecord
+   deserialization throws IOException.
+
+/******/
+- obfuscate in R8 App Optimization for aTalk; poor optimization implemenatation rename service class names causing problem.
+  Need extensive testing.
+
+-keep interface org.atalk.service.** { *; }
+-keep class org.atalk.service.** { *; }
+-keep interface net.java.sip.communicator.service.** { *; }
+-keep class net.java.sip.communicator.service.** { *; }
+
+The NullPointerException during ConfigurationActivator.start() was caused by a combination of R8/ProGuard code obfuscation and OSGi initialization logic:
+1. R8/ProGuard Interface Obfuscation: In release/minified builds, R8 renamed the service interface org.atalk.service.configuration.ConfigurationService to an obfuscated name (e.g., ca0).
+   When LibJitsiImpl.getService(ConfigurationService.class) ran, it attempted to derive the implementation class name dynamically by string replacement
+   (serviceClass.getName().replace(".service.", ".impl.").concat("Impl")). Because serviceClass.getName() returned "ca0", string replacement yielded "ca0Impl".
+   Class.forName("ca0Impl") failed, returning null for configurationService.
+2. LibJitsiActivator Reflection Failure: net.java.sip.communicator.impl.libjitsi.LibJitsiActivator attempted to reflectively look up LibJitsi.class.getDeclaredMethod("start", Object.class).
+   Because LibJitsi.start expects BundleContext.class, this reflection always threw NoSuchMethodException and fell back to LibJitsi.start(), passing null for the BundleContext and
+   initializing the non-OSGi implementation.
+
+Solution Applied
+1. Updated ProGuard Rules (aTalk/proguard-rules.pro): Added -keep rules for org.atalk.service.** and net.java.sip.communicator.service.** interfaces and classes so R8 retains their fully qualified names.
+2. Updated LibJitsi.start() Visibility (LibJitsi.java): Changed start(BundleContext context) from package-private to public so it can be called directly by OSGi bundle activators.
+3. Refactored LibJitsiActivator (LibJitsiActivator.java): Replaced fragile reflection with a direct call to LibJitsi.start(bundleContext).
+4. Added Null Safeguard (ConfigurationActivator.java): Added a null-check before invoking configurationService.setProperty(...).
+
+=========================================================================
 Version:        6.6.1 (606010)
 Release Date:   12/12/2026
 Author:         cmeng

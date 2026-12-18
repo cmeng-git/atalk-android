@@ -28,20 +28,6 @@ import android.view.SurfaceHolder;
 
 import androidx.annotation.NonNull;
 
-import org.atalk.android.R;
-import org.atalk.android.aTalkApp;
-import org.atalk.android.gui.call.VideoCallActivity;
-import org.atalk.android.gui.call.VideoHandlerFragment;
-import org.atalk.impl.neomedia.codec.FFmpeg;
-import org.atalk.impl.neomedia.codec.video.h264.H264;
-import org.atalk.impl.neomedia.device.util.AndroidCamera;
-import org.atalk.impl.neomedia.device.util.CameraUtils;
-import org.atalk.impl.neomedia.device.util.PreviewSurfaceProvider;
-import org.atalk.impl.neomedia.jmfext.media.protocol.AbstractPushBufferCaptureDevice;
-import org.atalk.impl.neomedia.jmfext.media.protocol.AbstractPushBufferStream;
-import org.atalk.persistance.FileBackend;
-import org.atalk.service.neomedia.codec.Constants;
-
 import java.awt.Dimension;
 import java.io.File;
 import java.io.FileDescriptor;
@@ -67,6 +53,20 @@ import javax.media.format.VideoFormat;
 import javax.media.protocol.BufferTransferHandler;
 import javax.media.protocol.PushBufferStream;
 
+import org.atalk.android.R;
+import org.atalk.android.aTalkApp;
+import org.atalk.android.gui.call.VideoCallActivity;
+import org.atalk.android.gui.call.VideoHandlerFragment;
+import org.atalk.impl.neomedia.codec.FFmpeg;
+import org.atalk.impl.neomedia.codec.video.h264.H264;
+import org.atalk.impl.neomedia.device.util.AndroidCamera;
+import org.atalk.impl.neomedia.device.util.CameraUtils;
+import org.atalk.impl.neomedia.device.util.PreviewSurfaceProvider;
+import org.atalk.impl.neomedia.jmfext.media.protocol.AbstractPushBufferCaptureDevice;
+import org.atalk.impl.neomedia.jmfext.media.protocol.AbstractPushBufferStream;
+import org.atalk.persistance.FileBackend;
+import org.atalk.service.neomedia.codec.Constants;
+
 import timber.log.Timber;
 
 /**
@@ -76,8 +76,7 @@ import timber.log.Timber;
  * @author Pawel Domas
  * @author Eng Chong Meng
  */
-public class DataSource extends AbstractPushBufferCaptureDevice
-{
+public class DataSource extends AbstractPushBufferCaptureDevice {
     /**
      * The path of the file into which the bytes read from {@link #mediaRecorder} are to be dumped.
      * If the value is not <code>null</code>, the bytes in question will only be dumped to the specified
@@ -160,7 +159,7 @@ public class DataSource extends AbstractPushBufferCaptureDevice
     /**
      * A reference to the opened {@link CameraDevice} for mCameraId.
      */
-    protected CameraDevice mCameraDevice;
+    protected volatile CameraDevice mCameraDevice;
 
     /**
      * A reference to the current {@link android.hardware.camera2.CameraCaptureSession} for preview.
@@ -246,8 +245,7 @@ public class DataSource extends AbstractPushBufferCaptureDevice
     /**
      * Initializes a new <code>DataSource</code> instance.
      */
-    public DataSource()
-    {
+    public DataSource() {
         mDataSourceKey = getNextDataSourceKey();
     }
 
@@ -256,8 +254,7 @@ public class DataSource extends AbstractPushBufferCaptureDevice
      *
      * @param locator the <code>MediaLocator</code> to create the new instance from
      */
-    public DataSource(MediaLocator locator)
-    {
+    public DataSource(MediaLocator locator) {
         super(locator);
         mDataSourceKey = getNextDataSourceKey();
     }
@@ -271,19 +268,19 @@ public class DataSource extends AbstractPushBufferCaptureDevice
      * <code>PushBufferDataSource</code>
      * @param formatControl the <code>FormatControl</code> which is to abstract the <code>Format</code>-related
      * information of the new instance
+     *
      * @return a new <code>PushBufferStream</code> which is to be at the specified <code>streamIndex</code>
      * in the list of streams of this <code>PushBufferDataSource</code> and which has its
      * <code>Format</code>-related information abstracted by the specified <code>formatControl</code>
+     *
      * @see AbstractPushBufferCaptureDevice#createStream(int, FormatControl)
      */
-    protected AbstractPushBufferStream createStream(int streamIndex, FormatControl formatControl)
-    {
+    protected AbstractPushBufferStream<?> createStream(int streamIndex, FormatControl formatControl) {
         return new MediaRecorderStream(this, formatControl);
     }
 
     private void discard(InputStream inputStream, long byteCount)
-            throws IOException
-    {
+            throws IOException {
         while (byteCount-- > 0)
             if (-1 == inputStream.read())
                 throw new IOException(EOS_IOE_MESSAGE);
@@ -298,8 +295,7 @@ public class DataSource extends AbstractPushBufferCaptureDevice
     @SuppressLint("MissingPermission")
     @Override
     protected synchronized void doStart()
-            throws IOException
-    {
+            throws IOException {
         if (mediaRecorder == null) {
             mCameraId = AndroidCamera.getCameraId(getLocator());
             mediaRecorder = new MediaRecorder();
@@ -345,11 +341,14 @@ public class DataSource extends AbstractPushBufferCaptureDevice
 
                 manager.openCamera(mCameraId, mStateCallback, mBackgroundHandler);
 
-            } catch (CameraAccessException e) {
+            }
+            catch (CameraAccessException e) {
                 Timber.e("openCamera: Cannot access the camera.");
-            } catch (NullPointerException e) {
+            }
+            catch (NullPointerException e) {
                 Timber.e("Camera2API is not supported on the device.");
-            } catch (InterruptedException e) {
+            }
+            catch (InterruptedException e) {
                 // throw new RuntimeException("Interrupted while trying to lock camera opening.");
                 Timber.w("Exception in start camera init: %s", e.getMessage());
             }
@@ -359,11 +358,9 @@ public class DataSource extends AbstractPushBufferCaptureDevice
     /**
      * {@link CameraDevice.StateCallback} is called when {@link CameraDevice} changes its status.
      */
-    private final CameraDevice.StateCallback mStateCallback = new CameraDevice.StateCallback()
-    {
+    private final CameraDevice.StateCallback mStateCallback = new CameraDevice.StateCallback() {
         @Override
-        public void onOpened(@NonNull CameraDevice cameraDevice)
-        {
+        public void onOpened(@NonNull CameraDevice cameraDevice) {
             mCameraDevice = cameraDevice;
             mCameraOpenCloseLock.release();
 
@@ -394,69 +391,87 @@ public class DataSource extends AbstractPushBufferCaptureDevice
                     startVideoRecording();
                 }
 
-            } catch (IllegalStateException | IOException ioe) {
-                Timber.e(ioe, "IllegalStateException (media recorder) in configuring data source: : %s", ioe.getMessage());
+            }
+            catch (Exception ioe) {
+                Timber.e(ioe, "Exception (media recorder) in configuring data source: %s", ioe.getMessage());
                 closeMediaRecorder();
             }
         }
 
         @Override
-        public void onDisconnected(@NonNull CameraDevice cameraDevice)
-        {
-            mCameraDevice.close();
-            mCameraDevice = null;
+        public void onDisconnected(@NonNull CameraDevice cameraDevice) {
+            try {
+                cameraDevice.close();
+            }
+            catch (Exception e) {
+                Timber.w("Exception closing cameraDevice on disconnect: %s", e.getMessage());
+            }
+            if (mCameraDevice == cameraDevice) {
+                mCameraDevice = null;
+            }
             mCameraOpenCloseLock.release();
         }
 
         @Override
-        public void onError(@NonNull CameraDevice cameraDevice, int error)
-        {
+        public void onError(@NonNull CameraDevice cameraDevice, int error) {
             String errMessage;
             switch (error) {
-                case ERROR_CAMERA_IN_USE:
-                    errMessage = "Camera in use";
-                    break;
-                case ERROR_MAX_CAMERAS_IN_USE:
-                    errMessage = "Maximum cameras in use";
-                    break;
-                case ERROR_CAMERA_DISABLED:
-                    errMessage = "Device policy";
-                    break;
-                case ERROR_CAMERA_DEVICE:
-                    errMessage = "Fatal (device)";
-                    break;
-                case ERROR_CAMERA_SERVICE:
-                    errMessage = "Fatal (service)";
-                    break;
-                default:
-                    errMessage = "UnKnown";
+            case ERROR_CAMERA_IN_USE:
+                errMessage = "Camera in use";
+                break;
+            case ERROR_MAX_CAMERAS_IN_USE:
+                errMessage = "Maximum cameras in use";
+                break;
+            case ERROR_CAMERA_DISABLED:
+                errMessage = "Device policy";
+                break;
+            case ERROR_CAMERA_DEVICE:
+                errMessage = "Fatal (device)";
+                break;
+            case ERROR_CAMERA_SERVICE:
+                errMessage = "Fatal (service)";
+                break;
+            default:
+                errMessage = "UnKnown";
             }
             Timber.e("Set camera preview failed: %s", errMessage);
             aTalkApp.showGenericError(R.string.video_format_not_supported, "", errMessage);
 
-            mediaRecorder.release();
-            mediaRecorder = null;
+            if (mediaRecorder != null) {
+                try {
+                    mediaRecorder.release();
+                }
+                catch (Exception ignored) {
+                }
+                mediaRecorder = null;
+            }
             videoFrameInterval = 0;
 
-            cameraDevice.close();
-            mCameraDevice = null;
+            try {
+                cameraDevice.close();
+            }
+            catch (Exception e) {
+                Timber.w("Exception closing cameraDevice on error: %s", e.getMessage());
+            }
+            if (mCameraDevice == cameraDevice) {
+                mCameraDevice = null;
+            }
             mCameraOpenCloseLock.release();
         }
     };
 
     /**
      * Must use H264/RTP for video encoder
-     *
      * After API 23, android doesn't allow non seekable file descriptors i.e. mOutputFile = null
      * org.atalk.android E/(DataSource.java:294)#startVideoRecording: IllegalStateException (media recorder) in configuring data source: : null
-     *     java.lang.IllegalStateException
-     *         at android.media.MediaRecorder._start(Native Method)
-     *         at android.media.MediaRecorder.start(MediaRecorder.java:1340)
-     *         at org.atalk.impl.neomedia.jmfext.media.protocol.mediarecorder.DataSource.startVideoRecording(DataSource.java:469)
+     * java.lang.IllegalStateException
+     * at android.media.MediaRecorder._start(Native Method)
+     * at android.media.MediaRecorder.start(MediaRecorder.java:1340)
+     * at org.atalk.impl.neomedia.jmfext.media.protocol.mediarecorder.DataSource.startVideoRecording(DataSource.java:469)
      */
-    private void startVideoRecording()
-    {
-        if ((null == mCameraDevice) || (null == mPreviewSize)) {
+    private void startVideoRecording() {
+        CameraDevice cameraDevice = mCameraDevice;
+        if ((null == cameraDevice) || (null == mPreviewSize)) {
             return;
         }
 
@@ -480,7 +495,7 @@ public class DataSource extends AbstractPushBufferCaptureDevice
                 mediaRecorder.setOutputFile(mOutputFile);
 
             mediaRecorder.prepare();
-            mCaptureBuilder = mCameraDevice.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW);
+            mCaptureBuilder = cameraDevice.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW);
 
             // Set up Surface for the camera preview
             List<Surface> surfaces = new ArrayList<>();
@@ -493,30 +508,35 @@ public class DataSource extends AbstractPushBufferCaptureDevice
             mCaptureBuilder.addTarget(recorderSurface);
 
             // Start a capture session; Once the session starts, we can start recording
-            mCameraDevice.createCaptureSession(surfaces, new CameraCaptureSession.StateCallback()
-            {
+            cameraDevice.createCaptureSession(surfaces, new CameraCaptureSession.StateCallback() {
                 @Override
-                public void onConfigured(@NonNull CameraCaptureSession session)
-                {
+                public void onConfigured(@NonNull CameraCaptureSession session) {
                     mCaptureSession = session;
                     updateCaptureRequest();
-                    mediaRecorder.start();
+                    try {
+                        mediaRecorder.start();
+                    }
+                    catch (Exception e) {
+                        Timber.e("MediaRecorder start exception: %s", e.getMessage());
+                        return;
+                    }
 
                     try {
                         DataSource.super.doStart();
-                    } catch (IOException e) {
+                    }
+                    catch (IOException e) {
                         Timber.e("createCaptureSession: %s", e.getMessage());
                     }
                 }
 
                 @Override
-                public void onConfigureFailed(@NonNull CameraCaptureSession session)
-                {
+                public void onConfigureFailed(@NonNull CameraCaptureSession session) {
                     aTalkApp.showToastMessage("Media recording failed");
                 }
             }, mBackgroundHandler);
-        } catch (CameraAccessException | IOException e) {
-            Timber.e("startVideoRecording: %s", e.getMessage());
+        }
+        catch (Exception e) {
+            Timber.e("startVideoRecording exception: %s", e.getMessage());
         }
     }
 
@@ -526,8 +546,7 @@ public class DataSource extends AbstractPushBufferCaptureDevice
      *
      * @param videoFormat the video format to be used.
      */
-    private void configureMediaRecorder(VideoFormat videoFormat, int videoSource) throws IOException
-    {
+    private void configureMediaRecorder(VideoFormat videoFormat, int videoSource) throws IOException {
         // The sources need to be specified before setting recording-parameters or encoders, e.g. before setOutputFormat().
         mediaRecorder.setAudioSource(MediaRecorder.AudioSource.MIC);
         // ==> IllegalStateException in prepare when OUTPUT == null
@@ -570,58 +589,70 @@ public class DataSource extends AbstractPushBufferCaptureDevice
     /**
      * Start the camera preview.
      */
-    private void startPreview()
-    {
-        if ((null == mCameraDevice) || (null == mPreviewSize)) {
+    private void startPreview() {
+        CameraDevice cameraDevice = mCameraDevice;
+        if ((null == cameraDevice) || (null == mPreviewSize)) {
             return;
         }
 
         try {
             closeCaptureSession();
-            mCaptureBuilder = mCameraDevice.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW);
+            mCaptureBuilder = cameraDevice.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW);
             mCaptureBuilder.addTarget(mPreviewSurface);
 
-            mCameraDevice.createCaptureSession(Collections.singletonList(mPreviewSurface),
-                    new CameraCaptureSession.StateCallback()
-                    {
+            cameraDevice.createCaptureSession(Collections.singletonList(mPreviewSurface),
+                    new CameraCaptureSession.StateCallback() {
                         @Override
-                        public void onConfigured(@NonNull CameraCaptureSession session)
-                        {
+                        public void onConfigured(@NonNull CameraCaptureSession session) {
                             mCaptureSession = session;
                             updateCaptureRequest();
                         }
 
                         @Override
-                        public void onConfigureFailed(@NonNull CameraCaptureSession session)
-                        {
+                        public void onConfigureFailed(@NonNull CameraCaptureSession session) {
                             aTalkApp.showToastMessage("Camera preview start failed");
                         }
                     }, mBackgroundHandler);
-        } catch (CameraAccessException e) {
-            e.printStackTrace();
+        }
+        catch (Exception e) {
+            Timber.e("startPreview exception: %s", e.getMessage());
         }
     }
 
     /**
      * Update the camera preview. {@link #startPreview()} needs to be called in advance.
      */
-    private void updateCaptureRequest()
-    {
-        if (null == mCameraDevice) {
+    private void updateCaptureRequest() {
+        CameraDevice cameraDevice = mCameraDevice;
+        CameraCaptureSession captureSession = mCaptureSession;
+        CaptureRequest.Builder captureBuilder = mCaptureBuilder;
+
+        if (null == cameraDevice || null == captureSession || null == captureBuilder) {
             return;
         }
         try {
-            mCaptureBuilder.set(CaptureRequest.CONTROL_MODE, CameraMetadata.CONTROL_MODE_AUTO);
-            mCaptureSession.setRepeatingRequest(mCaptureBuilder.build(), null, mBackgroundHandler);
-        } catch (CameraAccessException e) {
-            Timber.e("Update catpure request exception: %s", e.getMessage());
+            captureBuilder.set(CaptureRequest.CONTROL_MODE, CameraMetadata.CONTROL_MODE_AUTO);
+            captureSession.setRepeatingRequest(captureBuilder.build(), null, mBackgroundHandler);
+        }
+        catch (Exception e) {
+            Timber.e("Update capture request exception: %s", e.getMessage());
         }
     }
 
-    private void closeCaptureSession()
-    {
+    private void closeCaptureSession() {
         if (mCaptureSession != null) {
-            mCaptureSession.close();
+            try {
+                mCaptureSession.stopRepeating();
+            }
+            catch (Exception e) {
+                Timber.w("stopRepeating exception in media recorder DataSource: %s", e.getMessage());
+            }
+            try {
+                mCaptureSession.close();
+            }
+            catch (Exception e) {
+                Timber.w("closeCaptureSession exception in media recorder DataSource: %s", e.getMessage());
+            }
             mCaptureSession = null;
         }
     }
@@ -636,8 +667,7 @@ public class DataSource extends AbstractPushBufferCaptureDevice
      * @throws IOException if we failed to retrieve the parameters.
      */
     private void obtainParameters()
-            throws IOException
-    {
+            throws IOException {
         mOutputFile = aTalkApp.getInstance().getCacheDir().getPath() + "/atalk-test.mpeg4";
         File outFile = new File(mOutputFile);
         Timber.d("Obtaining H264Parameters from short sample video file: %s", mOutputFile);
@@ -666,7 +696,8 @@ public class DataSource extends AbstractPushBufferCaptureDevice
                     H264Parameters h264Params = new H264Parameters(mOutputFile);
                     H264Parameters.storeParameters(h264Params, mVideoFormat);
                     h264Params.logParameters();
-                } catch (IOException e) {
+                }
+                catch (IOException e) {
                     Timber.e("H264Parameters extraction exception: %s", e.getMessage());
                 }
 
@@ -683,31 +714,40 @@ public class DataSource extends AbstractPushBufferCaptureDevice
         // Must use createCaptureSession() to start mediaRecorder, else sampleFile is empty
         mediaRecorder.prepare();
         try {
-            mCaptureBuilder = mCameraDevice.createCaptureRequest(CameraDevice.TEMPLATE_RECORD);
+            CameraDevice cameraDevice = mCameraDevice;
+            if (cameraDevice == null) {
+                Timber.e("mCameraDevice is null in obtainParameters");
+                return;
+            }
+            mCaptureBuilder = cameraDevice.createCaptureRequest(CameraDevice.TEMPLATE_RECORD);
 
             // Set up Surface for the MediaRecorder
             Surface recorderSurface = mediaRecorder.getSurface();
             mCaptureBuilder.addTarget(recorderSurface);
 
             // Start a capture session; Once the session starts, we can start recording
-            mCameraDevice.createCaptureSession(Collections.singletonList(recorderSurface), new CameraCaptureSession.StateCallback()
-            {
+            cameraDevice.createCaptureSession(Collections.singletonList(recorderSurface), new CameraCaptureSession.StateCallback() {
                 @Override
-                public void onConfigured(@NonNull CameraCaptureSession session)
-                {
+                public void onConfigured(@NonNull CameraCaptureSession session) {
                     mCaptureSession = session;
-                    mediaRecorder.start();
+                    try {
+                        mediaRecorder.start();
+                    }
+                    catch (Exception e) {
+                        Timber.e("MediaRecorder start in obtainParameters exception: %s", e.getMessage());
+                        return;
+                    }
                     updateCaptureRequest();
                     Timber.d("Capture session: %s", session);
                 }
 
                 @Override
-                public void onConfigureFailed(@NonNull CameraCaptureSession session)
-                {
+                public void onConfigureFailed(@NonNull CameraCaptureSession session) {
                     Timber.e("Obtaining h264 parameters failed");
                 }
             }, mBackgroundHandler);
-        } catch (CameraAccessException e) {
+        }
+        catch (Exception e) {
             Timber.e("Media recorder capture session exception: %s", e.getMessage());
         }
     }
@@ -720,8 +760,7 @@ public class DataSource extends AbstractPushBufferCaptureDevice
      */
     @Override
     protected synchronized void doStop()
-            throws IOException
-    {
+            throws IOException {
         closeMediaRecorder();
         stopBackgroundThread();
         super.doStop();
@@ -737,17 +776,21 @@ public class DataSource extends AbstractPushBufferCaptureDevice
             if (mediaRecorder != null) {
                 try {
                     mediaRecorderStopState = stop(mediaRecorder);
-                } finally {
+                }
+                finally {
                     mediaRecorder = null;
                 }
             }
-        } finally {
+        }
+        finally {
             if (mLocalSocket != null) {
                 try {
                     mLocalSocket.close();
-                } catch (IOException ioe) {
+                }
+                catch (IOException ioe) {
                     Timber.w(ioe, "Failed to close LocalSocket.");
-                } finally {
+                }
+                finally {
                     mLocalSocket = null;
                     mLocalSocketKey = null;
                 }
@@ -764,25 +807,26 @@ public class DataSource extends AbstractPushBufferCaptureDevice
                 while (!stopped) {
                     synchronized (mediaRecorderStopState) {
                         switch (mediaRecorderStopState[0]) {
-                            case MEDIA_RECORDER_STOPPED:
+                        case MEDIA_RECORDER_STOPPED:
+                            stopped = true;
+                            break;
+                        case MEDIA_RECORDER_STOPPING:
+                            if (maxWaits == -1)
+                                maxWaits = 10;
+                            if (maxWaits == 0) {
                                 stopped = true;
                                 break;
-                            case MEDIA_RECORDER_STOPPING:
-                                if (maxWaits == -1)
-                                    maxWaits = 10;
-                                if (maxWaits == 0) {
-                                    stopped = true;
-                                    break;
-                                }
-                                else if (maxWaits > 0)
-                                    maxWaits--;
-                            default:
-                                try {
-                                    mediaRecorderStopState.wait(500);
-                                } catch (InterruptedException ie) {
-                                    interrupted = true;
-                                }
-                                break;
+                            }
+                            else if (maxWaits > 0)
+                                maxWaits--;
+                        default:
+                            try {
+                                mediaRecorderStopState.wait(500);
+                            }
+                            catch (InterruptedException ie) {
+                                interrupted = true;
+                            }
+                            break;
                         }
                     }
                 }
@@ -798,35 +842,50 @@ public class DataSource extends AbstractPushBufferCaptureDevice
     /**
      * Closes the current {@link CameraDevice}.
      */
-    protected void closeMediaRecorder()
-    {
-        if (mCameraDevice != null) {
-            try {
-                mCameraOpenCloseLock.acquire();
-                closeCaptureSession();
+    protected void closeMediaRecorder() {
+        try {
+            mCameraOpenCloseLock.acquire();
+            closeCaptureSession();
 
-                if (null != mCameraDevice) {
+            if (null != mCameraDevice) {
+                try {
                     mCameraDevice.close();
-                    mCameraDevice = null;
                 }
-                videoFrameInterval = 0;
+                catch (Exception e) {
+                    Timber.w("CameraDevice close exception: %s", e.getMessage());
+                }
+                mCameraDevice = null;
+            }
+            videoFrameInterval = 0;
 
-                if (mediaRecorder != null) {
+            if (mediaRecorder != null) {
+                try {
                     mediaRecorder.stop();
-                    mediaRecorder.release();
-                    mediaRecorder = null;
                 }
-            } catch (InterruptedException e) {
-                throw new RuntimeException("Interrupted while trying to close camera.", e);
-            } finally {
-                mCameraOpenCloseLock.release();
+                catch (Exception e) {
+                    Timber.w("MediaRecorder stop exception: %s", e.getMessage());
+                }
+                try {
+                    mediaRecorder.release();
+                }
+                catch (Exception e) {
+                    Timber.w("MediaRecorder release exception: %s", e.getMessage());
+                }
+                mediaRecorder = null;
+            }
+        }
+        catch (InterruptedException e) {
+            Timber.e("Interrupted while trying to close camera.");
+        }
+        finally {
+            mCameraOpenCloseLock.release();
+            if (mSurfaceProvider != null) {
                 mSurfaceProvider.onObjectReleased();
             }
         }
     }
 
-    private Format[] getStreamFormats()
-    {
+    private Format[] getStreamFormats() {
         FormatControl[] formatControls = getFormatControls();
         final int count = formatControls.length;
         Format[] streamFormats = new Format[count];
@@ -848,8 +907,7 @@ public class DataSource extends AbstractPushBufferCaptureDevice
     }
 
     @SuppressWarnings("unused")
-    private static String boxTypeToString(long type)
-    {
+    private static String boxTypeToString(long type) {
         byte[] bytes = new byte[4];
         int end = bytes.length - 1;
 
@@ -858,16 +916,14 @@ public class DataSource extends AbstractPushBufferCaptureDevice
         return new String(bytes, StandardCharsets.US_ASCII);
     }
 
-    private static String getNextDataSourceKey()
-    {
+    private static String getNextDataSourceKey() {
         synchronized (DataSource.class) {
             return Long.toString(nextDataSourceKey++);
         }
     }
 
     private void createSockets()
-            throws IOException
-    {
+            throws IOException {
         mParcelFileDescriptors = ParcelFileDescriptor.createPipe();
         mParcelRead = new ParcelFileDescriptor(mParcelFileDescriptors[0]);
         mParcelWrite = new ParcelFileDescriptor(mParcelFileDescriptors[1]);
@@ -875,18 +931,15 @@ public class DataSource extends AbstractPushBufferCaptureDevice
 
     // ===================== LocalServerSocket (not further support >= API-21 =========================
     private FileDescriptor createLocalSocket()
-            throws IOException
-    {
+            throws IOException {
         LocalServerSocket localServerSocket;
 
         synchronized (DataSource.class) {
             if (mLocalServerSocket == null) {
                 mLocalServerSocket = new LocalServerSocket(LOCAL_SERVER_SOCKET_NAME);
-                Thread localServerSocketThread = new Thread()
-                {
+                Thread localServerSocketThread = new Thread() {
                     @Override
-                    public void run()
-                    {
+                    public void run() {
                         runInLocalServerSocketThread();
                     }
                 };
@@ -901,7 +954,8 @@ public class DataSource extends AbstractPushBufferCaptureDevice
         if (mLocalSocket != null) {
             try {
                 mLocalSocket.close();
-            } catch (IOException ioe) {
+            }
+            catch (IOException ioe) {
                 Timber.e("IO Exception: %s", ioe.getMessage());
             }
         }
@@ -935,7 +989,8 @@ public class DataSource extends AbstractPushBufferCaptureDevice
 
             outputStream.write(dataSourceKeyBytes);
             outputStream.write(localSocketKeyBytes);
-        } catch (IOException ioe) {
+        }
+        catch (IOException ioe) {
             synchronized (DataSource.class) {
                 dataSources.remove(dataSourceKey);
             }
@@ -944,13 +999,11 @@ public class DataSource extends AbstractPushBufferCaptureDevice
         return mLocalSocket.getFileDescriptor();
     }
 
-    private synchronized String getNextLocalSocketKey()
-    {
+    private synchronized String getNextLocalSocketKey() {
         return Long.toString(nextLocalSocketKey++);
     }
 
-    private void localSocketAccepted(LocalSocket localSocket, InputStream inputStream)
-    {
+    private void localSocketAccepted(LocalSocket localSocket, InputStream inputStream) {
         OutputStream dump = null;
         try {
             /*
@@ -1069,17 +1122,21 @@ public class DataSource extends AbstractPushBufferCaptureDevice
                         discard(inputStream, size - (4 /* size */ + 4 /* type */));
                 }
             }
-        } catch (IllegalArgumentException | IOException iae) {
+        }
+        catch (IllegalArgumentException | IOException iae) {
             Timber.e(iae, "Failed to read from MediaRecorder.");
-        } finally {
+        }
+        finally {
             try {
                 localSocket.close();
-            } catch (IOException ioe) {
+            }
+            catch (IOException ioe) {
             }
             if (dump != null) {
                 try {
                     dump.close();
-                } catch (IOException ioe) {
+                }
+                catch (IOException ioe) {
                 }
             }
         }
@@ -1089,55 +1146,53 @@ public class DataSource extends AbstractPushBufferCaptureDevice
      * Notifies this <code>DataSource</code> that a NAL unit has just been read from the associated
      * <code>MediaRecorder</code> into {@link #nal}.
      */
-    private void nalRead()
-    {
+    private void nalRead() {
         int nal_unit_type = nal[0] & 0x1F;
 
         /*
          * Determine whether the access unit time stamp associated with the (current) NAL unit is to be changed.
          */
         switch (prevNALUnitType) {
-            case 6 /* Supplemental enhancement information (SEI) */:
-            case 7 /* Sequence parameter set */:
-            case 8 /* Picture parameter set */:
-            case 9 /* Access unit delimiter */:
-                break;
+        case 6 /* Supplemental enhancement information (SEI) */:
+        case 7 /* Sequence parameter set */:
+        case 8 /* Picture parameter set */:
+        case 9 /* Access unit delimiter */:
+            break;
 
-            case 0 /* Unspecified */:
-            case 1 /* Coded slice of a non-IDR picture */:
-            case 5 /* Coded slice of an IDR picture */:
-            default:
-                accessUnitTimeStamp += videoFrameInterval;
-                break;
+        case 0 /* Unspecified */:
+        case 1 /* Coded slice of a non-IDR picture */:
+        case 5 /* Coded slice of an IDR picture */:
+        default:
+            accessUnitTimeStamp += videoFrameInterval;
+            break;
         }
 
         /*
          * Determine whether the Buffer flags associated with the (current) NAL unit are to be changed.
          */
         switch (nal_unit_type) {
-            case 7 /* Sequence parameter set */:
-            case 8 /* Picture parameter set */:
-                lastWrittenParameterSetTime = System.currentTimeMillis();
-                /* Do fall through. */
+        case 7 /* Sequence parameter set */:
+        case 8 /* Picture parameter set */:
+            lastWrittenParameterSetTime = System.currentTimeMillis();
+            /* Do fall through. */
 
-            case 6 /* Supplemental enhancement information (SEI) */:
-            case 9 /* Access unit delimiter */:
-                nalFlags = 0;
-                break;
+        case 6 /* Supplemental enhancement information (SEI) */:
+        case 9 /* Access unit delimiter */:
+            nalFlags = 0;
+            break;
 
-            case 0 /* Unspecified */:
-            case 1 /* Coded slice of a non-IDR picture */:
-            case 5 /* Coded slice of an IDR picture */:
-            default:
-                nalFlags = Buffer.FLAG_RTP_MARKER;
-                break;
+        case 0 /* Unspecified */:
+        case 1 /* Coded slice of a non-IDR picture */:
+        case 5 /* Coded slice of an IDR picture */:
+        default:
+            nalFlags = Buffer.FLAG_RTP_MARKER;
+            break;
         }
         prevNALUnitType = nal_unit_type;
     }
 
     private static String readLine(InputStream inputStream, int maxSize)
-            throws IOException
-    {
+            throws IOException {
         int size = 0;
         int b;
         byte[] bytes = new byte[maxSize];
@@ -1150,8 +1205,7 @@ public class DataSource extends AbstractPushBufferCaptureDevice
     }
 
     private void readNAL(String localSocketKey, byte[] bytes, int nalLength)
-            throws IOException
-    {
+            throws IOException {
         synchronized (this) {
             if ((mLocalSocketKey == null) || !mLocalSocketKey.equals(localSocketKey))
                 throw new IOException(STREAM_CLOSED_IOE_MESSAGE);
@@ -1176,8 +1230,7 @@ public class DataSource extends AbstractPushBufferCaptureDevice
     }
 
     private void readNAL(String localSocketKey, InputStream inputStream, int nalLength)
-            throws IOException
-    {
+            throws IOException {
         byte[] delayed = null;
 
         synchronized (this) {
@@ -1208,16 +1261,16 @@ public class DataSource extends AbstractPushBufferCaptureDevice
                     int nal_unit_type = nal[0] & 0x1F;
 
                     switch (nal_unit_type) {
-                        case 5 /* Coded slice of an IDR picture */:
-                        case 6 /* Supplemental enhancement information (SEI) */:
-                            long now = System.currentTimeMillis();
+                    case 5 /* Coded slice of an IDR picture */:
+                    case 6 /* Supplemental enhancement information (SEI) */:
+                        long now = System.currentTimeMillis();
 
-                            if ((now - lastWrittenParameterSetTime) > PARAMETER_SET_INTERVAL) {
-                                delayed = new byte[this.nalLength];
-                                System.arraycopy(nal, 0, delayed, 0, this.nalLength);
-                                this.nalLength = 0;
-                            }
-                            break;
+                        if ((now - lastWrittenParameterSetTime) > PARAMETER_SET_INTERVAL) {
+                            delayed = new byte[this.nalLength];
+                            System.arraycopy(nal, 0, delayed, 0, this.nalLength);
+                            this.nalLength = 0;
+                        }
+                        break;
                     }
                 }
 
@@ -1239,8 +1292,7 @@ public class DataSource extends AbstractPushBufferCaptureDevice
     // ===================== End of LocalServerSocket (not further support >= API-21 =========================
 
     public static long readUnsignedInt(InputStream inputStream, int byteCount)
-            throws IOException
-    {
+            throws IOException {
         long value = 0;
 
         for (int i = byteCount - 1; i >= 0; i--) {
@@ -1258,19 +1310,16 @@ public class DataSource extends AbstractPushBufferCaptureDevice
     }
 
     private static long readUnsignedInt32(InputStream inputStream)
-            throws IOException
-    {
+            throws IOException {
         return readUnsignedInt(inputStream, 4);
     }
 
     private static long readUnsignedInt64(InputStream inputStream)
-            throws IOException
-    {
+            throws IOException {
         return readUnsignedInt(inputStream, 8);
     }
 
-    private static void runInLocalServerSocketThread()
-    {
+    private static void runInLocalServerSocketThread() {
         while (true) {
             LocalServerSocket localServerSocket;
 
@@ -1284,7 +1333,8 @@ public class DataSource extends AbstractPushBufferCaptureDevice
 
             try {
                 localSocket = localServerSocket.accept();
-            } catch (IOException ioe) {
+            }
+            catch (IOException ioe) {
                 /*
                  * At the time of this writing, an IOException during the execution of LocalServerSocket#accept()
                  * will leave localSocket to be equal to null which will in turn break the while loop.
@@ -1303,18 +1353,17 @@ public class DataSource extends AbstractPushBufferCaptureDevice
                 // We are not currently expecting such a connection so ignore whoever has connected.
                 try {
                     localSocket.close();
-                } catch (IOException ioe) {
+                }
+                catch (IOException ioe) {
                     Timber.e("IO Exception: %s", ioe.getMessage());
                 }
             }
             else {
                 final LocalSocket finalLocalSocket = localSocket;
                 final int finalMaxDataSourceKeySize = maxDataSourceKeySize;
-                Thread localSocketAcceptedThread = new Thread()
-                {
+                Thread localSocketAcceptedThread = new Thread() {
                     @Override
-                    public void run()
-                    {
+                    public void run() {
                         runInLocalSocketAcceptedThread(finalLocalSocket, finalMaxDataSourceKeySize);
                     }
                 };
@@ -1326,8 +1375,7 @@ public class DataSource extends AbstractPushBufferCaptureDevice
         }
     }
 
-    private static void runInLocalSocketAcceptedThread(LocalSocket localSocket, int maxDataSourceKeySize)
-    {
+    private static void runInLocalSocketAcceptedThread(LocalSocket localSocket, int maxDataSourceKeySize) {
         InputStream inputStream = null;
         String dataSourceKey = null;
         boolean closeLocalSocket = true;
@@ -1336,7 +1384,8 @@ public class DataSource extends AbstractPushBufferCaptureDevice
             inputStream = localSocket.getInputStream();
             // inputStream = new ParcelFileDescriptor.AutoCloseInputStream(mParcelRead);
             dataSourceKey = readLine(inputStream, maxDataSourceKeySize);
-        } catch (IOException ioe) {
+        }
+        catch (IOException ioe) {
             /*
              * The connection does not seem to be able to identify its associated DataSource so
              * ignore whoever has made that connection.
@@ -1364,7 +1413,8 @@ public class DataSource extends AbstractPushBufferCaptureDevice
         if (closeLocalSocket) {
             try {
                 localSocket.close();
-            } catch (IOException ioe) {
+            }
+            catch (IOException ioe) {
                 /*
                  * Apart from logging, there do not seem to exist a lot of reasonable alternatives to just ignoring it.
                  */
@@ -1381,15 +1431,16 @@ public class DataSource extends AbstractPushBufferCaptureDevice
      * @param streamIndex the zero-based index of the <code>PushBufferStream</code> the <code>Format</code> of which is to be set
      * @param oldValue the last-known <code>Format</code> for the <code>PushBufferStream</code> at the specified <code>streamIndex</code>
      * @param newValue the <code>Format</code> which is to be set
+     *
      * @return the <code>Format</code> to be reported by the <code>FormatControl</code> of the
      * <code>PushBufferStream</code> at the specified <code>streamIndex</code> in the list of
      * streams of this <code>PushBufferStream</code> or <code>null</code> if the attempt to set the
      * <code>Format</code> did not success and any last-known <code>Format</code> is to be left in effect
+     *
      * @see AbstractPushBufferCaptureDevice#setFormat(int, Format, Format)
      */
     @Override
-    protected Format setFormat(int streamIndex, Format oldValue, Format newValue)
-    {
+    protected Format setFormat(int streamIndex, Format oldValue, Format newValue) {
         // This DataSource supports setFormat.
         if (newValue instanceof VideoFormat) {
             return newValue;
@@ -1401,8 +1452,7 @@ public class DataSource extends AbstractPushBufferCaptureDevice
     /**
      * Sets the priority of the calling thread to {@link #THREAD_PRIORITY}.
      */
-    public static void setThreadPriority()
-    {
+    public static void setThreadPriority() {
         org.atalk.impl.neomedia.jmfext.media.protocol.audiorecord.DataSource.setThreadPriority(THREAD_PRIORITY);
     }
 
@@ -1412,19 +1462,17 @@ public class DataSource extends AbstractPushBufferCaptureDevice
      * specified <code>mediaRecorder</code> which may be slow and performing additional cleanup in the meantime.
      *
      * @param mediaRecorder the <code>MediaRecorder</code> to stop and release
+     *
      * @return an array with a single <code>int</code> element which represents the state of the stop
      * and release performed by the method. The array is signaled upon changes to its
      * element's value via {@link Object#notify()}. The value is one of
      * {@link #MEDIA_RECORDER_STOPPING} and {@link #MEDIA_RECORDER_STOPPED}.
      */
-    private int[] stop(final MediaRecorder mediaRecorder)
-    {
+    private int[] stop(final MediaRecorder mediaRecorder) {
         final int[] state = new int[1];
-        Thread mediaRecorderStop = new Thread("MediaRecorder.stop")
-        {
+        Thread mediaRecorderStop = new Thread("MediaRecorder.stop") {
             @Override
-            public void run()
-            {
+            public void run() {
                 try {
                     synchronized (state) {
                         state[0] = MEDIA_RECORDER_STOPPING;
@@ -1434,13 +1482,15 @@ public class DataSource extends AbstractPushBufferCaptureDevice
                     mediaRecorder.stop();
                     Timber.d("Releasing MediaRecorder in %s", this);
                     mediaRecorder.release();
-                } catch (Throwable t) {
+                }
+                catch (Throwable t) {
                     if (t instanceof ThreadDeath)
                         throw (ThreadDeath) t;
                     else {
                         Timber.d("Failed to stop and release MediaRecorder: %s", t.getMessage());
                     }
-                } finally {
+                }
+                finally {
                     synchronized (state) {
                         state[0] = MEDIA_RECORDER_STOPPED;
                         state.notify();
@@ -1453,8 +1503,7 @@ public class DataSource extends AbstractPushBufferCaptureDevice
         return state;
     }
 
-    private static long stringToBoxType(String str)
-    {
+    private static long stringToBoxType(String str) {
         byte[] bytes;
         bytes = str.getBytes(StandardCharsets.US_ASCII);
 
@@ -1469,8 +1518,7 @@ public class DataSource extends AbstractPushBufferCaptureDevice
     /**
      * Writes the (current) {@link #nal} into the <code>MediaRecorderStream</code> made available by this <code>DataSource</code>.
      */
-    private void writeNAL()
-    {
+    private void writeNAL() {
         MediaRecorderStream stream;
 
         synchronized (getStreamSyncRoot()) {
@@ -1483,16 +1531,13 @@ public class DataSource extends AbstractPushBufferCaptureDevice
             stream.writeNAL();
     }
 
-    private static class MediaRecorderStream extends AbstractPushBufferStream
-    {
-        public MediaRecorderStream(DataSource dataSource, FormatControl formatControl)
-        {
+    private static class MediaRecorderStream extends AbstractPushBufferStream {
+        public MediaRecorderStream(DataSource dataSource, FormatControl formatControl) {
             super(dataSource, formatControl);
         }
 
         public void read(Buffer buffer)
-                throws IOException
-        {
+                throws IOException {
             DataSource dataSource = (DataSource) this.dataSource;
             int byteLength = H264.NAL_PREFIX.length + FFmpeg.FF_INPUT_BUFFER_PADDING_SIZE;
             byte[] bytes = null;
@@ -1543,8 +1588,7 @@ public class DataSource extends AbstractPushBufferCaptureDevice
          * forces this <code>MediaRecorderStream</code> to notify its associated
          * <code>BufferTransferHandler</code> that data is available for transfer.
          */
-        void writeNAL()
-        {
+        void writeNAL() {
             BufferTransferHandler transferHandler = this.transferHandler;
             if (transferHandler != null)
                 transferHandler.transferData(this);
@@ -1552,8 +1596,7 @@ public class DataSource extends AbstractPushBufferCaptureDevice
     }
 
     // ===============================================================
-    private void startBackgroundThread()
-    {
+    private void startBackgroundThread() {
         if (backgroundThread == null) {
             backgroundThread = new HandlerThread("CameraBackground");
             backgroundThread.start();
@@ -1561,15 +1604,17 @@ public class DataSource extends AbstractPushBufferCaptureDevice
         }
     }
 
-    private void stopBackgroundThread()
-    {
-        backgroundThread.quitSafely();
-        try {
-            backgroundThread.join();
-            backgroundThread = null;
-            mBackgroundHandler = null;
-        } catch (InterruptedException e) {
-            e.printStackTrace();
+    private void stopBackgroundThread() {
+        if (backgroundThread != null) {
+            backgroundThread.quitSafely();
+            try {
+                backgroundThread.join();
+                backgroundThread = null;
+                mBackgroundHandler = null;
+            }
+            catch (InterruptedException e) {
+                Timber.e("Stop background thread exception: %s", e.getMessage());
+            }
         }
     }
 }

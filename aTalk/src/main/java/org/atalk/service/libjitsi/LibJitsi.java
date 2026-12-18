@@ -129,7 +129,7 @@ public abstract class LibJitsi {
      *
      * @param context an OSGi {@link BundleContext}.
      */
-    static LibJitsi start(BundleContext context) {
+    public static LibJitsi start(BundleContext context) {
         if (null != LibJitsi.impl) {
             Timber.d("LibJitsi already started, using as implementation: %s",
                     impl.getClass().getCanonicalName());

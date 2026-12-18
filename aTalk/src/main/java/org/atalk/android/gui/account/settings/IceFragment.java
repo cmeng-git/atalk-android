@@ -72,9 +72,9 @@ public class IceFragment extends BasePreferenceFragment
             return;
         }
 
-        initPreferences();
         setPreferencesFromResource(R.xml.ice_preferences, rootKey);
         setPrefTitle(R.string.jbr_ice_summary);
+        initPreferences();
 
         shPrefs.registerOnSharedPreferenceChangeListener(this);
         shPrefs.registerOnSharedPreferenceChangeListener(summaryMapper);
