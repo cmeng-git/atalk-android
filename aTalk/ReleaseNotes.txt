@@ -7,7 +7,7 @@ Author:         cmeng
 - Improve camera device handling: Uncaught Runtime Exceptions, State & Synchronization Race Conditions, Improper Callback Cleanup and Guarded Cleanup Logic.
   CameraDevice was already closed occurred on the "CameraBackground" handler thread when CameraDevice or
   CameraCaptureSession methods were invoked after the camera device was already closed or in transitioning states.
-- fix null source error when dispatching CallEvent: Added Safeguards in ActiveCallsRepository, and Safety Check in AbstractOperationSetBasicTelephony to check for non-null call instance before taking action.
+- Fix null source error when dispatching CallEvent: Added Safeguards in ActiveCallsRepository, and Safety Check in AbstractOperationSetBasicTelephony to check for non-null call instance before taking action.
   If a call event or state change update was triggered again for an already removed or null call instance, activeCalls.remove(...) returned null.
 - Update various String.xml per pull request.
 

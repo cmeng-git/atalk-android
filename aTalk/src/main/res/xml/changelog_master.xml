@@ -10,6 +10,7 @@
         <change>Please read &lt;a href='https://cmeng-git.github.io/atalk/faq.html#ui_01'&gt;aTalk UI design &amp; Implementation&lt;/a&gt; before using aTalk.</change>
         <change>Need to enable obfuscate in R8 App Optimization for aTalk; enforced by android policy.</change>
         <change>Improve camera device handling: Uncaught Runtime Exceptions, State &amp; Synchronization Race Conditions, Improper Callback Cleanup and Guarded Cleanup Logic.</change>
+        <change>Fix null source error when dispatching CallEvent: Added Safeguards in ActiveCallsRepository, and Safety Check in AbstractOperationSetBasicTelephony.</change>
         <change>Update various String.xml per pull request.</change>
         <change>Bug fixes and enhancements.</change>
     </release>
