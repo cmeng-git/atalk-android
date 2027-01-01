@@ -19,17 +19,16 @@ package org.atalk.util;
  * Contains basic methods for reading/writing values to/from a {@code byte[]}s
  * and {@link ByteArrayBuffer}s.
  */
-public class ByteArrayUtils
-{
+public class ByteArrayUtils {
     /**
      * Read a unsigned 16-bit value from a byte array buffer at a specified offset as an int.
      *
      * @param bab the buffer from which to read.
      * @param off start offset of the unsigned short
+     *
      * @return the int value of the unsigned short at offset
      */
-    public static int readUint16(ByteArrayBuffer bab, int off)
-    {
+    public static int readUint16(ByteArrayBuffer bab, int off) {
         return readUint16(bab.getBuffer(), off + bab.getOffset());
     }
 
@@ -38,10 +37,10 @@ public class ByteArrayUtils
      *
      * @param buf the buffer from which to read.
      * @param off start offset of the unsigned short
+     *
      * @return the int value of the unsigned short at offset
      */
-    public static int readUint16(byte[] buf, int off)
-    {
+    public static int readUint16(byte[] buf, int off) {
         int b1 = (0xFF & (buf[off++]));
         int b2 = (0xFF & (buf[off]));
         return b1 << 8 | b2;
@@ -53,8 +52,7 @@ public class ByteArrayUtils
      * @param bab the byte array to write to.
      * @param value the value to write.
      */
-    public static void writeUint16(ByteArrayBuffer bab, int off, int value)
-    {
+    public static void writeUint16(ByteArrayBuffer bab, int off, int value) {
         writeUint16(bab.getBuffer(), off + bab.getOffset(), value);
     }
 
@@ -64,8 +62,7 @@ public class ByteArrayUtils
      * @param buf the byte array to write to.
      * @param value the value to write.
      */
-    public static void writeUint16(byte[] buf, int off, int value)
-    {
+    public static void writeUint16(byte[] buf, int off, int value) {
         buf[off++] = (byte) ((value >> 8) & 0xFF);
         buf[off] = (byte) (value & 0xFF);
     }
@@ -75,10 +72,10 @@ public class ByteArrayUtils
      *
      * @param bab the buffer from which to read.
      * @param off start offset of the unsigned short
+     *
      * @return the int value of the unsigned short at offset
      */
-    public static int readUint24(ByteArrayBuffer bab, int off)
-    {
+    public static int readUint24(ByteArrayBuffer bab, int off) {
         return readUint24(bab.getBuffer(), off + bab.getOffset());
     }
 
@@ -87,10 +84,10 @@ public class ByteArrayUtils
      *
      * @param buf the buffer from which to read.
      * @param off start offset of the unsigned short
+     *
      * @return the int value of the unsigned short at offset
      */
-    public static int readUint24(byte[] buf, int off)
-    {
+    public static int readUint24(byte[] buf, int off) {
         int b1 = (0xFF & (buf[off++]));
         int b2 = (0xFF & (buf[off++]));
         int b3 = (0xFF & (buf[off]));
@@ -103,8 +100,7 @@ public class ByteArrayUtils
      * @param bab the byte array to write to.
      * @param value the value to write.
      */
-    public static void writeUint24(ByteArrayBuffer bab, int off, int value)
-    {
+    public static void writeUint24(ByteArrayBuffer bab, int off, int value) {
         writeUint24(bab.getBuffer(), off + bab.getOffset(), value);
     }
 
@@ -114,8 +110,7 @@ public class ByteArrayUtils
      * @param buf the byte array to write to.
      * @param value the value to write.
      */
-    public static void writeUint24(byte[] buf, int off, int value)
-    {
+    public static void writeUint24(byte[] buf, int off, int value) {
         buf[off++] = (byte) ((value >> 16) & 0xFF);
         buf[off++] = (byte) ((value >> 8) & 0xFF);
         buf[off] = (byte) (value & 0xFF);
@@ -126,10 +121,10 @@ public class ByteArrayUtils
      *
      * @param bab the buffer from which to read.
      * @param off start offset of the unsigned short
+     *
      * @return the int value of the unsigned short at offset
      */
-    public static long readUint32(ByteArrayBuffer bab, int off)
-    {
+    public static long readUint32(ByteArrayBuffer bab, int off) {
         return readUint32(bab.getBuffer(), off + bab.getOffset());
     }
 
@@ -138,10 +133,10 @@ public class ByteArrayUtils
      *
      * @param buf the buffer from which to read.
      * @param off start offset of the unsigned short
+     *
      * @return the int value of the unsigned short at offset
      */
-    public static long readUint32(byte[] buf, int off)
-    {
+    public static long readUint32(byte[] buf, int off) {
         return readInt(buf, off) & 0xFFFF_FFFFL;
     }
 
@@ -151,8 +146,7 @@ public class ByteArrayUtils
      * @param bab the byte array from which to read.
      * @param off start offset in the buffer of the integer to be read.
      */
-    public static int readInt(ByteArrayBuffer bab, int off)
-    {
+    public static int readInt(ByteArrayBuffer bab, int off) {
         return readInt(bab.getBuffer(), off + bab.getOffset());
     }
 
@@ -162,8 +156,7 @@ public class ByteArrayUtils
      * @param buf the byte array from which to read.
      * @param off start offset in the buffer of the integer to be read.
      */
-    public static int readInt(byte[] buf, int off)
-    {
+    public static int readInt(byte[] buf, int off) {
         return
                 ((buf[off++] & 0xFF) << 24)
                         | ((buf[off++] & 0xFF) << 16)
@@ -177,8 +170,7 @@ public class ByteArrayUtils
      * @param bab the byte array to write to.
      * @param value the value to write.
      */
-    public static void writeInt(ByteArrayBuffer bab, int off, int value)
-    {
+    public static void writeInt(ByteArrayBuffer bab, int off, int value) {
         writeInt(bab.getBuffer(), off + bab.getOffset(), value);
     }
 
@@ -188,8 +180,7 @@ public class ByteArrayUtils
      * @param buf the byte array to write to.
      * @param value the value to write.
      */
-    public static void writeInt(byte[] buf, int off, int value)
-    {
+    public static void writeInt(byte[] buf, int off, int value) {
         buf[off++] = (byte) ((value >> 24) & 0xFF);
         buf[off++] = (byte) ((value >> 16) & 0xFF);
         buf[off++] = (byte) ((value >> 8) & 0xFF);
@@ -202,8 +193,7 @@ public class ByteArrayUtils
      * @param bab the byte array from which to read.
      * @param off start offset in the buffer of the integer to be read.
      */
-    public static short readShort(ByteArrayBuffer bab, int off)
-    {
+    public static short readShort(ByteArrayBuffer bab, int off) {
         return readShort(bab.getBuffer(), off + bab.getOffset());
     }
 
@@ -213,8 +203,7 @@ public class ByteArrayUtils
      * @param buf the byte array from which to read.
      * @param off start offset in the buffer of the integer to be read.
      */
-    public static short readShort(byte[] buf, int off)
-    {
+    public static short readShort(byte[] buf, int off) {
         return (short) (((buf[off++] & 0xFF) << 8) | (buf[off] & 0xFF));
     }
 
@@ -224,8 +213,7 @@ public class ByteArrayUtils
      * @param bab the byte array to write to.
      * @param value the value to write.
      */
-    public static void writeShort(ByteArrayBuffer bab, int off, short value)
-    {
+    public static void writeShort(ByteArrayBuffer bab, int off, short value) {
         writeShort(bab.getBuffer(), off + bab.getOffset(), value);
     }
 
@@ -235,8 +223,7 @@ public class ByteArrayUtils
      * @param buf the byte array to write to.
      * @param value the value to write.
      */
-    public static void writeShort(byte[] buf, int off, short value)
-    {
+    public static void writeShort(byte[] buf, int off, short value) {
         buf[off++] = (byte) ((value >> 8) & 0xFF);
         buf[off] = (byte) (value & 0xFF);
     }

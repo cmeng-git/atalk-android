@@ -17,6 +17,11 @@ import org.osgi.framework.BundleContext;
  */
 public class CertificateDialogActivator extends SimpleServiceActivator<CertificateDialogServiceImpl> {
     /**
+     * Cached instance of service impl.
+     */
+    public static CertificateDialogServiceImpl impl;
+
+    /**
      * Creates a new instance of CertificateDialogActivator.
      */
     public CertificateDialogActivator() {
@@ -31,11 +36,6 @@ public class CertificateDialogActivator extends SimpleServiceActivator<Certifica
         impl = new CertificateDialogServiceImpl();
         return impl;
     }
-
-    /**
-     * Cached instance of service impl.
-     */
-    public static CertificateDialogServiceImpl impl;
 
     /**
      * Gets the <code>VerifyCertDialog</code> for given <code>requestId</code>.

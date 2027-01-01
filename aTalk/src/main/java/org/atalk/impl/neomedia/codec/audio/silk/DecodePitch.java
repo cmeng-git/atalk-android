@@ -29,7 +29,7 @@ public class DecodePitch
 	 */
 	static void SKP_Silk_decode_pitch(int lagIndex, /* I */
 		int contourIndex, /* O */
-		int pitch_lags[], /* O 4 pitch values */
+		int[] pitch_lags, /* O 4 pitch values */
 		int Fs_kHz /* I sampling frequency (kHz) */
 	)
 	{

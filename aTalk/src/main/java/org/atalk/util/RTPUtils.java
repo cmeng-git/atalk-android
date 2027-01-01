@@ -22,12 +22,11 @@ import java.util.Comparator;
  *
  * @author Boris Grozev
  */
-public class RTPUtils
-{
+public class RTPUtils {
     /**
      * Hex characters for converting bytes to readable hex strings
      */
-    private final static char[] HEXES = new char[]{
+    private final static char[] HEXES = new char[] {
             '0', '1', '2', '3', '4', '5', '6', '7', '8',
             '9', 'A', 'B', 'C', 'D', 'E', 'F'
     };
@@ -41,8 +40,7 @@ public class RTPUtils
      *
      * @return the delta between two RTP sequence numbers (modulo 2^16).
      */
-    public static int getSequenceNumberDelta(int a, int b)
-    {
+    public static int getSequenceNumberDelta(int a, int b) {
         int diff = a - b;
         if (diff < -(1 << 15)) {
             diff += 1 << 16;
@@ -59,10 +57,10 @@ public class RTPUtils
      *
      * @param seqNumOne
      * @param seqNumTwo
+     *
      * @return true if seqNumOne is 'older' than seqNumTwo
      */
-    public static boolean isOlderSequenceNumberThan(int seqNumOne, int seqNumTwo)
-    {
+    public static boolean isOlderSequenceNumberThan(int seqNumOne, int seqNumTwo) {
         return getSequenceNumberDelta(seqNumOne, seqNumTwo) < 0;
     }
 
@@ -71,8 +69,7 @@ public class RTPUtils
      *
      * @return result of the subtraction of one RTP sequence number from another (modulo 2^16).
      */
-    public static int subtractNumber(int a, int b)
-    {
+    public static int subtractNumber(int a, int b) {
         return as16Bits(a - b);
     }
 
@@ -81,10 +78,10 @@ public class RTPUtils
      *
      * @param startingSequenceNumber the starting sequence number
      * @param delta the delta to be applied
+     *
      * @return the sequence number result from doing startingSequenceNumber + delta
      */
-    public static int applySequenceNumberDelta(int startingSequenceNumber, int delta)
-    {
+    public static int applySequenceNumberDelta(int startingSequenceNumber, int delta) {
         return (startingSequenceNumber + delta) & 0xFFFF;
     }
 
@@ -94,8 +91,7 @@ public class RTPUtils
      * @param off Offset into the buffer
      * @param data The integer to store in the packet
      */
-    public static int writeInt(byte[] buf, int off, int data)
-    {
+    public static int writeInt(byte[] buf, int off, int data) {
         if (buf == null || buf.length < off + 4) {
             return -1;
         }
@@ -113,10 +109,10 @@ public class RTPUtils
      * @param buf the buffer into which to write.
      * @param off the offset at which to write.
      * @param data the integer to write.
+     *
      * @return 3
      */
-    public static int writeUint24(byte[] buf, int off, int data)
-    {
+    public static int writeUint24(byte[] buf, int off, int data) {
         if (buf == null || buf.length < off + 3) {
             return -1;
         }
@@ -133,8 +129,7 @@ public class RTPUtils
      * @param off Offset into the buffer
      * @param data The integer to store in the packet
      */
-    public static int writeShort(byte[] buf, int off, short data)
-    {
+    public static int writeShort(byte[] buf, int off, short data) {
         buf[off++] = (byte) (data >> 8);
         buf[off] = (byte) data;
         return 2;
@@ -146,8 +141,7 @@ public class RTPUtils
      * @param buffer the buffer.
      * @param offset start offset of the integer to be read.
      */
-    public static int readInt(byte[] buffer, int offset)
-    {
+    public static int readInt(byte[] buffer, int offset) {
         return ((buffer[offset++] & 0xFF) << 24)
                 | ((buffer[offset++] & 0xFF) << 16)
                 | ((buffer[offset++] & 0xFF) << 8)
@@ -161,8 +155,7 @@ public class RTPUtils
      * @param buffer the buffer.
      * @param offset start offset of the integer to be read.
      */
-    public static long readUint32AsLong(byte[] buffer, int offset)
-    {
+    public static long readUint32AsLong(byte[] buffer, int offset) {
         return readInt(buffer, offset) & 0xFFFFFFFFL;
     }
 
@@ -171,10 +164,10 @@ public class RTPUtils
      *
      * @param buffer the buffer from which to read.
      * @param offset start offset of the unsigned short
+     *
      * @return the int value of the unsigned short at offset
      */
-    public static int readUint16AsInt(byte[] buffer, int offset)
-    {
+    public static int readUint16AsInt(byte[] buffer, int offset) {
         int b1 = (0xFF & (buffer[offset]));
         int b2 = (0xFF & (buffer[offset + 1]));
         return b1 << 8 | b2;
@@ -185,10 +178,10 @@ public class RTPUtils
      *
      * @param buffer the buffer from which to read.
      * @param offset start offset of the unsigned short
+     *
      * @return the int value of the unsigned short at offset
      */
-    public static int readInt16AsInt(byte[] buffer, int offset)
-    {
+    public static int readInt16AsInt(byte[] buffer, int offset) {
         int ret = ((0xFF & (buffer[offset])) << 8)
                 | (0xFF & (buffer[offset + 1]));
         if ((ret & 0x8000) != 0) {
@@ -203,10 +196,10 @@ public class RTPUtils
      *
      * @param buffer byte array buffer
      * @param offset start offset of the unsigned short
+     *
      * @return the int value of the unsigned short at offset
      */
-    public static int readUint24AsInt(byte[] buffer, int offset)
-    {
+    public static int readUint24AsInt(byte[] buffer, int offset) {
         int b1 = (0xFF & (buffer[offset]));
         int b2 = (0xFF & (buffer[offset + 1]));
         int b3 = (0xFF & (buffer[offset + 2]));
@@ -217,10 +210,10 @@ public class RTPUtils
      * Returns the given integer masked to 16 bits
      *
      * @param value the integer to mask
+     *
      * @return the value, masked to only keep the lower 16 bits
      */
-    public static int as16Bits(int value)
-    {
+    public static int as16Bits(int value) {
         return value & 0xFFFF;
     }
 
@@ -228,10 +221,10 @@ public class RTPUtils
      * Returns the given integer masked to 32 bits
      *
      * @param value the integer to mask
+     *
      * @return the value, masked to only keep the lower 32 bits
      */
-    public static long as32Bits(long value)
-    {
+    public static long as32Bits(long value) {
         return value & 0xFFFFFFFFL;
     }
 
@@ -271,8 +264,7 @@ public class RTPUtils
      *
      * @return the difference between two RTP timestamps.
      */
-    public static long rtpTimestampDiff(long a, long b)
-    {
+    public static long rtpTimestampDiff(long a, long b) {
         long diff = a - b;
         if (diff < -(1L << 31)) {
             diff += 1L << 32;
@@ -289,10 +281,10 @@ public class RTPUtils
      *
      * @param a
      * @param b
+     *
      * @return true if a is newer than b, false otherwise
      */
-    public static boolean isNewerTimestampThan(long a, long b)
-    {
+    public static boolean isNewerTimestampThan(long a, long b) {
         return rtpTimestampDiff(a, b) > 0;
     }
 
@@ -300,10 +292,10 @@ public class RTPUtils
      * Return a string containing the hex string version of the given byte
      *
      * @param b byte value
+     *
      * @return a string containing the hex string version of the given byte
      */
-    private static String toHexString(byte b)
-    {
+    private static String toHexString(byte b) {
         StringBuilder hexStringBuilder = new StringBuilder(2);
 
         hexStringBuilder.append(HEXES[(b & 0xF0) >> 4]);
@@ -316,10 +308,10 @@ public class RTPUtils
      * Return a string containing the hex string version of the given bytes
      *
      * @param bytes byte array
+     *
      * @return a string containing the hex string version of the given byte
      */
-    public static String toHexString(byte[] bytes)
-    {
+    public static String toHexString(byte[] bytes) {
         return toHexString(bytes, 0, bytes.length, true);
     }
 
@@ -329,10 +321,10 @@ public class RTPUtils
      * @param bytes byte arrays
      * @param offset offset in the array
      * @param len length of array
+     *
      * @return a string containing the hex string version of the given byte
      */
-    public static String toHexString(byte[] bytes, int offset, int len)
-    {
+    public static String toHexString(byte[] bytes, int offset, int len) {
         return toHexString(bytes, offset, len, true);
     }
 
@@ -343,10 +335,10 @@ public class RTPUtils
      * @param offset offset in the array
      * @param len length of array
      * @param format the boolean indicates whether to format the hex
+     *
      * @return a string containing the hex string version of the given byte
      */
-    public static String toHexString(byte[] bytes, int offset, int len, boolean format)
-    {
+    public static String toHexString(byte[] bytes, int offset, int len, boolean format) {
         if (bytes == null) {
             return null;
         }

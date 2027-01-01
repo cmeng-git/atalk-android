@@ -1,5 +1,63 @@
 Project aTalk-Android Release Notes:
 =========================================================================
+Version:        6.6.3 (606030)
+Release Date:   01/01/2027
+Author:         cmeng
+- When changing facing camera during SRTP video call (RTP media stream restarts, re-keys, or switches codecs/tracks),
+  sequence numbers on the sender side get reset or jump backward. SrtpCryptoContext#checkReplay() must perform
+  update(seqNo, guessedIndex) and return SrtpErrorStatus.OK. Instead, it returned early
+  with SrtpErrorStatus.REPLAY_OLD, and dropped all outgoing RTP packets continuously.
+- Fix the IllegalStateException while stopping or closing the camera stream: Handler sending message to a Handler on a dead thread issue.
+- When old/duplicate packets received in VP8 DePacketizer.doProcess(), resync sequence number (lastSentSeq = inSeq)
+  to correctly process new incoming packet.
+- When repeated JingleMessage.ACTION_PROCEED is received, do not send JINGLE_MESSAGE_PROPOSE notification.
+- Skip sending of jingle session-initiate stanza if repeated JingleMessage.Proceed is received from remote.
+- Replace C-style array declaration with Java-style array declaration in all class files.
+- Narrow scope of keep rules for better R8 App Optimization rate.
+- When retransmitting STUN binding requests, ConnectivityCheckServer#getRemoteKey(), its getRemotePassword() may be null.
+  Falls back to parentAgent.getLocalPassword() (or an empty string "" as a last resort) instead of returning null.
+- Add OPUS JNI function to check whether an Opus packet has LBRR (Low Bit-Rate Redundancy) for FEC.
+- Remove InputEvent and all related classes; meant for desktop sharing session unsupported in aTalk.
+
+*** Observation or AI fixed ***
+- On android AVD Pixel10a API-37: H264/RTP H/W decoder seems not working properly with Samsung JNI SW/HW encoder.
+  Playback video display black screen. aTalk JNI decoder is working fine.
+  Both VP8/RTP and VP9/RTP HW decoders are working fine on AVD.
+  AVD: [c2.goldfish.h264.decoder#829]
+  Samsung S26: [c2.android.vp8.encoder] and [c2.qti.avc.decoder#887]
+
+- Fixed Handler sending message to a Handler on a dead thread.
+- When stopping or closing the camera stream (CameraStreamBase and mediarecorder/DataSource), backgroundThread.quitSafely()
+  shuts down the background HandlerThread and its message queue. However, active asynchronous listeners
+  (such as ImageReader.OnImageAvailableListener or camera callbacks) can still attempt to post or enqueue new messages
+  onto mBackgroundHandler after the looper has stopped or while it is shutting down, which triggers Android's
+  runtime exception for sending messages to a dead thread.
+Solution:
+1. Unregistered Listeners: Updated CameraStreamBase#closeCamera() to clear the ImageReader image available listener
+   (mImageReader.setOnImageAvailableListener(null, null)) before closing the ImageReader.
+2. Cleaned Up Handler Messages & Nullified Handlers: Updated stopBackgroundThread() in both CameraStreamBase and
+   mediarecorder/DataSource to call mBackgroundHandler.removeCallbacksAndMessages(null) and null out mBackgroundHandler
+   before calling backgroundThread.quitSafely(). This ensures no further messages can be enqueued to a dead handler thread.
+
+Discarding RTP packet with sequence number 22168, SSRC 2353441467 because it is outside the replay window! (roc 0, s_l 46558), guessedROC 0 happen
+when changing camera devices.
+Root Cause
+1. In SrtpCryptoContext.java, during outgoing RTP packet encryption (transformPacket), send-side replay checking was enabled by default.
+2. When sequence numbers on the sender side reset or jump backward (for example, when an RTP media stream restarts, re-keys, or switches codecs/tracks),
+   checkReplay(seqNo, guessedIndex) calculated a negative delta (-delta >= REPLAY_WINDOW_SIZE, such as sequence number 22168
+   when s_l = 46558 resulting in -delta = 24390).
+3. checkReplay previously returned SrtpErrorStatus.REPLAY_OLD.
+4. Because transformPacket aborted early on REPLAY_OLD, update(seqNo, guessedIndex) was never invoked. As a result, s_l remained stuck at 46558.
+   Every subsequent packet (22168, 22169, 22170, etc.) failed checkReplay as well, locking the sender into a state where tens of thousands of
+   outgoing RTP packets were dropped continuously while flooding the logs with exception stack traces.
+Solution
+Updated checkReplay in SrtpCryptoContext.java:
+• Sequence Number Reset Handling: When a sequence number reset/jump occurs on the sender side (sender == true and -delta >= REPLAY_WINDOW_SIZE), checkReplay
+  logs a warning via Timber.w(), updates the crypto context sequence state (s_l = seqNo, roc = guessedROC, replayWindow = 1), and returns SrtpErrorStatus.OK.
+• Packet Transmission: Outgoing packets are now properly encrypted and transmitted, and s_l stays in sync with subsequent packets
+  without stream lockup or packet loss.
+
+=========================================================================
 Version:        6.6.2 (606020)
 Release Date:   12/18/2026
 Author:         cmeng

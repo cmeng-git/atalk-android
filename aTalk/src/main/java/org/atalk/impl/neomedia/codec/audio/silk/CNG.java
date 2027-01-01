@@ -46,8 +46,8 @@ public class CNG
 	 *        Seed to random index generator
 	 *
 	 */
-	static void SKP_Silk_CNG_exc(short residual[], /* O CNG residual signal Q0 */
-		int residual_offset, int exc_buf_Q10[], /* I Random samples buffer Q10 */
+	static void SKP_Silk_CNG_exc(short[] residual, /* O CNG residual signal Q0 */
+		int residual_offset, int[] exc_buf_Q10, /* I Random samples buffer Q10 */
 		int exc_buf_Q10_offset, int Gain_Q16, /* I Gain to apply */
 		int length, /* I Length */
 		int[] rand_seed /* I/O Seed to random index generator */
@@ -111,7 +111,7 @@ public class CNG
 	 */
 	static void SKP_Silk_CNG(SKP_Silk_decoder_state psDec, /* I/O Decoder state */
 		SKP_Silk_decoder_control psDecCtrl, /* I/O Decoder control */
-		short signal[], /* I/O Signal */
+		short[] signal, /* I/O Signal */
 		int signal_offset, int length /* I Length of residual */
 	)
 	{

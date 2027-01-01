@@ -66,16 +66,16 @@ public class NLSFMSVQEncodeFLP
 	{
 		int i, s, k, cur_survivors, prev_survivors, input_index, cb_index, bestIndex;
 		float se, wsse, rateDistThreshold, bestRateDist;
-		float pNLSF_in[] = new float[MAX_LPC_ORDER];
+		float[] pNLSF_in = new float[MAX_LPC_ORDER];
 
-		float pRateDist[];
-		float pRate[];
-		float pRate_new[];
-		int pTempIndices[];
-		int pPath[];
-		int pPath_new[];
-		float pRes[];
-		float pRes_new[];
+		float[] pRateDist;
+		float[] pRate;
+		float[] pRate_new;
+		int[] pTempIndices;
+		int[] pPath;
+		int[] pPath_new;
+		float[] pRes;
+		float[] pRes_new;
 		if (LOW_COMPLEXITY_ONLY) {
 			pRateDist = new float[NLSF_MSVQ_TREE_SEARCH_MAX_VECTORS_EVALUATED_LC_MODE()];
 			pRate = new float[MAX_NLSF_MSVQ_SURVIVORS_LC_MODE];

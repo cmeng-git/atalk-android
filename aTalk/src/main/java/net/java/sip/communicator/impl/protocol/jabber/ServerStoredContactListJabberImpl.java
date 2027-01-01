@@ -1647,14 +1647,14 @@ public class ServerStoredContactListJabberImpl {
     }
 
     /**
-     * Return all the presences for the user or an EMPTY_LIST.
+     * Return all the presences for the user or an emptyList().
      *
      * @param userJid the bareJid of the user to check for presences.
      *
-     * @return all the presences available for the user or an EMPTY_LIST.
+     * @return all the presences available for the user or an emptyList().
      */
     public List<Presence> getPresences(BareJid userJid) {
-        return ((mRoster == null) || (userJid == null)) ? Collections.EMPTY_LIST : mRoster.getPresences(userJid);
+        return ((mRoster == null) || (userJid == null)) ? Collections.emptyList() : mRoster.getPresences(userJid);
     }
 
     /**

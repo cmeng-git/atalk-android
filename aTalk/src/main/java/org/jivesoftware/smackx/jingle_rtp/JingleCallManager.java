@@ -34,7 +34,6 @@ import org.jivesoftware.smackx.jingle_rtp.element.Grouping;
 import org.jivesoftware.smackx.jingle_rtp.element.IceUdpTransport;
 import org.jivesoftware.smackx.jingle_rtp.element.IceUdpTransportCandidate;
 import org.jivesoftware.smackx.jingle_rtp.element.IceUdpTransportRemoteCandidate;
-import org.jivesoftware.smackx.jingle_rtp.element.InputEvent;
 import org.jivesoftware.smackx.jingle_rtp.element.Parameter;
 import org.jivesoftware.smackx.jingle_rtp.element.PayloadType;
 import org.jivesoftware.smackx.jingle_rtp.element.RawUdpTransport;
@@ -114,11 +113,6 @@ public final class JingleCallManager extends Manager implements JingleHandler {
         ProviderManager.addExtensionProvider(
                 IceUdpTransport.ELEMENT, RawUdpTransport.NAMESPACE,
                 new DefaultXmlElementProvider<>(RawUdpTransport.class, RawUdpTransport.NAMESPACE));
-
-        // inputevent <inputevt/> provider
-        ProviderManager.addExtensionProvider(
-                InputEvent.ELEMENT, InputEvent.NAMESPACE,
-                new DefaultXmlElementProvider<>(InputEvent.class, InputEvent.NAMESPACE));
 
         // <group/> sub-element <content/>
         ProviderManager.addExtensionProvider(

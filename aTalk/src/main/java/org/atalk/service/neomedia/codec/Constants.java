@@ -145,7 +145,7 @@ public class Constants
     public static final String PROP_SILK_ASSUME_PL = "neomedia.codec.audio.silk.encoder.AWLAYS_ASSUME_PACKET_LOSS";
 
     /**
-     * The name of the property used to control whether FEC is enabled for SILK
+     * The name of the property used to control whether FEC is enabled for SILK/OPUS
      */
     public static final String PROP_SILK_FEC = "neomedia.codec.audio.silk.encoder.USE_FEC";
 

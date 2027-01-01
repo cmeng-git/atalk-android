@@ -31,7 +31,7 @@ public class DecodePulses
 	 */
 	static void SKP_Silk_decode_pulses(SKP_Silk_range_coder_state psRC, /* I/O Range coder state */
 		SKP_Silk_decoder_control psDecCtrl, /* I/O Decoder control */
-		int q[], /* O Excitation signal */
+		int[] q, /* O Excitation signal */
 		final int frame_length /* I Frame length (preliminary) */
 	)
 	{
@@ -45,7 +45,7 @@ public class DecodePulses
 		/*********************/
 		/* Decode rate level */
 		/*********************/
-		int RateLevelIndex_ptr[] = new int[1];
+		int[] RateLevelIndex_ptr = new int[1];
 		RateLevelIndex_ptr[0] = psDecCtrl.RateLevelIndex;
 		RangeCoder.SKP_Silk_range_decoder(RateLevelIndex_ptr, 0, psRC,
 			TablesPulsesPerBlock.SKP_Silk_rate_levels_CDF[psDecCtrl.sigtype], 0,
@@ -101,7 +101,7 @@ public class DecodePulses
 					abs_q = pulses_ptr[pulses_ptr_offset + k];
 					for (j = 0; j < nLS; j++) {
 						abs_q = abs_q << 1;
-						int bit_ptr[] = new int[1];
+						int[] bit_ptr = new int[1];
 						RangeCoder.SKP_Silk_range_decoder(bit_ptr, 0, psRC,
 							TablesOther.SKP_Silk_lsb_CDF, 0, 1);
 						bit = bit_ptr[0];

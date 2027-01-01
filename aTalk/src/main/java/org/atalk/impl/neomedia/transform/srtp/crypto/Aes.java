@@ -7,14 +7,14 @@ package org.atalk.impl.neomedia.transform.srtp.crypto;
 
 import android.text.TextUtils;
 
+import java.lang.reflect.Constructor;
+import java.security.Provider;
+import java.util.Random;
+
 import org.bouncycastle.crypto.BlockCipher;
 import org.bouncycastle.crypto.CipherParameters;
 import org.bouncycastle.crypto.engines.AESEngine;
 import org.bouncycastle.crypto.params.KeyParameter;
-
-import java.lang.reflect.Constructor;
-import java.security.Provider;
-import java.util.Random;
 
 import timber.log.Timber;
 
@@ -24,8 +24,7 @@ import timber.log.Timber;
  * @author Lyubomir Marinov
  * @author Eng Chong Meng
  */
-public class Aes
-{
+public class Aes {
     /**
      * The block size in bytes of the AES algorithm (implemented by the <code>BlockCipher</code>s
      * initialized by the <code>Aes</code> class).
@@ -111,8 +110,7 @@ public class Aes
      *
      * @param name the name of the class
      */
-    public static synchronized void setFactoryClassName(String name)
-    {
+    public static synchronized void setFactoryClassName(String name) {
         FACTORY_CLASS_NAME = name;
         factoryClass = null;
     }
@@ -123,10 +121,10 @@ public class Aes
      *
      * @param factories the <code>BlockCipherFactory</code> instances to benchmark
      * @param keySize AES key size (16, 24, 32 bytes)
+     *
      * @return the fastest-performing <code>BlockCipherFactory</code> among the specified <code>factories</code>
      */
-    private static BlockCipherFactory benchmark(BlockCipherFactory[] factories, int keySize)
-    {
+    private static BlockCipherFactory benchmark(BlockCipherFactory[] factories, int keySize) {
         Random random = Aes.random;
         byte[] key = new byte[keySize];
         byte[] in = Aes.in;
@@ -182,7 +180,8 @@ public class Aes
                             .append(' ')
                             .append(time);
                 }
-            } catch (Throwable t) {
+            }
+            catch (Throwable t) {
                 if (t instanceof InterruptedException)
                     Thread.currentThread().interrupt();
                 else if (t instanceof ThreadDeath)
@@ -200,10 +199,10 @@ public class Aes
      * Initializes a new <code>BlockCipher</code> instance which implements Advanced Encryption Standard (AES).
      *
      * @param keySize length of the AES key (16, 24, 32 bytes)
+     *
      * @return a new <code>BlockCipher</code> instance which implements Advanced Encryption Standard (AES)
      */
-    public static BlockCipher createBlockCipher(int keySize)
-    {
+    public static BlockCipher createBlockCipher(int keySize) {
         BlockCipherFactory factory;
 
         synchronized (Aes.class) {
@@ -215,7 +214,8 @@ public class Aes
             if (factory == null) {
                 try {
                     factory = getBlockCipherFactory(keySize);
-                } catch (Throwable t) {
+                }
+                catch (Throwable t) {
                     if (t instanceof InterruptedException) {
                         Thread.currentThread().interrupt();
                     }
@@ -225,7 +225,8 @@ public class Aes
                     else {
                         Timber.w("Failed to initialize an optimized AES implementation: %s", t.getLocalizedMessage());
                     }
-                } finally {
+                }
+                finally {
                     if (factory == null) {
                         factory = Aes.factory;
                         if (factory == null)
@@ -245,7 +246,8 @@ public class Aes
 
         try {
             return factory.createBlockCipher(keySize);
-        } catch (Exception ex) {
+        }
+        catch (Exception ex) {
             if (ex instanceof RuntimeException)
                 throw (RuntimeException) ex;
             else
@@ -253,8 +255,7 @@ public class Aes
         }
     }
 
-    private static String getEffectiveFactoryClassName()
-    {
+    private static String getEffectiveFactoryClassName() {
         String factoryClassName = FACTORY_CLASS_NAME;
 
         if ((factoryClassName == null) || (factoryClassName.length() == 0)) {
@@ -278,8 +279,7 @@ public class Aes
      * and among which the fastest-performing one is to be selected
      */
     @SuppressWarnings("unchecked")
-    private static BlockCipherFactory[] createBlockCipherFactories()
-    {
+    private static BlockCipherFactory[] createBlockCipherFactories() {
         // The user may have specified a specific BlockCipherFactory class
         // (name) through setFactoryClassName(String). Practically, the specified FACTORY_CLASS_NAME
         // will override all other FACTORY_CLASSES and, consequently, it does
@@ -316,7 +316,8 @@ public class Aes
                         if (BlockCipherFactory.class.isAssignableFrom(clazz)) {
                             Aes.factoryClass = factoryClass = (Class<? extends BlockCipherFactory>) clazz;
                         }
-                    } catch (Throwable t) {
+                    }
+                    catch (Throwable t) {
                         if (t instanceof InterruptedException) {
                             Thread.currentThread().interrupt();
                         }
@@ -355,10 +356,10 @@ public class Aes
      * Initializes <code>BlockCipherFactory</code> instances of specific <code>Class</code>es.
      *
      * @param classes the runtime <code>Class</code>es to instantiate
+     *
      * @return the <code>BlockCipherFactory</code> instances initialized by the specified <code>classes</code>
      */
-    private static BlockCipherFactory[] createBlockCipherFactories(Class<?>[] classes)
-    {
+    private static BlockCipherFactory[] createBlockCipherFactories(Class<?>[] classes) {
         BlockCipherFactory[] factories = new BlockCipherFactory[classes.length];
         int i = 0;
 
@@ -374,7 +375,8 @@ public class Aes
 
                     factories[i++] = factory;
                 }
-            } catch (Throwable t) {
+            }
+            catch (Throwable t) {
                 if (t instanceof InterruptedException)
                     Thread.currentThread().interrupt();
                 else if (t instanceof ThreadDeath)
@@ -391,11 +393,11 @@ public class Aes
      * Benchmarks the well-known <code>BlockCipherFactory</code> implementations and returns the fastest one.
      *
      * @param keySize AES key size (16, 24, 32 bytes)
+     *
      * @return a <code>BlockCipherFactory</code> instance to be used by the
      * <code>Aes</code> class to initialize <code>BlockCipher</code>s
      */
-    private static BlockCipherFactory getBlockCipherFactory(int keySize)
-    {
+    private static BlockCipherFactory getBlockCipherFactory(int keySize) {
         BlockCipherFactory[] factories = Aes.factories;
 
         if (factories == null) {
@@ -434,11 +436,11 @@ public class Aes
      * to be used for display purposes of brevity and readability.
      *
      * @param factory the <code>BlockCipherFactory</code> for which a simple class name is to be returned
+     *
      * @return the simple name of the runtime <code>Class</code> of the specified <code>factory</code> to be
      * used for display purposes of brevity and readability
      */
-    private static String getSimpleClassName(BlockCipherFactory factory)
-    {
+    private static String getSimpleClassName(BlockCipherFactory factory) {
         Class<?> clazz = factory.getClass();
         String className = clazz.getSimpleName();
 
@@ -473,15 +475,13 @@ public class Aes
     /**
      * Implements <code>BlockCipherFactory</code> using BouncyCastle.
      */
-    public static class BouncyCastleBlockCipherFactory implements BlockCipherFactory
-    {
+    public static class BouncyCastleBlockCipherFactory implements BlockCipherFactory {
         /**
          * {@inheritDoc}
          */
         @Override
         public BlockCipher createBlockCipher(int keySize)
-                throws Exception
-        {
+                throws Exception {
             // The value of keySize can be ignored for BouncyCastle, it
             // determines the AES algorithm to be used with the KeyParameter.
             return new AESEngine();
@@ -491,13 +491,11 @@ public class Aes
     /**
      * Implements <code>BlockCipherFactory</code> using Sun JCE.
      */
-    public static class SunJCEBlockCipherFactory extends SecurityProviderBlockCipherFactory
-    {
+    public static class SunJCEBlockCipherFactory extends SecurityProviderBlockCipherFactory {
         /**
          * Initializes a new <code>SunJCEBlockCipherFactory</code> instance.
          */
-        public SunJCEBlockCipherFactory()
-        {
+        public SunJCEBlockCipherFactory() {
             super("AES_<size>/ECB/NoPadding", "SunJCE");
         }
     }
@@ -505,8 +503,7 @@ public class Aes
     /**
      * Implements <code>BlockCipherFactory</code> using Sun PKCS#11.
      */
-    public static class SunPKCS11BlockCipherFactory extends SecurityProviderBlockCipherFactory
-    {
+    public static class SunPKCS11BlockCipherFactory extends SecurityProviderBlockCipherFactory {
         /**
          * The <code>java.security.Provider</code> instance (to be) employed for an (optimized) AES implementation.
          */
@@ -526,8 +523,7 @@ public class Aes
          * @return the <code>java.security.Provider</code> instance (to be) employed for an (optimized) AES implementation.
          */
         private static synchronized Provider getProvider()
-                throws Exception
-        {
+                throws Exception {
             Provider provider = SunPKCS11BlockCipherFactory.provider;
 
             if ((provider == null) && useProvider) {
@@ -550,7 +546,8 @@ public class Aes
                         provider = (Provider) constructor.newInstance("--name=" + name + "\\n"
                                 + "nssDbMode=noDb\\n" + "attributes=compatibility");
                     }
-                } finally {
+                }
+                finally {
                     if (provider == null)
                         useProvider = false;
                     else
@@ -566,8 +563,7 @@ public class Aes
          * @throws Exception if anything goes wrong while initializing a new <code>SunPKCS11BlockCipherFactory</code> instance
          */
         public SunPKCS11BlockCipherFactory()
-                throws Exception
-        {
+                throws Exception {
             super("AES_<size>/ECB/NoPadding", getProvider());
         }
     }

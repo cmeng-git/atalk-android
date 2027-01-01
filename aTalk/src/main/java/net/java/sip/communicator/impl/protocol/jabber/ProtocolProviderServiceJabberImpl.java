@@ -184,8 +184,6 @@ import org.jivesoftware.smackx.httpauthorizationrequest.HttpAuthorizationRequest
 import org.jivesoftware.smackx.httpauthorizationrequest.element.ConfirmElement;
 import org.jivesoftware.smackx.httpauthorizationrequest.provider.ConfirmExtProvider;
 import org.jivesoftware.smackx.httpauthorizationrequest.provider.ConfirmIQProvider;
-import org.jivesoftware.smackx.inputevt.InputEvtIQ;
-import org.jivesoftware.smackx.inputevt.InputEvtIQProvider;
 import org.jivesoftware.smackx.iqlast.LastActivityManager;
 import org.jivesoftware.smackx.iqregister.AccountManager;
 import org.jivesoftware.smackx.iqversion.VersionManager;
@@ -2245,10 +2243,6 @@ public class ProtocolProviderServiceJabberImpl extends AbstractProtocolProviderS
             /*
              * Tell Smack what are the additional IQProviders that aTalk can support
              */
-
-            // register our input event provider
-            ProviderManager.addIQProvider(InputEvtIQ.ELEMENT, InputEvtIQ.NAMESPACE, new InputEvtIQProvider());
-
             // register our jingle provider
             ProviderManager.addIQProvider(Jingle.ELEMENT, Jingle.NAMESPACE, new JingleProvider());
 

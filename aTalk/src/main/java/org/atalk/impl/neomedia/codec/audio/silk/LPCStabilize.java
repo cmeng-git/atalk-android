@@ -73,7 +73,7 @@ public class LPCStabilize
 		/**********************/
 		/* Ensure stable LPCs */
 		/**********************/
-		int invGain_Q30_ptr[] = new int[1];
+		int[] invGain_Q30_ptr = new int[1];
 		invGain_Q30_ptr[0] = invGain_Q30;
 		while (LPCInvPredGain.SKP_Silk_LPC_inverse_pred_gain(invGain_Q30_ptr, a_Q12, L) == 1) {
 			invGain_Q30 = invGain_Q30_ptr[0];

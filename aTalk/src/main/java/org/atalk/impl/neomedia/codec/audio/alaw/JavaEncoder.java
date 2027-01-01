@@ -265,8 +265,7 @@ public class JavaEncoder extends com.ibm.media.codec.audio.AudioCodec {
          * exponent is 0 even if the "first 1" doesn't exist.
          */
         int exponent = 7;
-        // Move to the right and decrement exponent until
-        // we hit the 1 or the exponent hits 0
+        // Move to the right and decrement exponent until we hit the 1 or the exponent hits 0
         for (int expMask = 0x4000; (pcm & expMask) == 0 && exponent > 0; exponent--, expMask >>= 1) {
         }
 

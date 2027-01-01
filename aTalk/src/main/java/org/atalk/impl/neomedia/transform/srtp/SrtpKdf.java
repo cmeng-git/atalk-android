@@ -16,20 +16,20 @@
 
 package org.atalk.impl.neomedia.transform.srtp;
 
+import java.util.Arrays;
+
 import org.atalk.impl.neomedia.transform.srtp.crypto.Aes;
 import org.atalk.impl.neomedia.transform.srtp.crypto.OpenSslWrapperLoader;
 import org.atalk.impl.neomedia.transform.srtp.crypto.SrtpCipherCtr;
 import org.atalk.impl.neomedia.transform.srtp.crypto.SrtpCipherCtrJava;
 import org.atalk.impl.neomedia.transform.srtp.crypto.SrtpCipherCtrOpenSsl;
-import org.bouncycastle.crypto.engines.TwofishEngine;
 
-import java.util.Arrays;
+import org.bouncycastle.crypto.engines.TwofishEngine;
 
 /**
  * SrtpKdf performs the SRTP key derivation function, as specified in section 4.3 of RFC 3711.
  */
-class SrtpKdf
-{
+class SrtpKdf {
     /**
      * The SRTP KDF label value for RTP encryption.
      */
@@ -82,31 +82,30 @@ class SrtpKdf
      * @param masterS The master salt from which to derive keys.
      * @param policy The SRTP policy to use for key derivation.
      */
-    SrtpKdf(byte[] masterK, byte[] masterS, SrtpPolicy policy)
-    {
+    SrtpKdf(byte[] masterK, byte[] masterS, SrtpPolicy policy) {
         int encKeyLength = policy.getEncKeyLength();
 
         switch (policy.getEncType()) {
-            case SrtpPolicy.AESF8_ENCRYPTION:
-            case SrtpPolicy.AESCM_ENCRYPTION:
-                // use OpenSSL if available and AES128 is in use
-                if (OpenSslWrapperLoader.isLoaded() && encKeyLength == 16) {
-                    cipherCtr = new SrtpCipherCtrOpenSsl();
-                }
-                else {
-                    cipherCtr = new SrtpCipherCtrJava(Aes.createBlockCipher(encKeyLength));
-                }
-                break;
+        case SrtpPolicy.AESF8_ENCRYPTION:
+        case SrtpPolicy.AESCM_ENCRYPTION:
+            // use OpenSSL if available and AES128 is in use
+            if (OpenSslWrapperLoader.isLoaded() && encKeyLength == 16) {
+                cipherCtr = new SrtpCipherCtrOpenSsl();
+            }
+            else {
+                cipherCtr = new SrtpCipherCtrJava(Aes.createBlockCipher(encKeyLength));
+            }
+            break;
 
-            case SrtpPolicy.TWOFISHF8_ENCRYPTION:
-            case SrtpPolicy.TWOFISH_ENCRYPTION:
-                cipherCtr = new SrtpCipherCtrJava(new TwofishEngine());
-                break;
+        case SrtpPolicy.TWOFISHF8_ENCRYPTION:
+        case SrtpPolicy.TWOFISH_ENCRYPTION:
+            cipherCtr = new SrtpCipherCtrJava(new TwofishEngine());
+            break;
 
-            case SrtpPolicy.NULL_ENCRYPTION:
-            default:
-                cipherCtr = null;
-                break;
+        case SrtpPolicy.NULL_ENCRYPTION:
+        default:
+            cipherCtr = null;
+            break;
         }
 
         if (cipherCtr != null) {
@@ -127,8 +126,7 @@ class SrtpKdf
      * This should be allocated to be the desired key length.
      * @param label The key derivation label.
      */
-    void deriveSessionKey(byte[] sessKey, byte label)
-    {
+    void deriveSessionKey(byte[] sessKey, byte label) {
         if (sessKey == null || sessKey.length == 0) {
             return;
         }
@@ -148,8 +146,7 @@ class SrtpKdf
      * Closes this KDF. The close function deletes key data and
      * performs a cleanup of this crypto context.
      */
-    public void close()
-    {
+    public void close() {
         /* TODO, clean up cipherCtr. */
     }
 }

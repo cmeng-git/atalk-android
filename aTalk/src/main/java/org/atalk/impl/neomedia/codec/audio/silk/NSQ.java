@@ -58,16 +58,16 @@ public class NSQ
 	static void SKP_Silk_NSQ(SKP_Silk_encoder_state psEncC, /* I/O Encoder State */
 		SKP_Silk_encoder_control psEncCtrlC, /* I Encoder Control */
 		SKP_Silk_nsq_state NSQ, /* I/O NSQ state */
-		short x[], /* I prefiltered input signal */
-		byte q[], /* O quantized qulse signal */
+		short[] x, /* I prefiltered input signal */
+		byte[] q, /* O quantized qulse signal */
 		int LSFInterpFactor_Q2, /* I LSF interpolation factor in Q2 */
-		short PredCoef_Q12[], /* I Short term prediction coefficients */
-		short LTPCoef_Q14[], /* I Long term prediction coefficients */
-		short AR2_Q13[], /* I */
-		int HarmShapeGain_Q14[],/* I */
-		int Tilt_Q14[], /* I Spectral tilt */
-		int LF_shp_Q14[], /* I */
-		int Gains_Q16[], /* I */
+		short[] PredCoef_Q12, /* I Short term prediction coefficients */
+		short[] LTPCoef_Q14, /* I Long term prediction coefficients */
+		short[] AR2_Q13, /* I */
+		int[] HarmShapeGain_Q14,/* I */
+		int[] Tilt_Q14, /* I Spectral tilt */
+		int[] LF_shp_Q14, /* I */
+		int[] Gains_Q16, /* I */
 		int Lambda_Q10, /* I */
 		int LTP_scale_Q14 /* I LTP state scaling */
 	)
@@ -79,12 +79,12 @@ public class NSQ
 		int A_Q12_offset, B_Q14_offset, AR_shp_Q13_offset;
 		short[] pxq;
 		int pxq_offset;
-		int sLTP_Q16[] = new int[2 * MAX_FRAME_LENGTH];
-		short sLTP[] = new short[2 * MAX_FRAME_LENGTH];
+		int[] sLTP_Q16 = new int[2 * MAX_FRAME_LENGTH];
+		short[] sLTP = new short[2 * MAX_FRAME_LENGTH];
 		int HarmShapeFIRPacked_Q14;
 		int offset_Q10;
-		int FiltState[] = new int[MAX_LPC_ORDER];
-		int x_sc_Q10[] = new int[MAX_FRAME_LENGTH / NB_SUBFR];
+		int[] FiltState = new int[MAX_LPC_ORDER];
+		int[] x_sc_Q10 = new int[MAX_FRAME_LENGTH / NB_SUBFR];
 
 		subfr_length = psEncC.frame_length / NB_SUBFR;
 
@@ -219,13 +219,13 @@ public class NSQ
 	 */
 	static void SKP_Silk_noise_shape_quantizer(SKP_Silk_nsq_state NSQ, /* I/O NSQ state */
 		int sigtype, /* I Signal type */
-		final int x_sc_Q10[], /* I */
-		byte q[], /* O */
-		int q_offset, short xq[], /* O */
-		int xq_offset, int sLTP_Q16[], /* I/O LTP state */
-		final short a_Q12[], /* I Short term prediction coefs */
-		int a_Q12_offset, final short b_Q14[], /* I Long term prediction coefs */
-		int b_Q14_offset, final short AR_shp_Q13[], /* I Noise shaping AR coefs */
+		final int[] x_sc_Q10, /* I */
+		byte[] q, /* O */
+		int q_offset, short[] xq, /* O */
+		int xq_offset, int[] sLTP_Q16, /* I/O LTP state */
+		final short[] a_Q12, /* I Short term prediction coefs */
+		int a_Q12_offset, final short[] b_Q14, /* I Long term prediction coefs */
+		int b_Q14_offset, final short[] AR_shp_Q13, /* I Noise shaping AR coefs */
 		int AR_shp_Q13_offset, int lag, /* I Pitch lag */
 		int HarmShapeFIRPacked_Q14, /* I */
 		int Tilt_Q14, /* I Spectral tilt */
@@ -464,15 +464,15 @@ public class NSQ
 	 * @param pitchL
 	 */
 	static void SKP_Silk_nsq_scale_states(SKP_Silk_nsq_state NSQ, /* I/O NSQ state */
-		final short x[], /* I input in Q0 */
-		int x_offset, int x_sc_Q10[], /* O input scaled with 1/Gain */
+		final short[] x, /* I input in Q0 */
+		int x_offset, int[] x_sc_Q10, /* O input scaled with 1/Gain */
 		int length, /* I length of input */
-		short sLTP[], /* I re-whitened LTP state in Q0 */
-		int sLTP_Q16[], /* O LTP state matching scaled input */
+		short[] sLTP, /* I re-whitened LTP state in Q0 */
+		int[] sLTP_Q16, /* O LTP state matching scaled input */
 		int subfr, /* I subframe number */
 		final int LTP_scale_Q14, /* I */
-		final int Gains_Q16[], /* I */
-		final int pitchL[] /* I */
+		final int[] Gains_Q16, /* I */
+		final int[] pitchL /* I */
 	)
 	{
 		int i, scale_length, lag;

@@ -29,8 +29,8 @@ public class GainQuant
 	 * @param conditional
 	 *        first gain is delta coded if 1
 	 */
-	static void SKP_Silk_gains_quant(int ind[], /* O gain indices */
-		int gain_Q16[], /* I/O gains (quantized out) */
+	static void SKP_Silk_gains_quant(int[] ind, /* O gain indices */
+		int[] gain_Q16, /* I/O gains (quantized out) */
 		int[] prev_ind, /* I/O last index in previous frame */
 		final int conditional /* I first gain is delta coded if 1 */
 	)
@@ -83,8 +83,8 @@ public class GainQuant
 	 * @param conditional
 	 *        first gain is delta coded if 1.
 	 */
-	static void SKP_Silk_gains_dequant(int gain_Q16[], /* O quantized gains */
-		int ind[], /* I gain indices */
+	static void SKP_Silk_gains_dequant(int[] gain_Q16, /* O quantized gains */
+		int[] ind, /* I gain indices */
 		int[] prev_ind, /* I/O last index in previous frame */
 		final int conditional /* I first gain is delta coded if 1 */
 	)

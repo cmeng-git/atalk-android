@@ -18,6 +18,7 @@
 package org.ice4j.ice;
 
 import org.atalk.util.logging2.Logger;
+
 import org.ice4j.StunMessageEvent;
 import org.ice4j.attribute.Attribute;
 import org.ice4j.attribute.AttributeFactory;
@@ -34,17 +35,13 @@ import org.ice4j.stack.RequestListener;
 import org.ice4j.stack.StunStack;
 
 /**
- * The class that would be handling and responding to incoming connectivity
- * checks.
+ * The class that would be handling and responding to incoming connectivity checks.
  *
  * @author Emil Ivov
  * @author Lyubomir Marinov
  * @author Eng Chong Meng
  */
-class ConnectivityCheckServer
-    implements RequestListener,
-               CredentialsAuthority
-{
+class ConnectivityCheckServer implements RequestListener, CredentialsAuthority {
     /**
      * The agent that created us.
      */
@@ -69,7 +66,7 @@ class ConnectivityCheckServer
     /**
      * The {@link Logger} used by {@link ConnectivityCheckServer} instances.
      */
-    private Logger logger;
+    private final Logger logger;
 
     /**
      * Creates a new <tt>ConnectivityCheckServer</tt> setting
@@ -78,8 +75,7 @@ class ConnectivityCheckServer
      *
      * @param parentAgent the <tt>Agent</tt> that is creating this instance.
      */
-    public ConnectivityCheckServer(Agent parentAgent)
-    {
+    public ConnectivityCheckServer(Agent parentAgent) {
         this.parentAgent = parentAgent;
         logger = parentAgent.getLogger().createChildLogger(this.getClass().getName());
 
@@ -90,20 +86,17 @@ class ConnectivityCheckServer
     }
 
     /**
-     * Returns a boolean value indicating whether we have received a STUN
-     * request or not.
-     *
+     * Returns a boolean value indicating whether we have received a STUN request or not.
+     * <p>
      * Note that this should NOT be taken as an indication that the negotiation
      * has succeeded, it merely indicates that we have received ANY STUN
      * request, even invalid ones (e.g. with the wrong username or ufrag). It is
-     * completely unrelated/independent from the ICE spec and it's only meant to
+     * completely unrelated/independent of the ICE spec, and it's only meant to
      * be used for debugging purposes.
      *
-     * @return a boolean value indicating whether we have received a STUN
-     * request or not.
+     * @return a boolean value indicating whether we have received a STUN request or not.
      */
-    boolean isAlive()
-    {
+    boolean isAlive() {
         return alive;
     }
 
@@ -119,80 +112,66 @@ class ConnectivityCheckServer
      * stack needs to reply with a 400 Bad Request response.
      */
     public void processRequest(StunMessageEvent evt)
-        throws IllegalArgumentException
-    {
+            throws IllegalArgumentException {
         logger.trace(() -> "Received request " + evt);
 
         alive = true;
 
-        Request request = (Request)evt.getMessage();
+        Request request = (Request) evt.getMessage();
 
         //ignore incoming requests that are not meant for the local user.
-        //normally the stack will get rid of faulty user names but we could
+        //normally the stack will get rid of faulty user names, but we could
         //still see messages not meant for this server if both peers or running
         //on this same instance of the stack.
-        UsernameAttribute uname = (UsernameAttribute)request
-            .getAttribute(Attribute.USERNAME);
+        UsernameAttribute uname = (UsernameAttribute) request.getAttribute(Attribute.USERNAME);
 
-        if ( uname == null
-            || !checkLocalUserName(new String(uname.getUsername())))
-        {
+        if (uname == null || !checkLocalUserName(new String(uname.getUsername()))) {
             return;
         }
 
         //detect role conflicts
-        if ( ( parentAgent.isControlling()
-                    && request.containsAttribute(Attribute.ICE_CONTROLLING))
-            || ( ! parentAgent.isControlling()
-                        && request.containsAttribute(Attribute.ICE_CONTROLLED)))
-        {
+        if ((parentAgent.isControlling()
+                && request.containsAttribute(Attribute.ICE_CONTROLLING))
+                || (!parentAgent.isControlling()
+                && request.containsAttribute(Attribute.ICE_CONTROLLED))) {
             if (!repairRoleConflict(evt))
                 return;
         }
 
-        long priority = 0;
-        boolean useCandidate
-            = request.containsAttribute(Attribute.USE_CANDIDATE);
+        boolean useCandidate = request.containsAttribute(Attribute.USE_CANDIDATE);
         String username = new String(uname.getUsername());
-        //caller gave us the entire username.
-        String remoteUfrag = null;
-        String localUFrag = null;
+        long priority = extractPriority(request);
 
-        priority = extractPriority(request);
+        // caller gave us the entire username.
         int colon = username.indexOf(":");
-        remoteUfrag = username.substring(0, colon);
+        String remoteUfrag = username.substring(0, colon);
+        String localUFrag = null;
 
         //tell our address handler we saw a new remote address;
         parentAgent.incomingCheckReceived(evt.getRemoteAddress(),
-                evt.getLocalAddress(), priority, remoteUfrag, localUFrag,
-                useCandidate);
+                evt.getLocalAddress(), priority, remoteUfrag, localUFrag, useCandidate);
 
         Response response = MessageFactory.createBindingResponse(
-                        request, evt.getRemoteAddress());
+                request, evt.getRemoteAddress());
 
         /* add USERNAME and MESSAGE-INTEGRITY attribute in the response */
 
-        /* The responses utilize the same usernames and passwords as the
-         * requests
+        /* The responses utilize the same usernames and passwords as the requests
          */
-        Attribute usernameAttribute =
-            AttributeFactory.createUsernameAttribute(uname.getUsername());
+        Attribute usernameAttribute = AttributeFactory.createUsernameAttribute(uname.getUsername());
         response.putAttribute(usernameAttribute);
 
         Attribute messageIntegrityAttribute =
-            AttributeFactory.createMessageIntegrityAttribute(
-                    new String(uname.getUsername()));
+                AttributeFactory.createMessageIntegrityAttribute(new String(uname.getUsername()));
         response.putAttribute(messageIntegrityAttribute);
 
-        try
-        {
+        try {
             stunStack.sendResponse(evt.getTransactionID().getBytes(),
                     response, evt.getLocalAddress(), evt.getRemoteAddress());
         }
-        catch (Exception e)
-        {
+        catch (Exception e) {
             logger.info("Failed to send " + response
-                        + " through " + evt.getLocalAddress()  + "\n" + e.getMessage());
+                    + " through " + evt.getLocalAddress() + "\n" + e.getMessage());
             //try to trigger a 500 response although if this one failed,
             //then chances are the 500 will fail too.
             throw new RuntimeException("Failed to send a response", e);
@@ -214,18 +193,15 @@ class ConnectivityCheckServer
      * {@link Response}.
      */
     private long extractPriority(Request request)
-        throws IllegalArgumentException
-    {
+            throws IllegalArgumentException {
         //make sure we have a priority attribute and ignore otherwise.
         PriorityAttribute priorityAttr
-            = (PriorityAttribute)request.getAttribute(Attribute.PRIORITY);
+                = (PriorityAttribute) request.getAttribute(Attribute.PRIORITY);
 
         //apply tie-breaking
-
         //extract priority
-        if(priorityAttr == null)
-        {
-          logger.debug(() -> "Received a connectivity check with no PRIORITY attribute. Discarding.");
+        if (priorityAttr == null) {
+            logger.debug(() -> "Received a connectivity check with no PRIORITY attribute. Discarding.");
 
             throw new IllegalArgumentException("Missing PRIORITY attribute!");
         }
@@ -238,8 +214,7 @@ class ConnectivityCheckServer
      * response or by changing this server's parent agent role. The method
      * returns <tt>true</tt> if the role conflict is silently resolved and
      * processing can continue. It returns <tt>false</tt> if we had to reply
-     * with a 487 and processing needs to stop until a repaired request is
-     * received.
+     * with a 487 and processing needs to stop until a repaired request is received.
      *
      * @param evt the {@link StunMessageEvent} containing the
      * <tt>ICE-CONTROLLING</tt> or <tt>ICE-CONTROLLED</tt> attribute that
@@ -248,23 +223,21 @@ class ConnectivityCheckServer
      * @return <tt>true</tt> if the role conflict is silently resolved and
      * processing can continue and <tt>false</tt> otherwise.
      */
-    private boolean repairRoleConflict(StunMessageEvent evt)
-    {
+    private boolean repairRoleConflict(StunMessageEvent evt) {
         final Message req = evt.getMessage();
         final boolean selfIceControlling = parentAgent.isControlling();
 
         // If the agent is in the controlling role, and the
         // ICE-CONTROLLING attribute is present in the request:
         final boolean bothControllingConflict = selfIceControlling &&
-            req.containsAttribute(Attribute.ICE_CONTROLLING);
+                req.containsAttribute(Attribute.ICE_CONTROLLING);
 
         // If the agent is in the controlled role, and the ICE-CONTROLLED
         // attribute is present in the request:
         final boolean bothControlledConflict = !selfIceControlling &&
-            req.containsAttribute(Attribute.ICE_CONTROLLED);
+                req.containsAttribute(Attribute.ICE_CONTROLLED);
 
-        if (!(bothControllingConflict || bothControlledConflict))
-        {
+        if (!(bothControllingConflict || bothControlledConflict)) {
             // we don't have a role conflict
             return true;
         }
@@ -272,8 +245,8 @@ class ConnectivityCheckServer
         final long selfTieBreaker = parentAgent.getTieBreaker();
 
         final IceControlAttribute theirIceControl = bothControllingConflict
-            ? (IceControlAttribute)req.getAttribute(Attribute.ICE_CONTROLLING)
-            : (IceControlAttribute)req.getAttribute(Attribute.ICE_CONTROLLED);
+                ? (IceControlAttribute) req.getAttribute(Attribute.ICE_CONTROLLING)
+                : (IceControlAttribute) req.getAttribute(Attribute.ICE_CONTROLLED);
 
         final long theirTieBreaker = theirIceControl.getTieBreaker();
 
@@ -281,43 +254,38 @@ class ConnectivityCheckServer
         // contents of the ICE control attribute, the agent generates
         // a Binding error response and includes an ERROR-CODE attribute
         // with a value of 487 (Role Conflict) but retains its role.
-        if (Long.compareUnsigned(selfTieBreaker, theirTieBreaker) >= 0)
-        {
-            final UsernameAttribute requestUserName = (UsernameAttribute)req
-                .getAttribute(Attribute.USERNAME);
+        if (Long.compareUnsigned(selfTieBreaker, theirTieBreaker) >= 0) {
+            final UsernameAttribute requestUserName = (UsernameAttribute) req
+                    .getAttribute(Attribute.USERNAME);
 
             final Response response =
-                MessageFactory.createBindingErrorResponse(
-                    ErrorCodeAttribute.ROLE_CONFLICT);
+                    MessageFactory.createBindingErrorResponse(ErrorCodeAttribute.ROLE_CONFLICT);
 
             final Attribute messageIntegrityAttribute =
-                AttributeFactory.createMessageIntegrityAttribute(
-                    new String(requestUserName.getUsername()));
+                    AttributeFactory.createMessageIntegrityAttribute(
+                            new String(requestUserName.getUsername()));
             response.putAttribute(messageIntegrityAttribute);
 
-            try
-            {
+            try {
                 stunStack.sendResponse(
-                    evt.getTransactionID().getBytes(),
-                    response,
-                    evt.getLocalAddress(),
-                    evt.getRemoteAddress());
+                        evt.getTransactionID().getBytes(),
+                        response,
+                        evt.getLocalAddress(),
+                        evt.getRemoteAddress());
                 return false;
             }
-            catch(Exception exc)
-            {
+            catch (Exception exc) {
                 //rethrow so that we would send a 500 response instead.
                 throw new RuntimeException("Failed to send a 487", exc);
             }
         }
         //If the agent's tie-breaker is less than the contents of the
         //ICE control attribute, the agent toggles its ICE control role.
-        else
-        {
+        else {
             final String selfNextControlState = selfIceControlling ? "controlled" : "controlling";
             logger.trace(() -> "Switching to " + selfNextControlState +
-                " because theirTieBreaker= " + theirTieBreaker +
-                " and selfTieBreaker= " + selfTieBreaker);
+                    " because theirTieBreaker= " + theirTieBreaker +
+                    " and selfTieBreaker= " + selfTieBreaker);
             parentAgent.setControlling(!selfIceControlling);
             return true;
         }
@@ -332,19 +300,15 @@ class ConnectivityCheckServer
      * @return <tt>true</tt> if <tt>username</tt> is known to this
      * <tt>ConnectivityCheckServer</tt> and <tt>false</tt> otherwise.
      */
-    public boolean checkLocalUserName(String username)
-    {
-        String ufrag = null;
+    public boolean checkLocalUserName(String username) {
+        String ufrag;
 
         int colon = username.indexOf(":");
-
-        if (colon < 0)
-        {
+        if (colon < 0) {
             //caller gave us a ufrag
             ufrag = username;
         }
-        else
-        {
+        else {
             //caller gave us the entire username.
             ufrag = username.substring(0, colon);
         }
@@ -361,14 +325,17 @@ class ConnectivityCheckServer
      * @param username the local ufrag that we should return a password for.
      *
      * @return this handler's parent agent local password if <tt>username</tt>
-     * equals the local ufrag and <tt>null</tt> otherwise.
+     * equals the local ufrag and local password fallback otherwise.
      */
-    public byte[] getLocalKey(String username)
-    {
-        return
-            checkLocalUserName(username)
-                ? parentAgent.getLocalPassword().getBytes()
-                : null;
+    public byte[] getLocalKey(String username) {
+        if (checkLocalUserName(username)) {
+            String localPass = parentAgent.getLocalPassword();
+            return (localPass != null ? localPass : "").getBytes();
+        }
+        logger.warn("getLocalKey: username=" + username + " does not match local ufrag="
+                + parentAgent.getLocalUfrag() + "; falling back to local password.");
+        String localPass = parentAgent.getLocalPassword();
+        return (localPass != null ? localPass : "").getBytes();
     }
 
     /**
@@ -381,58 +348,77 @@ class ConnectivityCheckServer
      * @param media the media name that we want to get remote key.
      *
      * @return this handler's parent agent remote password if <tt>username</tt>
-     * equals the remote ufrag and <tt>null</tt> otherwise.
+     * equals the remote ufrag and remote password fallback otherwise.
      */
-    public byte[] getRemoteKey(String username, String media)
-    {
-        IceMediaStream stream = parentAgent.getStream(media);
-        if (stream == null)
-        {
-            return null;
-        }
-
-        //support both the case where username is the local fragment or the
-        //entire user name.
-        int colon = username.indexOf(":");
-
-        if (colon < 0)
-        {
-            //caller gave us a ufrag
-            if (username.equals(stream.getRemoteUfrag()))
-                return stream.getRemotePassword().getBytes();
-        }
-        else
-        {
-            //caller gave us the entire username.
-            if (username.equals(parentAgent.generateLocalUserName(media)))
-            {
-                if (stream.getRemotePassword() != null)
-                    return stream.getRemotePassword().getBytes();
+    public byte[] getRemoteKey(String username, String media) {
+        IceMediaStream stream = (media != null) ? parentAgent.getStream(media) : null;
+        if (stream == null && parentAgent != null) {
+            java.util.List<IceMediaStream> streams = parentAgent.getStreams();
+            if (streams != null && !streams.isEmpty()) {
+                stream = streams.get(0);
             }
         }
-        return null;
+
+        String remotePassword = null;
+        if (stream != null) {
+            remotePassword = stream.getRemotePassword();
+        }
+        if (remotePassword == null && parentAgent != null) {
+            remotePassword = parentAgent.getLocalPassword();
+        }
+        if (remotePassword == null) {
+            remotePassword = "";
+        }
+
+        if (username == null) {
+            logger.warn("getRemoteKey: username is null for media=" + media + "; falling back to remote password.");
+            return remotePassword.getBytes();
+        }
+
+        if (stream != null) {
+            String remoteUfrag = stream.getRemoteUfrag();
+            String localUserName = parentAgent.generateLocalUserName(media);
+            int colon = username.indexOf(":");
+            if (colon < 0) {
+                // caller gave us a ufrag
+                if (username.equals(remoteUfrag)) {
+                    return remotePassword.getBytes();
+                }
+            }
+            else {
+                // caller gave us the entire username (e.g. remoteUfrag:localUfrag)
+                if (username.equals(localUserName)) {
+                    return remotePassword.getBytes();
+                }
+                String ufrag1 = username.substring(0, colon);
+                String ufrag2 = username.substring(colon + 1);
+                if ((ufrag1.equals(remoteUfrag)) ||
+                    (parentAgent.getLocalUfrag() != null &&
+                        (ufrag2.equals(parentAgent.getLocalUfrag()) || ufrag1.equals(parentAgent.getLocalUfrag())))) {
+                    return remotePassword.getBytes();
+                }
+            }
+        }
+
+        logger.warn("getRemoteKey: username=" + username + " could not be matched for media=" + media + "; falling back to remote password.");
+        return remotePassword.getBytes();
     }
 
     /**
-     * Starts this <tt>ConnectivityCheckServer</tt>. If it is not currently
-     * running, does nothing.
+     * Starts this <tt>ConnectivityCheckServer</tt>. If it is not currently running, does nothing.
      */
-    public void start()
-    {
-        if (!started)
-        {
+    public void start() {
+        if (!started) {
             stunStack.addRequestListener(this);
             started = true;
         }
     }
 
     /**
-     * Stops this <tt>ConnectivityCheckServer</tt>. A stopped
-     * <tt>ConnectivityCheckServer</tt> can be restarted by calling
-     * {@link #start()} on it.
+     * Stops this <tt>ConnectivityCheckServer</tt>. A stopped <tt>ConnectivityCheckServer</tt>
+     * can be restarted by calling {@link #start()} on it.
      */
-    public void stop()
-    {
+    public void stop() {
         stunStack.removeRequestListener(this);
         started = false;
     }

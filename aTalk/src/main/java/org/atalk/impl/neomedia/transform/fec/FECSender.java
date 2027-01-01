@@ -18,8 +18,7 @@ import timber.log.Timber;
  * @author Boris Grozev
  * @author Eng Chong Meng
  */
-class FECSender implements PacketTransformer
-{
+class FECSender implements PacketTransformer {
     /**
      * The single SSRC with which this <code>FECSender</code> works.
      */
@@ -59,8 +58,7 @@ class FECSender implements PacketTransformer
      * @param fecRate the rate at which to add ulpfec packets.
      * @param ulpfecPT the payload to use for ulpfec packets.
      */
-    FECSender(long ssrc, int fecRate, byte ulpfecPT)
-    {
+    FECSender(long ssrc, int fecRate, byte ulpfecPT) {
         this.ssrc = ssrc;
         this.fecRate = fecRate;
         this.ulpfecPT = ulpfecPT;
@@ -71,8 +69,7 @@ class FECSender implements PacketTransformer
      * {@inheritDoc}
      */
     @Override
-    public RawPacket[] reverseTransform(RawPacket[] pkts)
-    {
+    public RawPacket[] reverseTransform(RawPacket[] pkts) {
         return pkts;
     }
 
@@ -80,8 +77,7 @@ class FECSender implements PacketTransformer
      * {@inheritDoc}
      */
     @Override
-    public synchronized RawPacket[] transform(RawPacket[] pkts)
-    {
+    public synchronized RawPacket[] transform(RawPacket[] pkts) {
         RawPacket pkt = null;
         for (RawPacket p : pkts) {
             if (p != null && p.getVersion() == RTPHeader.VERSION) {
@@ -101,11 +97,11 @@ class FECSender implements PacketTransformer
      *
      * @param pkt media packet to process.
      * @param pkts array to try to use for output.
+     *
      * @return an array that contains <code>pkt</code> (after processing) and possible an ulpfec packet
      * if one was added.
      */
-    private RawPacket[] transformSingle(RawPacket pkt, RawPacket[] pkts)
-    {
+    private RawPacket[] transformSingle(RawPacket pkt, RawPacket[] pkts) {
         // TODO due to the overhead introduced by adding any redundant data it
         // is usually a good idea to activate it only when the network
         // conditions require it.
@@ -144,8 +140,7 @@ class FECSender implements PacketTransformer
      * {@inheritDoc}
      */
     @Override
-    public void close()
-    {
+    public void close() {
         Timber.i("Closing FEC-Sender for ssrc: %d. Added %d ulpfec packets.", ssrc, nbFec);
     }
 
@@ -154,8 +149,7 @@ class FECSender implements PacketTransformer
      *
      * @param ulpfecPT the payload type.
      */
-    public void setUlpfecPT(byte ulpfecPT)
-    {
+    public void setUlpfecPT(byte ulpfecPT) {
         this.ulpfecPT = ulpfecPT;
         if (fecPacket != null)
             fecPacket.payloadType = ulpfecPT;
@@ -166,8 +160,7 @@ class FECSender implements PacketTransformer
      *
      * @param newFecRate the new rate to set.
      */
-    public void setFecRate(int newFecRate)
-    {
+    public void setFecRate(int newFecRate) {
         if (fecRate != newFecRate) {
             fecPacket = new FECPacket(ssrc, ulpfecPT); // reset it
             fecRate = newFecRate;
@@ -177,8 +170,7 @@ class FECSender implements PacketTransformer
 
     /**
      * A <code>RawPacket</code> extension which represents an ulpfec packet. Allows
-     * for a media packet to be protected to be added via the <code>addMedia()</code>
-     * method.
+     * for a media packet to be protected to be added via the <code>addMedia()</code> method.
      *
      * The format of this packet (see RFC3350 and RFC5109) is as follows:
      *
@@ -211,8 +203,7 @@ class FECSender implements PacketTransformer
      *
      * Followed by 'Protection Length' bytes of 'FEC Level 0 Payload'.
      */
-    private static class FECPacket extends RawPacket
-    {
+    private static class FECPacket extends RawPacket {
         /**
          * SN base. The sequence number of the first media packet added.
          */
@@ -269,8 +260,7 @@ class FECSender implements PacketTransformer
          *
          * @param ssrc the SSRC
          */
-        FECPacket(long ssrc, byte payloadType)
-        {
+        FECPacket(long ssrc, byte payloadType) {
             super(new byte[FECTransformEngine.INITIAL_BUFFER_SIZE], 0,
                     FECTransformEngine.INITIAL_BUFFER_SIZE);
 
@@ -284,8 +274,7 @@ class FECSender implements PacketTransformer
          *
          * @param media the media packet to add.
          */
-        private void addMedia(RawPacket media)
-        {
+        private void addMedia(RawPacket media) {
             byte[] mediaBuf = media.getBuffer();
             int mediaOff = media.getOffset();
             // payload length in the sense of RFC5109
@@ -344,8 +333,7 @@ class FECSender implements PacketTransformer
          *
          * @return the finished packet.
          */
-        private RawPacket finish()
-        {
+        private RawPacket finish() {
             // RTP header fields
             buf[0] = (byte) 0x80; // no Padding, no Extension, no CSRCs
             setPayloadType(payloadType);

@@ -21,9 +21,9 @@ import org.atalk.service.neomedia.codec.Constants;
  *
  * @author Damian Minkov
  * @author Lyubomir Marinov
+ * @author Eng Chong Meng
  */
 public class JavaDecoder extends AbstractCodec2 {
-
     /**
      * The <code>ilbc_decoder</code> adapted to <code>Codec</code> by this instance.
      */
@@ -37,7 +37,7 @@ public class JavaDecoder extends AbstractCodec2 {
     /**
      * List of offsets for a "more than one" iLBC frame per RTP packet.
      */
-    private List<Integer> offsets = new ArrayList<Integer>();
+    private final List<Integer> offsets = new ArrayList<>();
 
     /**
      * Initializes a new iLBC <code>JavaDecoder</code> instance.
@@ -53,9 +53,9 @@ public class JavaDecoder extends AbstractCodec2 {
     }
 
     /**
-     * Implements {@link AbstractCodecExt#doClose()}.
+     * Implements {@link AbstractCodec2#doClose()}.
      *
-     * @see AbstractCodecExt#doClose()
+     * @see AbstractCodec2#doClose()
      */
     @Override
     protected void doClose() {
@@ -64,23 +64,23 @@ public class JavaDecoder extends AbstractCodec2 {
     }
 
     /**
-     * Implements {@link AbstractCodecExt#doOpen()}.
+     * Implements {@link AbstractCodec2#doOpen()}.
      *
-     * @see AbstractCodecExt#doOpen()
+     * @see AbstractCodec2#doOpen()
      */
     @Override
     protected void doOpen() {
     }
 
     /**
-     * Implements {@link AbstractCodecExt#doProcess(Buffer, Buffer)}.
+     * Implements {@link AbstractCodec2#doProcess(Buffer, Buffer)}.
      *
      * @param inputBuffer
      * @param outputBuffer
      *
      * @return
      *
-     * @see AbstractCodecExt#doProcess(Buffer, Buffer)
+     * @see AbstractCodec2#doProcess(Buffer, Buffer)
      */
     @Override
     protected int doProcess(Buffer inputBuffer, Buffer outputBuffer) {

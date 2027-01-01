@@ -990,8 +990,9 @@ public class MediaServiceImpl extends PropertyChangeNotifier implements MediaSer
          */
         Registry.set("allowLogging", true);
 
-        // ### cmeng - user only fmj codec (+ our custom codec)?
-        // - have problem if only set for FMJ option (13 Nov 2015); re-introduced (20261022)
+        // ### cmeng - user only fmj codec (+ our custom codec?)
+        // 20261224: RegistryDefaults seems not being called at all.
+        // Have problem if only set for FMJ option (13 Nov 2015); re-introduced (20261022)
         RegistryDefaults.setDefaultFlags(RegistryDefaults.FMJ);
 
         /*

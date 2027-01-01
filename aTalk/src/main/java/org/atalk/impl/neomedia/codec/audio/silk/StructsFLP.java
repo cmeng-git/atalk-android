@@ -293,8 +293,8 @@ class SKP_Silk_encoder_control_FLP
 	/* Prediction and coding parameters */
 	int[] Gains_Q16 = new int[NB_SUBFR];
 	// TODO: SKP_array_of_int16_4_byte_aligned( PredCoef_Q12[ 2 ], MAX_LPC_ORDER );
-	int dummy_int32PredCoef_Q12[] = new int[2];
-	short PredCoef_Q12[][] = new short[2][MAX_LPC_ORDER];
+	int[] dummy_int32PredCoef_Q12 = new int[2];
+	short[][] PredCoef_Q12 = new short[2][MAX_LPC_ORDER];
 
 	short[] LTPCoef_Q14 = new short[LTP_ORDER * NB_SUBFR];
 	int LTP_scale_Q14;

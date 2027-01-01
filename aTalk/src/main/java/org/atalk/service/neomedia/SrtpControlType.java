@@ -6,25 +6,19 @@
 package org.atalk.service.neomedia;
 
 /**
- * The <code>SrtpControlType</code> enumeration contains all currently known <code>SrtpControl</code>
- * implementations.
+ * The <code>SrtpControlType</code> enumeration contains all currently known <code>SrtpControl</code> implementations.
  *
  * @author Ingo Bauersachs
  * @author Lyubomir Marinov
  */
-public enum SrtpControlType
-{
+public enum SrtpControlType {
     /**
      * Datagram Transport Layer Security (DTLS) Extension to Establish Keys for the Secure Real-time
      * Transport Protocol (SRTP). The key points of DTLS-SRTP are that:
-     *
-     * o application data is protected using SRTP,
-     *
-     * o the DTLS handshake is used to establish keying material, algorithms, and parameters for SRTP,
-     *
-     * o a DTLS extension is used to negotiate SRTP algorithms, and
-     *
-     * o other DTLS record-layer content types are protected using the ordinary DTLS record format.
+     * - application data is protected using SRTP,
+     * - the DTLS handshake is used to establish keying material, algorithms, and parameters for SRTP,
+     * - a DTLS extension is used to negotiate SRTP algorithms, and*
+     * - other DTLS record-layer content types are protected using the ordinary DTLS record format.
      */
     DTLS_SRTP("DTLS_SRTP"),
 
@@ -61,22 +55,19 @@ public enum SrtpControlType
      * @param protoName the human-readable non-localized name of the (S)RTP transport protocol represented by
      * the new instance and its respective <code>SrtpControl</code> class
      */
-    private SrtpControlType(String protoName)
-    {
+    private SrtpControlType(String protoName) {
         this.protoName = protoName;
     }
 
     @Override
-    public String toString()
-    {
+    public String toString() {
         return protoName;
     }
 
     /**
      * @see SrtpControlType#valueOf(String)
      */
-    public static SrtpControlType fromString(String protoName)
-    {
+    public static SrtpControlType fromString(String protoName) {
         if (protoName.equals(SrtpControlType.DTLS_SRTP.toString())) {
             return SrtpControlType.DTLS_SRTP;
         }

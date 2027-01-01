@@ -54,7 +54,7 @@ public class CertificateShowDialog extends BaseDialogFragment {
      * {@inheritDoc}
      */
     @Override
-    public Dialog onCreateDialog(Bundle savedInstanceState) {
+    public @NonNull Dialog onCreateDialog(Bundle savedInstanceState) {
         final Long request = getArguments().getLong(ARG_REQ_ID);
 
         VerifyCertDialog certDialog = CertificateDialogActivator.impl.retrieveDialog(request);

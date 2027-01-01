@@ -24,7 +24,7 @@ import org.bouncycastle.crypto.params.KeyParameter;
  * SrtpCipherF8 implements Srtp F8 Mode Encryption for 128 bits block cipher.
  * F8 Mode AES Encryption algorithm is defined in RFC3711, section 4.1.2.
  *
- * Other than Null Cipher, RFC3711 defined two two encryption algorithms:
+ * Other than Null Cipher, RFC3711 defined two encryption algorithms:
  * Counter Mode AES Encryption and F8 Mode AES encryption. Both encryption
  * algorithms are capable to encrypt / decrypt arbitrary length data, and the
  * size of packet data is not required to be a multiple of the cipher block
@@ -75,7 +75,7 @@ public class SrtpCipherF8 {
     /**
      * A 128 bits block cipher (AES or TwoFish)
      */
-    private BlockCipher cipher;
+    private final BlockCipher cipher;
 
     public SrtpCipherF8(BlockCipher cipher) {
         this.cipher = cipher;

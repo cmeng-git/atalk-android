@@ -150,7 +150,7 @@ public class IceMediaStream {
     /**
      * The {@link Logger} used by {@link IceMediaStream} instances.
      */
-    private Logger logger;
+    private final Logger logger;
 
     /**
      * Initializes a new <tt>IceMediaStream</tt> object.

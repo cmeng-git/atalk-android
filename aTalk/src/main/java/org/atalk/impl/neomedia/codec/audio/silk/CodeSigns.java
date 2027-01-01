@@ -86,7 +86,7 @@ public class CodeSigns
 	 *        Rate Level Index.
 	 */
 	static void SKP_Silk_decode_signs(SKP_Silk_range_coder_state sRC, /* I/O Range coder state */
-		int q[], /* I/O pulse signal */
+		int[] q, /* I/O pulse signal */
 		final int length, /* I length of output */
 		final int sigtype, /* I Signal type */
 		final int QuantOffsetType, /* I Quantization offset type */
@@ -95,7 +95,7 @@ public class CodeSigns
 	{
 		int i;
 		int data;
-		int data_ptr[] = new int[1];
+		int[] data_ptr = new int[1];
 		int[] cdf = new int[3];
 
 		i = SKP_SMULBB(Define.N_RATE_LEVELS - 1, (sigtype << 1) + QuantOffsetType) + RateLevelIndex;

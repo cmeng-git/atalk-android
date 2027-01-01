@@ -717,7 +717,7 @@ public final class Manager {
             outputFormats = null;
 
         if (outputFormats != null && outputFormats.length > 0) {
-            final TrackControl trackControl[] = processor.getTrackControls();
+            final TrackControl[] trackControl = processor.getTrackControls();
 
             // which tracks have been either configured or disabled
             final boolean[] trackConfigured = new boolean[trackControl.length];

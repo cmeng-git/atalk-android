@@ -138,7 +138,6 @@ public final class JingleMessageManager extends Manager {
                         }
                     }
                 });
-
             }
         }, INCOMING_JINGLE_MESSAGE_FILTER);
 

@@ -484,7 +484,7 @@ public abstract class Message
     protected static final byte DESTINATION_ADDRESS_PRESENTITY_INDEX       = 29;
 
     // CHECKSTYLE:OFF
-    protected final static byte attributePresentities[][] = new byte[][]{
+    protected final static byte[][] attributePresentities = new byte[][]{
     //                                            Binding   Shared   Shared   Shared  Alloc   Alloc   Rfrsh   Rfrsh   ChnlBnd  ChnlBnd Send    Data
     //                        Binding   Binding   Error     Secret   Secret   Secret  Req.    Resp.   Req.    Resp.   Req.     Resp.   Indic.  Indic.
     //  Att.                  Req.      Resp.     Resp.     Req.     Resp.    Error
@@ -932,7 +932,7 @@ public abstract class Message
 
         dataLength = getDataLength();
 
-        byte binMsg[] = new byte[HEADER_LENGTH + dataLength];
+        byte[] binMsg = new byte[HEADER_LENGTH + dataLength];
         int offset    = 0;
 
         // STUN Message Type
@@ -944,7 +944,7 @@ public abstract class Message
 
         offset += 2;
 
-        byte tranID[] = getTransactionID();
+        byte[] tranID = getTransactionID();
 
         if (tranID.length == 12)
         {

@@ -14,8 +14,8 @@ public class Decimate2CoarsestFLP
 {
 	/* coefficients for coarsest 2-fold resampling */
 	/* note that these differ from the interpolator with the same filter orders! */
-	static float A20cst_FLP[] = { 0.289001464843750f };
-	static float A21cst_FLP[] = { 0.780487060546875f };
+	static float[] A20cst_FLP = { 0.289001464843750f };
+	static float[] A21cst_FLP = { 0.780487060546875f };
 
 	/**
 	 * downsample by a factor 2, coarsest.

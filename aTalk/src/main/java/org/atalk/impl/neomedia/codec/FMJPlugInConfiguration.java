@@ -133,14 +133,8 @@ public class FMJPlugInConfiguration {
         if (codecsRegistered)
             return;
 
-        // Register the custom codec which haven't already been registered.
-        @SuppressWarnings("unchecked")
-        Collection<String> registeredPlugins
-                = new HashSet<String>(PlugInManager.getPlugInList(null, null, PlugInManager.CODEC));
-        boolean commit = false;
-
         // Remove JavaRGBToYUV.
-        boolean removed = PlugInManager.removePlugIn("com.sun.media.codec.video.colorspace.JavaRGBToYUV", PlugInManager.CODEC);
+        PlugInManager.removePlugIn("com.sun.media.codec.video.colorspace.JavaRGBToYUV", PlugInManager.CODEC);
         PlugInManager.removePlugIn("com.sun.media.codec.video.colorspace.JavaRGBConverter", PlugInManager.CODEC);
         PlugInManager.removePlugIn("com.sun.media.codec.video.colorspace.RGBScaler", PlugInManager.CODEC);
 
@@ -168,6 +162,12 @@ public class FMJPlugInConfiguration {
          * building of the filter graph, and we do not currently seem to need it.
          */
         PlugInManager.removePlugIn("net.sf.fmj.media.codec.JavaSoundCodec", PlugInManager.CODEC);
+
+        // Register the custom codec which haven't already been registered.
+        @SuppressWarnings("unchecked")
+        Collection<String> registeredPlugins
+                = new HashSet<String>(PlugInManager.getPlugInList(null, null, PlugInManager.CODEC));
+        boolean commit = false;
 
         List<String> customCodecs = new LinkedList<>(Arrays.asList(CUSTOM_CODECS));
         if (enableFfmpeg) {

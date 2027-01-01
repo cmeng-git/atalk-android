@@ -15,11 +15,11 @@
  */
 package org.atalk.impl.neomedia.transform.dtls;
 
+import java.io.IOException;
+
 import org.bouncycastle.crypto.AsymmetricCipherKeyPair;
 import org.bouncycastle.tls.Certificate;
 import org.bouncycastle.tls.SignatureAlgorithm;
-
-import java.io.IOException;
 
 import timber.log.Timber;
 
@@ -31,8 +31,7 @@ import timber.log.Timber;
  * @author Lyubomir Marinov
  * @author Eng Chong Meng
  */
-class CertificateInfo
-{
+class CertificateInfo {
     /**
      * The certificate with which the local endpoint represented by this
      * instance authenticates its ends of DTLS sessions.
@@ -76,15 +75,15 @@ class CertificateInfo
      * @param timestamp (ms) of the generation of this CertificateInfo.
      */
     public CertificateInfo(AsymmetricCipherKeyPair keyPair, Certificate certificate,
-            String localFingerprintHashFunction, String localFingerprint, long timestamp)
-    {
+            String localFingerprintHashFunction, String localFingerprint, long timestamp) {
         this.keyPair = keyPair;
         this.certificate = certificate;
 
         short certSA = -1;
         try {
             certSA = certificate.getCertificateAt(0).getLegacySignatureAlgorithm();
-        } catch (IOException e) {
+        }
+        catch (IOException e) {
             Timber.e("Certificate SignatureAlgorithm: %s", e.getMessage());
         }
         this.certificateType = SignatureAlgorithm.getClientCertificateType(certSA);
@@ -101,13 +100,11 @@ class CertificateInfo
      * @return the certificate with which the local endpoint represented by this
      * instance authenticates its ends of DTLS sessions.
      */
-    public Certificate getCertificate()
-    {
+    public Certificate getCertificate() {
         return certificate;
     }
 
-    public Short getCertificateType()
-    {
+    public Short getCertificateType() {
         return certificateType;
     }
 
@@ -116,8 +113,7 @@ class CertificateInfo
      *
      * @return the private and public keys of {@link #certificate}.
      */
-    public AsymmetricCipherKeyPair getKeyPair()
-    {
+    public AsymmetricCipherKeyPair getKeyPair() {
         return keyPair;
     }
 }

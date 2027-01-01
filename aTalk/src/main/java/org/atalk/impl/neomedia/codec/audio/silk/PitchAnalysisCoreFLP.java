@@ -574,7 +574,7 @@ public class PitchAnalysisCoreFLP
 	 * @param complexity
 	 *        Complexity setting.
 	 */
-	static void SKP_P_Ana_calc_corr_st3(float[][][] cross_corr_st3, float signal[], /*
+	static void SKP_P_Ana_calc_corr_st3(float[][][] cross_corr_st3, float[] signal, /*
 																					 * I vector to
 																					 * correlate
 																					 */
@@ -651,7 +651,7 @@ public class PitchAnalysisCoreFLP
 	 * @param complexity
 	 *        Complexity setting.
 	 */
-	static void SKP_P_Ana_calc_energy_st3(float[][][] energies_st3, float signal[], /*
+	static void SKP_P_Ana_calc_energy_st3(float[][][] energies_st3, float[] signal, /*
 																					 * I vector to
 																					 * correlate
 																					 */

@@ -1204,8 +1204,10 @@
     <string name="opus_sampling_rate">Sampling rate</string>
     <string name="opus_bitrate">Encoder average bitrate (kbps)</string>
     <string name="opus_complexity">Encoder complexity</string>
-    <string name="opus_min_expected_packet_loss">Minimum expected packet loss(%)</string>
+    <string name="opus_min_expected_packet_loss">Minimum expected packet loss (%)</string>
     <string name="opus_encoder_settings">Configure Opus encoder settings</string>
+    <string name="opus_dtx_enable">Enable Opus Discontinuous Transmission (DTX) is recommended for natural conversational pauses in voice calls.</string>
+    <string name="opus_fec_enable">Enable Opus in-band FEC for interactive voice and real-time calls over lossy or high-latency networks.</string>
     <string name="opus_use_dtx">Use DTX</string>
     <string name="opus_use_fec">Use inband FEC</string>
 

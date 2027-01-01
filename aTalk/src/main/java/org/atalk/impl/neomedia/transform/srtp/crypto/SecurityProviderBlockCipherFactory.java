@@ -5,12 +5,12 @@
  */
 package org.atalk.impl.neomedia.transform.srtp.crypto;
 
-import org.bouncycastle.crypto.BlockCipher;
-
 import java.security.Provider;
 import java.security.Security;
 
 import javax.crypto.Cipher;
+
+import org.bouncycastle.crypto.BlockCipher;
 
 /**
  * Implements a <code>BlockCipherFactory</code> which initializes <code>BlockCipher</code>s that are
@@ -19,8 +19,7 @@ import javax.crypto.Cipher;
  * @author Lyubomir Marinov
  * @author Eng Chong Meng
  */
-public class SecurityProviderBlockCipherFactory implements BlockCipherFactory
-{
+public class SecurityProviderBlockCipherFactory implements BlockCipherFactory {
     /**
      * The <code>java.security.Provider</code> which provides the implementations of the
      * <code>BlockCipher</code>s to be initialized by this instance.
@@ -40,8 +39,7 @@ public class SecurityProviderBlockCipherFactory implements BlockCipherFactory
      * @param provider the <code>java.security.Provider</code> which provides the implementations of the
      * <code>BlockCipher</code>s to be initialized by the new instance.
      */
-    public SecurityProviderBlockCipherFactory(String transformation, Provider provider)
-    {
+    public SecurityProviderBlockCipherFactory(String transformation, Provider provider) {
         if (transformation == null)
             throw new NullPointerException("transformation");
         if (transformation.length() == 0)
@@ -61,8 +59,7 @@ public class SecurityProviderBlockCipherFactory implements BlockCipherFactory
      * @param providerName the name of the <code>java.security.Provider</code> which provides the implementations of
      * the <code>BlockCipher</code>s to be initialized by the new instance.
      */
-    public SecurityProviderBlockCipherFactory(String transformation, String providerName)
-    {
+    public SecurityProviderBlockCipherFactory(String transformation, String providerName) {
         this(transformation, Security.getProvider(providerName));
     }
 
@@ -71,8 +68,7 @@ public class SecurityProviderBlockCipherFactory implements BlockCipherFactory
      */
     @Override
     public BlockCipher createBlockCipher(int keySize)
-            throws Exception
-    {
+            throws Exception {
         return new BlockCipherAdapter(
                 Cipher.getInstance(transformation.replaceFirst("<size>", Integer.toString(keySize * 8)), provider)
         );

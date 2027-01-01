@@ -232,7 +232,7 @@ public class JavaEncoder extends AbstractCodec2 implements FormatParametersAware
 
         if (modeStr != null) {
             try {
-                int mode = Integer.valueOf(modeStr);
+                int mode = Integer.parseInt(modeStr);
 
                 // supports only mode 20 or 30
                 if (mode == 20 || mode == 30)

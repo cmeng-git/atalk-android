@@ -46,8 +46,10 @@ public class EncodeFrameFLP
 		int pIn_offset)
 	{
 		SKP_Silk_encoder_control_FLP sEncCtrl = new SKP_Silk_encoder_control_FLP();
-		int k, nBytes[] = new int[1], ret = 0;
-		float[] x_frame, res_pitch_frame;
+		int k;
+        int[] nBytes = new int[1];
+        int ret = 0;
+        float[] x_frame, res_pitch_frame;
 		int x_frame_offset, res_pitch_frame_offset;
 		short[] pIn_HP = new short[Define.MAX_FRAME_LENGTH];
 		short[] pIn_HP_LP = new short[Define.MAX_FRAME_LENGTH];
@@ -591,13 +593,16 @@ public class EncodeFrameFLP
 		SKP_Silk_encoder_control_FLP psEncCtrl, /* I/O Encoder control FLP */
 		byte[] pCode, /* O Payload */
 		short[] pnBytesOut, /* I/O Payload bytes; in: max; out: used */
-		float xfw[] /* I Input signal */
+		float[] xfw /* I Input signal */
 	)
 	{
 		int[] Gains_Q16 = new int[Define.NB_SUBFR];
-		int k, TempGainsIndices[] = new int[Define.NB_SUBFR], frame_terminator;
-		int nBytes[] = new int[1], nFramesInPayloadBuf;
-		float TempGains[] = new float[Define.NB_SUBFR];
+		int k;
+        int[] TempGainsIndices = new int[Define.NB_SUBFR];
+        int frame_terminator;
+        int[] nBytes = new int[1];
+        int nFramesInPayloadBuf;
+        float[] TempGains = new float[Define.NB_SUBFR];
 		int typeOffset, LTP_scaleIndex, Rate_only_parameters = 0;
 		/* Control use of inband LBRR */
 		ControlCodecFLP.SKP_Silk_LBRR_ctrl_FLP(psEnc, psEncCtrl.sCmn);
@@ -640,7 +645,7 @@ public class EncodeFrameFLP
 						psEncCtrl.sCmn.GainsIndices[0], 0, Define.N_LEVELS_QGAIN - 1);
 				}
 				/* Decode to get Gains in sync with decoder */
-				int LBRRprevLastGainIndex_ptr[] = new int[1];
+				int[] LBRRprevLastGainIndex_ptr = new int[1];
 				LBRRprevLastGainIndex_ptr[0] = psEnc.sCmn.LBRRprevLastGainIndex;
 				GainQuant.SKP_Silk_gains_dequant(Gains_Q16, psEncCtrl.sCmn.GainsIndices,
 					LBRRprevLastGainIndex_ptr, psEnc.sCmn.nFramesInPayloadBuf);

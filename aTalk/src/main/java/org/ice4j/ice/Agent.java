@@ -382,7 +382,7 @@ public class Agent {
     }
 
     /**
-     * Sets the tie breaker value. Note that to this should be set early (before connectivity checks start).
+     * Sets the tiebreaker value. Note that to this should be set early (before connectivity checks start).
      *
      * @param tieBreakerInput the value to set.
      */
@@ -401,7 +401,6 @@ public class Agent {
         logger.debug(() -> "Create media stream for " + mediaStreamName);
 
         IceMediaStream mediaStream = new IceMediaStream(Agent.this, mediaStreamName);
-
         mediaStreams.put(mediaStreamName, mediaStream);
 
         // Since we add a new stream, we must wait to add the component and the
@@ -680,7 +679,7 @@ public class Agent {
 
             //if we have received connectivity checks before RUNNING state,
             //trigger a check for those candidate pairs.
-            if (this.preDiscoveredPairsQueue.size() > 0) {
+            if (preDiscoveredPairsQueue.size() > 0) {
                 logger.info("Trigger checks for pairs that were received before running state");
 
                 for (CandidatePair cp : preDiscoveredPairsQueue) {
@@ -736,7 +735,7 @@ public class Agent {
      * process has started is important, for example, when determining whether
      * a remote address we've just discovered is peer reflexive or not.
      * If ICE has started and we don't know about the address then we should
-     * add it to the list of candidates. Otherwise we should hold to it until
+     * add it to the list of candidates. Otherwise, we should hold to it until
      * it does and check later.
      * <p>
      * Note that an {@link Agent} would be ready to and will send responses to
@@ -882,8 +881,7 @@ public class Agent {
      * @param component the component whose candidate foundations we'd like to
      * compute and assign.
      */
-//    private void computeFoundations(Component component)
-//    {
+//    private void computeFoundations(Component component) {
 //        for (Candidate<?> localCandidate : component.getLocalCandidates())
 //            foundationsRegistry.assignFoundation(localCandidate);
 //    }
@@ -975,7 +973,7 @@ public class Agent {
     }
 
     /**
-     * Returns the user name that we should expect a peer <tt>Agent</tt> to use
+     * Returns the username that we should expect a peer <tt>Agent</tt> to use
      * in connectivity checks for Binding Requests its sending our way.
      * According to RFC 5245, a Binding Request serving as a connectivity check
      * MUST utilize the STUN short term credential mechanism. The username for

@@ -27,10 +27,10 @@ public class QuantLTPGainsFLP
 	 * @param lowComplexity
 	 *        Flag for low complexity
 	 */
-	static void SKP_Silk_quant_LTP_gains_FLP(float B[], /* I/O (Un-)quantized LTP gains */
-		int cbk_index[], /* O Codebook index */
+	static void SKP_Silk_quant_LTP_gains_FLP(float[] B, /* I/O (Un-)quantized LTP gains */
+		int[] cbk_index, /* O Codebook index */
 		int[] periodicity_index, /* O Periodicity index */
-		final float W[], /* I Error weights */
+		final float[] W, /* I Error weights */
 		final float mu, /* I Mu value (R/D tradeoff) */
 		final int lowComplexity /* I Flag for low complexity */
 	)
@@ -49,8 +49,8 @@ public class QuantLTPGainsFLP
 		int cl_ptr_offset;
 		short[] cbk_ptr_Q14;
 		int cbk_ptr_Q14_offset;
-		float b_ptr[];
-		float W_ptr[];
+		float[] b_ptr;
+		float[] W_ptr;
 		int b_ptr_offset, W_ptr_offset;
 		float rate_dist_subfr = 0, rate_dist, min_rate_dist;
 

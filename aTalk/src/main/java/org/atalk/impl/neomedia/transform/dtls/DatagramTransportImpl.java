@@ -5,21 +5,22 @@
  */
 package org.atalk.impl.neomedia.transform.dtls;
 
+import java.io.IOException;
+import java.util.Queue;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
+
 import org.atalk.impl.neomedia.AbstractRTPConnector;
 import org.atalk.impl.neomedia.RTPConnectorInputStream;
 import org.atalk.impl.neomedia.RTPConnectorOutputStream;
 import org.atalk.impl.neomedia.codec.video.h264.Packetizer;
 import org.atalk.service.neomedia.RawPacket;
+
 import org.bouncycastle.tls.ContentType;
 import org.bouncycastle.tls.DatagramTransport;
 import org.bouncycastle.tls.HandshakeType;
 import org.bouncycastle.tls.TlsUtils;
 import org.ice4j.ice.Component;
-
-import java.io.IOException;
-import java.util.Queue;
-import java.util.concurrent.ArrayBlockingQueue;
-import java.util.concurrent.LinkedBlockingQueue;
 
 import timber.log.Timber;
 
@@ -30,8 +31,7 @@ import timber.log.Timber;
  * @author Lyubomir Marinov
  * @author Eng Chong Meng
  */
-public class DatagramTransportImpl implements DatagramTransport
-{
+public class DatagramTransportImpl implements DatagramTransport {
     /**
      * The ID of the component which this instance works for/is associated with.
      */
@@ -82,15 +82,14 @@ public class DatagramTransportImpl implements DatagramTransport
      * @param componentID {@link Component#RTP} if the new instance is to work on data/RTP packets or
      * {@link Component#RTCP} if the new instance is to work on control/RTCP packets
      */
-    public DatagramTransportImpl(int componentID)
-    {
+    public DatagramTransportImpl(int componentID) {
         switch (componentID) {
-            case DtlsTransformEngine.COMPONENT_RTCP:
-            case DtlsTransformEngine.COMPONENT_RTP:
-                this.componentID = componentID;
-                break;
-            default:
-                throw new IllegalArgumentException("componentID");
+        case DtlsTransformEngine.COMPONENT_RTCP:
+        case DtlsTransformEngine.COMPONENT_RTP:
+            this.componentID = componentID;
+            break;
+        default:
+            throw new IllegalArgumentException("componentID");
         }
 
         receiveQCapacity = RTPConnectorOutputStream.PACKET_QUEUE_CAPACITY;
@@ -98,8 +97,7 @@ public class DatagramTransportImpl implements DatagramTransport
     }
 
     private AbstractRTPConnector assertNotClosed()
-            throws IOException
-    {
+            throws IOException {
         AbstractRTPConnector connector = this.connector;
         if (connector == null) {
             throw new IOException(getClass().getName() + " is closed!");
@@ -113,14 +111,12 @@ public class DatagramTransportImpl implements DatagramTransport
      * {@inheritDoc}
      */
     @Override
-    public void close()
-    {
+    public void close() {
         setConnector(null);
     }
 
     private void doSend(byte[] buf, int off, int len)
-            throws IOException
-    {
+            throws IOException {
         // Do preserve the sequence of sends.
         flush();
 
@@ -128,17 +124,17 @@ public class DatagramTransportImpl implements DatagramTransport
         RTPConnectorOutputStream outputStream;
 
         switch (componentID) {
-            case DtlsTransformEngine.COMPONENT_RTCP:
-                outputStream = connector.getControlOutputStream();
-                break;
-            case DtlsTransformEngine.COMPONENT_RTP:
-                outputStream = connector.getDataOutputStream();
-                break;
-            default:
-                String msg = "componentID";
-                IllegalStateException ise = new IllegalStateException(msg);
-                Timber.e(ise, "%s", msg);
-                throw ise;
+        case DtlsTransformEngine.COMPONENT_RTCP:
+            outputStream = connector.getControlOutputStream();
+            break;
+        case DtlsTransformEngine.COMPONENT_RTP:
+            outputStream = connector.getDataOutputStream();
+            break;
+        default:
+            String msg = "componentID";
+            IllegalStateException ise = new IllegalStateException(msg);
+            Timber.e(ise, "%s", msg);
+            throw ise;
         }
 
         // Write synchronously in order to avoid our packet getting stuck in the
@@ -149,8 +145,7 @@ public class DatagramTransportImpl implements DatagramTransport
     }
 
     private void flush()
-            throws IOException
-    {
+            throws IOException {
         assertNotClosed();
         byte[] buf;
         int len;
@@ -182,8 +177,7 @@ public class DatagramTransportImpl implements DatagramTransport
      * {@inheritDoc}
      */
     @Override
-    public int getReceiveLimit()
-    {
+    public int getReceiveLimit() {
         AbstractRTPConnector connector = this.connector;
         int receiveLimit = (connector == null) ? -1 : connector.getReceiveBufferSize();
 
@@ -196,8 +190,7 @@ public class DatagramTransportImpl implements DatagramTransport
      * {@inheritDoc}
      */
     @Override
-    public int getSendLimit()
-    {
+    public int getSendLimit() {
         AbstractRTPConnector connector = this.connector;
         int sendLimit = (connector == null) ? -1 : connector.getSendBufferSize();
 
@@ -217,13 +210,13 @@ public class DatagramTransportImpl implements DatagramTransport
      * @param off the offset within <code>buf</code> at which the packet to be queued starts
      * @param len the length within <code>buf</code> starting at <code>off</code> of the packet to be queued
      */
-    void queueReceive(byte[] buf, int off, int len)
-    {
+    void queueReceive(byte[] buf, int off, int len) {
         if (len > 0) {
             synchronized (receiveQ) {
                 try {
                     assertNotClosed();
-                } catch (IOException ioe) {
+                }
+                catch (IOException ioe) {
                     throw new IllegalStateException(ioe);
                 }
 
@@ -257,8 +250,7 @@ public class DatagramTransportImpl implements DatagramTransport
      */
     @Override
     public int receive(byte[] buf, int off, int len, int waitMillis)
-            throws IOException
-    {
+            throws IOException {
         long enterTime = System.currentTimeMillis();
 
         /*
@@ -346,7 +338,8 @@ public class DatagramTransportImpl implements DatagramTransport
                     if (timeout >= 0) {
                         try {
                             receiveQ.wait(timeout);
-                        } catch (InterruptedException ie) {
+                        }
+                        catch (InterruptedException ie) {
                             interrupted = true;
                         }
                     }
@@ -368,8 +361,7 @@ public class DatagramTransportImpl implements DatagramTransport
      */
     @Override
     public void send(byte[] buf, int offset, int len)
-            throws IOException
-    {
+            throws IOException {
         assertNotClosed();
 
         // If possible, construct a single datagram from multiple DTLS records.
@@ -378,80 +370,80 @@ public class DatagramTransportImpl implements DatagramTransport
             boolean endOfFlight = false;
 
             switch (type) {
-                case ContentType.handshake:
-                    // message_type is the first byte of the record layer fragment (encrypted after 'change_cipher_spec')
-                    short msg_type = TlsUtils.readUint8(buf,
-                            offset + DtlsPacketTransformer.DTLS_RECORD_HEADER_LENGTH);
-                    switch (msg_type) {
-                        case HandshakeType.certificate:
-                        case HandshakeType.certificate_request:
-                        case HandshakeType.certificate_verify:
-                        case HandshakeType.client_key_exchange:
-                        case HandshakeType.server_hello:
-                        case HandshakeType.server_key_exchange:
-                        case HandshakeType.new_session_ticket:
-                        case HandshakeType.supplemental_data:
-                            endOfFlight = false;
-                            break;
-                        case HandshakeType.client_hello:
-                        case HandshakeType.finished:
-                        case HandshakeType.hello_request:
-                        case HandshakeType.hello_verify_request:
-                        case HandshakeType.server_hello_done:
-                            endOfFlight = true;
-                            break;
-                        default:
-                            /*
-                             * See DTLSRecordLayer#sendRecord(): When handling HandshakeType.finished message,
-                             * it uses TlsAEADCipher#encodePlaintext() which seems not copy the sent buffer info;
-                             * hence the msg_type will be random value
-                             */
-                            Timber.w("Received DTLS 'HandshakeType.finished' or unknown message type: %s", msg_type);
-                            endOfFlight = true;
-                            break;
+            case ContentType.handshake:
+                // message_type is the first byte of the record layer fragment (encrypted after 'change_cipher_spec')
+                short msg_type = TlsUtils.readUint8(buf,
+                        offset + DtlsPacketTransformer.DTLS_RECORD_HEADER_LENGTH);
+                switch (msg_type) {
+                case HandshakeType.certificate:
+                case HandshakeType.certificate_request:
+                case HandshakeType.certificate_verify:
+                case HandshakeType.client_key_exchange:
+                case HandshakeType.server_hello:
+                case HandshakeType.server_key_exchange:
+                case HandshakeType.new_session_ticket:
+                case HandshakeType.supplemental_data:
+                    endOfFlight = false;
+                    break;
+                case HandshakeType.client_hello:
+                case HandshakeType.finished:
+                case HandshakeType.hello_request:
+                case HandshakeType.hello_verify_request:
+                case HandshakeType.server_hello_done:
+                    endOfFlight = true;
+                    break;
+                default:
+                    /*
+                     * See DTLSRecordLayer#sendRecord(): When handling HandshakeType.finished message,
+                     * it uses TlsAEADCipher#encodePlaintext() which seems not copy the sent buffer info;
+                     * hence the msg_type will be random value
+                     */
+                    Timber.w("Received DTLS 'HandshakeType.finished' or unknown message type: %s", msg_type);
+                    endOfFlight = true;
+                    break;
+                }
+                // Do fall through!
+            case ContentType.change_cipher_spec:
+                synchronized (sendBufSyncRoot) {
+                    int newSendBufLength = sendBufLength + len;
+                    int sendLimit = getSendLimit();
+
+                    if (newSendBufLength <= sendLimit) {
+                        if (sendBuf == null) {
+                            sendBuf = new byte[sendLimit];
+                            sendBufLength = 0;
+                        }
+                        else if (sendBuf.length < sendLimit) {
+                            byte[] oldSendBuf = sendBuf;
+
+                            sendBuf = new byte[sendLimit];
+                            System.arraycopy(oldSendBuf, 0, sendBuf, 0,
+                                    Math.min(sendBufLength, sendBuf.length));
+                        }
+
+                        System.arraycopy(buf, offset, sendBuf, sendBufLength, len);
+                        sendBufLength = newSendBufLength;
+
+                        if (endOfFlight)
+                            flush();
                     }
-                    // Do fall through!
-                case ContentType.change_cipher_spec:
-                    synchronized (sendBufSyncRoot) {
-                        int newSendBufLength = sendBufLength + len;
-                        int sendLimit = getSendLimit();
-
-                        if (newSendBufLength <= sendLimit) {
-                            if (sendBuf == null) {
-                                sendBuf = new byte[sendLimit];
-                                sendBufLength = 0;
-                            }
-                            else if (sendBuf.length < sendLimit) {
-                                byte[] oldSendBuf = sendBuf;
-
-                                sendBuf = new byte[sendLimit];
-                                System.arraycopy(oldSendBuf, 0, sendBuf, 0,
-                                        Math.min(sendBufLength, sendBuf.length));
-                            }
-
-                            System.arraycopy(buf, offset, sendBuf, sendBufLength, len);
-                            sendBufLength = newSendBufLength;
-
-                            if (endOfFlight)
-                                flush();
+                    else {
+                        if (endOfFlight) {
+                            doSend(buf, offset, len);
                         }
                         else {
-                            if (endOfFlight) {
-                                doSend(buf, offset, len);
-                            }
-                            else {
-                                flush();
-                                send(buf, offset, len);
-                            }
+                            flush();
+                            send(buf, offset, len);
                         }
                     }
-                    break;
+                }
+                break;
 
-                case ContentType.alert:
-                case ContentType.application_data:
-                default:
-                    doSend(buf, offset, len);
-                    break;
+            case ContentType.alert:
+            case ContentType.application_data:
+            default:
+                doSend(buf, offset, len);
+                break;
             }
         }
         else {
@@ -466,8 +458,7 @@ public class DatagramTransportImpl implements DatagramTransport
      * @param connector the <code>RTPConnector</code> which represents and implements the actual
      * <code>DatagramSocket</code> to be adapted by this instance
      */
-    void setConnector(AbstractRTPConnector connector)
-    {
+    void setConnector(AbstractRTPConnector connector) {
         synchronized (receiveQ) {
             this.connector = connector;
             receiveQ.notifyAll();

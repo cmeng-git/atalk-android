@@ -456,7 +456,7 @@ public class AndroidMediaCodec extends AbstractCodec2 {
             maybeConfigureAndStart();
         } catch (Throwable t) {
             /*
-             * PlugIn#open() (and, consequently, AbstractCodecExt#doOpen()) is supposed to throw
+             * PlugIn#open() (and, consequently, AbstractCodec2#doOpen()) is supposed to throw
              * ResourceUnavailableException but maybeConfigureAndStart() does not throw such an
              * exception for the sake of ease of use.
              */

@@ -60,7 +60,7 @@ public class EncodePulses
 	static void SKP_Silk_encode_pulses(SKP_Silk_range_coder_state psRC, /* I/O Range coder state */
 		final int sigtype, /* I Sigtype */
 		final int QuantOffsetType,/* I QuantOffsetType */
-		final byte q[], /* I quantization indices */
+		final byte[] q, /* I quantization indices */
 		final int frame_length /* I Frame length */
 	)
 	{

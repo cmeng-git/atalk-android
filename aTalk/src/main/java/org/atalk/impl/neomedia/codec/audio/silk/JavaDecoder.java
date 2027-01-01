@@ -208,7 +208,8 @@ public class JavaDecoder extends AbstractCodec2 {
         int outOffset = 0;
         int lostFlag = 0;
 
-        if (decodeFEC) /* Decode with FEC. */ {
+        /* Decode with FEC. */
+        if (decodeFEC) {
             lbrrBytes[0] = 0;
             DecAPI.SKP_Silk_SDK_search_for_LBRR(in, inOffset, (short) inLength,
                     /* lost_offset */lostSeqNoCount, lbrrData, 0, lbrrBytes);

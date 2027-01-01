@@ -38,24 +38,31 @@ public class FindLTPFLP
 	 * @param mem_offset
 	 *        Number of samples in LTP memory.
 	 */
-	static void SKP_Silk_find_LTP_FLP(float b[], /* O LTP coefs */
-		float WLTP[], /* O Weight for LTP quantization */
-		float LTPredCodGain[], /* O LTP coding gain */
-		final float r_first[], /* I LPC residual, signal + state for 10 ms */
-		final float r_last[], /* I LPC residual, signal + state for 10 ms */
-		int r_last_offset, final int lag[], /* I LTP lags */
-		final float Wght[], /* I Weights */
+	static void SKP_Silk_find_LTP_FLP(float[] b, /* O LTP coefs */
+		float[] WLTP, /* O Weight for LTP quantization */
+		float[] LTPredCodGain, /* O LTP coding gain */
+		final float[] r_first, /* I LPC residual, signal + state for 10 ms */
+		final float[] r_last, /* I LPC residual, signal + state for 10 ms */
+		int r_last_offset, final int[] lag, /* I LTP lags */
+		final float[] Wght, /* I Weights */
 		final int subfr_length, /* I Subframe length */
 		final int mem_offset /* I Number of samples in LTP memory */
 	)
 	{
 		int i, k;
-		float b_ptr[], temp, WLTP_ptr[];
-		float LPC_res_nrg, LPC_LTP_res_nrg;
-		float d[] = new float[NB_SUBFR], m, g, delta_b[] = new float[LTP_ORDER];
-		float w[] = new float[NB_SUBFR], nrg[] = new float[NB_SUBFR], regu;
-		float Rr[] = new float[LTP_ORDER], rr[] = new float[NB_SUBFR];
-		float r_ptr[], lag_ptr[];
+		float[] b_ptr;
+        float temp;
+        float[] WLTP_ptr;
+        float LPC_res_nrg, LPC_LTP_res_nrg;
+		float[] d = new float[NB_SUBFR];
+        float m;
+        float g;
+        float[] delta_b = new float[LTP_ORDER];
+        float[] w = new float[NB_SUBFR];
+        float[] nrg = new float[NB_SUBFR];
+        float regu;
+        float[] Rr = new float[LTP_ORDER], rr = new float[NB_SUBFR];
+		float[] r_ptr, lag_ptr;
 		int r_ptr_offset, lag_ptr_offset;
 
 		b_ptr = b;

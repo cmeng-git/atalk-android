@@ -30,8 +30,8 @@ public class FindPitchLagsFLP
 																				 * FLP
 																				 */
 		SKP_Silk_encoder_control_FLP psEncCtrl, /* I/O Encoder control FLP */
-		float res[], /* O Residual */
-		float x[], /* I Speech signal */
+		float[] res, /* O Residual */
+		float[] x, /* I Speech signal */
 		int x_offset)
 	{
 		SKP_Silk_predict_state_FLP psPredSt = psEnc.sPred;

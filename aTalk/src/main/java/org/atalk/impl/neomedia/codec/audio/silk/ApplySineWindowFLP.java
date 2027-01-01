@@ -31,8 +31,8 @@ public class ApplySineWindowFLP
 	 *        Window length, multiple of 4.
 	 */
 	// TODO float or double
-	static void SKP_Silk_apply_sine_window_FLP(float px_win[], /* O Pointer to windowed signal */
-		int px_win_offset, float px[], /* I Pointer to input signal */
+	static void SKP_Silk_apply_sine_window_FLP(float[] px_win, /* O Pointer to windowed signal */
+		int px_win_offset, float[] px, /* I Pointer to input signal */
 		int px_offset, final int win_type, /* I Selects a window type */
 		final int length /* I Window length, multiple of 4 */
 	)

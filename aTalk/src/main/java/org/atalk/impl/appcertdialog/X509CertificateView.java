@@ -47,7 +47,7 @@ import timber.log.Timber;
 public class X509CertificateView extends Dialog {
     private static final String BYTE_FORMAT = "%02x:";
     private Certificate certificate;
-    private Context mContext;
+    private final Context mContext;
 
     /**
      * Constructs a X509 certificate form. Mainly use by external to format certificate to html string

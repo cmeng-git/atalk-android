@@ -35,9 +35,9 @@ public class SolveLSFLP
 		int i;
 		// float L[][] = new float[MAX_MATRIX_SIZE][MAX_MATRIX_SIZE];
 		// TODO:change L from two dimension to one dimension.
-		float L_tmp[] = new float[MAX_MATRIX_SIZE * MAX_MATRIX_SIZE];
-		float T[] = new float[MAX_MATRIX_SIZE];
-		float Dinv[] = new float[MAX_MATRIX_SIZE];// inverse diagonal elements of D
+		float[] L_tmp = new float[MAX_MATRIX_SIZE * MAX_MATRIX_SIZE];
+		float[] T = new float[MAX_MATRIX_SIZE];
+		float[] Dinv = new float[MAX_MATRIX_SIZE];// inverse diagonal elements of D
 
 		assert (M <= MAX_MATRIX_SIZE);
 
@@ -189,10 +189,10 @@ public class SolveLSFLP
 		 * diag_min_value; SKP_float v[ MAX_MATRIX_SIZE ], D[ MAX_MATRIX_SIZE ]; // temp arrays
 		 */
 		int i, j, k, loop_count, err = 1;
-		float ptr1[], ptr2[];
+		float[] ptr1, ptr2;
 		int ptr1_offset, ptr2_offset;
 		double temp, diag_min_value;
-		float v[] = new float[MAX_MATRIX_SIZE], D[] = new float[MAX_MATRIX_SIZE]; // temp arrays
+		float[] v = new float[MAX_MATRIX_SIZE], D = new float[MAX_MATRIX_SIZE]; // temp arrays
 
 		assert (M <= MAX_MATRIX_SIZE);
 

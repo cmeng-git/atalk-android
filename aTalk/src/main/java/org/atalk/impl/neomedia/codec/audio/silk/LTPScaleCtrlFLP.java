@@ -12,7 +12,7 @@ public class LTPScaleCtrlFLP
 	/**
 	 * Table containing trained thresholds for LTP scaling.
 	 */
-	static final float LTPScaleThresholds[] = { 0.95f, 0.8f, 0.50f, 0.400f, 0.3f, 0.2f, 0.15f,
+	static final float[] LTPScaleThresholds = { 0.95f, 0.8f, 0.50f, 0.400f, 0.3f, 0.2f, 0.15f,
 		0.1f, 0.08f, 0.075f, 0.0f };
 
 	/**

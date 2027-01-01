@@ -124,16 +124,12 @@ public class RegistryDefaults {
                     new Format[] {new ContentDescriptor("audio.x_gsm"),}, new Format[] {},
                     javax.media.PlugInManager.DEMULTIPLEXER));
         }
-        // FMJ overrides to come before SUN ones:
-        // this one needs to be after the audio parsers, otherwise it will be used instead of them
-        // in some cases.
-        // TODO: why does the sun one get an NPE?
-        // TODO: this causes audio not to play properly:
+        // FMJ overrides to come before SUN ones: this one needs to be after the audio parsers,
+        // otherwise it will be used instead of them in some cases.
         if ((flags & FMJ) != 0) {
             result.add(new PlugInInfo("net.sf.fmj.media.parser.RawPushBufferParser",
                     new Format[] {new ContentDescriptor("raw"),}, new Format[] {},
                     javax.media.PlugInManager.DEMULTIPLEXER));
-            // end FMJ override.
         }
         if ((flags & JMF) != 0) {
             result.add(new PlugInInfo("com.sun.media.parser.RawStreamParser",
@@ -515,15 +511,6 @@ public class RegistryDefaults {
 
             // TODO: the filter graph builder can't quite deal with this one yet:
             // result.add("net.sf.fmj.media.codec.video.ImageScaler");
-
-            if (!DISABLE_OGG) {
-                // ### result.add("net.sf.fmj.theora_java.JavaOggParser");
-            }
-
-            // if (OSUtils.isMacOSX() || OSUtils.isWindows())
-            // {
-            // result.add("net.sf.fmj.qt.QTParser");
-            // }
 
             result.add("net.sf.fmj.media.parser.MultipartMixedReplaceParser");
             result.add("net.sf.fmj.media.multiplexer.MultipartMixedReplaceMux");

@@ -128,9 +128,15 @@ public final class JingleMessageSessionImpl implements JingleMessageListener {
             break;
 
         case JingleMessage.ACTION_PROCEED:
-            // The mRemote has accepted the call, so procced start the call.
+            // The mRemote has accepted the call, so proceed start the call.
             if (mRemote.isParentOf(jidFrom)) {
-                onJingleMessageProceed(jingleMessage, message);
+                // Skip multiple ACTION_PROCEED received from remote
+                if (JingleMessageState.proceed != mState) {
+                    onJingleMessageProceed(jingleMessage, message);
+                }
+                else {
+                    Timber.w("Discard repeated JingleMessage.ACTION_PROCEED received from remote!");
+                }
             }
             else {
                 onCallProceed(jingleMessage, message);
@@ -289,7 +295,7 @@ public final class JingleMessageSessionImpl implements JingleMessageListener {
                         mJnManager.sendJingleMessageRetract(jidFrom.asBareJid(), mSid, reason, new TieBreakElement());
                     }
                     // Else just reject the new incoming call, and inform all other resources that have
-                    // responded to the propose message; Keep JingleMessageCallActivity UI.
+                    // responded to the 'propose' message; Keep JingleMessageCallActivity UI.
                     else if (result > 0) {
                         // Must update mRemote to FullJid for sending Reject, else cause endless loop.
                         mRemote = jidFrom;
@@ -340,8 +346,13 @@ public final class JingleMessageSessionImpl implements JingleMessageListener {
         Timber.d("Starting incoming call notification: %s", sid);
         if (aTalk.isMediaCallAllowed(false)) {
             // v3.0.5: always starts with heads-up notification for JingleMessage call propose
-            AppCallListener.startIncomingCallNotification(mRemote, sid, SystrayService.JINGLE_MESSAGE_PROPOSE, isVideoCall);
-            sendJingleMessageRinging(mRemote.asFullJidIfPossible(), sid);
+            if (JingleMessageState.ringing == mState) {
+                Timber.w("Skip sending JINGLE_MESSAGE_PROPOSE notification, on repeated JingleMessage.ACTION_PROPOSE received!");
+            }
+            else {
+                AppCallListener.startIncomingCallNotification(mRemote, sid, SystrayService.JINGLE_MESSAGE_PROPOSE, isVideoCall);
+                sendJingleMessageRinging(mRemote.asFullJidIfPossible(), sid);
+            }
         }
         else {
             // Only send reject if all other resources unable to answer call.

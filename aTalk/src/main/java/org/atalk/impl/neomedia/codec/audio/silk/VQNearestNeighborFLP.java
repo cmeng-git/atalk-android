@@ -47,7 +47,7 @@ public class VQNearestNeighborFLP
 		// const SKP_int16 *cb_row;
 		int k;
 		float sum1;
-		float diff[] = new float[5];
+		float[] diff = new float[5];
 		final short[] cb_row;
 		int cb_row_offset = 0;
 

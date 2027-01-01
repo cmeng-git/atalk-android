@@ -93,9 +93,9 @@ public class WrappersFLP
 	}
 
 	/* Interpolation function with fixed point rounding */
-	static void SKP_Silk_interpolate_wrapper_FLP(float xi[], /* O Interpolated vector */
-		float x0[], /* I First vector */
-		float x1[], /* I Second vector */
+	static void SKP_Silk_interpolate_wrapper_FLP(float[] xi, /* O Interpolated vector */
+		float[] x0, /* I First vector */
+		float[] x1, /* I Second vector */
 		final float ifact, /* I Interp. factor, weight on second vector */
 		final int d /* I Number of parameters */
 	)
@@ -148,8 +148,8 @@ public class WrappersFLP
 	/****************************************/
 	static void SKP_Silk_NSQ_wrapper_FLP(SKP_Silk_encoder_state_FLP psEnc, /* I/O Encoder state FLP */
 		SKP_Silk_encoder_control_FLP psEncCtrl, /* I/O Encoder control FLP */
-		float x[], /* I Prefiltered input signal */
-		int x_offset, byte q[], /* O Quantized pulse signal */
+		float[] x, /* I Prefiltered input signal */
+		int x_offset, byte[] q, /* O Quantized pulse signal */
 		int q_offset, final int useLBRR /* I LBRR flag */
 	)
 	{

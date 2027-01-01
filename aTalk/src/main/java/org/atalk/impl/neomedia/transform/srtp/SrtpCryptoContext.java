@@ -170,7 +170,7 @@ public class SrtpCryptoContext extends BaseSrtpCryptoContext {
 
     /**
      * Checks if a packet is a replayed based on its sequence number. The method
-     * supports a 64 packet history relative the the specified sequence number.
+     * supports a 64 packet history relative to the specified sequence number.
      * The sequence number is guaranteed to be real (i.e. not faked) through authentication.
      *
      * @param seqNo sequence number of the packet
@@ -189,15 +189,20 @@ public class SrtpCryptoContext extends BaseSrtpCryptoContext {
         }
         else if (-delta >= REPLAY_WINDOW_SIZE) {
             if (sender) {
-                Timber.e("Discarding RTP packet with sequence number %d, SSRC %d because it is outside the replay window! (roc %d, s_l %d), guessedROC %d",
-                        seqNo, (0xFFFFFFFFL & ssrc), roc, s_l, guessedROC);
+                // Sequence numbers on the sender side reset or jump backward e.g. when an RTP media stream restarts, re-keys,
+                // or switches codecs/tracks; updates the crypto context sequence state.
+                Timber.w("RTP sequence# reset detected for sender SSRC: %d, seqNo: %d, previous s_l: %d", ssrc, seqNo, s_l);
+                s_l = seqNo;
+                roc = guessedROC;
+                replayWindow = 1;
+                return SrtpErrorStatus.OK;
             }
             return SrtpErrorStatus.REPLAY_OLD; // Packet too old.
         }
         else if (((replayWindow >>> (-delta)) & 0x1) != 0) {
             if (sender) {
-                Timber.e("Discarding RTP packet with sequence number %d, SSRC %d because it has been received already! (roc %d, s_l %d), guessedROC %d",
-                        seqNo, (0xFFFFFFFFL & ssrc), roc, s_l, guessedROC);
+                Timber.w("Discard RTP packet previously sent. sequence#: %d, SSRC: %d (roc: %d, s_l: %d), guessedROC: %d",
+                        seqNo, ssrc, roc, s_l, guessedROC);
             }
             return SrtpErrorStatus.REPLAY_FAIL; // Packet received already!
         }
@@ -511,6 +516,6 @@ public class SrtpCryptoContext extends BaseSrtpCryptoContext {
      */
     private void logReplayWindow(long newIdx) {
         Timber.d("Updated replay window with seqNo: %s. %s", newIdx,
-                SrtpPacketUtils.formatReplayWindow((roc << 16 | s_l), replayWindow, REPLAY_WINDOW_SIZE));
+                SrtpPacketUtils.formatReplayWindow((((long) roc) << 16 | s_l), replayWindow, REPLAY_WINDOW_SIZE));
     }
 }

@@ -29,9 +29,9 @@ public class LPCAnalysisFilterFLP
 	 * @param Order
 	 *        LPC order
 	 */
-	static void SKP_Silk_LPC_analysis_filter_FLP(float r_LPC[], /* O LPC residual signal */
-		float PredCoef[], /* I LPC coefficients */
-		float s[], /* I Input signal */
+	static void SKP_Silk_LPC_analysis_filter_FLP(float[] r_LPC, /* O LPC residual signal */
+		float[] PredCoef, /* I LPC coefficients */
+		float[] s, /* I Input signal */
 		int s_offset, final int length, /* I Length of input signal */
 		final int Order /* I LPC order */
 	)
@@ -78,9 +78,9 @@ public class LPCAnalysisFilterFLP
 	 * @param length
 	 *        Length of input signal
 	 */
-	static void SKP_Silk_LPC_analysis_filter16_FLP(float r_LPC[], /* O LPC residual signal */
-		float PredCoef[], /* I LPC coefficients */
-		float s[], /* I Input signal */
+	static void SKP_Silk_LPC_analysis_filter16_FLP(float[] r_LPC, /* O LPC residual signal */
+		float[] PredCoef, /* I LPC coefficients */
+		float[] s, /* I Input signal */
 		int s_offset, final int length /* I Length of input signal */
 	)
 	{
@@ -122,9 +122,9 @@ public class LPCAnalysisFilterFLP
 	 * @param length
 	 *        Length of input signal
 	 */
-	static void SKP_Silk_LPC_analysis_filter12_FLP(float r_LPC[], /* O LPC residual signal */
-		float PredCoef[], /* I LPC coefficients */
-		float s[], /* I Input signal */
+	static void SKP_Silk_LPC_analysis_filter12_FLP(float[] r_LPC, /* O LPC residual signal */
+		float[] PredCoef, /* I LPC coefficients */
+		float[] s, /* I Input signal */
 		int s_offset, final int length /* I Length of input signal */
 	)
 	{
@@ -164,9 +164,9 @@ public class LPCAnalysisFilterFLP
 	 * @param length
 	 *        Length of input signal
 	 */
-	static void SKP_Silk_LPC_analysis_filter10_FLP(float r_LPC[], /* O LPC residual signal */
-		float PredCoef[], /* I LPC coefficients */
-		float s[], /* I Input signal */
+	static void SKP_Silk_LPC_analysis_filter10_FLP(float[] r_LPC, /* O LPC residual signal */
+		float[] PredCoef, /* I LPC coefficients */
+		float[] s, /* I Input signal */
 		int s_offset, final int length /* I Length of input signal */
 	)
 	{
@@ -205,9 +205,9 @@ public class LPCAnalysisFilterFLP
 	 * @param length
 	 *        Length of input signal
 	 */
-	static void SKP_Silk_LPC_analysis_filter8_FLP(float r_LPC[], /* O LPC residual signal */
-		float PredCoef[], /* I LPC coefficients */
-		float s[], /* I Input signal */
+	static void SKP_Silk_LPC_analysis_filter8_FLP(float[] r_LPC, /* O LPC residual signal */
+		float[] PredCoef, /* I LPC coefficients */
+		float[] s, /* I Input signal */
 		int s_offset, final int length /* I Length of input signal */
 	)
 	{

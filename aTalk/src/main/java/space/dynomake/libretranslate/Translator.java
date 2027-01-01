@@ -200,5 +200,4 @@ public class Translator {
     private String getApiBaseUrl() {
         return urlApi.substring(0, urlApi.length() - "/translate".length());
     }
-
 }

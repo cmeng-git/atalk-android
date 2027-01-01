@@ -5,18 +5,18 @@
  */
 package org.atalk.impl.neomedia.codec.audio.silk;
 
-import org.atalk.impl.neomedia.codec.AbstractCodec2;
-import org.atalk.service.configuration.ConfigurationService;
-import org.atalk.service.libjitsi.LibJitsi;
-import org.atalk.service.neomedia.codec.Constants;
-import org.atalk.service.neomedia.control.PacketLossAwareEncoder;
-
 import java.awt.Component;
 
 import javax.media.Buffer;
 import javax.media.Format;
 import javax.media.ResourceUnavailableException;
 import javax.media.format.AudioFormat;
+
+import org.atalk.impl.neomedia.codec.AbstractCodec2;
+import org.atalk.service.configuration.ConfigurationService;
+import org.atalk.service.libjitsi.LibJitsi;
+import org.atalk.service.neomedia.codec.Constants;
+import org.atalk.service.neomedia.control.PacketLossAwareEncoder;
 
 import timber.log.Timber;
 
@@ -27,8 +27,7 @@ import timber.log.Timber;
  * @author Boris Grozev
  * @author Boris Grozev
  */
-public class JavaEncoder extends AbstractCodec2 implements PacketLossAwareEncoder
-{
+public class JavaEncoder extends AbstractCodec2 implements PacketLossAwareEncoder {
     private static final int BITRATE = 40000;
 
     private static final int COMPLEXITY = 2;
@@ -52,7 +51,7 @@ public class JavaEncoder extends AbstractCodec2 implements PacketLossAwareEncode
      * The list of sample rates of audio data supported as input and output by <code>JavaEncoder</code>
      * instances.
      */
-    private static final double[] SUPPORTED_SAMPLE_RATES = new double[]{8000, 12000, 16000, 24000};
+    private static final double[] SUPPORTED_SAMPLE_RATES = new double[] {8000, 12000, 16000, 24000};
 
     /**
      * Default value for the use DTX setting
@@ -133,8 +132,7 @@ public class JavaEncoder extends AbstractCodec2 implements PacketLossAwareEncode
     /**
      * Initializes a new {@code JavaEncoder} instance.
      */
-    public JavaEncoder()
-    {
+    public JavaEncoder() {
         super("SILK Encoder", AudioFormat.class, SUPPORTED_OUTPUT_FORMATS);
 
         inputFormats = SUPPORTED_INPUT_FORMATS;
@@ -152,7 +150,8 @@ public class JavaEncoder extends AbstractCodec2 implements PacketLossAwareEncode
         if ((satStr != null) && (satStr.length() != 0)) {
             try {
                 sat = Float.parseFloat(satStr);
-            } catch (NumberFormatException nfe) {
+            }
+            catch (NumberFormatException nfe) {
             }
         }
         DefineFLP.LBRR_SPEECH_ACTIVITY_THRES = sat;
@@ -161,16 +160,14 @@ public class JavaEncoder extends AbstractCodec2 implements PacketLossAwareEncode
     }
 
     @Override
-    protected void doClose()
-    {
+    protected void doClose() {
         encState = null;
         encControl = null;
     }
 
     @Override
     protected void doOpen()
-            throws ResourceUnavailableException
-    {
+            throws ResourceUnavailableException {
         encState = new SKP_Silk_encoder_state_FLP();
         encControl = new SKP_SILK_SDK_EncControlStruct();
         if (EncAPI.SKP_Silk_SDK_InitEncoder(encState, encControl) != 0) {
@@ -192,8 +189,7 @@ public class JavaEncoder extends AbstractCodec2 implements PacketLossAwareEncode
     }
 
     @Override
-    protected int doProcess(Buffer inputBuffer, Buffer outputBuffer)
-    {
+    protected int doProcess(Buffer inputBuffer, Buffer outputBuffer) {
         short[] inputData = (short[]) inputBuffer.getData();
         int inputLength = inputBuffer.getLength();
         int inputOffset = inputBuffer.getOffset();
@@ -236,18 +232,18 @@ public class JavaEncoder extends AbstractCodec2 implements PacketLossAwareEncode
      * Get the output formats matching a specific input format.
      *
      * @param inputFormat the input format to get the matching output formats of
+     *
      * @return the output formats matching the specified input format
-     * @see AbstractCodecExt#getMatchingOutputFormats(Format)
+     *
+     * @see AbstractCodec2#getMatchingOutputFormats(Format)
      */
     @Override
-    protected Format[] getMatchingOutputFormats(Format inputFormat)
-    {
+    protected Format[] getMatchingOutputFormats(Format inputFormat) {
         return getMatchingOutputFormats(inputFormat, SUPPORTED_INPUT_FORMATS, SUPPORTED_OUTPUT_FORMATS);
     }
 
     static Format[] getMatchingOutputFormats(Format inputFormat, Format[] supportedInputFormats,
-            Format[] supportedOutputFormats)
-    {
+            Format[] supportedOutputFormats) {
         if (inputFormat == null)
             return supportedOutputFormats;
         else {
@@ -272,7 +268,7 @@ public class JavaEncoder extends AbstractCodec2 implements PacketLossAwareEncode
                 if (matchingOutputFormat == null)
                     return new Format[0];
                 else
-                    return new Format[]{matchingOutputFormat.intersects(outputFormat)};
+                    return new Format[] {matchingOutputFormat.intersects(outputFormat)};
             }
         }
     }
@@ -281,11 +277,11 @@ public class JavaEncoder extends AbstractCodec2 implements PacketLossAwareEncode
      * Get the output format.
      *
      * @return output format
+     *
      * @see net.sf.fmj.media.AbstractCodec#getOutputFormat()
      */
     @Override
-    public Format getOutputFormat()
-    {
+    public Format getOutputFormat() {
         Format outputFormat = super.getOutputFormat();
 
         if ((outputFormat != null) && (outputFormat.getClass() == AudioFormat.class)) {
@@ -300,13 +296,11 @@ public class JavaEncoder extends AbstractCodec2 implements PacketLossAwareEncode
                     outputAudioFormat.getSigned(),
                     outputAudioFormat.getFrameSizeInBits(),
                     outputAudioFormat.getFrameRate(),
-                    outputAudioFormat.getDataType())
-            {
+                    outputAudioFormat.getDataType()) {
                 private static final long serialVersionUID = 0L;
 
                 @Override
-                public long computeDuration(long length)
-                {
+                public long computeDuration(long length) {
                     return JavaEncoder.this.duration;
                 }
             });
@@ -319,8 +313,7 @@ public class JavaEncoder extends AbstractCodec2 implements PacketLossAwareEncode
      *
      * @param percentage the expected packet loss percentage to set.
      */
-    public void setExpectedPacketLoss(int percentage)
-    {
+    public void setExpectedPacketLoss(int percentage) {
         if (opened) {
             if (alwaysAssumePacketLoss && MIN_PACKET_LOSS_PERCENTAGE >= percentage)
                 percentage = MIN_PACKET_LOSS_PERCENTAGE;
@@ -334,8 +327,7 @@ public class JavaEncoder extends AbstractCodec2 implements PacketLossAwareEncode
      *
      * @return null
      */
-    public Component getControlComponent()
-    {
+    public Component getControlComponent() {
         return null;
     }
 }

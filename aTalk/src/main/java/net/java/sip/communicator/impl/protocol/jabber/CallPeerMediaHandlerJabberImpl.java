@@ -18,6 +18,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 import net.java.sip.communicator.service.protocol.AccountID;
 import net.java.sip.communicator.service.protocol.Call;
@@ -59,7 +60,6 @@ import org.jivesoftware.smackx.jingle.element.JingleContent;
 import org.jivesoftware.smackx.jingle.element.JingleContent.Senders;
 import org.jivesoftware.smackx.jingle_rtp.JingleUtils;
 import org.jivesoftware.smackx.jingle_rtp.element.IceUdpTransport;
-import org.jivesoftware.smackx.jingle_rtp.element.InputEvent;
 import org.jivesoftware.smackx.jingle_rtp.element.Parameter;
 import org.jivesoftware.smackx.jingle_rtp.element.PayloadType;
 import org.jivesoftware.smackx.jingle_rtp.element.RtcpMux;
@@ -159,12 +159,6 @@ public class CallPeerMediaHandlerJabberImpl extends CallPeerMediaHandler<CallPee
     private final Object supportedTransportsSyncRoot = new Object();
 
     /**
-     * Indicates if the <code>CallPeer</code> will support </code>inputevt</code>
-     * extension (i.e. will be able to be remote-controlled).
-     */
-    private boolean localInputEvtAware = false;
-
-    /**
      * Creates a new handler that will be managing media streams for <code>peer</code>.
      *
      * @param peer that <code>CallPeerJabberImpl</code> instance that we will be managing media for.
@@ -181,7 +175,7 @@ public class CallPeerMediaHandlerJabberImpl extends CallPeerMediaHandler<CallPee
      *
      * @param stream the {@link MediaStreamTarget} whose post-hold direction we'd like to determine.
      *
-     * @return the {@link MediaDirection} that we need to set on <code>stream</code> once it is reactivate.
+     * @return the {@link MediaDirection} that we need to set on <code>stream</code> once it is reactivated.
      */
     private MediaDirection calculatePostHoldDirection(MediaStream stream) {
         MediaDirection streamDirection = stream.getDirection();
@@ -197,6 +191,7 @@ public class CallPeerMediaHandlerJabberImpl extends CallPeerMediaHandler<CallPee
 
         // 1. what the remote party originally told us (from our perspective)
         JingleContent content = remoteContentMap.get(stream.getName());
+        assert content != null;
         MediaDirection postHoldDir = JingleUtils.getDirection(content, !mPeer.isInitiator());
 
         // 2. the user preference
@@ -218,10 +213,6 @@ public class CallPeerMediaHandlerJabberImpl extends CallPeerMediaHandler<CallPee
     @Override
     public synchronized void close() {
         super.close();
-//        OperationSetDesktopSharingClientJabberImpl client = (OperationSetDesktopSharingClientJabberImpl)
-//                peer.getProtocolProvider().getOperationSet(OperationSetDesktopSharingClient.class);
-//        if (client != null)
-//            client.fireRemoteControlRevoked(peer);
     }
 
     /**
@@ -231,8 +222,8 @@ public class CallPeerMediaHandlerJabberImpl extends CallPeerMediaHandler<CallPee
      *
      * @return the {@link JingleContent}s of stream that this handler is prepared to initiate.
      *
-     * @throws OperationFailedException if we fail to create the descriptions for reasons like problems with device
-     * interaction, allocating ports, etc.
+     * @throws OperationFailedException if we fail to create the descriptions for reasons like
+     * problems with device interaction, allocating ports, etc.
      */
     private JingleContent createContent(MediaDevice dev)
             throws OperationFailedException {
@@ -369,10 +360,6 @@ public class CallPeerMediaHandlerJabberImpl extends CallPeerMediaHandler<CallPee
                     // ZRTP
                     setZrtpEncryptionOnDescription(mediaType, description, null);
 
-                    // we request a desktop sharing session so add the inputevt extension in the "video" content
-                    if (description.getMedia().equals(MediaType.VIDEO.toString()) && isLocalInputEvtAware()) {
-                        content.addChildElement(InputEvent.getBuilder().build());
-                    }
                     mediaDescs.add(content);
                 }
             }
@@ -385,7 +372,7 @@ public class CallPeerMediaHandlerJabberImpl extends CallPeerMediaHandler<CallPee
                     OperationFailedException.GENERAL_ERROR, null);
         }
 
-        // Add transport-info to the media contents
+        // Add transport-info to the media contents, and setDtlsEncryptionOnTransports()
         return harvestCandidates(null, mediaDescs, null);
     }
 
@@ -492,6 +479,7 @@ public class CallPeerMediaHandlerJabberImpl extends CallPeerMediaHandler<CallPee
             // let's now see what was the format we announced as first and configure the stream with it.
             String contentName = ourContent.getName();
             JingleContent theirContent = this.remoteContentMap.get(contentName);
+            assert theirContent != null;
             RtpDescription theirDescription = theirContent.getFirstChildElement(RtpDescription.class);
 
             MediaFormat format = null;
@@ -610,6 +598,7 @@ public class CallPeerMediaHandlerJabberImpl extends CallPeerMediaHandler<CallPee
     public JingleContent getRemoteContent(String contentType) {
         for (String key : remoteContentMap.keySet()) {
             JingleContent content = remoteContentMap.get(key);
+            assert content != null;
             RtpDescription description = content.getFirstChildElement(RtpDescription.class);
 
             if (description.getMedia().equals(contentType))
@@ -650,7 +639,7 @@ public class CallPeerMediaHandlerJabberImpl extends CallPeerMediaHandler<CallPee
     /**
      * Gets the SSRCs of RTP streams with a specific <code>MediaType</code> known to be received by a
      * <code>MediaStream</code> associated with this instance.
-     *
+     * <p>
      * <b>Warning</b>: The method may return only one of the many possible remote SSRCs in the case
      * of no utilization of the Jitsi Videobridge server-side technology because the super
      * implementation does not currently provide support for keeping track of multiple remote SSRCs.
@@ -672,7 +661,6 @@ public class CallPeerMediaHandlerJabberImpl extends CallPeerMediaHandler<CallPee
 
     /**
      * Get the <code>TransportManager</code> implementation handling our address management.
-     *
      * TODO: this method can and should be simplified.
      *
      * @return the <code>TransportManager</code> implementation handling our address management
@@ -771,9 +759,9 @@ public class CallPeerMediaHandlerJabberImpl extends CallPeerMediaHandler<CallPee
     /**
      * Gathers local candidate addresses.
      *
-     * @param remote the media descriptions received from the remote peer if any or <code>null</code> if
+     * @param remoteContent the media descriptions received from the remote peer if any or <code>null</code> if
      * <code>local</code> represents an offer from the local peer to be sent to the remote peer
-     * @param local the media descriptions sent or to be sent from the local peer to the remote peer. If
+     * @param localContent the media descriptions sent or to be sent from the local peer to the remote peer. If
      * <code>remote</code> is <code>null</code>, <code>local</code> represents an offer from the local
      * peer to be sent to the remote peer
      * @param transportInfoSender the <code>TransportInfoSender</code> to be used by this
@@ -788,8 +776,8 @@ public class CallPeerMediaHandlerJabberImpl extends CallPeerMediaHandler<CallPee
      * @throws OperationFailedException if anything goes wrong while starting or wrapping up the gathering
      * of local candidate addresses
      */
-    private List<JingleContent> harvestCandidates(List<JingleContent> remote,
-            List<JingleContent> local, TransportInfoSender transportInfoSender)
+    private List<JingleContent> harvestCandidates(List<JingleContent> remoteContent,
+            List<JingleContent> localContent, TransportInfoSender transportInfoSender)
             throws OperationFailedException {
         long startCandidateHarvestTime = System.currentTimeMillis();
         TransportManagerJabberImpl transportManager = getTransportManager();
@@ -801,19 +789,19 @@ public class CallPeerMediaHandlerJabberImpl extends CallPeerMediaHandler<CallPee
          * aTalk Session-initiate will include the transport-info's in contents,
          * So it doesn't make sense to send them by transportInfoSender.
          */
-        if ((remote == null) && (transportInfoSender != null)) {
+        if ((remoteContent == null) && (transportInfoSender != null)) {
             throw new IllegalArgumentException("transportInfoSender not required in session-initiate offer");
         }
 
         // Setup TransportManger for (rtcp-mux) per callPeer capability support
         transportManager.setRtcpmux(isRtpcMux(mPeer));
-        transportManager.startCandidateHarvest(remote, local, transportInfoSender);
+        transportManager.startCandidateHarvest(remoteContent, localContent, transportInfoSender);
 
         long stopCandidateHarvestTime = System.currentTimeMillis();
         long candidateHarvestTime = stopCandidateHarvestTime - startCandidateHarvestTime;
         Timber.i("End candidate harvest within %s ms", candidateHarvestTime);
 
-        setDtlsEncryptionOnTransports(remote, local);
+        setDtlsEncryptionOnTransports(localContent);
         return transportManager.wrapupCandidateHarvest();
     }
 
@@ -1029,7 +1017,7 @@ public class CallPeerMediaHandlerJabberImpl extends CallPeerMediaHandler<CallPee
         // prepare to generate answers to all the incoming descriptions
         final List<JingleContent> answer = new ArrayList<>(offer.size());
         boolean atLeastOneValidDescription = false;
-        List<MediaFormat> remoteFormats = Collections.EMPTY_LIST;
+        List<MediaFormat> remoteFormats = Collections.emptyList();
 
         for (JingleContent content : offer) {
             remoteContentMap.put(content.getName(), content);
@@ -1078,9 +1066,10 @@ public class CallPeerMediaHandlerJabberImpl extends CallPeerMediaHandler<CallPee
                     ? -1 : (target != null) ? target.getDataAddress().getPort() : 0;
 
             /*
-             * TODO If the offered transport is not supported, attempt to fall back to a supported
-             * one using transport-replace.
+             * TODO If the offered transport is not supported, attempt
+             * to fall back to a supported one using transport-replace.
              */
+            assert transport != null;
             setTransportManager(transport.getNamespace());
 
             // RtcpMux per XEP-0167: Jingle RTP Sessions 1.2.0 (2020-04-22) and patch for jitsi
@@ -1111,11 +1100,6 @@ public class CallPeerMediaHandlerJabberImpl extends CallPeerMediaHandler<CallPee
              */
             setAndAddPreferredEncryptionProtocol(mediaType, ourContent, content, rtcpmux);
 
-            // Got a content which has InputEvent. It means that the peer requests
-            // a desktop sharing session so tell it we support InputEvent.
-            if (content.getChildElements(InputEvent.class) != null) {
-                ourContent.addChildElement(InputEvent.getBuilder().build());
-            }
             answer.add(ourContent);
             localContentMap.put(content.getName(), ourContent);
             atLeastOneValidDescription = true;
@@ -1197,6 +1181,7 @@ public class CallPeerMediaHandlerJabberImpl extends CallPeerMediaHandler<CallPee
             boolean masterStream = false;
             // if we have more than one stream, lets the audio be the master
             if (!masterStreamSet) {
+                assert content != null;
                 RtpDescription description = content.getFirstChildElement(RtpDescription.class);
                 MediaType mediaType = MediaType.parseString(description.getMedia());
 
@@ -1241,7 +1226,7 @@ public class CallPeerMediaHandlerJabberImpl extends CallPeerMediaHandler<CallPee
                 remoteContentMap.put(name, content);
             }
             else {
-                remoteContent.setSenders(content.getSenders());
+                remoteContent.setSenders(Objects.requireNonNull(content.getSenders()));
                 processContent(remoteContent, modify, false);
                 remoteContentMap.put(name, remoteContent);
             }
@@ -1456,7 +1441,7 @@ public class CallPeerMediaHandlerJabberImpl extends CallPeerMediaHandler<CallPee
     private boolean addDtlsSrtpAdvertisedEncryption(boolean isInitiator,
             IceUdpTransport remoteTransport, MediaType mediaType, boolean rtcpmux) {
         SrtpControls srtpControls = getSrtpControls();
-        boolean b = false;
+        boolean dtls_srtp = false;
 
         if (remoteTransport != null) {
             List<SrtpFingerprint> remoteFingerprintPEs
@@ -1498,7 +1483,7 @@ public class CallPeerMediaHandlerJabberImpl extends CallPeerMediaHandler<CallPee
                         }
                         removeAndCleanupOtherSrtpControls(mediaType, SrtpControlType.DTLS_SRTP);
                         addAdvertisedEncryptionMethod(SrtpControlType.DTLS_SRTP);
-                        b = true;
+                        dtls_srtp = true;
                     }
                 }
             }
@@ -1507,7 +1492,7 @@ public class CallPeerMediaHandlerJabberImpl extends CallPeerMediaHandler<CallPee
          * If they haven't advertised DTLS-SRTP in their (media) description, then DTLS-SRTP
          * shouldn't be functioning as far as we're concerned.
          */
-        if (!b) {
+        if (!dtls_srtp) {
             SrtpControl dtlsControl = srtpControls.get(mediaType, SrtpControlType.DTLS_SRTP);
 
             if (dtlsControl != null) {
@@ -1515,7 +1500,7 @@ public class CallPeerMediaHandlerJabberImpl extends CallPeerMediaHandler<CallPee
                 dtlsControl.cleanup(null);
             }
         }
-        return b;
+        return dtls_srtp;
     }
 
     /**
@@ -1574,19 +1559,18 @@ public class CallPeerMediaHandlerJabberImpl extends CallPeerMediaHandler<CallPee
 
         if (accountID.getAccountPropertyBoolean(ProtocolProviderFactory.DEFAULT_ENCRYPTION, true)
                 && accountID.isEncryptionProtocolEnabled(SrtpControlType.DTLS_SRTP)) {
-            boolean addFingerprintToLocalTransport;
+            boolean initDtlsFingerprint;
 
             // initiator
             if (remoteContent == null) {
-                addFingerprintToLocalTransport = protocolProvider.isFeatureListSupported(mPeer.getPeerJid(),
-                        SrtpFingerprint.NAMESPACE);
+                initDtlsFingerprint = protocolProvider.isFeatureListSupported(mPeer.getPeerJid(), SrtpFingerprint.NAMESPACE);
             }
             // responder
             else {
-                addFingerprintToLocalTransport = addDtlsSrtpAdvertisedEncryption(false, remoteContent, mediaType, false);
+                initDtlsFingerprint = addDtlsSrtpAdvertisedEncryption(false, remoteContent, mediaType, false);
             }
 
-            if (addFingerprintToLocalTransport) {
+            if (initDtlsFingerprint) {
                 String tlsCertSA = accountID.getAccountPropertyString(ProtocolProviderFactory.DTLS_CERT_SIGNATURE_ALGORITHM, DEFAULT_SIGNATURE_AND_HASH_ALGORITHM);
                 DtlsControlImpl.setTlsCertificateSA(tlsCertSA);
 
@@ -1597,7 +1581,8 @@ public class CallPeerMediaHandlerJabberImpl extends CallPeerMediaHandler<CallPee
 
                     dtlsControl.setSetup(setup);
                     dtls_srtp = true;
-                    setDtlsEncryptionOnTransport(mediaType, localContent, remoteContent);
+                    // Content does not contain transport element to setDtlsEncryptionOnTransport()
+                    // setDtlsEncryptionOnTransport(mediaType, localContent);
                     addSupportedEncryptionMethod(SrtpControlType.DTLS_SRTP);
                 }
             }
@@ -1621,18 +1606,20 @@ public class CallPeerMediaHandlerJabberImpl extends CallPeerMediaHandler<CallPee
      * Sets DTLS-SRTP element(s) to the TRANSPORT element of the CONTENT for a given media.
      *
      * @param mediaType The type of media we are modifying the CONTENT to integrate the DTLS-SRTP element(s).
-     * @param localContent The element containing the media CONTENT and its TRANSPORT.
+     * @param jingleContent The element containing the media CONTENT and its TRANSPORT.
      */
-    private boolean setDtlsEncryptionOnTransport(MediaType mediaType,
-            JingleContent localContent, JingleContent remoteContent) {
-        IceUdpTransport localTransport = localContent.getFirstChildElement(IceUdpTransport.class);
-        if (localTransport == null)
+    private boolean setDtlsEncryptionOnTransport(MediaType mediaType, JingleContent jingleContent) {
+        IceUdpTransport iceUdpTransport = jingleContent.getFirstChildElement(IceUdpTransport.class);
+
+        Timber.e("setDtlsEncryptionOnTransport: %s", iceUdpTransport);
+        if (iceUdpTransport == null) {
             return false;
+        }
 
         SrtpControls srtpControls = getSrtpControls();
         DtlsControl dtlsControl = (DtlsControl) srtpControls.get(mediaType, SrtpControlType.DTLS_SRTP);
         if (dtlsControl != null) {
-            CallJabberImpl.setDtlsEncryptionOnTransport(dtlsControl, localTransport);
+            CallJabberImpl.setDtlsEncryptionOnTransport(dtlsControl, iceUdpTransport);
             return true;
         }
         return false;
@@ -1643,17 +1630,14 @@ public class CallPeerMediaHandlerJabberImpl extends CallPeerMediaHandler<CallPee
      *
      * @param localContents The elements containing the media CONTENT elements and their respective TRANSPORT elements.
      */
-    private void setDtlsEncryptionOnTransports(List<JingleContent> remoteContents,
-            List<JingleContent> localContents) {
-        for (JingleContent localContent : localContents) {
-            RtpDescription description = localContent.getFirstChildElement(RtpDescription.class);
+    private void setDtlsEncryptionOnTransports(List<JingleContent> localContents) {
+        for (JingleContent jingleContent : localContents) {
+            RtpDescription description = jingleContent.getFirstChildElement(RtpDescription.class);
 
             if (description != null) {
-                MediaType mediaType = JingleUtils.getMediaType(localContent);
+                MediaType mediaType = JingleUtils.getMediaType(jingleContent);
                 if (mediaType != null) {
-                    JingleContent remoteContent = (remoteContents == null)
-                            ? null : TransportManagerJabberImpl.findContentByName(remoteContents, localContent.getName());
-                    setDtlsEncryptionOnTransport(mediaType, localContent, remoteContent);
+                    setDtlsEncryptionOnTransport(mediaType, jingleContent);
                 }
             }
         }
@@ -1663,7 +1647,6 @@ public class CallPeerMediaHandlerJabberImpl extends CallPeerMediaHandler<CallPee
      * Sets the jingle transports that this <code>CallPeerMediaHandlerJabberImpl</code> supports.
      * Unknown transports are ignored, and the <code>transports</code> <code>Collection</code> is put into
      * order depending on local preference.
-     *
      * Currently only ice and raw-udp are recognized, with ice being preferred over raw-udp
      *
      * @param transports A <code>Collection</code> of XML namespaces of jingle transport elements to be set as the
@@ -1697,24 +1680,6 @@ public class CallPeerMediaHandlerJabberImpl extends CallPeerMediaHandler<CallPee
                 }
             }
         }
-    }
-
-    /**
-     * Gets the <code>inputevt</code> support: true for enable, false for disable.
-     *
-     * @return The state of inputevt support: true for enable, false for disable.
-     */
-    public boolean isLocalInputEvtAware() {
-        return localInputEvtAware;
-    }
-
-    /**
-     * Enable or disable <code>inputevt</code> support (remote-control).
-     *
-     * @param enable new state of inputevt support
-     */
-    public void setLocalInputEvtAware(boolean enable) {
-        localInputEvtAware = enable;
     }
 
     /**

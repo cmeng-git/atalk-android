@@ -26,14 +26,14 @@ public class NLSF2AStable
 	 * @param LPC_order
 	 *        LPC/LSF order.
 	 */
-	static void SKP_Silk_NLSF2A_stable(short pAR_Q12[], /* O Stabilized AR coefs [LPC_order] */
-		int pNLSF[], /* I NLSF vector [LPC_order] */
+	static void SKP_Silk_NLSF2A_stable(short[] pAR_Q12, /* O Stabilized AR coefs [LPC_order] */
+		int[] pNLSF, /* I NLSF vector [LPC_order] */
 		final int LPC_order /* I LPC/LSF order */
 	)
 	{
 		int i;
 		int invGain_Q30;
-		int invGain_Q30_ptr[] = new int[1];
+		int[] invGain_Q30_ptr = new int[1];
 		NLSF2A.SKP_Silk_NLSF2A(pAR_Q12, pNLSF, LPC_order);
 
 		/* Ensure stable LPCs */

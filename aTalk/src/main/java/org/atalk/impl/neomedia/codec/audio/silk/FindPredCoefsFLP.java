@@ -35,7 +35,7 @@ public class FindPredCoefsFLP
 																				 * FLP
 																				 */
 		SKP_Silk_encoder_control_FLP psEncCtrl, /* I/O Encoder control FLP */
-		float res_pitch[] /* I Residual from pitch analysis */
+		float[] res_pitch /* I Residual from pitch analysis */
 	)
 	{
 		int i;

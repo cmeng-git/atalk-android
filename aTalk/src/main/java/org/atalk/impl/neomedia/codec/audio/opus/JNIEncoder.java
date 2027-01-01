@@ -5,17 +5,6 @@
  */
 package org.atalk.impl.neomedia.codec.audio.opus;
 
-import net.sf.fmj.media.AbstractCodec;
-
-import org.atalk.impl.timberlog.TimberLog;
-import org.atalk.impl.neomedia.codec.AbstractCodec2;
-import org.atalk.impl.neomedia.jmfext.media.renderer.audio.AbstractAudioRenderer;
-import org.atalk.service.configuration.ConfigurationService;
-import org.atalk.service.libjitsi.LibJitsi;
-import org.atalk.service.neomedia.codec.Constants;
-import org.atalk.service.neomedia.control.FormatParametersAwareCodec;
-import org.atalk.service.neomedia.control.PacketLossAwareEncoder;
-
 import java.awt.Component;
 import java.util.Map;
 
@@ -25,6 +14,17 @@ import javax.media.Format;
 import javax.media.PlugIn;
 import javax.media.ResourceUnavailableException;
 import javax.media.format.AudioFormat;
+
+import net.sf.fmj.media.AbstractCodec;
+
+import org.atalk.impl.neomedia.codec.AbstractCodec2;
+import org.atalk.impl.neomedia.jmfext.media.renderer.audio.AbstractAudioRenderer;
+import org.atalk.impl.timberlog.TimberLog;
+import org.atalk.service.configuration.ConfigurationService;
+import org.atalk.service.libjitsi.LibJitsi;
+import org.atalk.service.neomedia.codec.Constants;
+import org.atalk.service.neomedia.control.FormatParametersAwareCodec;
+import org.atalk.service.neomedia.control.PacketLossAwareEncoder;
 
 import timber.log.Timber;
 
@@ -36,8 +36,7 @@ import timber.log.Timber;
  * @author Eng Chong Meng
  */
 public class JNIEncoder extends AbstractCodec2
-        implements FormatParametersAwareCodec, PacketLossAwareEncoder
-{
+        implements FormatParametersAwareCodec, PacketLossAwareEncoder {
     /**
      * The list of <code>Format</code>s of audio data supported as input by <code>JNIEncoder</code> instances.
      */
@@ -45,17 +44,15 @@ public class JNIEncoder extends AbstractCodec2
 
     /**
      * The list of sample rates of audio data supported as input by <code>JNIEncoder</code> instances.
-     * <p>
      * The implementation does support 8, 12, 16, 24 and 48kHz but the lower sample rates are not
      * listed to prevent FMJ from defaulting to them.
-     * </p>
      */
-    static final double[] SUPPORTED_INPUT_SAMPLE_RATES = new double[]{48000};
+    static final double[] SUPPORTED_INPUT_SAMPLE_RATES = new double[] {48000};
 
     /**
      * The list of <code>Format</code>s of audio data supported as output by <code>JNIEncoder</code> instances.
      */
-    private static final Format[] SUPPORTED_OUTPUT_FORMATS = new Format[]{new AudioFormat(
+    private static final Format[] SUPPORTED_OUTPUT_FORMATS = new Format[] {new AudioFormat(
             Constants.OPUS_RTP,
             48000,
             /* sampleSizeInBits */Format.NOT_SPECIFIED,
@@ -73,7 +70,7 @@ public class JNIEncoder extends AbstractCodec2
     static {
         /*
          * If the Opus class or its supporting JNI library are not functional, it is too late to
-         * discover the fact in #doOpen() because a JNIEncoder instance has already been initialized
+         * discover the fact in #doOpen() because a JNIEncoder instance has already been initialized,
          * and it has already signaled that the Opus codec is supported.
          */
         Opus.assertOpusIsFunctional();
@@ -115,11 +112,6 @@ public class JNIEncoder extends AbstractCodec2
     }
 
     /**
-     * Codec audio bandwidth, obtained from configuration.
-     */
-    private int bandwidth;
-
-    /**
      * The bitrate in bits per second obtained from the configuration and set on {@link #encoder}.
      */
     private int bitrate;
@@ -128,11 +120,6 @@ public class JNIEncoder extends AbstractCodec2
      * Number of channels to use, default to 1.
      */
     private int channels = 1;
-
-    /**
-     * Complexity setting, obtained from configuration.
-     */
-    private int complexity;
 
     /**
      * The pointer to the native OpusEncoder structure
@@ -163,10 +150,9 @@ public class JNIEncoder extends AbstractCodec2
     private int minPacketLoss = 0;
 
     /**
-     * The bytes from an input <code>Buffer</code> from a previous call to
-     * {@link #process(Buffer, Buffer)} that this <code>Codec</code> didn't process because the total
-     * number of bytes was less than {@link #inputFrameSize()} need to be prepended to a subsequent
-     * input <code>Buffer</code> in order to process a total of {@link #inputFrameSize()} bytes.
+     * The bytes from an input <code>Buffer</code> from a previous call to {@link #process(Buffer, Buffer)}.
+     * This <code>Codec</code> didn't process because the total number of bytes was less than inputFrameSize,
+     * need to be prepended to a subsequent input Buffer in order to process a total of inputFrameSize bytes.
      */
     private byte[] prevIn = null;
 
@@ -186,15 +172,9 @@ public class JNIEncoder extends AbstractCodec2
     private boolean useFec;
 
     /**
-     * Whether to use VBR, obtained from configuration.
-     */
-    private boolean useVbr;
-
-    /**
      * Initializes a new <code>JNIEncoder</code> instance.
      */
-    public JNIEncoder()
-    {
+    public JNIEncoder() {
         super("Opus JNI Encoder", AudioFormat.class, SUPPORTED_OUTPUT_FORMATS);
         inputFormats = SUPPORTED_INPUT_FORMATS;
         addControl(this);
@@ -206,8 +186,7 @@ public class JNIEncoder extends AbstractCodec2
      * @see AbstractCodec2#doClose()
      */
     @Override
-    protected void doClose()
-    {
+    protected void doClose() {
         if (encoder != 0) {
             Opus.encoder_destroy(encoder);
             encoder = 0;
@@ -225,8 +204,7 @@ public class JNIEncoder extends AbstractCodec2
      */
     @Override
     protected void doOpen()
-            throws ResourceUnavailableException
-    {
+            throws ResourceUnavailableException {
         AudioFormat inputFormat = (AudioFormat) getInputFormat();
         int sampleRate = (int) inputFormat.getSampleRate();
 
@@ -239,17 +217,8 @@ public class JNIEncoder extends AbstractCodec2
         ConfigurationService cfg = LibJitsi.getConfigurationService();
         String bandwidthStr = cfg.getString(Constants.PROP_OPUS_BANDWIDTH, "auto");
 
-        bandwidth = Opus.OPUS_AUTO;
-        if ("fb".equals(bandwidthStr))
-            bandwidth = Opus.BANDWIDTH_FULLBAND;
-        else if ("swb".equals(bandwidthStr))
-            bandwidth = Opus.BANDWIDTH_SUPERWIDEBAND;
-        else if ("wb".equals(bandwidthStr))
-            bandwidth = Opus.BANDWIDTH_WIDEBAND;
-        else if ("mb".equals(bandwidthStr))
-            bandwidth = Opus.BANDWIDTH_MEDIUMBAND;
-        else if ("nb".equals(bandwidthStr))
-            bandwidth = Opus.BANDWIDTH_NARROWBAND;
+        // Codec audio bandwidth, obtained from configuration.
+        int bandwidth = getBandwidth(bandwidthStr);
         Opus.encoder_set_bandwidth(encoder, bandwidth);
 
         bitrate = 1000 /* configuration is in kilobits per second */
@@ -260,9 +229,8 @@ public class JNIEncoder extends AbstractCodec2
             bitrate = 512000;
         Opus.encoder_set_bitrate(encoder, bitrate);
 
-        complexity = cfg.getInt(Constants.PROP_OPUS_COMPLEXITY, 0);
-        if (complexity != 0)
-            Opus.encoder_set_complexity(encoder, complexity);
+        useDtx = cfg.getBoolean(Constants.PROP_OPUS_DTX, true);
+        Opus.encoder_set_dtx(encoder, useDtx ? 1 : 0);
 
         useFec = cfg.getBoolean(Constants.PROP_OPUS_FEC, true);
         Opus.encoder_set_inband_fec(encoder, useFec ? 1 : 0);
@@ -270,34 +238,52 @@ public class JNIEncoder extends AbstractCodec2
         minPacketLoss = cfg.getInt(Constants.PROP_OPUS_MIN_EXPECTED_PACKET_LOSS, 1);
         Opus.encoder_set_packet_loss_perc(encoder, minPacketLoss);
 
-        useDtx = cfg.getBoolean(Constants.PROP_OPUS_DTX, false);
-        Opus.encoder_set_dtx(encoder, useDtx ? 1 : 0);
-
-        useVbr = cfg.getBoolean(Constants.PROP_OPUS_VBR, true);
+        // Whether to use VBR, obtained from configuration.
+        boolean useVbr = cfg.getBoolean(Constants.PROP_OPUS_VBR, true);
         Opus.encoder_set_vbr(encoder, useVbr ? 1 : 0);
+
+        // Complexity setting, obtained from configuration.
+        int complexity = cfg.getInt(Constants.PROP_OPUS_COMPLEXITY, 0);
+        if (complexity != 0)
+            Opus.encoder_set_complexity(encoder, complexity);
 
         if (TimberLog.isTraceEnable) {
             String bw;
             switch (Opus.encoder_get_bandwidth(encoder)) {
-                case Opus.BANDWIDTH_FULLBAND:
-                    bw = "fb";
-                    break;
-                case Opus.BANDWIDTH_SUPERWIDEBAND:
-                    bw = "swb";
-                    break;
-                case Opus.BANDWIDTH_WIDEBAND:
-                    bw = "wb";
-                    break;
-                case Opus.BANDWIDTH_MEDIUMBAND:
-                    bw = "mb";
-                    break;
-                default:
-                    bw = "nb";
-                    break;
+            case Opus.BANDWIDTH_FULLBAND:
+                bw = "fb";
+                break;
+            case Opus.BANDWIDTH_SUPERWIDEBAND:
+                bw = "swb";
+                break;
+            case Opus.BANDWIDTH_WIDEBAND:
+                bw = "wb";
+                break;
+            case Opus.BANDWIDTH_MEDIUMBAND:
+                bw = "mb";
+                break;
+            default:
+                bw = "nb";
+                break;
             }
             Timber.log(TimberLog.FINER, "Encoder settings: audio bandwidth %s, bitrate %s, DTX %s, FEC %s",
                     bw, Opus.encoder_get_bitrate(encoder), Opus.encoder_get_dtx(encoder), Opus.encoder_get_inband_fec(encoder));
         }
+    }
+
+    private int getBandwidth(String bandwidthStr) {
+        int bandwidth = Opus.OPUS_AUTO;
+        if ("fb".equals(bandwidthStr))
+            bandwidth = Opus.BANDWIDTH_FULLBAND;
+        else if ("swb".equals(bandwidthStr))
+            bandwidth = Opus.BANDWIDTH_SUPERWIDEBAND;
+        else if ("wb".equals(bandwidthStr))
+            bandwidth = Opus.BANDWIDTH_WIDEBAND;
+        else if ("mb".equals(bandwidthStr))
+            bandwidth = Opus.BANDWIDTH_MEDIUMBAND;
+        else if ("nb".equals(bandwidthStr))
+            bandwidth = Opus.BANDWIDTH_NARROWBAND;
+        return bandwidth;
     }
 
     /**
@@ -305,12 +291,13 @@ public class JNIEncoder extends AbstractCodec2
      *
      * @param inBuffer the <code>Buffer</code> from which the media to be encoded is to be read
      * @param outBuffer the <code>Buffer</code> into which the encoded media is to be written
+     *
      * @return <code>BUFFER_PROCESSED_OK</code> if the specified <code>inBuffer</code> has been processed successfully
+     *
      * @see AbstractCodec2#doProcess(Buffer, Buffer)
      */
     @Override
-    protected int doProcess(Buffer inBuffer, Buffer outBuffer)
-    {
+    protected int doProcess(Buffer inBuffer, Buffer outBuffer) {
         Format inFormat = inBuffer.getFormat();
 
         if ((inFormat != null) && (inFormat != this.inputFormat)
@@ -404,8 +391,7 @@ public class JNIEncoder extends AbstractCodec2
      * @return <code>null</code> to signify that <code>JNIEncoder</code> does not provide user interface of its own
      */
     @Override
-    public Component getControlComponent()
-    {
+    public Component getControlComponent() {
         return null;
     }
 
@@ -413,12 +399,11 @@ public class JNIEncoder extends AbstractCodec2
      * Gets the <code>Format</code> of the media output by this <code>Codec</code>.
      *
      * @return the <code>Format</code> of the media output by this <code>Codec</code>
+     *
      * @see net.sf.fmj.media.AbstractCodec#getOutputFormat()
      */
     @Override
-    @SuppressWarnings("serial")
-    public Format getOutputFormat()
-    {
+    public Format getOutputFormat() {
         Format f = super.getOutputFormat();
 
         if ((f != null) && (f.getClass() == AudioFormat.class)) {
@@ -426,11 +411,9 @@ public class JNIEncoder extends AbstractCodec2
 
             f = setOutputFormat(new AudioFormat(af.getEncoding(), af.getSampleRate(),
                     af.getSampleSizeInBits(), af.getChannels(), af.getEndian(), af.getSigned(),
-                    af.getFrameSizeInBits(), af.getFrameRate(), af.getDataType())
-            {
+                    af.getFrameSizeInBits(), af.getFrameRate(), af.getDataType()) {
                 @Override
-                public long computeDuration(long length)
-                {
+                public long computeDuration(long length) {
                     return ((long) frameSizeInMillis) * 1000 * 1000;
                 }
             });
@@ -445,8 +428,7 @@ public class JNIEncoder extends AbstractCodec2
      * @param percentage the expected packet loss percentage to set
      */
     @Override
-    public void setExpectedPacketLoss(int percentage)
-    {
+    public void setExpectedPacketLoss(int percentage) {
         if (opened) {
             Opus.encoder_set_packet_loss_perc(encoder, Math.max(percentage, minPacketLoss));
             Timber.log(TimberLog.FINER, "Updating expected packet loss: %s (minimum %s)", percentage, minPacketLoss);
@@ -459,26 +441,27 @@ public class JNIEncoder extends AbstractCodec2
      * @param fmtps the format parameters to set
      */
     @Override
-    public void setFormatParameters(Map<String, String> fmtps)
-    {
+    public void setFormatParameters(Map<String, String> fmtps) {
         Timber.d("Setting format parameters: %s", fmtps);
 
         /*
          * TODO Use the default value for maxaveragebitrate as defined at
          * https://tools.ietf.org/html/draft-spittka-payload-rtp-opus-02#section-6.1
          */
-        int maxaveragebitrate = -1;
+        int maxAverageBitrate = -1;
 
         try {
             String s = fmtps.get("maxaveragebitrate");
             if ((s != null) && (s.length() != 0))
-                maxaveragebitrate = Integer.parseInt(s);
-        } catch (Exception e) {
+                maxAverageBitrate = Integer.parseInt(s);
+        }
+        catch (Exception e) {
             // Ignore and fall back to the default value.
         }
-        if (maxaveragebitrate > 0) {
-            Opus.encoder_set_bitrate(encoder, Math.min(maxaveragebitrate, bitrate));
+        if (maxAverageBitrate > 0) {
+            Opus.encoder_set_bitrate(encoder, Math.min(maxAverageBitrate, bitrate));
         }
+
         // DTX is off unless specified.
         boolean useDtx = this.useDtx && "1".equals(fmtps.get("usedtx"));
         Opus.encoder_set_dtx(encoder, useDtx ? 1 : 0);
@@ -488,6 +471,9 @@ public class JNIEncoder extends AbstractCodec2
         boolean useFec = this.useFec
                 && (((s = fmtps.get("useinbandfec")) == null) || s.equals("1"));
         Opus.encoder_set_inband_fec(encoder, useFec ? 1 : 0);
+
+        // Use (packetization time (ptime) if specified.
+        // Not implemented; default to use 20mS.
     }
 
     /**
@@ -497,8 +483,7 @@ public class JNIEncoder extends AbstractCodec2
      * this instance.
      */
     @Override
-    public Format setInputFormat(Format format)
-    {
+    public Format setInputFormat(Format format) {
         Format oldValue = getInputFormat();
         Format setInputFormat = super.setInputFormat(format);
         Format newValue = getInputFormat();

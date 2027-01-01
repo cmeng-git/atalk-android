@@ -13,8 +13,8 @@ package org.atalk.impl.neomedia.codec.audio.silk;
 public class Decimate2CoarseFLP
 {
 	/* coefficients for coarser 2-fold resampling */
-	static float A20c_FLP[] = { 0.064666748046875f, 0.508514404296875f };
-	static float A21c_FLP[] = { 0.245666503906250f, 0.819732666015625f };
+	static float[] A20c_FLP = { 0.064666748046875f, 0.508514404296875f };
+	static float[] A21c_FLP = { 0.245666503906250f, 0.819732666015625f };
 
 	/**
 	 * downsample by a factor 2, coarser.

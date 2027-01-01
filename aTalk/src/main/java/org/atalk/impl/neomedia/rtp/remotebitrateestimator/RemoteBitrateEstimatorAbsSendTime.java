@@ -97,7 +97,7 @@ public class RemoteBitrateEstimatorAbsSendTime implements RemoteBitrateEstimator
      * {@link #ssrcsMap} suitable for public access and introduced for
      * the purposes of reducing the number of allocations and the effects of garbage collection.
      */
-    private Collection<Long> ssrcs = Collections.unmodifiableList(Collections.EMPTY_LIST);
+    private Collection<Long> ssrcs = Collections.unmodifiableList(Collections.emptyList());
 
     /**
      * A map of SSRCs -> time first seen (in millis).

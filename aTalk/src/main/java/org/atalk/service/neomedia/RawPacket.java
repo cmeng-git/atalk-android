@@ -81,7 +81,7 @@ public class RawPacket implements ByteArrayBuffer {
 
     /**
      * The bitmap/flag mask that specifies the set of boolean attributes enabled
-     * for this <code>RawPacket</code>. The value is the logical sum of all of the
+     * for this <code>RawPacket</code>. The value is the logical sum of all the
      * set flags. The possible flags are defined by the <code>FLAG_XXX</code>
      * constants of FMJ's {@link javax.media.Buffer} class.
      */

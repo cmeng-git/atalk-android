@@ -492,7 +492,7 @@ public class VideoCallActivity extends BaseActivity implements CallPeerRenderer,
     }
 
     /**
-     * Handle buttons action events- the <code>ActionEvent</code> that notified us
+     * Handle buttons action events, the <code>ActionEvent</code> that notified us.
      */
     @Override
     public void onClick(View v) {
@@ -517,7 +517,7 @@ public class VideoCallActivity extends BaseActivity implements CallPeerRenderer,
             if (mCall != null)
                 transferCall();
         }
-        else if (id == R.id.button_call_hangup) {// Start the hang up Thread, Activity will be closed later on call ended event
+        else if (id == R.id.button_call_hangup) {// Start the hang-up Thread, Activity will be closed later on call ended event
             if (mCall == null || CallState.CALL_ENDED == mCall.getCallState()) {
                 finish();
             }

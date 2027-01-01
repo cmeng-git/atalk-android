@@ -1606,11 +1606,15 @@ public class DataSource extends AbstractPushBufferCaptureDevice {
 
     private void stopBackgroundThread() {
         if (backgroundThread != null) {
+            if (mBackgroundHandler != null) {
+                // This ensures no further messages can be enqueued to a dead handler thread.
+                mBackgroundHandler.removeCallbacksAndMessages(null);
+                mBackgroundHandler = null;
+            }
             backgroundThread.quitSafely();
             try {
                 backgroundThread.join();
                 backgroundThread = null;
-                mBackgroundHandler = null;
             }
             catch (InterruptedException e) {
                 Timber.e("Stop background thread exception: %s", e.getMessage());

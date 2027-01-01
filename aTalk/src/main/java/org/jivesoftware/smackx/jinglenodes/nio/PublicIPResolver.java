@@ -138,7 +138,7 @@ public class PublicIPResolver {
         final Header[] h = new Header[1];
         try {
             channel.setDatagramListener((channel1, buffer, address) -> {
-                final byte b[] = new byte[buffer.position()];
+                final byte[] b = new byte[buffer.position()];
                 buffer.rewind();
                 buffer.get(b, 0, b.length);
                 h[0] = parseResponse(b);

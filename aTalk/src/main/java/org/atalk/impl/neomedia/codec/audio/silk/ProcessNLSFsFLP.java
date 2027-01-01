@@ -32,13 +32,13 @@ public class ProcessNLSFsFLP
 	)
 	{
 		boolean doInterpolate;
-		float pNLSFW[] = new float[MAX_LPC_ORDER];
+		float[] pNLSFW = new float[MAX_LPC_ORDER];
 		float NLSF_mu, NLSF_mu_fluc_red, i_sqr, NLSF_interpolation_factor = 0.0f;
 		final SKP_Silk_NLSF_CB_FLP psNLSF_CB_FLP;
 
 		/* Used only for NLSF interpolation */
-		float pNLSF0_temp[] = new float[MAX_LPC_ORDER];
-		float pNLSFW0_temp[] = new float[MAX_LPC_ORDER];
+		float[] pNLSF0_temp = new float[MAX_LPC_ORDER];
+		float[] pNLSFW0_temp = new float[MAX_LPC_ORDER];
 		int i;
 
 		assert (psEncCtrl.sCmn.sigtype == SIG_TYPE_VOICED || psEncCtrl.sCmn.sigtype == SIG_TYPE_UNVOICED);

@@ -182,7 +182,7 @@ public class AudioMediaDeviceSession extends MediaDeviceSession {
 
         // here we add sound level indicator for captured mediafrom the microphone if there are interested listeners
         try {
-            TrackControl tcs[] = processor.getTrackControls();
+            TrackControl[] tcs = processor.getTrackControls();
             if (tcs != null) {
                 for (TrackControl tc : tcs) {
                     if (tc.getFormat() instanceof AudioFormat) {

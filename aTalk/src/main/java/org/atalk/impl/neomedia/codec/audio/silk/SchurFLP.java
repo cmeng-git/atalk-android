@@ -25,8 +25,8 @@ public class SchurFLP
 	 * @param order
 	 *        order
 	 */
-	static void SKP_Silk_schur_FLP(float refl_coef[], /* O reflection coefficients (length order) */
-		int ref1_coef_offset, float auto_corr[], /* I autotcorreation sequence (length order+1) */
+	static void SKP_Silk_schur_FLP(float[] refl_coef, /* O reflection coefficients (length order) */
+		int ref1_coef_offset, float[] auto_corr, /* I autotcorreation sequence (length order+1) */
 		int auto_corr_offset, int order /* I order */
 	)
 	{

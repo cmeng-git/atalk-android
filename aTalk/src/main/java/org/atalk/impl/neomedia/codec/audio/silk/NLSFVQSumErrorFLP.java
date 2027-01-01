@@ -48,7 +48,7 @@ public class NLSFVQSumErrorFLP
 	{
 		int i, n;
 		float diff, sum_error;
-		float Wcpy[] = new float[MAX_LPC_ORDER];
+		float[] Wcpy = new float[MAX_LPC_ORDER];
 		float[] cb_vec;
 		int cb_vec_offset;
 

@@ -37,8 +37,8 @@ public class PrefilterFLP
 	 */
 	static void SKP_Silk_prefilter_FLP(SKP_Silk_encoder_state_FLP psEnc, /* I/O Encoder state FLP */
 		SKP_Silk_encoder_control_FLP psEncCtrl, /* I Encoder control FLP */
-		float xw[], /* O Weighted signal */
-		float x[], /* I Speech signal */
+		float[] xw, /* O Weighted signal */
+		float[] x, /* I Speech signal */
 		int x_offset)
 	{
 		SKP_Silk_prefilter_state_FLP P = psEnc.sPrefilt;
@@ -127,8 +127,8 @@ public class PrefilterFLP
 	 * @param length
 	 */
 	static void SKP_Silk_prefilt_FLP(SKP_Silk_prefilter_state_FLP P,/* (I/O) state */
-		float st_res[], /* (I) */
-		int st_res_offset, float xw[], /* (O) */
+		float[] st_res, /* (I) */
+		int st_res_offset, float[] xw, /* (O) */
 		int xw_offset, float[] HarmShapeFIR, /* (I) */
 		float Tilt, /* (I) */
 		float LF_MA_shp, /* (I) */

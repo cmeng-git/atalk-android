@@ -161,7 +161,7 @@ public class JingleNodesCandidateDatagramSocket extends DatagramSocket
     public void send(DatagramPacket p)
             throws IOException
     {
-        byte data[] = p.getData();
+        byte[] data = p.getData();
         int dataLen = p.getLength();
         int dataOffset = p.getOffset();
 

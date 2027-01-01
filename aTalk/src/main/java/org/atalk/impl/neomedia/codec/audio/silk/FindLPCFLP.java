@@ -28,12 +28,12 @@ public class FindLPCFLP
 	 * @param subfr_length
 	 *        Subframe length incl preceeding samples.
 	 */
-	static void SKP_Silk_find_LPC_FLP(float NLSF[], /* O NLSFs */
+	static void SKP_Silk_find_LPC_FLP(float[] NLSF, /* O NLSFs */
 		int[] interpIndex, /* O NLSF interp. index for NLSF interp. */
-		final float prev_NLSFq[], /* I Previous NLSFs, for NLSF interpolation */
+		final float[] prev_NLSFq, /* I Previous NLSFs, for NLSF interpolation */
 		final int useInterpNLSFs, /* I Flag */
 		final int LPC_order, /* I LPC order */
-		final float x[], /* I Input signal */
+		final float[] x, /* I Input signal */
 		final int subfr_length /* I Subframe length incl preceeding samples */
 	)
 	{
@@ -42,8 +42,8 @@ public class FindLPCFLP
 
 		/* Used only for NLSF interpolation */
 		double res_nrg, res_nrg_2nd, res_nrg_interp;
-		float a_tmp[] = new float[Define.MAX_LPC_ORDER], NLSF0[] = new float[Define.MAX_LPC_ORDER];
-		float LPC_res[] = new float[(Define.MAX_FRAME_LENGTH + Define.NB_SUBFR * Define.MAX_LPC_ORDER) / 2];
+		float[] a_tmp = new float[Define.MAX_LPC_ORDER], NLSF0 = new float[Define.MAX_LPC_ORDER];
+		float[] LPC_res = new float[(Define.MAX_FRAME_LENGTH + Define.NB_SUBFR * Define.MAX_LPC_ORDER) / 2];
 
 		/* Default: No interpolation */
 		interpIndex[0] = 4;

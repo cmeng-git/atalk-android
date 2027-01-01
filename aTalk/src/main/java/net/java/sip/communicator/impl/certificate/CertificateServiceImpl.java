@@ -747,7 +747,7 @@ public class CertificateServiceImpl implements CertificateService, PropertyChang
 
         /*
          * Only try to build chains for servers that send only their own cert, but no issuer.
-         * This also matches self signed (will be ignored later) and Root-CA signed certs.
+         * This also matches self-signed (will be ignored later) and Root-CA signed certs.
          * In this case we throw the Root-CA away after the lookup
          */
         private X509Certificate[] tryBuildChain(X509Certificate[] chain)

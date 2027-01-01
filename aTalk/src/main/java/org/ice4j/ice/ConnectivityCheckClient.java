@@ -97,7 +97,7 @@ class ConnectivityCheckClient implements ResponseCollector
     /**
      * Timer that is used to let some seconds before a CheckList is considered as FAILED.
      */
-    private ConcurrentMap<String, ScheduledFuture<?>> checkListCompletionCheckers = new ConcurrentHashMap<>();
+    private final ConcurrentMap<String, ScheduledFuture<?>> checkListCompletionCheckers = new ConcurrentHashMap<>();
 
     /**
      * A flag that determines whether we have received a STUN response or not.
@@ -107,7 +107,7 @@ class ConnectivityCheckClient implements ResponseCollector
     /**
      * The {@link Logger} used by {@link ConnectivityCheckClient} instances.
      */
-    private Logger logger;
+    private final Logger logger;
 
     /**
      * Creates a new <tt>ConnectivityCheckClient</tt> setting

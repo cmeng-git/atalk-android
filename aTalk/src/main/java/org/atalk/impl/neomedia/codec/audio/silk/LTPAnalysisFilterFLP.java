@@ -31,9 +31,9 @@ public class LTPAnalysisFilterFLP
 																 * NB_SUBFR*(pre_lgth+subfr_lngth)
 																 */
 		final float[] x, /* I Input signal, with preceeding samples */
-		int x_offset, final float B[], /* I LTP coefficients for each subframe */
-		final int pitchL[], /* I Pitch lags */
-		final float invGains[], /* I Inverse quantization gains */
+		int x_offset, final float[] B, /* I LTP coefficients for each subframe */
+		final int[] pitchL, /* I Pitch lags */
+		final float[] invGains, /* I Inverse quantization gains */
 		final int subfr_length, /* I Length of each subframe */
 		final int pre_length /* I Preceeding samples for each subframe */
 	)
@@ -42,7 +42,7 @@ public class LTPAnalysisFilterFLP
 		float[] x_lag_ptr;
 		int x_ptr_offset, x_lag_ptr_offset;
 
-		float Btmp[] = new float[Define.LTP_ORDER];
+		float[] Btmp = new float[Define.LTP_ORDER];
 		float[] LTP_res_ptr;
 		int LTP_res_ptr_offset;
 		float inv_gain;

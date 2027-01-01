@@ -15,11 +15,13 @@
 
     <org.atalk.android.gui.settings.widget.ConfigCheckBox
         android:key="neomedia.codec.audio.opus.encoder.DTX"
-        android:title="@string/opus_use_dtx" />
+        android:title="@string/opus_use_dtx"
+        android:summary="@string/opus_dtx_enable"/>
 
     <org.atalk.android.gui.settings.widget.ConfigCheckBox
         android:key="neomedia.codec.audio.opus.encoder.FEC"
-        android:title="@string/opus_use_fec" />
+        android:title="@string/opus_use_fec"
+        android:summary="@string/opus_fec_enable"/>
 
     <org.atalk.android.gui.settings.widget.ConfigEditText
         android:inputType="number"

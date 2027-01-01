@@ -12,16 +12,18 @@ import org.bouncycastle.crypto.BlockCipher;
  * <code>org.bouncycastle.crypto.BlockCipher</code> instances.
  *
  * @author Lyubomir Marinov
+ * @author Eng Chong Meng
  */
-public interface BlockCipherFactory
-{
+public interface BlockCipherFactory {
     /**
      * Initializes a new <code>BlockCipher</code> instance.
      *
      * @param keySize AES key size (16, 24, 32 bytes)
+     *
      * @return a new <code>BlockCipher</code> instance
+     *
      * @throws Exception if anything goes wrong while initializing a new <code>BlockCipher</code> instance.
      */
-    public BlockCipher createBlockCipher(int keySize)
+    BlockCipher createBlockCipher(int keySize)
             throws Exception;
 }

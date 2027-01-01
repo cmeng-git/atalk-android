@@ -31,13 +31,13 @@ import java.util.Arrays;
  */
 class NSQDelDecStruct
 {
-	int RandState[] = new int[DECISION_DELAY];
-	int Q_Q10[] = new int[DECISION_DELAY];
-	int Xq_Q10[] = new int[DECISION_DELAY];
-	int Pred_Q16[] = new int[DECISION_DELAY];
-	int Shape_Q10[] = new int[DECISION_DELAY];
-	int Gain_Q16[] = new int[DECISION_DELAY];
-	int sLPC_Q14[] = new int[MAX_FRAME_LENGTH / NB_SUBFR + NSQ_LPC_BUF_LENGTH()];
+	int[] RandState = new int[DECISION_DELAY];
+	int[] Q_Q10 = new int[DECISION_DELAY];
+	int[] Xq_Q10 = new int[DECISION_DELAY];
+	int[] Pred_Q16 = new int[DECISION_DELAY];
+	int[] Shape_Q10 = new int[DECISION_DELAY];
+	int[] Gain_Q16 = new int[DECISION_DELAY];
+	int[] sLPC_Q14 = new int[MAX_FRAME_LENGTH / NB_SUBFR + NSQ_LPC_BUF_LENGTH()];
 	int LF_AR_Q12;
 	int Seed;
 	int SeedInit;
@@ -96,16 +96,16 @@ public class NSQDelDec
 	static void SKP_Silk_NSQ_del_dec(SKP_Silk_encoder_state psEncC, /* I/O Encoder State */
 		SKP_Silk_encoder_control psEncCtrlC, /* I Encoder Control */
 		SKP_Silk_nsq_state NSQ, /* I/O NSQ state */
-		short x[], /* I Prefiltered input signal */
-		byte q[], /* O Quantized pulse signal */
+		short[] x, /* I Prefiltered input signal */
+		byte[] q, /* O Quantized pulse signal */
 		int LSFInterpFactor_Q2, /* I LSF interpolation factor in Q2 */
-		short PredCoef_Q12[], /* I Prediction coefs */
-		short LTPCoef_Q14[], /* I LT prediction coefs */
-		short AR2_Q13[], /* I */
-		int HarmShapeGain_Q14[],/* I */
-		int Tilt_Q14[], /* I Spectral tilt */
-		int LF_shp_Q14[], /* I */
-		int Gains_Q16[], /* I */
+		short[] PredCoef_Q12, /* I Prediction coefs */
+		short[] LTPCoef_Q14, /* I LT prediction coefs */
+		short[] AR2_Q13, /* I */
+		int[] HarmShapeGain_Q14,/* I */
+		int[] Tilt_Q14, /* I Spectral tilt */
+		int[] LF_shp_Q14, /* I */
+		int[] Gains_Q16, /* I */
 		int Lambda_Q10, /* I */
 		int LTP_scale_Q14 /* I LTP state scaling */
 	)
@@ -118,13 +118,14 @@ public class NSQDelDec
 		int A_Q12_offset, B_Q14_offset, AR_shp_Q13_offset;
 		short[] pxq;
 		int pxq_offset;
-		int sLTP_Q16[] = new int[2 * MAX_FRAME_LENGTH];
-		short sLTP[] = new short[2 * MAX_FRAME_LENGTH];
+		int[] sLTP_Q16 = new int[2 * MAX_FRAME_LENGTH];
+		short[] sLTP = new short[2 * MAX_FRAME_LENGTH];
 		int HarmShapeFIRPacked_Q14;
 		int offset_Q10;
-		int FiltState[] = new int[MAX_LPC_ORDER], RDmin_Q10;
-		int x_sc_Q10[] = new int[MAX_FRAME_LENGTH / NB_SUBFR];
-		NSQDelDecStruct psDelDec[] = new NSQDelDecStruct[DEL_DEC_STATES_MAX];
+		int[] FiltState = new int[MAX_LPC_ORDER];
+        int RDmin_Q10;
+        int[] x_sc_Q10 = new int[MAX_FRAME_LENGTH / NB_SUBFR];
+		NSQDelDecStruct[] psDelDec = new NSQDelDecStruct[DEL_DEC_STATES_MAX];
 		/*
 		 * psDelDec is an array of references, which has to be created manually.
 		 */
@@ -275,7 +276,7 @@ public class NSQDelDec
 				subfr_length, sLTP, sLTP_Q16, k, psEncC.nStatesDelayedDecision, smpl_buf_idx,
 				LTP_scale_Q14, Gains_Q16, psEncCtrlC.pitchL);
 
-			int smpl_buf_idx_ptr[] = new int[1];
+			int[] smpl_buf_idx_ptr = new int[1];
 			smpl_buf_idx_ptr[0] = smpl_buf_idx;
 			SKP_Silk_noise_shape_quantizer_del_dec(NSQ, psDelDec, psEncCtrlC.sigtype, x_sc_Q10,
 				q_tmp, q_tmp_offset, pxq, pxq_offset, sLTP_Q16, A_Q12, A_Q12_offset, B_Q14,
@@ -385,15 +386,15 @@ public class NSQDelDec
 	 * @param decisionDelay
 	 */
 	static void SKP_Silk_noise_shape_quantizer_del_dec(SKP_Silk_nsq_state NSQ, /* I/O NSQ state */
-		NSQDelDecStruct psDelDec[], /* I/O Delayed decision states */
+		NSQDelDecStruct[] psDelDec, /* I/O Delayed decision states */
 		int sigtype, /* I Signal type */
-		final int x_Q10[], /* I */
-		byte q[], /* O */
-		int q_offset, short xq[], /* O */
-		int xq_offset, int sLTP_Q16[], /* I/O LTP filter state */
-		final short a_Q12[], /* I Short term prediction coefs */
-		int a_Q12_offset, final short b_Q14[], /* I Long term prediction coefs */
-		int b_Q14_offset, final short AR_shp_Q13[], /* I Noise shaping coefs */
+		final int[] x_Q10, /* I */
+		byte[] q, /* O */
+		int q_offset, short[] xq, /* O */
+		int xq_offset, int[] sLTP_Q16, /* I/O LTP filter state */
+		final short[] a_Q12, /* I Short term prediction coefs */
+		int a_Q12_offset, final short[] b_Q14, /* I Long term prediction coefs */
+		int b_Q14_offset, final short[] AR_shp_Q13, /* I Noise shaping coefs */
 		int AR_shp_Q13_offset, int lag, /* I Pitch lag */
 		int HarmShapeFIRPacked_Q14, /* I */
 		int Tilt_Q14, /* I Spectral tilt */
@@ -419,11 +420,11 @@ public class NSQDelDec
 		int dither;
 		int exc_Q10, LPC_exc_Q10, xq_Q10;
 		int tmp, sLF_AR_shp_Q10;
-		int pred_lag_ptr[], shp_lag_ptr[];
+		int[] pred_lag_ptr, shp_lag_ptr;
 		int pred_lag_ptr_offset, shp_lag_ptr_offset;
 		int[] psLPC_Q14;
 		int psLPC_Q14_offset;
-		NSQ_sample_struct psSampleState[][] = new NSQ_sample_struct[DEL_DEC_STATES_MAX][2];
+		NSQ_sample_struct[][] psSampleState = new NSQ_sample_struct[DEL_DEC_STATES_MAX][2];
 		/*
 		 * psSampleState is an two-dimension array of reference, which should be created manually.
 		 */
@@ -789,18 +790,18 @@ public class NSQDelDec
 	 *        Pitch lag
 	 */
 	static void SKP_Silk_nsq_del_dec_scale_states(SKP_Silk_nsq_state NSQ, /* I/O NSQ state */
-		NSQDelDecStruct psDelDec[], /* I/O Delayed decision states */
-		final short x[], /* I Input in Q0 */
-		int x_offset, int x_sc_Q10[], /* O Input scaled with 1/Gain in Q10 */
+		NSQDelDecStruct[] psDelDec, /* I/O Delayed decision states */
+		final short[] x, /* I Input in Q0 */
+		int x_offset, int[] x_sc_Q10, /* O Input scaled with 1/Gain in Q10 */
 		int length, /* I Length of input */
-		short sLTP[], /* I Re-whitened LTP state in Q0 */
-		int sLTP_Q16[], /* O LTP state matching scaled input */
+		short[] sLTP, /* I Re-whitened LTP state in Q0 */
+		int[] sLTP_Q16, /* O LTP state matching scaled input */
 		int subfr, /* I Subframe number */
 		int nStatesDelayedDecision, /* I Number of del dec states */
 		int smpl_buf_idx, /* I Index to newest samples in buffers */
 		final int LTP_scale_Q14, /* I LTP state scaling */
-		final int Gains_Q16[], /* I */
-		final int pitchL[] /* I Pitch lag */
+		final int[] Gains_Q16, /* I */
+		final int[] pitchL /* I Pitch lag */
 	)
 	{
 		int i, k, scale_length, lag;

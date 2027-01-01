@@ -73,11 +73,6 @@ public class AESCrypto implements Crypto {
     private static final int ITERATION_COUNT = 1024;
 
     /**
-     * Key derived from the master password to use for encryption/decryption.
-     */
-    private Key key;
-
-    /**
      * Decryption object.
      */
     private final Cipher decryptCipher;
@@ -135,7 +130,7 @@ public class AESCrypto implements Crypto {
      * @param keyLength Length of the key in bits.
      *
      * @throws InvalidKeyException if the key is invalid (bad encoding,
-     * wrong length, uninitialized, etc).
+     * wrong length, uninitialized, etc.).
      * @throws NoSuchAlgorithmException if the algorithm chosen does not exist
      * @throws InvalidKeySpecException if the key specifications are invalid
      */
@@ -154,8 +149,12 @@ public class AESCrypto implements Crypto {
         // Make a key from the master password
         KeySpec spec = new PBEKeySpec(masterPassword.toCharArray(), SALT, ITERATION_COUNT, keyLength);
         SecretKey tmp = factory.generateSecret(spec);
-        // Make an algorithm specific key
-        key = new SecretKeySpec(tmp.getEncoded(), KEY_ALGORITHM);
+
+        /*
+         * Key derived from the master password to use for encryption/decryption.
+         * Make an algorithm specific key
+         */
+        Key key = new SecretKeySpec(tmp.getEncoded(), KEY_ALGORITHM);
         IvParameterSpec ivSpec = new IvParameterSpec(new byte[16]);
 
         // just a check whether the key size is wrong
@@ -164,7 +163,7 @@ public class AESCrypto implements Crypto {
     }
 
     /**
-     * Decrypts the cyphertext using the key.
+     * Decrypts the ciphertext using the key.
      *
      * @param ciphertext base64 encoded encrypted data
      *

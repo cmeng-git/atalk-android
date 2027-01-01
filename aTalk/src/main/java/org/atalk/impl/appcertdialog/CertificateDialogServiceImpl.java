@@ -27,7 +27,7 @@ class CertificateDialogServiceImpl implements VerifyCertificateDialogService {
      * Maps request ids to <code>VerifyCertDialog</code> so that they can be retrieved by Android
      * <code>Activity</code> or <code>Fragments</code>.
      */
-    private Map<Long, VerifyCertDialog> requestMap = new HashMap<>();
+    private final Map<Long, VerifyCertDialog> requestMap = new HashMap<>();
 
     /**
      * {@inheritDoc}

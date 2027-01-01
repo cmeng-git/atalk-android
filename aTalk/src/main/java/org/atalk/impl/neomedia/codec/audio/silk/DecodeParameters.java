@@ -108,7 +108,7 @@ public class DecodeParameters
 		}
 
 		/* Dequant Gains */
-		int LastGainIndex_ptr[] = new int[1];
+		int[] LastGainIndex_ptr = new int[1];
 		LastGainIndex_ptr[0] = psDec.LastGainIndex;
 		GainQuant.SKP_Silk_gains_dequant(psDecCtrl.Gains_Q16, GainsIndices, LastGainIndex_ptr,
 			psDec.nFramesDecoded);
@@ -227,7 +227,7 @@ public class DecodeParameters
 			/* Decode LTP gains */
 			/********************/
 			/* Decode PERIndex value */
-			int PERIndex_ptr[] = new int[1];
+			int[] PERIndex_ptr = new int[1];
 			PERIndex_ptr[0] = psDecCtrl.PERIndex;
 
 			RangeCoder.SKP_Silk_range_decoder(PERIndex_ptr, 0, psRC,
@@ -300,7 +300,7 @@ public class DecodeParameters
 		/****************************************/
 		/* get number of bytes used so far */
 		/****************************************/
-		int nBytesUsed_ptr[] = new int[1];
+		int[] nBytesUsed_ptr = new int[1];
 		RangeCoder.SKP_Silk_range_coder_get_length(psRC, nBytesUsed_ptr);
 		nBytesUsed = nBytesUsed_ptr[0];
 

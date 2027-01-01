@@ -7,6 +7,8 @@ package net.java.sip.communicator.service.protocol.media;
 
 import android.text.TextUtils;
 
+import androidx.annotation.NonNull;
+
 import java.io.ByteArrayInputStream;
 import java.io.StringWriter;
 import java.nio.charset.StandardCharsets;
@@ -26,7 +28,6 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 
-import lombok.NonNull;
 import timber.log.Timber;
 
 /**

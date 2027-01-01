@@ -26,8 +26,8 @@ public class LevinsondurbinFLP
 	 * @return prediction error energy.
 	 */
 	static float SKP_Silk_levinsondurbin_FLP( /* O prediction error energy */
-	float A[], /* O prediction coefficients [order] */
-		int A_offset, float corr[], /* I input auto-correlations [order + 1] */
+	float[] A, /* O prediction coefficients [order] */
+		int A_offset, float[] corr, /* I input auto-correlations [order + 1] */
 		final int order /* I prediction order */
 	)
 	{

@@ -476,6 +476,8 @@ public abstract class CameraStreamBase extends AbstractPushBufferStream<DataSour
             // (PreviewStream.java:165): OnImage available exception: buffer is inaccessible
             if (null != mImageReader) {
                 try {
+                    // Unregistered listener before closing the ImageReader
+                    mImageReader.setOnImageAvailableListener(null, null);
                     mImageReader.close();
                 }
                 catch (Exception e) {
@@ -597,11 +599,15 @@ public abstract class CameraStreamBase extends AbstractPushBufferStream<DataSour
 
     private void stopBackgroundThread() {
         if (backgroundThread != null) {
+            if (mBackgroundHandler != null) {
+                // This ensures no further messages can be enqueued to a dead handler thread.
+                mBackgroundHandler.removeCallbacksAndMessages(null);
+                mBackgroundHandler = null;
+            }
             backgroundThread.quitSafely();
             try {
                 backgroundThread.join();
                 backgroundThread = null;
-                mBackgroundHandler = null;
             }
             catch (InterruptedException e) {
                 Timber.e(e, "Stop background thread exception: %s", e.getMessage());

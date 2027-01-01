@@ -15,14 +15,14 @@
  */
 package org.atalk.impl.neomedia.transform.fec;
 
+import java.util.SortedMap;
+import java.util.TreeMap;
+
 import org.atalk.impl.neomedia.transform.PacketTransformer;
 import org.atalk.service.configuration.ConfigurationService;
 import org.atalk.service.libjitsi.LibJitsi;
 import org.atalk.service.neomedia.RawPacket;
 import org.atalk.util.RTPUtils;
-
-import java.util.SortedMap;
-import java.util.TreeMap;
 
 import timber.log.Timber;
 
@@ -34,8 +34,7 @@ import timber.log.Timber;
  * @author bbaldino
  * @author Eng Chong Meng
  */
-public abstract class AbstractFECReceiver implements PacketTransformer
-{
+public abstract class AbstractFECReceiver implements PacketTransformer {
     /**
      * Statistics for this fec receiver
      */
@@ -131,15 +130,13 @@ public abstract class AbstractFECReceiver implements PacketTransformer
      */
     protected final SortedMap<Integer, RawPacket> fecPackets = new TreeMap<Integer, RawPacket>(RTPUtils.sequenceNumberComparator);
 
-
     /**
      * Initialize the FEC receiver
      *
      * @param ssrc the ssrc of the stream on which fec packets will be received
      * @param payloadType the payload type of the fec packets
      */
-    AbstractFECReceiver(long ssrc, byte payloadType)
-    {
+    AbstractFECReceiver(long ssrc, byte payloadType) {
         this.ssrc = ssrc;
         this.payloadType = payloadType;
     }
@@ -151,8 +148,7 @@ public abstract class AbstractFECReceiver implements PacketTransformer
      *
      * @param p the packet to save.
      */
-    private void saveFec(RawPacket p)
-    {
+    private void saveFec(RawPacket p) {
         if (fecPackets.size() >= FEC_BUF_SIZE)
             fecPackets.remove(fecPackets.firstKey());
 
@@ -166,8 +162,7 @@ public abstract class AbstractFECReceiver implements PacketTransformer
      *
      * @param p the packet to copy.
      */
-    protected void saveMedia(RawPacket p)
-    {
+    protected void saveMedia(RawPacket p) {
         RawPacket newMedia;
         if (mediaPackets.size() < MEDIA_BUF_SIZE) {
             newMedia = new RawPacket();
@@ -197,8 +192,7 @@ public abstract class AbstractFECReceiver implements PacketTransformer
      * FIXME(brian): do we need both this and the ability to pass the payload
      * type in the ctor? Can we get rid of this or get rid of the arg in the ctor?
      */
-    public void setPayloadType(byte payloadType)
-    {
+    public void setPayloadType(byte payloadType) {
         this.payloadType = payloadType;
     }
 
@@ -208,14 +202,12 @@ public abstract class AbstractFECReceiver implements PacketTransformer
      * Don't touch "outgoing".
      */
     @Override
-    public RawPacket[] transform(RawPacket[] pkts)
-    {
+    public RawPacket[] transform(RawPacket[] pkts) {
         return pkts;
     }
 
     @Override
-    public synchronized RawPacket[] reverseTransform(RawPacket[] pkts)
-    {
+    public synchronized RawPacket[] reverseTransform(RawPacket[] pkts) {
         for (int i = 0; i < pkts.length; ++i) {
             RawPacket pkt = pkts[i];
             if (pkt == null) {
@@ -246,8 +238,7 @@ public abstract class AbstractFECReceiver implements PacketTransformer
      * {@inheritDoc}
      */
     @Override
-    public void close()
-    {
+    public void close() {
         Timber.i("Closing FEC-Receiver for SSRC: %d. Received %d FEC packets, recovered %s media packets. Recovery failed %d times",
                 ssrc, statistics.numRxFecPackets, statistics.numRecoveredPackets, statistics.failedRecoveries);
     }
@@ -256,13 +247,13 @@ public abstract class AbstractFECReceiver implements PacketTransformer
      * Perform fec receive logic specific to the fec implementation
      *
      * @param pkts the input media packets
+     *
      * @return a RawPacket[] containing the given media packets as well as any
      * media packets that were recovered
      */
     protected abstract RawPacket[] doReverseTransform(RawPacket[] pkts);
 
-    class Statistics
-    {
+    class Statistics {
         int numRxFecPackets;
         int numRecoveredPackets;
         int failedRecoveries;

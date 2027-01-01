@@ -49,6 +49,14 @@ JNIEXPORT jint JNICALL Java_org_atalk_impl_neomedia_codec_audio_opus_Opus_decode
 
 /*
  * Class:     org_atalk_impl_neomedia_codec_audio_opus_Opus
+ * Method:    decoder_has_lbrr
+ * Signature: (J[BII)I
+ */
+JNIEXPORT jint JNICALL Java_org_atalk_impl_neomedia_codec_audio_opus_Opus_decoder_1has_1lbrr
+        (JNIEnv *, jclass, jbyteArray, jint);
+
+/*
+ * Class:     org_atalk_impl_neomedia_codec_audio_opus_Opus
  * Method:    encode
  * Signature: (J[BII[BII)I
      */

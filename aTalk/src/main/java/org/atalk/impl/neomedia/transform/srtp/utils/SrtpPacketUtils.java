@@ -18,15 +18,14 @@ package org.atalk.impl.neomedia.transform.srtp.utils;
 import static org.atalk.util.ByteArrayUtils.readInt;
 import static org.atalk.util.ByteArrayUtils.readUint16;
 
-import org.atalk.util.ByteArrayBuffer;
-
 import java.util.Formatter;
+
+import org.atalk.util.ByteArrayBuffer;
 
 /**
  * SrtpPacket is the low-level utilities to get the data fields needed by SRTP.
  */
-public class SrtpPacketUtils
-{
+public class SrtpPacketUtils {
     /**
      * The size of the fixed part of the RTP header as defined by RFC 3550.
      */
@@ -43,11 +42,11 @@ public class SrtpPacketUtils
      * and <code>false</code> otherwise.
      *
      * @param buf The SRTP packet.
+     *
      * @return <code>true</code> if the extension bit of this packet has been set
      * and <code>false</code> otherwise.
      */
-    static boolean getExtensionBit(ByteArrayBuffer buf)
-    {
+    static boolean getExtensionBit(ByteArrayBuffer buf) {
         byte[] buffer = buf.getBuffer();
         int offset = buf.getOffset();
 
@@ -56,14 +55,13 @@ public class SrtpPacketUtils
 
     /**
      * Returns the number of CSRC identifiers included in an SRTP packet.
-     *
      * Note: this does not verify that the packet is indeed long enough for the claimed number of CSRCs.
      *
      * @param buf The SRTP packet.
+     *
      * @return the CSRC count for this packet.
      */
-    static int getCsrcCount(ByteArrayBuffer buf)
-    {
+    static int getCsrcCount(ByteArrayBuffer buf) {
         byte[] buffer = buf.getBuffer();
         int offset = buf.getOffset();
 
@@ -72,15 +70,14 @@ public class SrtpPacketUtils
 
     /**
      * Returns the length of the variable-length part of the header extensions present in an SRTP packet.
-     *
      * Note: this does not verify that the header extension bit is indeed set, nor that the packet is long
      * enough for the header extension specified.
      *
      * @param buf The SRTP packet.
+     *
      * @return the length of the extensions present in this packet.
      */
-    public static int getExtensionLength(ByteArrayBuffer buf)
-    {
+    public static int getExtensionLength(ByteArrayBuffer buf) {
         int cc = getCsrcCount(buf);
 
         // The extension length comes after the RTP header, the CSRC list, and
@@ -88,7 +85,6 @@ public class SrtpPacketUtils
         int extLenIndex = FIXED_HEADER_SIZE + cc * 4 + 2;
 
         int len = readUint16(buf, extLenIndex) * 4;
-
         return len;
     }
 
@@ -97,8 +93,7 @@ public class SrtpPacketUtils
      *
      * @param buf The buffer holding the SRTP packet.
      */
-    public static int getSequenceNumber(ByteArrayBuffer buf)
-    {
+    public static int getSequenceNumber(ByteArrayBuffer buf) {
         return readUint16(buf, 2);
     }
 
@@ -107,23 +102,21 @@ public class SrtpPacketUtils
      *
      * @param buf The buffer holding the SRTP packet.
      */
-    public static int getSsrc(ByteArrayBuffer buf)
-    {
+    public static int getSsrc(ByteArrayBuffer buf) {
         return readInt(buf, 8);
     }
 
     /**
      * Validate that the contents of a ByteArrayBuffer could contain a valid SRTP packet.
-     *
      * This validates that the packet is long enough to be a valid packet, i.e. attempts to read
      * fields of the packet will not fail.
      *
      * @param buf The buffer holding the SRTP packet.
      * @param authTagLen The length of the packet's authentication tag.
+     *
      * @return true if the packet is syntactically valid (i.e., long enough); false if not.
      */
-    public static boolean validatePacketLength(ByteArrayBuffer buf, int authTagLen)
-    {
+    public static boolean validatePacketLength(ByteArrayBuffer buf, int authTagLen) {
         int length = buf.getLength();
         int neededLength = FIXED_HEADER_SIZE + authTagLen;
         if (length < neededLength) {
@@ -144,9 +137,7 @@ public class SrtpPacketUtils
 
             int extLen = getExtensionLength(buf);
             neededLength += extLen;
-            if (length < neededLength) {
-                return false;
-            }
+            return length >= neededLength;
         }
         return true;
     }
@@ -156,8 +147,7 @@ public class SrtpPacketUtils
      *
      * @param buf The buffer holding the SRTP packet.
      */
-    public static int getTotalHeaderLength(ByteArrayBuffer buf)
-    {
+    public static int getTotalHeaderLength(ByteArrayBuffer buf) {
         int length = FIXED_HEADER_SIZE + getCsrcCount(buf) * 4;
 
         if (getExtensionBit(buf)) {
@@ -170,8 +160,7 @@ public class SrtpPacketUtils
     /**
      * Formats the current state of an SRTP/SRTCP replay window, for debugging purposes.
      */
-    public static String formatReplayWindow(long maxIdx, long replayWindow, long replayWindowSize)
-    {
+    public static String formatReplayWindow(long maxIdx, long replayWindow, long replayWindowSize) {
         StringBuilder out = new StringBuilder();
         Formatter formatter = new Formatter(out);
         formatter.format("maxIdx=%d, window=0x%016x: [", maxIdx, replayWindow);
@@ -188,7 +177,6 @@ public class SrtpPacketUtils
         }
 
         out.append("]");
-
         return out.toString();
     }
 }

@@ -29,7 +29,7 @@ public class ProcessGainsFLP
 	{
 		SKP_Silk_shape_state_FLP psShapeSt = psEnc.sShape;
 		int k;
-		int pGains_Q16[] = new int[NB_SUBFR];
+		int[] pGains_Q16 = new int[NB_SUBFR];
 		float s, InvMaxSqrVal, gain;
 
 		/* Gain reduction when LTP coding gain is high */

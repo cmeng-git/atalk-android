@@ -6,8 +6,27 @@
      They are automatically updated with "ant bump-version".
 -->
 <changelog>
-    <release version="6.6.2 (12/18/2026)" versioncode="606020">
+    <release version="6.6.3 (01/01/2027)" versioncode="606030">
         <change>Please read &lt;a href='https://cmeng-git.github.io/atalk/faq.html#ui_01'&gt;aTalk UI design &amp; Implementation&lt;/a&gt; before using aTalk.</change>
+        <change>When changing facing camera during SRTP video call (RTP media stream restarts, re-keys, or switches codecs/tracks),
+        sequence numbers on the sender side get reset or jump backward. SrtpCryptoContext#checkReplay() must perform
+        update(seqNo, guessedIndex) and return SrtpErrorStatus.OK. Instead, it returned early
+        with SrtpErrorStatus.REPLAY_OLD, and dropped all outgoing RTP packets continuously.</change>
+        <change>Fix the IllegalStateException while stopping or closing the camera stream: Handler sending message to a Handler on a dead thread issue.</change>
+        <change>When old/duplicate packets received in VP8 DePacketizer.doProcess(), resync sequence number (lastSentSeq = inSeq)
+            to correctly process new incoming packet.</change>
+        <change>When repeated JingleMessage.ACTION_PROCEED is received, do not send JINGLE_MESSAGE_PROPOSE notification.</change>
+        <change>Skip sending of jingle session-initiate stanza if repeated JingleMessage.Proceed is received from remote.</change>
+        <change>Replace C-style array declaration with Java-style array declaration in all class files.</change>
+        <change>Narrow scope of keep rules for better R8 App Optimization rate.</change>
+        <change>When retransmitting STUN binding requests, ConnectivityCheckServer#getRemoteKey(), its getRemotePassword() may be null.
+            Falls back to parentAgent.getLocalPassword() (or an empty string "" as a last resort) instead of returning null.</change>
+        <change>Add OPUS JNI function to check whether an Opus packet has LBRR (Low Bit-Rate Redundancy) for FEC.</change>
+        <change>Remove InputEvent and all related classes; meant for desktop sharing session unsupported in aTalk.</change>
+        <change>Bug fixes and enhancements.</change>
+    </release>
+
+    <release version="6.6.2 (12/18/2026)" versioncode="606020">
         <change>Need to enable obfuscate in R8 App Optimization for aTalk; enforced by android policy.</change>
         <change>Improve camera device handling: Uncaught Runtime Exceptions, State &amp; Synchronization Race Conditions, Improper Callback Cleanup and Guarded Cleanup Logic.</change>
         <change>Fix null source error when dispatching CallEvent: Added Safeguards in ActiveCallsRepository, and Safety Check in AbstractOperationSetBasicTelephony.</change>

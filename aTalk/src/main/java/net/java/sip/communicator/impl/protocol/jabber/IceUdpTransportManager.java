@@ -920,7 +920,7 @@ public class IceUdpTransportManager extends TransportManagerJabberImpl implement
             String media = e.getKey();
             IceMediaStream stream = iceAgent.getStream(media);
             if (stream == null) {
-                Timber.w("No ICE media stream for media: %s (%s)", media, iceAgent.getStreams());
+                Timber.w("No ICE media stream for: %s (%s)", media, iceAgent.getStreams());
                 continue;
             }
 
@@ -1106,8 +1106,8 @@ public class IceUdpTransportManager extends TransportManagerJabberImpl implement
 
     /**
      * Removes a content with a specific name from the transport-related part of the session
-     * represented by this <code>TransportManagerJabberImpl</code> which may have been reported through
-     * previous calls to the <code>startCandidateHarvest</code> and
+     * represented by this <code>TransportManagerJabberImpl</code> which may have been
+     * reported through previous calls to the <code>startCandidateHarvest</code> and
      * <code>startConnectivityEstablishment</code> methods.
      *
      * @param name the name of the content to be removed from the transport-related part of the session

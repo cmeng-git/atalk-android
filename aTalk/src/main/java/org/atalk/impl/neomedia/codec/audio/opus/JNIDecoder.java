@@ -62,11 +62,6 @@ public class JNIDecoder extends AbstractCodec2 implements FECDecoderControl {
     }
 
     /**
-     * Number of channels to decode into.
-     */
-    private int channels = 1;
-
-    /**
      * Pointer to the native OpusDecoder structure
      */
     private long decoder = 0;
@@ -133,6 +128,8 @@ public class JNIDecoder extends AbstractCodec2 implements FECDecoderControl {
     protected void doOpen()
             throws ResourceUnavailableException {
         if (decoder == 0) {
+            // Number of channels to decode into.
+            int channels = 1;
             decoder = Opus.decoder_create(outputSampleRate, channels);
             if (decoder == 0)
                 throw new ResourceUnavailableException("opus_decoder_create");
@@ -175,39 +172,41 @@ public class JNIDecoder extends AbstractCodec2 implements FECDecoderControl {
                 && (lostSeqNoCount <= MAX_AUDIO_SEQUENCE_NUMBERS_TO_PLC) && (lastFrameSizeInSamplesPerChannel != 0));
         // boolean decodeFEC = ((lostSeqNoCount > 0) && (lastFrameSizeInSamplesPerChannel != 0));
 
-        if (decodeFEC && ((inBuf.getFlags() & Buffer.FLAG_SKIP_FEC) != 0)) {
-            decodeFEC = false;
-            Timber.d("Opus: not decoding FEC/PLC for %s because of Buffer.FLAG_SKIP_FEC.", seqNo);
-        }
-
         // After we have determined what is to be decoded, do decode it.
-        byte[] in = (byte[]) inBuf.getData();
+        byte[] inPacket = (byte[]) inBuf.getData();
         int inOffset = inBuf.getOffset();
         int inLength = inBuf.getLength();
         int outOffset = 0;
         int outLength = 0;
         int totalFrameSizeInSamplesPerChannel = 0;
 
+        if (decodeFEC && ((inBuf.getFlags() & Buffer.FLAG_SKIP_FEC) != 0)) {
+            decodeFEC = false;
+            // The below 2 flags are false; seems FEC is always not provided, due to encryption?
+            boolean hasFEC = (inBuf.getFlags() & BUFFER_FLAG_FEC) != 0;
+            boolean lbrr = Opus.decoder_has_lbrr(inPacket, inLength) > 0;
+            Timber.d("OpusFEC/PLC decoding skip: %s due to Buffer.FLAG_SKIP_FEC %s (%s).", seqNo, hasFEC, lbrr);
+        }
+
+        /* Decode with FEC. */
         if (decodeFEC) {
             inLength = (lostSeqNoCount == 1) ? inLength /* FEC */ : 0 /* PLC */;
-
             byte[] out = validateByteArraySize(outBuf, outOffset + lastFrameSizeInSamplesPerChannel
-                    * outputFrameSize, outOffset != 0);
-            int frameSizeInSamplesPerChannel = Opus.decode(decoder, in, inOffset, inLength, out,
+                    * outputFrameSize, false);
+            int frameSizeInSamplesPerChannel = Opus.decode(decoder, inPacket, inOffset, inLength, out,
                     outOffset, lastFrameSizeInSamplesPerChannel, 1);
 
             if (frameSizeInSamplesPerChannel > 0) {
                 int frameSizeInBytes = frameSizeInSamplesPerChannel * outputFrameSize;
 
                 outLength += frameSizeInBytes;
-                outOffset += frameSizeInBytes;
                 totalFrameSizeInSamplesPerChannel += frameSizeInSamplesPerChannel;
 
                 outBuf.setFlags(outBuf.getFlags()
-                        | (((in == null) || (inLength == 0)) ? BUFFER_FLAG_PLC : BUFFER_FLAG_FEC));
+                        | (((inPacket == null) || (inLength == 0)) ? BUFFER_FLAG_PLC : BUFFER_FLAG_FEC));
 
                 long ts = inBuf.getRtpTimeStamp();
-                ts -= lostSeqNoCount * lastFrameSizeInSamplesPerChannel;
+                ts -= (long) lostSeqNoCount * lastFrameSizeInSamplesPerChannel;
                 if (ts < 0)
                     ts += 1L << 32;
                 outBuf.setRtpTimeStamp(ts);
@@ -216,18 +215,16 @@ public class JNIDecoder extends AbstractCodec2 implements FECDecoderControl {
             lastSeqNo = incrementSeqNo(lastSeqNo);
         }
         else {
-            int frameSizeInSamplesPerChannel = Opus.decoder_get_nb_samples(decoder, in, inOffset, inLength);
+            int frameSizeInSamplesPerChannel = Opus.decoder_get_nb_samples(decoder, inPacket, inOffset, inLength);
             byte[] out = validateByteArraySize(outBuf, outOffset + frameSizeInSamplesPerChannel
-                    * outputFrameSize, outOffset != 0);
+                    * outputFrameSize, false);
 
-            frameSizeInSamplesPerChannel = Opus.decode(decoder, in, inOffset, inLength, out,
-                    outOffset, frameSizeInSamplesPerChannel,
-                    /* decodeFEC */0);
+            frameSizeInSamplesPerChannel = Opus.decode(decoder, inPacket, inOffset, inLength, out,
+                    outOffset, frameSizeInSamplesPerChannel, 0);
             if (frameSizeInSamplesPerChannel > 0) {
                 int frameSizeInBytes = frameSizeInSamplesPerChannel * outputFrameSize;
 
                 outLength += frameSizeInBytes;
-                outOffset += frameSizeInBytes;
                 totalFrameSizeInSamplesPerChannel += frameSizeInSamplesPerChannel;
 
                 outBuf.setFlags(outBuf.getFlags() & ~(BUFFER_FLAG_FEC | BUFFER_FLAG_PLC));

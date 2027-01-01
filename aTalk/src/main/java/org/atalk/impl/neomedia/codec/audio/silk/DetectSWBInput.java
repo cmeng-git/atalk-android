@@ -33,8 +33,10 @@ public class DetectSWBInput
 		int samplesIn_offset, int nSamplesIn /* (I) length of input */
 	)
 	{
-		int HP_8_kHz_len, i, shift[] = new int[1];
-		short[] in_HP_8_kHz = new short[Define.MAX_FRAME_LENGTH];
+		int HP_8_kHz_len;
+        int i;
+        int[] shift = new int[1];
+        short[] in_HP_8_kHz = new short[Define.MAX_FRAME_LENGTH];
 		int[] energy_32 = new int[1];
 
 		/* High pass filter with cutoff at 8 khz */

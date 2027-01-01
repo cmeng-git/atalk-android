@@ -39,7 +39,7 @@ public class RangeCoder
 																		 * structure
 																		 */
 		final int data, /* I uncompressed data */
-		int prob[], /* I cumulative density functions */
+		int[] prob, /* I cumulative density functions */
 		int prob_offset)
 	{
 		long low_Q16, high_Q16;
@@ -166,9 +166,9 @@ public class RangeCoder
 	 * @param probIx
 	 *        initial (middle) entry of cdf.
 	 */
-	static void SKP_Silk_range_decoder(int data[], /* O uncompressed data */
+	static void SKP_Silk_range_decoder(int[] data, /* O uncompressed data */
 		int data_offset, SKP_Silk_range_coder_state psRC, /* I/O compressor data structure */
-		final int prob[], /* I cumulative density function */
+		final int[] prob, /* I cumulative density function */
 		int prob_offset, int probIx /* I initial (middle) entry of cdf */
 	)
 	{
@@ -316,10 +316,10 @@ public class RangeCoder
 	 * @param nSymbols
 	 *        number of data symbols.
 	 */
-	static void SKP_Silk_range_decoder_multi(int data[], /* O uncompressed data [nSymbols] */
+	static void SKP_Silk_range_decoder_multi(int[] data, /* O uncompressed data [nSymbols] */
 		SKP_Silk_range_coder_state psRC, /* I/O compressor data structure */
 		int[][] prob, /* I cumulative density functions */
-		int probStartIx[], /* I initial (middle) entries of cdfs [nSymbols] */
+		int[] probStartIx, /* I initial (middle) entries of cdfs [nSymbols] */
 		final int nSymbols /* I number of data symbols */
 	)
 	{
@@ -365,7 +365,7 @@ public class RangeCoder
 																		 * O compressor data
 																		 * structure
 																		 */
-		byte buffer[], /* I buffer for compressed data [bufferLength] */
+		byte[] buffer, /* I buffer for compressed data [bufferLength] */
 		int buffer_offset, final int bufferLength /* I buffer length (in bytes) */
 	)
 	{
@@ -487,7 +487,7 @@ public class RangeCoder
 	)
 	{
 		int bits_in_stream, nBytes, mask;
-		int nBytes_ptr[] = new int[1];
+		int[] nBytes_ptr = new int[1];
 
 		bits_in_stream = SKP_Silk_range_coder_get_length(psRC, nBytes_ptr);
 		nBytes = nBytes_ptr[0];

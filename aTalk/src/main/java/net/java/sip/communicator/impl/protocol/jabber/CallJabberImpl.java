@@ -59,12 +59,6 @@ import timber.log.Timber;
 public class CallJabberImpl extends MediaAwareCall<CallPeerJabberImpl,
         OperationSetBasicTelephonyJabberImpl, ProtocolProviderServiceJabberImpl> {
     /**
-     * Indicates if the <code>CallPeer</code> will support <code>inputevt</code>
-     * extension (i.e. will be able to be remote-controlled).
-     */
-    private boolean localInputEvtAware = false;
-
-    /**
      * Initializes a new <code>CallJabberImpl</code> instance.
      *
      * @param parentOpSet the {@link OperationSetBasicTelephonyJabberImpl} instance in the context
@@ -114,9 +108,6 @@ public class CallJabberImpl extends MediaAwareCall<CallPeerJabberImpl,
 
         /* enable video if it is a video call */
         mediaHandler.setLocalVideoTransmissionEnabled(localVideoAllowed);
-
-        /* enable remote-control if it is a desktop sharing session - cmeng: get and set back???*/
-        //  mMediaHandler.setLocalInputEvtAware(mMediaHandler.isLocalInputEvtAware());
 
         /*
          * Set call state to connecting so that the user interface would start playing the tones.
@@ -337,24 +328,6 @@ public class CallJabberImpl extends MediaAwareCall<CallPeerJabberImpl,
             ((OperationSetIncomingDTMFJabberImpl) opSet).toneReceived(new DTMFReceivedEvent(this,
                     evt.getValue(), evt.getDuration(), evt.getStart()));
         }
-    }
-
-    /**
-     * Enable or disable <code>inputevt</code> support (remote control).
-     *
-     * @param enable new state of inputevt support
-     */
-    public void setLocalInputEvtAware(boolean enable) {
-        localInputEvtAware = enable;
-    }
-
-    /**
-     * Returns if the call support <code>inputevt</code> (remote control).
-     *
-     * @return true if the call support <code>inputevt</code>, false otherwise
-     */
-    public boolean getLocalInputEvtAware() {
-        return localInputEvtAware;
     }
 
     /**
